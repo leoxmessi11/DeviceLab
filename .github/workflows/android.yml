@@ -105,7 +105,11 @@ jobs:
           IMAGE="system-images;android-34;google_apis;x86_64"
           yes | "$SDK/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1
           "$SDK/cmdline-tools/latest/bin/sdkmanager" --install "emulator" "platform-tools" "$IMAGE" 2>&1 | tr '\r' '\n' | grep -v '^\[' | tail -15
+          # Both Google tools must look in the same folder for the virtual phone's settings.
+          export ANDROID_AVD_HOME="$HOME/.android/avd"
+          mkdir -p "$ANDROID_AVD_HOME"
           echo no | "$SDK/cmdline-tools/latest/bin/avdmanager" create avd --force -n devicelab -k "$IMAGE" --device pixel_6
+          echo "virtual phones the emulator can see: $("$SDK/emulator/emulator" -list-avds 2>/dev/null | tr '\n' ' ')"
           # The emulator needs Ubuntu's sound library file (libpulse.so.0) just to start; sound itself stays off.
           # It is Ubuntu's own signed package and passed both safety checks before it was added here.
           sudo apt-get update 2>&1 | tail -2
