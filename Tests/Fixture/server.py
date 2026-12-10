@@ -8,7 +8,7 @@ downloads and uploads. Everything is stored under RESULTS_DIR.
 
 Run: RESULTS_DIR=out python3 server.py   (listens on 127.0.0.1:8765)
 """
-import json, os, secrets, sys, threading, time, urllib.parse, html
+import json, os, secrets, sys, threading, time, urllib.parse, html, socket, socketserver, select, base64, struct
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 
 RESULTS = os.environ.get("RESULTS_DIR", "fixture-results")
@@ -55,6 +55,7 @@ PROBE_JS = r"""
     cookieEnabled: navigator.cookieEnabled, cookies: document.cookie, localStorageKeys: Object.keys(localStorage),
     deviceLabFlag: window.__deviceLab || null, geolocation: geo, webglRenderer: webgl,
     syntheticClickIsTrusted: trusted, historyLength: history.length,
+    cssStylesheetDppx3: (document.getElementById('cssr') || {getBoundingClientRect: () => ({width: 0})}).getBoundingClientRect().width === 3,
     javascript: true
   };
   document.cookie = 'probe_seen_' + d + '=1; path=/';
@@ -127,7 +128,8 @@ class Handler(BaseHTTPRequestHandler):
             body = (f"<h1>Probe device {html.escape(d)}</h1><p id='status'>loading</p>"
                     f"<img id='img1' src='/img.png?d={d}&np={np}' width=40 height=40>"
                     f"<img id='img3p' src='http://localhost:8765/img.png?tp=1&d={d}&np={np}' width=40 height=40>"
-                    f"<a href='/page2?d={d}'>next</a>" + PROBE_JS)
+                    f"<a id='next' href='/page2?d={d}'>next</a>"
+                    "<style>#cssr{width:1px;height:1px}@media (min-resolution: 3dppx){#cssr{width:3px}}</style><div id='cssr'></div>" + PROBE_JS)
             return self._send(200, page("Probe " + d, body))
         if p == "/img.png":
             return self._send(200, PNG, "image/png")
@@ -186,6 +188,11 @@ class Handler(BaseHTTPRequestHandler):
         if p == "/events":
             with LOCK:
                 return self._json(EVENTS)
+        if p == "/redirect":
+            return self._send(302, "", "text/plain", headers=[("Location", q.get("to", "/page2"))])
+        if p == "/proxylog":
+            with LOCK:
+                return self._json(PROXY_LOG)
         if p == "/health":
             return self._json({"ok": True})
         return self._send(404, page("Not found", "<h1>404</h1>"))
@@ -252,9 +259,152 @@ def dump():
         json.dump(REQUESTS, open(os.path.join(RESULTS, "fixture-requests.json"), "w"), indent=1)
         json.dump(COLLECTED, open(os.path.join(RESULTS, "fixture-collected.json"), "w"), indent=1)
         json.dump(EVENTS, open(os.path.join(RESULTS, "fixture-events.json"), "w"), indent=1)
+        json.dump(PROXY_LOG, open(os.path.join(RESULTS, "fixture-proxy-log.json"), "w"), indent=1)
+
+
+# ---------- test proxies (HTTP CONNECT / absolute-URI, SOCKS5, HTTP with Basic auth) ----------
+PROXY_LOG = []          # every proxied connection: proxy port, kind, target, auth result
+def _pick_source():
+    """Connect upstream from 127.0.0.2 when available, so the website sees a different client IP."""
+    try:
+        s = socket.socket(); s.bind(("127.0.0.2", 0)); s.close(); return "127.0.0.2"
+    except OSError:
+        return None
+PROXY_SOURCE = _pick_source()
+
+def _is_local(host):
+    try:
+        s = socket.socket(); s.bind((host, 0)); s.close(); return True
+    except OSError:
+        return False
+
+def _upstream(host, port):
+    """Connect to the target. The test site runs on this machine, so a target that is one of this
+    machine's own addresses is reached over loopback from 127.0.0.2: the site then sees the proxy's
+    address, exactly as it would with a real proxy elsewhere."""
+    if PROXY_SOURCE:
+        target = "127.0.0.1" if _is_local(host) else host
+        try: return socket.create_connection((target, port), timeout=10, source_address=(PROXY_SOURCE, 0))
+        except OSError: pass
+    return socket.create_connection((host, port), timeout=10)
+
+def _relay(a, b):
+    socks = [a, b]
+    try:
+        while True:
+            r, _, x = select.select(socks, [], socks, 30)
+            if x or not r: return
+            for s in r:
+                data = s.recv(65536)
+                if not data: return
+                (b if s is a else a).sendall(data)
+    except OSError:
+        return
+    finally:
+        for s in socks:
+            try: s.close()
+            except OSError: pass
+
+def _log(**entry):
+    entry["t"] = time.time()
+    with LOCK: PROXY_LOG.append(entry)
+
+class HTTPProxy(socketserver.StreamRequestHandler):
+    credentials = None   # "user:password" to require Basic auth
+
+    def handle(self):
+        port = self.server.server_address[1]
+        line = self.rfile.readline().decode("latin1").strip()
+        if not line: return
+        headers, raw = {}, []
+        while True:
+            l = self.rfile.readline()
+            if l in (b"\r\n", b"\n", b""): break
+            raw.append(l)
+            k, _, v = l.decode("latin1").partition(":"); headers[k.strip().lower()] = v.strip()
+        try: method, target, _ = line.split(" ", 2)
+        except ValueError: return
+        if self.credentials:
+            want = "Basic " + base64.b64encode(self.credentials.encode()).decode()
+            if headers.get("proxy-authorization") != want:
+                _log(port=port, kind="http", target=target, auth="challenged" if "proxy-authorization" not in headers else "rejected")
+                self.wfile.write(b'HTTP/1.1 407 Proxy Authentication Required\r\nProxy-Authenticate: Basic realm="qa"\r\nContent-Length: 0\r\nConnection: close\r\n\r\n')
+                return
+        auth = "ok" if self.credentials else "none"
+        if method.upper() == "CONNECT":
+            host, _, p = target.rpartition(":")
+            try: up = _upstream(host.strip("[]"), int(p))
+            except OSError as e:
+                _log(port=port, kind="http-connect", target=target, auth=auth, error=str(e))
+                self.wfile.write(b"HTTP/1.1 502 Bad Gateway\r\nContent-Length: 0\r\n\r\n"); return
+            _log(port=port, kind="http-connect", target=target, auth=auth, source=PROXY_SOURCE or "default")
+            self.wfile.write(b"HTTP/1.1 200 Connection established\r\n\r\n"); self.wfile.flush()
+            _relay(self.connection, up)
+            return
+        u = urllib.parse.urlsplit(target)
+        try: up = _upstream(u.hostname, u.port or 80)
+        except OSError as e:
+            _log(port=port, kind="http-forward", target=target, auth=auth, error=str(e))
+            self.wfile.write(b"HTTP/1.1 502 Bad Gateway\r\nContent-Length: 0\r\n\r\n"); return
+        _log(port=port, kind="http-forward", target=target, auth=auth, source=PROXY_SOURCE or "default")
+        path = (u.path or "/") + ("?" + u.query if u.query else "")
+        out = [f"{method} {path} HTTP/1.1\r\n".encode()]
+        for l in raw:
+            k = l.decode("latin1").partition(":")[0].strip().lower()
+            if k in ("proxy-authorization", "proxy-connection", "connection", "keep-alive"): continue
+            out.append(l)
+        out.append(b"Connection: close\r\n\r\n")
+        up.sendall(b"".join(out))
+        n = int(headers.get("content-length") or 0)
+        if n: up.sendall(self.rfile.read(n))
+        while True:
+            data = up.recv(65536)
+            if not data: break
+            self.wfile.write(data)
+        up.close()
+
+class AuthHTTPProxy(HTTPProxy):
+    credentials = "qa:qa-secret"
+
+class Socks5Proxy(socketserver.StreamRequestHandler):
+    def handle(self):
+        port = self.server.server_address[1]
+        c = self.connection
+        try:
+            ver, n = c.recv(2)
+            c.recv(n)
+            c.sendall(b"\x05\x00")                     # no authentication
+            ver, cmd, _, atyp = c.recv(4)
+            if atyp == 1: host = socket.inet_ntoa(c.recv(4))
+            elif atyp == 3: host = c.recv(c.recv(1)[0]).decode()
+            elif atyp == 4: host = socket.inet_ntop(socket.AF_INET6, c.recv(16))
+            else: return
+            dport = struct.unpack(">H", c.recv(2))[0]
+            if cmd != 1:
+                c.sendall(b"\x05\x07\x00\x01" + b"\x00" * 6); return
+            try: up = _upstream(host, dport)
+            except OSError as e:
+                _log(port=port, kind="socks5", target=f"{host}:{dport}", auth="none", error=str(e))
+                c.sendall(b"\x05\x05\x00\x01" + b"\x00" * 6); return
+            _log(port=port, kind="socks5", target=f"{host}:{dport}", auth="none", source=PROXY_SOURCE or "default")
+            c.sendall(b"\x05\x00\x00\x01" + b"\x00" * 6)
+            _relay(c, up)
+        except (OSError, ValueError):
+            return
+
+class _TS(socketserver.ThreadingMixIn, socketserver.TCPServer):
+    daemon_threads = True
+    allow_reuse_address = True
+
+def start_proxies():
+    for port, handler in ((8766, HTTPProxy), (8767, Socks5Proxy), (8768, AuthHTTPProxy)):
+        srv = _TS(("0.0.0.0", port), handler)
+        threading.Thread(target=srv.serve_forever, daemon=True).start()
+    print("proxies on 8766 (http), 8767 (socks5), 8768 (http, auth qa:qa-secret); upstream source", PROXY_SOURCE or "default", flush=True)
 
 
 if __name__ == "__main__":
+    start_proxies()
     srv = ThreadingHTTPServer(("0.0.0.0", 8765), Handler)
     def periodic():
         while True:

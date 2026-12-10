@@ -37,6 +37,7 @@ final class ClaudeTools {
         p["network_profile"] = ["type": "string", "enum": NetworkProfile.allCases.map(\.rawValue)] as [String: Any]
         p["testing_profile"] = ["type": "string", "enum": TestingProfile.allCases.map(\.rawValue)] as [String: Any]
         p["orientation"] = ["type": "string", "enum": Orientation.allCases.map(\.rawValue)] as [String: Any]
+        p["proxy"] = ["type": "string", "description": "Network route for these devices: http://host:port or socks5://host:port of a proxy the user owns or may use, or an empty string for the iPhone's own connection. Passwords are not accepted here; the user enters them in device settings."] as [String: Any]
         p["browser"] = ["type": "string", "enum": [BrowserProfile.safari.rawValue, BrowserProfile.chrome.rawValue, BrowserProfile.samsungInternet.rawValue]] as [String: Any]
         return p
     }()
@@ -131,6 +132,8 @@ final class ClaudeTools {
             "screen": c.spec.resolutionText, "viewport": c.spec.viewportText, "orientation": c.orientation.rawValue,
             "simulated_location": c.locationEnabled ? "\(c.location.summary) (\(c.location.timeZoneID), \(c.location.language))" : "off",
             "network_profile": c.network.rawValue, "javascript": c.javaScriptEnabled, "testing_profile": c.testingProfile.rawValue,
+            "network_route": c.proxy.map { "proxy \($0.displayText)" } ?? "direct (iPhone's own connection and IP)",
+            "accept_language": c.acceptLanguage ?? "system default",
             "session": r.status.rawValue, "open_tabs": r.tabs.count,
             "active_url": r.activeTab?.urlText ?? "",
             "last_activity": r.lastActivityText,
@@ -268,6 +271,10 @@ final class ClaudeTools {
                 if let v = input["testing_profile"] as? String, let p = TestingProfile(rawValue: v) { c.testingProfile = p; notes.append("testing \(v)") }
                 if let v = input["orientation"] as? String, let p = Orientation(rawValue: v) { c.orientation = p; notes.append(v.lowercased()) }
                 if let v = input["os_version"] as? String { c.osVersion = v; notes.append("OS \(v)") }
+                if let v = input["proxy"] as? String {
+                    if v.trimmingCharacters(in: .whitespaces).isEmpty { c.proxy = nil; notes.append("network route direct") }
+                    else { let p = try DeviceProxy.parse(v); c.proxy = p; notes.append("network route proxy \(p.displayText)") }
+                }
                 if let v = input["browser"] as? String, let b = BrowserProfile(rawValue: v) {
                     guard DeviceCatalog.browsers(for: c.spec.platform).contains(b) else { throw LabError("\(v) is not available on \(c.spec.platform.rawValue) devices.") }
                     c.browser = b; notes.append("browser \(v)")
@@ -276,7 +283,7 @@ final class ClaudeTools {
                 await app.updateConfig(c, actor: .claude, summary: notes.joined(separator: ", "))
                 changed.append("Device \(n): " + notes.joined(separator: ", "))
             }
-            return ("Configured \(changed.count) device(s)", ["changed": changed, "note": "Locations are simulated inside the web pages only."] as [String: Any])
+            return ("Configured \(changed.count) device(s)", ["changed": changed, "note": "Locations are simulated inside the web pages (JavaScript and the language header). The IP address changes only if a proxy route is set."] as [String: Any])
 
         case "take_screenshots":
             try require(perms.allowScreenshots, "take screenshots")

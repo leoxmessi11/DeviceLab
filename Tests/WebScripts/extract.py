@@ -16,6 +16,7 @@ vals = {
  r'\(config.spec.devicePixelRatio)': '3.75', r'\(Int(vp.width))': '384', r'\(Int(vp.height))': '832',
  r'\(jsString(config.spec.manufacturer + " " + config.spec.model))': '"Samsung Galaxy S25 Ultra"',
  r'\(config.locationEnabled)': 'true',
+ r'\(jsString(config.acceptLanguage ?? loc.language))': '"ja-JP,ja;q=0.9"',
  r'\(jsString(config.spec.platform == .iOS ? "iPhone" : "Linux armv81"))': '"Linux armv81"',
  r'\(jsString(config.spec.platform == .iOS ? "Apple Computer, Inc." : "Google Inc."))': '"Google Inc."',
 }
@@ -25,6 +26,7 @@ shim = shim.replace(r'\(locationPart)', location_part)
 error_capture = error_capture.replace(r'\(messageHandlerName)', 'deviceLab')
 os.makedirs(os.path.join(HERE, 'build'), exist_ok=True)
 for name, text in [('shim', shim), ('errors', error_capture), ('metrics', metrics), ('network', network)]:
-    if '\\(' in text: print('UNREPLACED interpolation in', name); sys.exit(1)
+    if re.search(r'(?<!\\)\\\(', text): print('UNREPLACED interpolation in', name); sys.exit(1)
+    text = text.replace('\\\\', '\\')   # Swift string escape: \\ is one backslash
     open(os.path.join(HERE, 'build', name + '.js'), 'w').write(text)
 print('extracted', len(lits), 'literals')

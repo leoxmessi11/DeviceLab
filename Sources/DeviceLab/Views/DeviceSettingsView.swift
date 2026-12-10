@@ -79,7 +79,7 @@ struct DeviceSettingsView: View {
                 } header: {
                     Text("Simulated location")
                 } footer: {
-                    Text("Changes only what web pages read through JavaScript (geolocation, language, time zone). Your real location, IP address and network are not changed, and results are always labelled as simulated.")
+                    Text("Changes what web pages read (geolocation, language, time zone) and the language sent with page requests. Your real location is not changed, and results are always labelled as simulated. To change this device's IP address, set a network route below.")
                 }
 
                 Section {
@@ -93,6 +93,33 @@ struct DeviceSettingsView: View {
                     Text("Load timeout \(Int(config.testingProfile.loadTimeout)) s · checks \(config.testingProfile.linksToCheck) links")
                         .font(.caption).foregroundStyle(.secondary)
                 } header: { Text("Network & testing") }
+
+                Section {
+                    Toggle("Use a proxy for this device", isOn: Binding(
+                        get: { config.proxy != nil },
+                        set: { config.proxy = $0 ? (config.proxy ?? DeviceProxy()) : nil }))
+                    if config.proxy != nil {
+                        Picker("Type", selection: Binding(get: { config.proxy?.kind ?? .http }, set: { config.proxy?.kind = $0 })) {
+                            ForEach(DeviceProxy.Kind.allCases) { Text($0.rawValue).tag($0) }
+                        }
+                        TextField("Server (host name or IP)", text: Binding(get: { config.proxy?.host ?? "" }, set: { config.proxy?.host = $0 }))
+                            .textInputAutocapitalization(.never).autocorrectionDisabled().keyboardType(.URL)
+                        LabeledContent("Port") {
+                            TextField("8080", value: Binding(get: { config.proxy?.port ?? 8080 }, set: { config.proxy?.port = $0 }), format: .number.grouping(.never))
+                                .keyboardType(.numberPad).multilineTextAlignment(.trailing)
+                        }
+                        TextField("User name (optional)", text: Binding(get: { config.proxy?.username ?? "" }, set: { config.proxy?.username = $0 }))
+                            .textInputAutocapitalization(.never).autocorrectionDisabled()
+                        SecureField("Password (optional)", text: Binding(get: { config.proxy?.password ?? "" }, set: { config.proxy?.password = $0 }))
+                        if config.proxy?.isValid == false {
+                            Text("Enter a server and a port from 1 to 65535.").font(.caption).foregroundStyle(.red)
+                        }
+                    }
+                } header: {
+                    Text("Network route (IP address)")
+                } footer: {
+                    Text("Off: this device uses the iPhone's own internet connection and IP address. On: only this device's traffic goes through the proxy you enter, so websites see the proxy's IP address. Use only a proxy you own or are allowed to use. The password is stored encrypted on this iPhone and is never sent to Claude.")
+                }
 
                 Section {
                     Button("Delete this device's website data", role: .destructive) { confirmClear = true }
@@ -117,12 +144,13 @@ struct DeviceSettingsView: View {
     private var isValid: Bool {
         (-90...90).contains(config.location.latitude) && (-180...180).contains(config.location.longitude)
             && !config.osVersion.trimmingCharacters(in: .whitespaces).isEmpty
+            && (config.proxy?.isValid ?? true)
     }
 
     private func save() {
         saving = true
         Task {
-            await app.updateConfig(config, actor: .user, summary: "Settings saved (\(config.osText), \(config.browser.rawValue), \(config.network.rawValue), location \(config.locationEnabled ? config.location.city : "off"))")
+            await app.updateConfig(config, actor: .user, summary: "Settings saved (\(config.osText), \(config.browser.rawValue), \(config.network.rawValue), location \(config.locationEnabled ? config.location.city : "off"), route \(config.proxy?.displayText ?? "direct"))")
             saving = false
             dismiss()
         }

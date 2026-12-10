@@ -27,6 +27,9 @@ final class BrowserTab: NSObject, ObservableObject, Identifiable, WKNavigationDe
     let id = UUID()
     let webView: WKWebView
     weak var owner: DeviceRuntime?
+    /// Accept-Language sent with page loads (the device's simulated language); nil = system value.
+    var acceptLanguage: String?
+    private var languageReloadURL: URL?
 
     @Published var title = "New Tab"
     @Published var urlText = ""
@@ -104,7 +107,14 @@ final class BrowserTab: NSObject, ObservableObject, Identifiable, WKNavigationDe
         lastHTTPStatus = nil
         jsErrors.removeAll()
         loadStarted = Date()
-        webView.load(URLRequest(url: url))
+        webView.load(request(for: url))
+    }
+
+    /// A page request carrying this device's language.
+    private func request(for url: URL) -> URLRequest {
+        var r = URLRequest(url: url)
+        if let acceptLanguage { r.setValue(acceptLanguage, forHTTPHeaderField: "Accept-Language") }
+        return r
     }
 
     /// Loads a URL and waits until the page finishes, fails or times out.
@@ -125,7 +135,7 @@ final class BrowserTab: NSObject, ObservableObject, Identifiable, WKNavigationDe
         defer { timer.cancel() }
         return try await withCheckedThrowingContinuation { continuation in
             self.loadContinuation = continuation
-            self.webView.load(URLRequest(url: url))
+            self.webView.load(self.request(for: url))
         }
     }
 
@@ -154,6 +164,30 @@ final class BrowserTab: NSObject, ObservableObject, Identifiable, WKNavigationDe
     }
 
     // MARK: WKNavigationDelegate
+
+    /// Page navigations the page starts itself (links, GET forms, redirects, script) don't carry the device's
+    /// language, because WebKit uses the iPhone's language. Those are reissued once with the right
+    /// Accept-Language. POST forms, back/forward and reloads are left untouched.
+    func webView(_ webView: WKWebView, decidePolicyFor navigationAction: WKNavigationAction,
+                 decisionHandler: @escaping (WKNavigationActionPolicy) -> Void) {
+        let req = navigationAction.request
+        if let acceptLanguage, navigationAction.targetFrame?.isMainFrame == true,
+           !navigationAction.shouldPerformDownload,
+           (req.httpMethod ?? "GET").uppercased() == "GET",
+           let url = req.url, let scheme = url.scheme?.lowercased(), scheme == "http" || scheme == "https",
+           navigationAction.navigationType != .backForward, navigationAction.navigationType != .reload,
+           req.value(forHTTPHeaderField: "Accept-Language") != acceptLanguage,
+           languageReloadURL != url {
+            decisionHandler(.cancel)
+            languageReloadURL = url
+            var reissued = req
+            reissued.setValue(acceptLanguage, forHTTPHeaderField: "Accept-Language")
+            webView.load(reissued)
+            return
+        }
+        if req.url == languageReloadURL { languageReloadURL = nil }
+        decisionHandler(.allow)
+    }
 
     func webView(_ webView: WKWebView, decidePolicyFor navigationResponse: WKNavigationResponse,
                  decisionHandler: @escaping (WKNavigationResponsePolicy) -> Void) {

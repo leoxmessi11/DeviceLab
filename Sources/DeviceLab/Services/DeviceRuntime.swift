@@ -1,6 +1,7 @@
 import Foundation
 import UIKit
 import WebKit
+import Network
 
 enum SessionStatus: String {
     case inactive = "Inactive"
@@ -56,7 +57,7 @@ final class DeviceRuntime: ObservableObject, Identifiable {
         status = .starting
         lastError = nil
         do {
-            dataStore = WKWebsiteDataStore(forIdentifier: config.storeID)
+            dataStore = makeDataStore()
             ruleList = try await Self.compileRules(for: config.network)
             sessionStarted = Date()
             let tab = newTab()
@@ -118,6 +119,18 @@ final class DeviceRuntime: ObservableObject, Identifiable {
         }
     }
 
+    /// This device's own persistent data store, with its own network route if one is set.
+    private func makeDataStore() -> WKWebsiteDataStore {
+        let store = WKWebsiteDataStore(forIdentifier: config.storeID)
+        if let proxy = config.proxy, let route = proxy.configuration {
+            store.proxyConfigurations = [route]
+            touch("Network route: proxy \(proxy.displayText)")
+        } else {
+            store.proxyConfigurations = []
+        }
+        return store
+    }
+
     private func makeConfiguration() -> WKWebViewConfiguration {
         let c = WKWebViewConfiguration()
         c.websiteDataStore = dataStore ?? WKWebsiteDataStore(forIdentifier: config.storeID)
@@ -134,11 +147,12 @@ final class DeviceRuntime: ObservableObject, Identifiable {
 
     @discardableResult
     func newTab() -> BrowserTab {
-        if dataStore == nil { dataStore = WKWebsiteDataStore(forIdentifier: config.storeID) }
+        if dataStore == nil { dataStore = makeDataStore() }
         let configuration = makeConfiguration()
         let tab = BrowserTab(configuration: configuration, viewport: config.viewportSize, userAgent: config.effectiveUserAgent)
         configuration.userContentController.add(WeakMessageProxy(tab), name: WebScripts.messageHandlerName)
         tab.owner = self
+        tab.acceptLanguage = config.acceptLanguage
         tabs.append(tab)
         activeTabID = tab.id
         WebViewParking.shared.park(tab.webView)
@@ -199,5 +213,21 @@ final class WebViewParking {
         webView.transform = .identity
         webView.frame = CGRect(origin: .zero, size: webView.bounds.size)
         container.addSubview(webView)
+    }
+}
+
+extension DeviceProxy {
+    /// The Network framework proxy for this setting (iOS 17+), or nil if incomplete.
+    var configuration: ProxyConfiguration? {
+        guard isValid, let nwPort = NWEndpoint.Port(rawValue: UInt16(port)) else { return nil }
+        let endpoint = NWEndpoint.hostPort(host: NWEndpoint.Host(host.trimmingCharacters(in: .whitespaces)), port: nwPort)
+        var route: ProxyConfiguration
+        switch kind {
+        case .http: route = ProxyConfiguration(httpCONNECTProxy: endpoint, tlsOptions: nil)
+        case .socks5: route = ProxyConfiguration(socksv5Proxy: endpoint)
+        }
+        if !username.isEmpty { route.applyCredential(username: username, password: password) }
+        route.allowFailover = false   // if the proxy is unreachable, fail instead of using the real connection
+        return route
     }
 }

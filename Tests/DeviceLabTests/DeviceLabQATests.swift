@@ -70,14 +70,32 @@ final class DeviceLabQATests: XCTestCase {
             QA.expect(area, "Geolocation = simulated coordinates", abs(((geo["lat"] as? NSNumber)?.doubleValue ?? 999) - config.location.latitude) < 0.0001 && abs(((geo["lon"] as? NSNumber)?.doubleValue ?? 999) - config.location.longitude) < 0.0001, "\(geo)")
             QA.expect(area, "navigator.platform consistent with profile", (js["platform"] as? String) == (config.spec.platform == .iOS ? "iPhone" : "Linux armv81"), js["platform"] as? String ?? "")
             QA.expect(area, "Page can see the DeviceLab emulation flag", (js["deviceLabFlag"] as? [String: Any])?["emulated"] as? Bool == true, "\(js["deviceLabFlag"] ?? "none")")
-            // Things a website can observe that do NOT follow the configuration (reported honestly).
-            let acceptLanguage = headers["Accept-Language"] ?? "(none)"
-            QA.record(area, "Accept-Language header follows simulated language",
-                      acceptLanguage.lowercased().hasPrefix(config.location.language.lowercased()) ? "PASS" : "FAIL",
-                      "Header '\(acceptLanguage)' vs simulated '\(config.location.language)'. WebKit sets this from the iPhone's own language; apps cannot change it per web view.")
+            // Language sent in request headers.
+            let expectedLang = config.acceptLanguage ?? ""
+            let all = (try? await Fixture.get("/requests?last=4000")) as? [[String: Any]] ?? []
+            func langHeader(_ path: String, _ d: String) -> String {
+                let r = all.last { $0["path"] as? String == path && ($0["query"] as? [String: String])?["d"] == d }
+                return (r?["headers"] as? [String: String])?["Accept-Language"] ?? "(no request)"
+            }
+            let docLang = langHeader("/probe", tag)
+            QA.expect(area, "Accept-Language of the page load = simulated language", docLang == expectedLang, "'\(docLang)' vs '\(expectedLang)'")
+            let fetchLang = headers["Accept-Language"] ?? "(none)"
+            QA.expect(area, "Accept-Language of page script requests (fetch) = simulated language", fetchLang == expectedLang, "'\(fetchLang)'")
+            _ = try? await Env.js(id, "document.getElementById('next').click(); return 'ok'")
+            _ = await Env.waitForPage(id, containing: "/page2")
+            let all2 = (try? await Fixture.get("/requests?last=4000")) as? [[String: Any]] ?? []
+            let linkReq = all2.last { $0["path"] as? String == "/page2" && ($0["query"] as? [String: String])?["d"] == tag }
+            let linkLang = (linkReq?["headers"] as? [String: String])?["Accept-Language"] ?? "(no request)"
+            QA.expect(area, "Accept-Language after tapping a link = simulated language", linkLang == expectedLang, "'\(linkLang)'")
+            let imgLang = langHeader("/img.png", tag)
+            QA.record(area, "Accept-Language of images and style sheets", imgLang == expectedLang ? "PASS" : "FAIL",
+                      "'\(imgLang)'. WebKit requests sub-resources with the iPhone's own language; apps cannot change it per web view.")
             let dppx3 = ((js["cssResolution"] as? [String: Any])?["dppx3"] as? Bool) ?? false
-            QA.record(area, "CSS resolution media query follows profile", (dppx3 == (config.spec.devicePixelRatio >= 3)) ? "PASS" : "FAIL",
-                      "min-resolution:3dppx = \(dppx3); profile DPR \(config.spec.devicePixelRatio). CSS sees the real screen density.")
+            QA.expect(area, "matchMedia() resolution follows profile", dppx3 == (config.spec.devicePixelRatio >= 3),
+                      "matchMedia('(min-resolution: 3dppx)') = \(dppx3); profile DPR \(config.spec.devicePixelRatio)")
+            let cssDppx3 = (js["cssStylesheetDppx3"] as? Bool) ?? false
+            QA.record(area, "Stylesheet @media resolution follows profile", cssDppx3 == (config.spec.devicePixelRatio >= 3) ? "PASS" : "FAIL",
+                      "@media (min-resolution: 3dppx) applied = \(cssDppx3); profile DPR \(config.spec.devicePixelRatio). Stylesheets use this iPhone's real screen density; WebKit gives apps no way to change it.")
             if config.spec.platform == .android {
                 QA.record(area, "Engine signals consistent with Chrome/Samsung UA", (js["hasChromeObject"] as? Bool == true) ? "PASS" : "FAIL",
                           "window.chrome=\(js["hasChromeObject"] ?? "?"), userAgentData=\(js["userAgentData"] ?? "null"), WebGL '\(js["webglRenderer"] ?? "?")'. Pages render in WebKit, so engine checks reveal it.")
@@ -89,8 +107,14 @@ final class DeviceLabQATests: XCTestCase {
                                                          "lat": config.location.latitude, "lon": config.location.longitude] as [String: Any],
                            "observed": js])
         }
-        QA.record("Detection", "Network identity (IP) per device", ips.count == 1 ? "FAIL" : "PASS",
-                  "All devices reached the site from \(ips.sorted().joined(separator: ", ")). Devices share the iPhone's connection; IP and network route are not simulated (by design).")
+        QA.expect("Detection", "Without a proxy route, devices use the iPhone's real connection (not hidden or faked)", ips.count == 1,
+                  "All devices reached the site from \(ips.sorted().joined(separator: ", ")). Per-device IP addresses through proxy routes are tested in test 12.")
+        // A redirect started by the server also keeps the device's language.
+        try await Env.load(1, "/redirect?to=/page3?d=redir1")
+        let all3 = (try? await Fixture.get("/requests?last=4000")) as? [[String: Any]] ?? []
+        let redirected = all3.last { $0["path"] as? String == "/page3" && ($0["query"] as? [String: String])?["d"] == "redir1" }
+        let redirLang = (redirected?["headers"] as? [String: String])?["Accept-Language"] ?? "(no request)"
+        QA.expect("Detection D1", "Accept-Language after a server redirect = simulated language", redirLang == (app.config(1)!.acceptLanguage ?? ""), "'\(redirLang)'")
         if let data = try? JSONSerialization.data(withJSONObject: report, options: [.prettyPrinted, .sortedKeys]) {
             await Fixture.upload("detection-report.json", data)
         }
@@ -633,6 +657,92 @@ final class DeviceLabQATests: XCTestCase {
         let distinct = Set(shots.map { $0.1 }).count
         QA.expect("UI", "Every main screen draws real content (light and dark)", shots.count == 12 && blank.isEmpty && distinct >= 10,
                   "\(shots.count) screenshots, \(distinct) different, blank: \(blank.isEmpty ? "none" : blank.joined(separator: ", "))")
+    }
+
+    // MARK: 12. Per-device network routes (proxies give a device its own IP address)
+
+    private func clientIP(_ tag: String) async -> String? {
+        let reqs = (try? await Fixture.get("/requests?last=5000")) as? [[String: Any]] ?? []
+        return reqs.last { $0["path"] as? String == "/probe" && ($0["query"] as? [String: String])?["d"] == tag }?["client_ip"] as? String
+    }
+
+    private func proxyLog() async -> [[String: Any]] {
+        (try? await Fixture.get("/proxylog")) as? [[String: Any]] ?? []
+    }
+
+    /// Loads a probe page on a device and reports which proxy (if any) carried it and the IP the site saw.
+    private func routeCheck(_ id: Int, base: String, tag: String, proxyPort: Int?) async -> (proxied: Bool, ip: String?, detail: String) {
+        let before = await proxyLog()
+        var loadError = ""
+        do { _ = try await Env.app.navigate(id, to: URL(string: base + "/probe?d=\(tag)")!, actor: .user, wait: true) }
+        catch { loadError = error.localizedDescription }
+        _ = await Env.wait(4) { await self.clientIP(tag) != nil }
+        let after = await proxyLog()
+        let added = after.dropFirst(before.count).filter { entry in proxyPort.map { $0 == (entry["port"] as? Int) } ?? true }
+        let ip = await clientIP(tag)
+        let detail = "site saw \(ip ?? "no request"); proxy log +\(added.count) \(added.map { "\($0["kind"] ?? "?")/\($0["auth"] ?? "?")" }.joined(separator: ","))\(loadError.isEmpty ? "" : "; error: " + loadError)"
+        return (!added.isEmpty, ip, detail)
+    }
+
+    func test12_PerDeviceNetworkRoutes() async throws {
+        let app = Env.app!
+        let tools = app.claude.tools
+        func set(_ id: Int, _ change: (inout EnvironmentConfig) -> Void) async {
+            var c = app.config(id)!
+            change(&c)
+            await app.updateConfig(c, actor: .user, summary: "QA route")
+        }
+        for id in 1...5 { try? await app.startSession(id, actor: .user) }
+
+        // HTTP CONNECT proxy for device 4, set by Claude's tool.
+        var r = await tools.execute(name: "configure_devices", input: ["device_ids": [4], "proxy": "http://127.0.0.1:8766"])
+        QA.expect("Network route", "Claude sets device 4's proxy route", r.success && app.config(4)!.proxy?.kind == .http, r.summary)
+        // iOS may send loopback (127.0.0.1) traffic directly; if so, use the Mac's network address for these checks.
+        var base = Fixture.base
+        var http = await routeCheck(4, base: base, tag: "route-http", proxyPort: 8766)
+        if !http.proxied, let lan = LocalNetwork.lanIPv4(), app.addAuthorizedDomain(lan) {
+            QA.record("Network route", "Loopback address goes through proxies", "FAIL", "iOS sent 127.0.0.1 traffic directly (\(http.detail)); route checks use the network address \(lan) instead.")
+            base = "http://\(lan):8765"
+            http = await routeCheck(4, base: base, tag: "route-http-lan", proxyPort: 8766)
+        }
+        let direct = await routeCheck(3, base: base, tag: "route-direct", proxyPort: nil)
+        QA.expect("Network route", "Device without a route goes direct", !direct.proxied && direct.ip != nil, direct.detail)
+        QA.expect("Network route", "Device 4 traffic goes through its HTTP proxy", http.proxied, http.detail)
+        QA.expect("Network route", "Website sees a different IP for device 4", http.ip != nil && http.ip != direct.ip, "direct \(direct.ip ?? "?") vs device 4 \(http.ip ?? "?")")
+        let again = await routeCheck(3, base: base, tag: "route-direct2", proxyPort: nil)
+        QA.expect("Network route", "Device 3 is unaffected by device 4's route", !again.proxied && again.ip == direct.ip, again.detail)
+
+        // SOCKS5 proxy, set in device settings.
+        await set(5) { $0.proxy = DeviceProxy(kind: .socks5, host: "127.0.0.1", port: 8767) }
+        let socks = await routeCheck(5, base: base, tag: "route-socks", proxyPort: 8767)
+        QA.expect("Network route", "Device 5 traffic goes through its SOCKS5 proxy", socks.proxied && socks.ip != nil && socks.ip != direct.ip, socks.detail)
+
+        // Proxy that needs a user name and password.
+        await set(1) { $0.proxy = DeviceProxy(kind: .http, host: "127.0.0.1", port: 8768, username: "qa", password: "qa-secret") }
+        let auth = await routeCheck(1, base: base, tag: "route-auth", proxyPort: 8768)
+        let authOK = (await proxyLog()).contains { $0["port"] as? Int == 8768 && $0["auth"] as? String == "ok" }
+        QA.expect("Network route", "Device 1 signs in to a password-protected proxy", authOK && auth.ip != nil && auth.ip != direct.ip, auth.detail)
+        app.saveNow()
+        let stored = String(decoding: (try? Data(contentsOf: SecureStore.stateFile)) ?? Data(), as: UTF8.self)
+        QA.expect("Network route", "Proxy password is encrypted at rest and kept out of the audit log",
+                  !stored.isEmpty && !stored.contains("qa-secret") && !app.data.audit.contains { $0.detail.contains("qa-secret") || $0.action.contains("qa-secret") },
+                  "searched the data file and \(app.data.audit.count) audit entries")
+
+        // A broken route must fail closed: no silent fallback to the real connection.
+        await set(2) { $0.proxy = DeviceProxy(kind: .http, host: "127.0.0.1", port: 9) }
+        let dead = await routeCheck(2, base: base, tag: "route-dead", proxyPort: nil)
+        QA.expect("Network route", "Unreachable proxy blocks traffic instead of leaking the real IP", dead.ip == nil, dead.detail)
+
+        // Claude may not hand over proxy passwords, and status shows the route.
+        r = await tools.execute(name: "configure_devices", input: ["device_ids": [3], "proxy": "http://user:pw@127.0.0.1:8766"])
+        QA.expect("Network route", "Claude cannot set proxy passwords", !r.success && app.config(3)!.proxy == nil, r.summary)
+        r = await tools.execute(name: "list_devices", input: [:])
+        QA.expect("Network route", "Status shows each device's route without passwords", r.json.contains("proxy http://127.0.0.1:8766") && !r.json.contains("qa-secret"), String(r.json.prefix(200)))
+
+        // Back to direct for everything.
+        r = await tools.execute(name: "configure_devices", input: ["device_ids": [1, 2, 4, 5], "proxy": ""])
+        let back = await routeCheck(4, base: base, tag: "route-back", proxyPort: nil)
+        QA.expect("Network route", "Removing the route returns device 4 to the direct connection", r.success && !back.proxied && back.ip == direct.ip, back.detail)
     }
 
     // MARK: 99. Write the report

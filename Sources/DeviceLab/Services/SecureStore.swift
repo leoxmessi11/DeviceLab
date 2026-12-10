@@ -90,6 +90,19 @@ enum SecureStore {
         try combined.write(to: stateFile, options: [.atomic, .completeFileProtection])
     }
 
+    /// iOS Data Protection class of the app's data file, as iOS reports it.
+    static var stateFileProtectionText: String {
+        guard FileManager.default.fileExists(atPath: stateFile.path) else { return "No data saved yet" }
+        guard let p = try? stateFile.resourceValues(forKeys: [.fileProtectionKey]).fileProtection else { return "Not reported by iOS" }
+        switch p {
+        case .complete: return "Complete (locked while iPhone is locked)"
+        case .completeUnlessOpen: return "Complete unless open"
+        case .completeUntilFirstUserAuthentication: return "Until first unlock"
+        case URLFileProtection.none: return "None"
+        default: return p.rawValue
+        }
+    }
+
     static func writeProtected(_ data: Data, to url: URL) throws {
         try data.write(to: url, options: [.atomic, .completeFileProtection])
     }

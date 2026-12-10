@@ -121,6 +121,7 @@ struct PrivacyView: View {
     private var storedSection: some View {
         Section {
             LabeledContent("Encrypted app data", value: fileSize(SecureStore.stateFile))
+            LabeledContent("iOS file protection", value: SecureStore.stateFileProtectionText)
             LabeledContent("Device configurations", value: "\(app.data.configs.count)")
             LabeledContent("Test runs", value: "\(app.data.testRuns.count)")
             LabeledContent("Screenshots", value: folderText(SecureStore.screenshotDirectory))
@@ -329,7 +330,7 @@ struct PrivacyPolicyView: View {
 
     **Data stored on your iPhone.** Device configurations, test results, screenshots, reports, screen recordings, the audit log and command history are stored only on your iPhone, encrypted (AES-256-GCM) and protected by iOS Data Protection. Each emulated device keeps its own website data (cookies, storage, cache) in a separate WebKit data store. Your Anthropic API key is stored in the iOS Keychain on this device only.
 
-    **Data sent to websites.** When you open or test a website, the emulated browser sends normal web requests to that website. Every request carries a user-agent tag identifying DeviceLab test traffic. If a simulated location is enabled, pages that ask for location, language or time zone receive the simulated values, which are not your real location.
+    **Data sent to websites.** When you open or test a website, the emulated browser sends normal web requests to that website. Every request carries a user-agent tag identifying DeviceLab test traffic. If a simulated location is enabled, pages that ask for location, language or time zone receive the simulated values, which are not your real location, and page requests carry the simulated language. If you give a device a proxy route, that device's web traffic goes through the proxy server you entered (and the website sees the proxy's IP address); otherwise it uses this iPhone's own connection.
 
     **Data sent to Anthropic.** Only if you allow it and add your own API key, DeviceLab sends your Claude commands, the conversation, device settings and status, tested page addresses and titles, test results and error messages to Anthropic (api.anthropic.com) to run Claude. Screenshots, recordings, cookies and page contents are not sent. Anthropic's privacy policy and terms apply to that processing. You can withdraw permission at any time in the app.
 
@@ -348,7 +349,7 @@ struct AboutEmulationView: View {
                 Text("Each device has its own real WebKit browser session, its own isolated website data store, its own user agent, screen size, JavaScript screen and pixel-ratio values, network rules and simulated location. Pages really load and every measurement comes from the loaded page.")
             }
             Section("What is emulated or simulated") {
-                Text("All five devices run on this iPhone. Android profiles use Apple WebKit, not Chrome's Blink engine, because iOS apps must use WebKit to browse the web. CSS media queries see the real pixel density of this iPhone; JavaScript sees the emulated value. Locations are simulated inside web pages only.")
+                Text("All five devices run on this iPhone. Android profiles use Apple WebKit, not Chrome's Blink engine, because iOS apps must use WebKit to browse the web. Stylesheets (CSS media queries) see the real pixel density of this iPhone; JavaScript, including matchMedia(), sees the emulated value. Locations are simulated inside web pages and in the language sent with page requests; images and style sheets are requested with this iPhone's own language. Devices share this iPhone's IP address unless you give a device its own proxy route.")
             }
             Section("For real-engine coverage") {
                 Text("To test Blink or Gecko rendering, or real hardware, use physical devices or a desktop tool such as Playwright with Chromium. DeviceLab reports should be read as emulation results.")

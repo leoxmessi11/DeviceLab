@@ -31,6 +31,8 @@ jobs:
       - name: Start the fixture website
         run: |
           mkdir -p "$GITHUB_WORKSPACE/qa-out"
+          # A second loopback address lets the test proxies reach the site from a different client IP.
+          sudo ifconfig lo0 alias 127.0.0.2 up || echo "could not add 127.0.0.2"
           cd app && RESULTS_DIR="$GITHUB_WORKSPACE/qa-out" nohup python3 Tests/Fixture/server.py > "$GITHUB_WORKSPACE/qa-out/fixture.log" 2>&1 &
           for i in $(seq 1 30); do curl -sf http://127.0.0.1:8765/health && break; sleep 1; done
 

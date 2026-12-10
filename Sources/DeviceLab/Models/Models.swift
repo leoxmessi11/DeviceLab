@@ -17,6 +17,18 @@ struct EnvironmentConfig: Codable, Identifiable, Hashable {
     var testingProfile: TestingProfile
     var orientation: Orientation
     var homeURL: String
+    /// Optional network route for this device only (a proxy the user owns or may use).
+    /// nil = the iPhone's own connection.
+    var proxy: DeviceProxy? = nil
+
+    /// Accept-Language value matching the simulated language, or nil to leave the system value.
+    var acceptLanguage: String? {
+        guard locationEnabled else { return nil }
+        let lang = location.language.trimmingCharacters(in: .whitespaces)
+        guard !lang.isEmpty else { return nil }
+        let base = lang.split(separator: "-").first.map(String.init) ?? lang
+        return base.lowercased() == lang.lowercased() ? lang : "\(lang),\(base);q=0.9"
+    }
 
     var title: String { "Device \(id) · \(spec.manufacturer) \(spec.model)" }
 
@@ -173,4 +185,46 @@ struct LabError: LocalizedError {
     var recoverable = false
     init(_ message: String, recoverable: Bool = false) { self.message = message; self.recoverable = recoverable }
     var errorDescription: String? { message }
+}
+
+/// A per-device proxy (HTTP CONNECT or SOCKS5), applied to that device's website data store.
+struct DeviceProxy: Codable, Hashable {
+    enum Kind: String, Codable, CaseIterable, Identifiable {
+        case http = "HTTP CONNECT"
+        case socks5 = "SOCKS5"
+        var id: String { rawValue }
+    }
+    var kind: Kind = .http
+    var host: String = ""
+    var port: Int = 8080
+    var username: String = ""
+    var password: String = ""
+
+    var isValid: Bool { !host.trimmingCharacters(in: .whitespaces).isEmpty && (1...65535).contains(port) && !host.contains(" ") }
+
+    /// Shown in lists and audit logs. Never includes the password.
+    var displayText: String {
+        let scheme = kind == .http ? "http" : "socks5"
+        return "\(scheme)://\(username.isEmpty ? "" : username + "@")\(host):\(port)"
+    }
+
+    /// Parses "http://host:port" or "socks5://host:port" (credentials are not accepted here).
+    static func parse(_ text: String) throws -> DeviceProxy {
+        guard let c = URLComponents(string: text.trimmingCharacters(in: .whitespaces)), let scheme = c.scheme?.lowercased(),
+              let host = c.host, !host.isEmpty, let port = c.port else {
+            throw LabError("Proxy must look like http://host:port or socks5://host:port.")
+        }
+        guard c.user == nil, c.password == nil else {
+            throw LabError("For safety, proxy user names and passwords can only be entered in the device settings screen.")
+        }
+        let kind: Kind
+        switch scheme {
+        case "http", "https": kind = .http
+        case "socks5", "socks": kind = .socks5
+        default: throw LabError("Unsupported proxy type \(scheme). Use http or socks5.")
+        }
+        let p = DeviceProxy(kind: kind, host: host, port: port)
+        guard p.isValid else { throw LabError("Proxy port must be 1-65535.") }
+        return p
+    }
 }

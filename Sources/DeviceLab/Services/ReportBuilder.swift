@@ -56,7 +56,7 @@ enum ReportBuilder {
         }
         md += "## Device configurations\n\n"
         for c in app.data.configs {
-            md += "- **Device \(c.id)** \(c.spec.manufacturer) \(c.spec.model): \(c.spec.viewportText), \(c.osText), \(c.browser.rawValue), simulated location \(c.locationEnabled ? c.location.summary : "off"), network \(c.network.rawValue)\n"
+            md += "- **Device \(c.id)** \(c.spec.manufacturer) \(c.spec.model): \(c.spec.viewportText), \(c.osText), \(c.browser.rawValue), simulated location \(c.locationEnabled ? c.location.summary : "off"), network \(c.network.rawValue), route \(c.proxy?.displayText ?? "direct")\n"
         }
         return md
     }

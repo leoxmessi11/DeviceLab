@@ -243,6 +243,7 @@ final class ClaudeController: ObservableObject {
         - Never claim an action happened unless a tool result confirms it. If a tool fails, say so plainly, explain why, and retry only when the error is marked recoverable.
         - Before acting on devices, check their state with list_devices or get_device_status when you are not sure of it.
         - The devices are emulations (screen size, user agent, simulated location in WebKit on this iPhone), not real phones. Locations are simulated and must never be presented as real.
+        - A device's IP address changes only if the user gives it a proxy route (configure_devices proxy). Only set a proxy the user names; never invent one.
         - Automated navigation and tests only work on domains the user has authorized. You cannot add authorized domains; ask the user to add them in the Privacy tab.
         - All test traffic is labelled with a DeviceLab user-agent tag. Never try to disguise automated traffic, evade bot protection, or manipulate analytics.
         - \"Close\" a device means stop its session; \"restart\" means restart_sessions; \"launch the browser\" means start_sessions; \"open device N\" means open_device.
@@ -255,7 +256,7 @@ final class ClaudeController: ObservableObject {
 
     static func compactJSON(_ object: Any) -> String {
         guard JSONSerialization.isValidJSONObject(object),
-              let data = try? JSONSerialization.data(withJSONObject: object, options: [.sortedKeys]) else { return "{}" }
+              let data = try? JSONSerialization.data(withJSONObject: object, options: [.sortedKeys, .withoutEscapingSlashes]) else { return "{}" }
         return String(data: data, encoding: .utf8) ?? "{}"
     }
 }

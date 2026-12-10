@@ -72,6 +72,24 @@ enum WebScripts {
           DP.toLocaleString = function (l, o) { return realToLocale.call(this, l === undefined ? lang : l, withTz(o)); };
           DP.toLocaleDateString = function (l, o) { return realToLocaleDate.call(this, l === undefined ? lang : l, withTz(o)); };
           DP.toLocaleTimeString = function (l, o) { return realToLocaleTime.call(this, l === undefined ? lang : l, withTz(o)); };
+          // Requests made by page scripts carry the simulated language (page loads get it from the app).
+          const acceptLang = \(jsString(config.acceptLanguage ?? loc.language));
+          if (window.fetch) {
+            const realFetch = window.fetch;
+            window.fetch = function (input, init) {
+              try {
+                const base = (init && init.headers) || (typeof Request !== 'undefined' && input instanceof Request ? input.headers : undefined);
+                const h = new Headers(base || {});
+                if (!h.has('accept-language')) { h.set('Accept-Language', acceptLang); init = Object.assign({}, init || {}, { headers: h }); }
+              } catch (e) {}
+              return realFetch.call(this, input, init);
+            };
+          }
+          if (window.XMLHttpRequest) {
+            const XP = XMLHttpRequest.prototype, realSet = XP.setRequestHeader, realSend = XP.send;
+            XP.setRequestHeader = function (n, v) { if (String(n).toLowerCase() === 'accept-language') this.__dlLang = true; return realSet.call(this, n, v); };
+            XP.send = function () { try { if (!this.__dlLang) realSet.call(this, 'Accept-Language', acceptLang); } catch (e) {} return realSend.apply(this, arguments); };
+          }
         """ : ""
         return """
         (function () {
@@ -82,6 +100,28 @@ enum WebScripts {
             def(Screen.prototype, 'height', () => \(Int(vp.height)));
             def(Screen.prototype, 'availWidth', () => \(Int(vp.width)));
             def(Screen.prototype, 'availHeight', () => \(Int(vp.height)));
+            // matchMedia() resolution / device-pixel-ratio queries answer for the emulated pixel ratio.
+            // (Stylesheets still use the iPhone's real density; WebKit gives apps no way to change that.)
+            if (window.matchMedia) {
+              const dpr = \(config.spec.devicePixelRatio), realMM = window.matchMedia;
+              const YES = '(min-width: 0px)', NO = '(max-width: 0.0001px)';
+              const re = /\\(\\s*(-webkit-)?(min-|max-)?(resolution|device-pixel-ratio)\\s*:\\s*([0-9.]+)\\s*(dppx|dpi|dpcm|x)?\\s*\\)/gi;
+              window.matchMedia = function (query) {
+                try {
+                  const q = String(query).replace(re, function (m, wk, mm, feature, value, unit) {
+                    let v = parseFloat(value);
+                    if (feature.toLowerCase() === 'resolution') {
+                      const u = (unit || 'dppx').toLowerCase();
+                      v = u === 'dpi' ? v / 96 : u === 'dpcm' ? v * 2.54 / 96 : v;
+                    }
+                    const m2 = (mm || '').toLowerCase();
+                    const ok = m2 === 'min-' ? dpr >= v - 1e-6 : m2 === 'max-' ? dpr <= v + 1e-6 : Math.abs(dpr - v) < 1e-6;
+                    return ok ? YES : NO;
+                  });
+                  return realMM.call(window, q);
+                } catch (e) { return realMM.call(window, query); }
+              };
+            }
             // Keep navigator.platform/vendor consistent with the profile's user agent.
             def(Navigator.prototype, 'platform', () => \(jsString(config.spec.platform == .iOS ? "iPhone" : "Linux armv81")));
             def(Navigator.prototype, 'vendor', () => \(jsString(config.spec.platform == .iOS ? "Apple Computer, Inc." : "Google Inc.")));

@@ -236,3 +236,25 @@ final class MockClaudeAPI: URLProtocol {
                                   "content": [["type": "text", "text": text]]])
     }
 }
+
+/// This machine's first non-loopback IPv4 address (the simulator shares the Mac's network).
+enum LocalNetwork {
+    static func lanIPv4() -> String? {
+        var list: UnsafeMutablePointer<ifaddrs>?
+        guard getifaddrs(&list) == 0, let first = list else { return nil }
+        defer { freeifaddrs(list) }
+        var found: String?
+        for ptr in sequence(first: first, next: { $0.pointee.ifa_next }) {
+            let ifa = ptr.pointee
+            guard let addr = ifa.ifa_addr, addr.pointee.sa_family == UInt8(AF_INET),
+                  (ifa.ifa_flags & UInt32(IFF_LOOPBACK)) == 0, (ifa.ifa_flags & UInt32(IFF_UP)) != 0 else { continue }
+            var host = [CChar](repeating: 0, count: Int(NI_MAXHOST))
+            if getnameinfo(addr, socklen_t(addr.pointee.sa_len), &host, socklen_t(host.count), nil, 0, NI_NUMERICHOST) == 0 {
+                let ip = String(cString: host)
+                if found == nil || String(cString: ifa.ifa_name).hasPrefix("en") { found = ip }
+                if String(cString: ifa.ifa_name).hasPrefix("en0") { return ip }
+            }
+        }
+        return found
+    }
+}

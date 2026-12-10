@@ -2,7 +2,11 @@ const { chromium } = require('playwright');
 const fs = require('fs'), http = require('http');
 const read = f => fs.readFileSync(__dirname + '/' + (f.endsWith('.js') ? 'build/' + f : f), 'utf8');
 (async () => {
-  const server = http.createServer((req, res) => { res.setHeader('content-type','text/html'); res.end(read('test.html')); }).listen(0);
+  const apiSeen = {};
+  const server = http.createServer((req, res) => {
+    if (req.url.startsWith('/api')) { apiSeen[req.url] = req.headers['accept-language'] || null; res.setHeader('content-type', 'text/plain'); return res.end('ok'); }
+    res.setHeader('content-type','text/html'); res.end(read('test.html'));
+  }).listen(0);
   const port = server.address().port;
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 384, height: 832 } });
@@ -41,6 +45,22 @@ const read = f => fs.readFileSync(__dirname + '/' + (f.endsWith('.js') ? 'build/
   check('toDateString uses Tokyo date', env.dateStr === 'Fri Jan 16 2026', env.dateStr);
   check('navigator.platform matches Android profile', env.platform === 'Linux armv81', env.platform);
   check('navigator.vendor matches Chrome profile', env.vendor === 'Google Inc.', env.vendor);
+  const mq = await page.evaluate(() => ({
+    min3: matchMedia('(min-resolution: 3dppx)').matches, min4: matchMedia('(min-resolution: 4dppx)').matches,
+    wk2: matchMedia('(-webkit-min-device-pixel-ratio: 2)').matches, max300dpi: matchMedia('(max-resolution: 300dpi)').matches,
+    combo: matchMedia('(min-width: 100px) and (min-resolution: 3dppx)').matches, width: matchMedia('(max-width: 400px)').matches }));
+  check('matchMedia resolution follows profile DPR 3.75', mq.min3 && !mq.min4 && mq.wk2 && !mq.max300dpi && mq.combo, mq);
+  check('matchMedia non-resolution queries unchanged', mq.width === true, mq.width);
+  await page.evaluate(async () => {
+    await fetch('/api?fetch');
+    await fetch('/api?explicit', { headers: { 'Accept-Language': 'fr-FR' } });
+    await fetch(new Request('/api?request'));
+    await new Promise(ok => { const x = new XMLHttpRequest(); x.open('GET', '/api?xhr'); x.onload = ok; x.onerror = ok; x.send(); });
+  });
+  check('fetch sends simulated Accept-Language', apiSeen['/api?fetch'] === 'ja-JP,ja;q=0.9', apiSeen);
+  check('fetch(Request) sends simulated Accept-Language', apiSeen['/api?request'] === 'ja-JP,ja;q=0.9', apiSeen['/api?request']);
+  check('XMLHttpRequest sends simulated Accept-Language', apiSeen['/api?xhr'] === 'ja-JP,ja;q=0.9', apiSeen['/api?xhr']);
+  check('page-chosen Accept-Language is respected', apiSeen['/api?explicit'] === 'fr-FR', apiSeen['/api?explicit']);
   const msgs = await page.evaluate(() => window.__msgs);
   check('captures JS error', msgs.some(m => m.kind === 'error' && /nope/.test(m.message)), msgs);
   check('captures console.error', msgs.some(m => m.kind === 'console'), msgs.length);
