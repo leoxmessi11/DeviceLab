@@ -171,7 +171,7 @@ struct PrivacyView: View {
         } header: {
             Text("Data retention")
         } footer: {
-            Text("Older test runs, screenshots, audit entries and commands are deleted automatically.")
+            Text("Older test runs, screenshots, reports, recordings, downloads, audit entries and commands are deleted automatically.")
         }
     }
 

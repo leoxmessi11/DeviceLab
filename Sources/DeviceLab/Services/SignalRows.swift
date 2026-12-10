@@ -25,9 +25,13 @@ struct SignalRow: Identifiable, Hashable {
     var actual: String
     var status: Status
     var note: String
+    /// True when `actual` was read inside the page, the way a website reads it. False when a page cannot
+    /// read the value at all and `actual` is what this iPhone or the browser service is known to do.
+    var measured = true
 
     var json: [String: Any] {
-        ["signal": signal, "channel": channel.rawValue, "configured": configured, "actual": actual, "status": status.rawValue, "note": note]
+        ["signal": signal, "channel": channel.rawValue, "configured": configured, "actual": actual, "status": status.rawValue,
+         "measured_in_page": measured, "note": note]
     }
 }
 
@@ -39,8 +43,9 @@ struct SignalReport {
     var differences: Int { rows.filter { $0.status == .differs }.count }
 
     var json: [String: Any] {
-        ["engine": engine, "page": pageURL, "matches": rows.filter { $0.status == .matches }.count,
-         "platform_limitations": limitations, "differences": differences, "signals": rows.map(\.json)]
+        ["engine": engine, "page": pageURL, "matches": rows.filter { $0.status == .matches && $0.measured }.count,
+         "platform_limitations": limitations, "differences": differences,
+         "not_measurable_in_page": rows.filter { !$0.measured }.count, "signals": rows.map(\.json)]
     }
 }
 
@@ -154,11 +159,12 @@ enum SignalRows {
         let genuineSystem = (config.spec.platform == .android && platformName.contains("android")) || (config.spec.platform == .iOS && platformName.contains("ios"))
         rows.append(SignalRow(signal: "Operating system", channel: .script, configured: config.osText, actual: platformName.isEmpty ? "not reported" : platformName,
                               status: genuineSystem ? .matches : .differs,
-                              note: genuineSystem ? "A genuine \(config.spec.platform.rawValue) system."
-                                    : "Chrome's phone mode on a computer is a real Chrome engine, but not a real phone. For a genuine \(config.spec.platform.rawValue) system, connect a real device or a device cloud."))
+                              note: (genuineSystem ? "A genuine \(config.spec.platform.rawValue) system."
+                                    : "Chrome's phone mode on a computer is a real Chrome engine, but not a real phone. For a genuine \(config.spec.platform.rawValue) system, connect a real device or a device cloud.")
+                                    + " This is what the browser service reports about its own machine.", measured: false))
         rows.append(SignalRow(signal: "IP address", channel: .network, configured: "the real browser's own network",
                               actual: "the network of \(config.realEngine?.url?.host ?? "the remote machine")", status: .info,
-                              note: "The real browser runs on another machine, so websites see that machine's address."))
+                              note: "The real browser runs on another machine, so websites see that machine's address. A page cannot read its own IP address.", measured: false))
         return rows
     }
 }

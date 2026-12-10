@@ -201,9 +201,10 @@ final class TestRunner: ObservableObject {
                 }
             }
             if let a = builtIn.pageTitle, let b = real.title, a != b { real.differences.append("Page title: built-in \"\(a)\", real browser \"\(b)\".") }
-            let realOverflow = (real.documentWidth ?? 0) > (real.viewportWidth ?? Int.max) + 2
-            let builtInOverflow = (builtIn.documentWidth ?? 0) > (builtIn.viewportWidth ?? Int.max) + 2
-            if realOverflow != builtInOverflow {
+            let realOverflow = Self.overflows(document: real.documentWidth, viewport: real.viewportWidth)
+            let builtInOverflow = Self.overflows(document: builtIn.documentWidth, viewport: builtIn.viewportWidth)
+            // Only compare when both browsers measured the page (JavaScript off or a failed load gives no numbers).
+            if real.viewportWidth != nil, builtIn.viewportWidth != nil, realOverflow != builtInOverflow {
                 real.differences.append("Horizontal scrolling only in the \(realOverflow ? "real browser" : "built-in browser") (\(real.documentWidth ?? 0) px vs \(builtIn.documentWidth ?? 0) px wide).")
             }
             if let a = builtIn.documentHeight, let b = real.documentHeight, a > 0, abs(Double(a - b)) / Double(a) > 0.15 {
@@ -213,6 +214,12 @@ final class TestRunner: ObservableObject {
             real.error = error.localizedDescription
         }
         return real
+    }
+
+    /// True when a page is wider than its viewport. A page that was not measured does not count.
+    static func overflows(document: Int?, viewport: Int?) -> Bool {
+        guard let document, let viewport else { return false }
+        return document > viewport + 2
     }
 
     private func failure(_ id: Int, name: String, url: URL, message: String, started: Date, attempts: Int) -> DeviceTestResult {
@@ -278,7 +285,7 @@ final class TestRunner: ObservableObject {
     private func crossDeviceNotes(_ results: [DeviceTestResult]) -> [String] {
         var notes: [String] = []
         let loaded = results.filter { $0.documentHeight != nil }
-        let overflow = results.filter { r in (r.documentWidth ?? 0) > (r.viewportWidth ?? Int.max) + 2 }
+        let overflow = results.filter { Self.overflows(document: $0.documentWidth, viewport: $0.viewportWidth) }
         if !overflow.isEmpty { notes.append("Horizontal overflow on: " + overflow.map { "Device \($0.deviceID)" }.joined(separator: ", ") + ".") }
         if let tall = loaded.max(by: { ($0.documentHeight ?? 0) < ($1.documentHeight ?? 0) }),
            let short = loaded.min(by: { ($0.documentHeight ?? 0) < ($1.documentHeight ?? 0) }), tall.deviceID != short.deviceID {

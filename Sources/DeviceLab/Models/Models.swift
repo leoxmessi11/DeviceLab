@@ -199,6 +199,15 @@ struct AppData: Codable {
     var settings = AppSettings()
     var claudeRequestCount = 0
     var claudeBytesSent = 0
+    /// Remote browsers that are open right now. Kept so that a browser left running when the app was
+    /// closed can be shut down the next time the app starts.
+    var openRealSessions: [OpenRealSession]? = nil
+}
+
+/// One open remote browser: where it runs and its WebDriver session id. No user name or key.
+struct OpenRealSession: Codable, Hashable {
+    var hubURL: String
+    var sessionID: String
 }
 
 /// Errors that the control layer reports back to the user and to Claude.
@@ -282,7 +291,23 @@ struct RealEngine: Codable, Hashable {
         return object
     }
 
-    var isValid: Bool { url != nil && (kind == .chromeProfile || customCapabilitiesObject != nil) }
+    /// Scheme, host and port: a different value means a different machine.
+    var origin: String? {
+        guard let u = url else { return nil }
+        return "\(u.scheme?.lowercased() ?? "")://\(u.host?.lowercased() ?? ""):\(u.port ?? (u.scheme?.lowercased() == "https" ? 443 : 80))"
+    }
+
+    /// iOS only lets an app use plain http:// for addresses on the local network (an IP address,
+    /// a name ending in .local, or a bare computer name). Other names need https://.
+    var transportProblem: String? {
+        guard let u = url, u.scheme?.lowercased() == "http", let host = u.host?.lowercased() else { return nil }
+        let parts = host.split(separator: ".")
+        let isIPv4 = parts.count == 4 && parts.allSatisfy { Int($0) != nil }
+        if isIPv4 || host.contains(":") || host.hasSuffix(".local") || !host.contains(".") { return nil }
+        return "iOS only allows http:// for addresses on your own network. For \(host), use https:// or the computer's IP address (numbers like 192.168.1.20)."
+    }
+
+    var isValid: Bool { url != nil && transportProblem == nil && (kind == .chromeProfile || customCapabilitiesObject != nil) }
 
     /// Shown in lists, logs and to Claude: never contains the user name or access key.
     var displayText: String {
@@ -300,6 +325,7 @@ struct RealEngine: Codable, Hashable {
         guard comps.user == nil, comps.password == nil else {
             throw LabError("For safety, user names and access keys for a real-browser service can only be entered in the device settings screen.")
         }
+        if let problem = RealEngine(hubURL: trimmed).transportProblem { throw LabError(problem) }
         return trimmed
     }
 }

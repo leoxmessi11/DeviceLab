@@ -193,6 +193,77 @@ class Handler(BaseHTTPRequestHandler):
         if p == "/proxylog":
             with LOCK:
                 return self._json(PROXY_LOG)
+        # ---------- pages for the dialog, pop-up, redirect, download and date checks ----------
+        if p == "/alert-onload":
+            return self._send(200, page("Alert on load", "<h1>Alert</h1><p id=state>before</p>"
+                "<script>alert('Fixture alert'); document.getElementById('state').textContent = 'after-alert'; document.title = 'after-alert';</script>"))
+        if p == "/confirm-late":
+            return self._send(200, page("Confirm later", "<h1>Confirm</h1><p id=answer>waiting</p>"
+                "<script>setTimeout(function () { var a = confirm('Proceed?'); document.getElementById('answer').textContent = 'answer:' + a; }, 300);</script>"))
+        if p == "/busy":
+            ms = int(q.get("ms", "8000"))
+            return self._send(200, page("Busy page", "<h1>Busy</h1><p id=state>idle</p>"
+                f"<script>setTimeout(function () {{ var t = Date.now(); while (Date.now() - t < {ms}) {{}} document.getElementById('state').textContent = 'done'; }}, 300);</script>"))
+        if p == "/js-redirect":
+            to = json.dumps(q.get("to", "/page2"))
+            return self._send(200, page("Redirecting", f"<p>redirecting</p><script>location.replace({to});</script>"))
+        if p == "/popup-opener":
+            return self._send(200, page("Popup opener", """<h1>Opener</h1><button id=open onclick="openChild()">Open child</button>
+              <p id=opened>not-opened</p><p id=msg>no-message</p>
+              <script>
+              function openChild() { var w = window.open('/popup-child'); document.getElementById('opened').textContent = (w ? 'window-returned' : 'null-returned'); }
+              window.addEventListener('message', function (e) { document.getElementById('msg').textContent = 'message:' + e.data; });
+              </script>"""))
+        if p == "/popup-child":
+            return self._send(200, page("Popup child", """<h1 id=h>child</h1><p id=opener>checking</p>
+              <script>
+              document.getElementById('opener').textContent = window.opener ? 'has-opener' : 'no-opener';
+              if (window.opener) { window.opener.postMessage('hello from child', '*'); }
+              </script>"""))
+        if p == "/static.csv":
+            return self._send(200, b"name,value\nalpha,1\nbeta,2\n", "text/csv")
+        if p == "/download-attr":
+            return self._send(200, page("Download links", """<h1>Downloads</h1>
+              <a id=dl href="/static.csv" download="export.csv">Download the CSV file</a>
+              <a id=dlblob href="#">Download a file made in the page</a>
+              <script>
+              var blob = new Blob(['made,in,page\n1,2,3\n'], {type: 'text/csv'});
+              var link = document.getElementById('dlblob'); link.href = URL.createObjectURL(blob); link.download = 'made-in-page.csv';
+              </script>"""))
+        if p == "/dates":
+            return self._send(200, page("Dates", """<h1>Dates</h1><pre id=out>working</pre>
+              <script>
+              (function () {
+                var r = {};
+                r.offset = new Date(2026, 0, 15, 12).getTimezoneOffset();
+                r.zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+                var a = new Date(2026, 0, 15);
+                r.ctorParts = [a.getFullYear(), a.getMonth(), a.getDate(), a.getHours(), a.getMinutes()];
+                var b = new Date('2026-01-15T10:00:00');
+                r.localString = [b.getDate(), b.getHours()];
+                var c = new Date('2026-01-15T10:00:00Z');
+                r.utcStringISO = c.toISOString();
+                var d = new Date(2026, 5, 20, 18, 45, 30); d.setHours(0, 0, 0, 0);
+                r.midnight = [d.getFullYear(), d.getMonth(), d.getDate(), d.getHours(), d.getMinutes(), d.getSeconds()];
+                var n = 0; var end = new Date(2026, 0, 20);
+                for (var e = new Date(2026, 0, 15); e <= end && n < 100; e.setDate(e.getDate() + 1)) { n++; }
+                r.loopDays = n;
+                var f = new Date(2026, 0, 31); f.setMonth(1);
+                r.setMonth = [f.getMonth(), f.getDate()];
+                var g = new Date(2026, 0, 15, 10, 30); 
+                r.roundTrip = (new Date(g.getFullYear(), g.getMonth(), g.getDate(), g.getHours(), g.getMinutes()).getTime() === g.getTime());
+                r.parseLocal = (Date.parse('2026-01-15T10:00:00') === b.getTime());
+                r.parseUTC = Date.parse('2026-01-15T10:00:00Z');
+                r.utc = Date.UTC(2026, 0, 15, 10);
+                r.nowDelta = Math.abs(Date.now() - new Date().getTime()) < 2000;
+                r.instance = (new Date() instanceof Date) && (Object.prototype.toString.call(new Date()) === '[object Date]');
+                r.typeofCall = typeof Date();
+                r.fromNumber = new Date(1768471200000).toISOString();
+                r.copy = new Date(g).getTime() === g.getTime();
+                r.json = JSON.stringify({d: c});
+                document.getElementById('out').textContent = JSON.stringify(r);
+              })();
+              </script>"""))
         if p == "/health":
             return self._json({"ok": True})
         return self._send(404, page("Not found", "<h1>404</h1>"))

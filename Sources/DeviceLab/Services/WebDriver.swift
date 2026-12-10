@@ -74,6 +74,19 @@ final class WebDriverClient {
         return " Check that the service is running, that this iPhone is on the same network, and that DeviceLab is allowed to use the local network (iPhone Settings > Privacy & Security > Local Network). ChromeDriver on a computer must be started with --allowed-ips."
     }
 
+    /// A quick check that something answers at the address, so a wrong or unreachable address
+    /// fails in seconds instead of minutes.
+    func checkReachable() async throws {
+        var request = URLRequest(url: endpoint("/status"))
+        request.timeoutInterval = 8
+        if let authorization { request.setValue(authorization, forHTTPHeaderField: "Authorization") }
+        do {
+            _ = try await send(request)
+        } catch {
+            throw LabError("The real-browser service at \(base.host ?? "?") did not answer: \(error.localizedDescription)\(Self.reachHint(error))", recoverable: true)
+        }
+    }
+
     /// Sends one WebDriver command and returns the "value" of the answer.
     @discardableResult
     func call(_ method: String, _ path: String, body: [String: Any]? = nil, timeout: TimeInterval = 90) async throws -> Any {
@@ -134,6 +147,23 @@ final class WebDriverClient {
         _ = try? await call("DELETE", path, timeout: 30)
         sessionID = nil
     }
+
+    /// Closes a session this client did not start itself (one that was left open earlier).
+    func deleteSession(id: String) async {
+        _ = try? await call("DELETE", "/session/\(id)", timeout: 15)
+    }
+
+    /// How long the browser itself waits for a page before it gives up.
+    func setPageLoadTimeout(_ seconds: TimeInterval) async throws {
+        try await call("POST", try sessionPath("/timeouts"), body: ["pageLoad": Int(seconds * 1000)])
+    }
+
+    func windowHandles() async throws -> [String] {
+        ((try await call("GET", try sessionPath("/window/handles"))) as? [Any] ?? []).compactMap { $0 as? String }
+    }
+    func currentWindow() async throws -> String { (try await call("GET", try sessionPath("/window"))) as? String ?? "" }
+    func switchWindow(_ handle: String) async throws { try await call("POST", try sessionPath("/window"), body: ["handle": handle]) }
+    func closeWindow() async throws { try await call("DELETE", try sessionPath("/window")) }
 
     func navigate(_ url: URL, timeout: TimeInterval) async throws {
         try await call("POST", try sessionPath("/url"), body: ["url": url.absoluteString], timeout: timeout)
@@ -235,6 +265,11 @@ final class RealSession {
     /// A real device's own user agent and client hints, read before the test tag was added (custom kind).
     private(set) var ownUserAgent = ""
     private(set) var ownClientHints: [String: Any]?
+    private var pageLoadTimeout: TimeInterval = 0
+    private var mainWindow = ""
+
+    /// The WebDriver session id, to close the browser later even after the app was restarted.
+    var sessionID: String? { client.sessionID }
 
     var browserName: String { (reported["browserName"] as? String ?? "").lowercased() }
     var platformName: String { (reported["platformName"] as? String ?? "").lowercased() }
@@ -255,6 +290,7 @@ final class RealSession {
             throw LabError("Device \(config.id) has no real browser set up. Add one in the device settings.")
         }
         let session = RealSession(engine: engine, client: WebDriverClient(base: hub, username: engine.username, accessKey: engine.accessKey))
+        try await session.client.checkReachable()
         do {
             try await session.begin(config)
         } catch {
@@ -283,6 +319,7 @@ final class RealSession {
             await tagRealDevice(config)
         }
         await applyLocation(config)
+        mainWindow = (try? await client.currentWindow()) ?? ""
         if config.proxy != nil { notApplied.append("Network route: the real browser uses the network of the machine it runs on, not this device's proxy") }
         if config.network != .standard { notApplied.append("Network profile \(config.network.rawValue): only applies to the built-in browser") }
         if !config.javaScriptEnabled { notApplied.append("JavaScript off: only applies to the built-in browser") }
@@ -367,10 +404,49 @@ final class RealSession {
 
     func end() async { await client.deleteSession() }
 
+    /// Closes a browser that an earlier run of the app left open.
+    static func close(_ leftover: OpenRealSession, credentials: RealEngine?) async {
+        guard let hub = RealEngine(hubURL: leftover.hubURL).url else { return }
+        let client = WebDriverClient(base: hub, username: credentials?.username ?? "", accessKey: credentials?.accessKey ?? "")
+        await client.deleteSession(id: leftover.sessionID)
+    }
+
     func open(_ url: URL, timeout: TimeInterval = 60) async throws -> RealLoad {
         let started = Date()
-        try await client.navigate(url, timeout: timeout + 30)
+        // Tell the browser itself how long to wait, so a page that never finishes does not block it for minutes.
+        if pageLoadTimeout != timeout, (try? await client.setPageLoadTimeout(timeout)) != nil { pageLoadTimeout = timeout }
+        do {
+            try await client.navigate(url, timeout: timeout + 30)
+        } catch let error as LabError where error.message.hasPrefix("Real browser: timeout") {
+            throw LabError("The page did not finish loading in the real browser within \(Int(timeout)) seconds.", recoverable: true)
+        }
         return RealLoad(finalURL: try await client.currentURL(), title: try await client.title(), seconds: Date().timeIntervalSince(started))
+    }
+
+    /// A link that opens a new tab would leave the picture on the old page. The new page is moved
+    /// into the main tab instead (which keeps the test tag and the profile settings), and the extra tab is closed.
+    @discardableResult
+    func adoptNewWindow() async -> Bool {
+        guard !mainWindow.isEmpty, let handles = try? await client.windowHandles(), handles.count > 1, handles.contains(mainWindow),
+              let newest = handles.last(where: { $0 != mainWindow }) else { return false }
+        var address = ""
+        if (try? await client.switchWindow(newest)) != nil {
+            for _ in 0..<8 {
+                address = (try? await client.currentURL()) ?? ""
+                if address.hasPrefix("http") { break }
+                try? await Task.sleep(nanoseconds: 250_000_000)
+            }
+            _ = try? await client.closeWindow()
+        }
+        _ = try? await client.switchWindow(mainWindow)
+        // Close any other extra tabs too.
+        for handle in handles where handle != mainWindow && handle != newest {
+            if (try? await client.switchWindow(handle)) != nil { _ = try? await client.closeWindow() }
+            _ = try? await client.switchWindow(mainWindow)
+        }
+        guard let url = URL(string: address), let scheme = url.scheme?.lowercased(), scheme == "http" || scheme == "https" else { return false }
+        _ = try? await client.navigate(url, timeout: 60)
+        return true
     }
 
     func currentURL() async throws -> String { try await client.currentURL() }
@@ -399,6 +475,9 @@ final class RealSession {
         }
         do { try await client.performActions(pointer("touch")) }
         catch { try await client.performActions(pointer("mouse")) }
+        // Give a link that opens a new tab a moment, then bring that page into the main tab.
+        try? await Task.sleep(nanoseconds: 400_000_000)
+        await adoptNewWindow()
     }
 
     /// Types text into the field that has the focus in the real browser.

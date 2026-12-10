@@ -19,6 +19,8 @@ final class AppState: ObservableObject {
     lazy var claude = ClaudeController(app: self)
     private var saveTask: Task<Void, Never>?
     private var cancellables: Set<AnyCancellable> = []
+    /// Remote browsers that were still open when the app last stopped (closed again at start).
+    private var leftoverRealSessions: [OpenRealSession] = []
 
     init() {
         let loaded = SecureStore.load()
@@ -31,7 +33,9 @@ final class AppState: ObservableObject {
                 .sink { [weak self] _ in self?.objectWillChange.send() }
                 .store(in: &cancellables)
         }
+        leftoverRealSessions = loaded.openRealSessions ?? []
         purgeExpired()
+        if !leftoverRealSessions.isEmpty { Task { await self.closeLeftoverRealSessions() } }
     }
 
     // MARK: Persistence
@@ -46,7 +50,24 @@ final class AppState: ObservableObject {
     }
 
     func saveNow() {
+        // Remember which remote browsers are open, so they can be closed if the app is killed.
+        let open = runtimes.compactMap { $0.real.sessionRecord } + leftoverRealSessions
+        if (data.openRealSessions ?? []) != open { data.openRealSessions = open.isEmpty ? nil : open }
         do { try SecureStore.save(data) } catch { banner = "Could not save: \(error.localizedDescription)" }
+    }
+
+    /// Closes remote browsers that an earlier run of the app left open (the app was closed or stopped
+    /// while they were connected), so they do not pile up on the computer or service that runs them.
+    func closeLeftoverRealSessions() async {
+        let leftovers = leftoverRealSessions
+        guard !leftovers.isEmpty else { return }
+        for leftover in leftovers {
+            let credentials = data.configs.compactMap(\.realEngine).first { $0.hubURL == leftover.hubURL }
+            await RealSession.close(leftover, credentials: credentials)
+        }
+        leftoverRealSessions.removeAll { leftovers.contains($0) }
+        log(.system, "Real browser", "Closed \(leftovers.count) remote browser(s) that were left open when the app last stopped")
+        saveNow()
     }
 
     // MARK: Lookup
@@ -172,6 +193,7 @@ final class AppState: ObservableObject {
             try await r.real.connect(config: r.config)
             r.touch("Real browser connected: \(r.real.engineSummary)")
             log(actor, "Real browser", device: id, "Connected \(r.config.realEngine?.displayText ?? ""): \(r.real.engineSummary)")
+            saveNow()
         } catch {
             r.touch("Real browser could not connect: \(error.localizedDescription)", isError: true)
             log(actor, "Real browser", device: id, error.localizedDescription, success: false)
@@ -191,7 +213,15 @@ final class AppState: ObservableObject {
         let r = try requireRuntime(id)
         if !r.real.isConnected { try await connectReal(id, actor: actor) }
         do {
-            let load = try await r.real.open(url, timeout: r.config.testingProfile.loadTimeout)
+            let load: RealLoad
+            do {
+                load = try await r.real.open(url, timeout: r.config.testingProfile.loadTimeout)
+            } catch {
+                // The remote side may have ended the session while the app was idle: connect once more and try again.
+                guard r.real.sessionEnded else { throw error }
+                try await connectReal(id, actor: actor)
+                load = try await r.real.open(url, timeout: r.config.testingProfile.loadTimeout)
+            }
             log(actor, "Real browser navigate", device: id, "\(url.absoluteString) → \(load.title)")
             return load
         } catch {
@@ -252,13 +282,28 @@ final class AppState: ObservableObject {
         data.testRuns.removeAll { $0.date < cutoff }
         data.audit.removeAll { $0.date < cutoff }
         data.commands.removeAll { $0.date < cutoff }
+        // Files that belong to no test run (screenshots taken by hand or from the real browser, reports,
+        // recordings, downloads) follow the same retention time.
+        for folder in [SecureStore.screenshotDirectory, SecureStore.reportDirectory, SecureStore.recordingDirectory, SecureStore.downloadDirectory] {
+            Self.deleteFiles(olderThan: cutoff, in: folder)
+        }
     }
 
     private func deleteFiles(of run: TestRun) {
         for result in run.results {
-            if let file = result.screenshotFile {
+            for file in [result.screenshotFile, result.realEngine?.screenshotFile].compactMap({ $0 }) {
                 try? FileManager.default.removeItem(at: SecureStore.screenshotDirectory.appendingPathComponent(file))
             }
+        }
+    }
+
+    private static func deleteFiles(olderThan cutoff: Date, in folder: URL) {
+        let keys: Set<URLResourceKey> = [.contentModificationDateKey, .isRegularFileKey]
+        guard let files = try? FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: Array(keys)) else { return }
+        for file in files {
+            guard let values = try? file.resourceValues(forKeys: keys), values.isRegularFile == true,
+                  let changed = values.contentModificationDate, changed < cutoff else { continue }
+            try? FileManager.default.removeItem(at: file)
         }
     }
 

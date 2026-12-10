@@ -26,7 +26,15 @@ final class RealBrowser: ObservableObject {
     /// Counts connects and disconnects, so a slow connect that was cancelled meanwhile is thrown away.
     private var generation = 0
 
+    /// True after the remote side ended the session by itself (browser closed, service restarted, idle timeout).
+    private(set) var sessionEnded = false
+
     var isConnected: Bool { state == .connected }
+    /// Where the open browser runs and its session id (no user name or key), or nil when none is open.
+    var sessionRecord: OpenRealSession? {
+        guard let id = session?.sessionID, let hub = connectedEngine?.hubURL else { return nil }
+        return OpenRealSession(hubURL: hub, sessionID: id)
+    }
     var browserName: String { session?.browserName ?? "" }
     var platformName: String { session?.platformName ?? "" }
     var browserVersion: String { session?.browserVersion ?? "" }
@@ -40,6 +48,7 @@ final class RealBrowser: ObservableObject {
         await disconnect()
         state = .connecting
         lastError = nil
+        sessionEnded = false
         generation += 1
         let mine = generation
         do {
@@ -70,6 +79,7 @@ final class RealBrowser: ObservableObject {
         let old = session
         session = nil
         connectedEngine = nil
+        sessionEnded = false
         screenshot = nil
         urlText = ""; title = ""; engineSummary = ""
         applied = []; notApplied = []
@@ -87,8 +97,25 @@ final class RealBrowser: ObservableObject {
             return value
         } catch {
             lastError = error.localizedDescription
+            if Self.sessionIsGone(error), self.session === session {
+                // The browser or the service ended the session. Show that, so the next action connects again.
+                self.session = nil
+                connectedEngine = nil
+                sessionEnded = true
+                state = .failed
+                lastError = "The real browser's session has ended (it was closed, or the service stopped it). Connect again."
+                await session.end()
+                throw LabError(lastError ?? "", recoverable: true)
+            }
             throw error
         }
+    }
+
+    /// WebDriver answers that mean the session no longer exists.
+    private static func sessionIsGone(_ error: Error) -> Bool {
+        let text = error.localizedDescription.lowercased()
+        return ["invalid session id", "no such session", "session deleted", "session not found", "not connected to devtools",
+                "chrome not reachable", "no such window", "target window already closed", "session timed out"].contains { text.contains($0) }
     }
 
     @discardableResult

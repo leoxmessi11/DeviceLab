@@ -26,12 +26,13 @@ enum SignalAudit {
         }
         var rows = SignalRows.common(config, s, real: false)
         if let language = config.acceptLanguage {
+            // A page cannot read the headers of its own requests, so these two rows are not measured here.
             rows.append(SignalRow(signal: "Language of page loads, links and script requests", channel: .request, configured: language, actual: language,
-                                  status: .matches, note: "DeviceLab sets the Accept-Language header on these requests itself."))
+                                  status: .info, note: "DeviceLab adds this Accept-Language header to these requests itself. A page cannot read its own request headers, so the value is not measured here.", measured: false))
             let system = systemAcceptLanguage
             rows.append(SignalRow(signal: "Language of images, style sheets and form posts", channel: .request, configured: language, actual: system,
-                                  status: system == language ? .matches : .limitation,
-                                  note: "iOS sends these with the iPhone's own language, and gives apps no way to change it per device. Use a real browser engine for the configured language on every request."))
+                                  status: system == language ? .info : .limitation,
+                                  note: "iOS sends these with the iPhone's own language (shown here from the iPhone's settings), and gives apps no way to change it per device. Use a real browser engine for the configured language on every request.", measured: false))
         }
         let style = JSONValue.double(s["styleDensity"])
         let screenScale = Double(UIScreen.main.scale)
@@ -44,12 +45,12 @@ enum SignalAudit {
                               note: "Apple requires every iPhone app to use WebKit. DeviceLab does not fake Chrome's signals. Use a real browser engine for genuine Chrome results."))
         rows.append(SignalRow(signal: "Operating system", channel: .script, configured: config.osText, actual: "iOS \(UIDevice.current.systemVersion) (this iPhone)",
                               status: config.spec.platform == .iOS ? .info : .limitation,
-                              note: "Only the user agent and navigator.platform show the profile's system. The page really runs on this iPhone."))
+                              note: "Only the user agent and navigator.platform show the profile's system. The page really runs on this iPhone.", measured: false))
         rows.append(SignalRow(signal: "IP address", channel: .network, configured: config.proxy.map { "proxy \($0.displayText)" } ?? "iPhone's own connection",
                               actual: runtime.routeBlocked ? "blocked (proxy unreachable)" : (config.proxy.map { "sent through \($0.displayText)" } ?? "iPhone's own IP address"),
-                              status: .info, note: "Websites see the proxy's address when a route is set. Only the website or proxy knows the exact public address."))
+                              status: .info, note: "Websites see the proxy's address when a route is set. Only the website or proxy knows the exact public address.", measured: false))
         rows.append(SignalRow(signal: "Nickname, history, screenshots, test results", channel: .local, configured: "private", actual: "never sent",
-                              status: .matches, note: "Stored encrypted on this iPhone only."))
+                              status: .info, note: "Stored encrypted on this iPhone only. DeviceLab has no code that sends them.", measured: false))
         return SignalReport(engine: "Built-in browser (Apple WebKit on this iPhone)", pageURL: tab.urlText, rows: rows)
     }
 

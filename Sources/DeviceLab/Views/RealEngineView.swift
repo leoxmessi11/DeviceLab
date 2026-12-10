@@ -10,9 +10,11 @@ struct SignalReportView: View {
     @State private var errorText: String?
     @State private var loading = false
 
-    init(runtime: DeviceRuntime) {
+    /// `startWithReal`: show the real browser's report first (when opened from the real-browser screen).
+    init(runtime: DeviceRuntime, startWithReal: Bool = false) {
         self.runtime = runtime
         self.real = runtime.real
+        _useReal = State(initialValue: startWithReal && runtime.real.isConnected)
     }
 
     var body: some View {
@@ -35,7 +37,7 @@ struct SignalReportView: View {
                         LabeledContent("Platform limitations", value: "\(report.limitations)")
                         LabeledContent("Differences", value: "\(report.differences)")
                     } footer: {
-                        Text("\"Measured\" values are read inside the page, exactly as a website reads them. \"Platform limitation\" means iOS does not let any app change that value.")
+                        Text("\"Measured\" values are read inside the page, exactly as a website reads them. \"Known\" values are ones a page cannot read at all; they come from this iPhone or from the browser service. \"Platform limitation\" means iOS does not let any app change that value.")
                     }
                     ForEach(SignalRow.Channel.allShown, id: \.self) { channel in
                         let rows = report.rows.filter { $0.channel == channel }
@@ -100,7 +102,7 @@ private struct SignalRowView: View {
                     .background(color.opacity(0.15), in: Capsule()).foregroundStyle(color)
             }
             Text("Configured: \(row.configured)").font(.caption).foregroundStyle(.secondary).lineLimit(3)
-            Text("Measured: \(row.actual)").font(.caption).lineLimit(3)
+            Text("\(row.measured ? "Measured" : "Known"): \(row.actual)").font(.caption).lineLimit(3)
             Text(row.note).font(.caption2).foregroundStyle(.secondary)
         }
         .padding(.vertical, 2)
@@ -149,7 +151,7 @@ struct RealEngineView: View {
                     }
                 }
             }
-            .sheet(isPresented: $showSignals) { SignalReportView(runtime: runtime) }
+            .sheet(isPresented: $showSignals) { SignalReportView(runtime: runtime, startWithReal: true) }
             .onChange(of: real.urlText) { _, new in address = new }
             .onAppear { address = real.urlText }
         }
