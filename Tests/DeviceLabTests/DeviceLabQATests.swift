@@ -24,7 +24,7 @@ final class DeviceLabQATests: XCTestCase {
         QA.expect("Independence", "Unique user agent per device", Set(configs.map(\.effectiveUserAgent)).count == 5, "\(Set(configs.map(\.effectiveUserAgent)).count) distinct")
         QA.expect("Independence", "Unique viewport per device", Set(configs.map { "\($0.viewportSize)" }).count == 5, configs.map { "\(Int($0.viewportSize.width))x\(Int($0.viewportSize.height))" }.joined(separator: ", "))
         QA.expect("Independence", "Different simulated location per device", Set(configs.map(\.location.city)).count == 5, configs.map(\.location.city).joined(separator: ", "))
-        QA.expect("Traffic", "Every user agent carries the test-traffic tag", configs.allSatisfy { $0.effectiveUserAgent.hasSuffix(DeviceCatalog.testTrafficTag) }, DeviceCatalog.testTrafficTag)
+        QA.expect("Traffic", "Every user agent carries the test-traffic tag", configs.allSatisfy { $0.effectiveUserAgent.contains("DeviceLab-Test/1.0 (+automated-testing; emulated-device; device \($0.id);") }, configs.map { String($0.effectiveUserAgent.suffix(80)) }.joined(separator: " | "))
     }
 
     // MARK: 2. What websites receive (all five devices)
@@ -214,7 +214,8 @@ final class DeviceLabQATests: XCTestCase {
 
         let tab = runtime.activeTab!
         tab.goBack()
-        let back = await Env.waitForPage(id, containing: "/form")
+        // Both pages are /form (GET form, then POST result), so wait for history to move.
+        let back = await Env.wait(10) { tab.canGoForward && !tab.isLoading && tab.urlText.contains("/form") }
         QA.expect("Interactivity", "Back button", back && tab.canGoForward, tab.urlText)
         tab.goForward()
         _ = await Env.wait(5) { !tab.canGoForward && !tab.isLoading }
@@ -375,9 +376,13 @@ final class DeviceLabQATests: XCTestCase {
         let shots = (try? FileManager.default.contentsOfDirectory(atPath: SecureStore.screenshotDirectory.path)) ?? []
         QA.record("Claude tools", "Take screenshots of all devices", r.success && r.summary.hasPrefix("Saved 5/5") ? "PASS" : (r.success ? "FAIL" : "BLOCKED"),
                   "\(r.summary); \(shots.count) files. \(r.success ? "" : "WebKit snapshots need an on-screen window; the test host may not provide one.")")
-        if let first = shots.first, let data = FileManager.default.contents(atPath: SecureStore.screenshotDirectory.appendingPathComponent(first).path) {
-            await Fixture.upload("device-screenshot-sample.png", data)
+        var blankShots = 0
+        for (i, name) in shots.sorted().enumerated() {
+            guard let data = FileManager.default.contents(atPath: SecureStore.screenshotDirectory.appendingPathComponent(name).path) else { continue }
+            if ImageCheck.isBlank(data) { blankShots += 1 }
+            await Fixture.upload("device-screenshot-\(i + 1).png", data)
         }
+        QA.expect("Claude tools", "Device screenshots show the page (not blank)", !shots.isEmpty && blankShots == 0, "\(blankShots) of \(shots.count) blank")
 
         r = await run("stop_sessions", ["device_ids": [2]])
         QA.expect("Claude tools", "Close device 2 (others keep running)", r.success && !app.runtime(2)!.isActive && app.runtime(1)!.isActive && app.runtime(3)!.isActive, r.summary)
@@ -525,7 +530,10 @@ final class DeviceLabQATests: XCTestCase {
         QA.expect("Tests", "Broken link found on every device", broken, run.results.map { "\($0.deviceID): \($0.brokenLinks.count)" }.joined(separator: " "))
         QA.expect("Tests", "Measurements collected (timing, widths, forms)", run.results.allSatisfy { $0.domContentLoadedMs != nil && $0.documentWidth != nil && $0.formCount != nil }, run.results.map { "\($0.deviceID): dcl \($0.domContentLoadedMs ?? -1)" }.joined(separator: " "))
         QA.record("Performance", "Five-device compatibility test", runSeconds < 60 ? "PASS" : "FAIL", String(format: "%.1f s total", runSeconds))
-        let withShots = run.results.filter { $0.screenshotFile != nil }.count
+        let shotFiles = run.results.compactMap(\.screenshotFile)
+        let blankCount = shotFiles.filter { ImageCheck.isBlank(FileManager.default.contents(atPath: SecureStore.screenshotDirectory.appendingPathComponent($0).path) ?? Data()) }.count
+        QA.expect("Tests", "Test screenshots are not blank", !shotFiles.isEmpty && blankCount == 0, "\(blankCount) of \(shotFiles.count) blank")
+        let withShots = shotFiles.count
         QA.record("Tests", "Screenshots captured during test", withShots == 5 ? "PASS" : "BLOCKED", "\(withShots)/5 (snapshots need an on-screen window)")
         let run2 = try await app.tests.runCompatibility(url: Fixture.base + "/links", deviceIDs: [], actor: .user)
         let diffs = run2.results.compactMap(\.baselineDiffPercent)
@@ -566,10 +574,10 @@ final class DeviceLabQATests: XCTestCase {
         let raw = (try? Data(contentsOf: SecureStore.stateFile)) ?? Data()
         let plain = String(decoding: raw, as: UTF8.self)
         QA.expect("Security", "App data file is encrypted (no readable content)", !raw.isEmpty && !plain.contains("Galaxy") && !plain.contains("127.0.0.1"), "\(raw.count) bytes, no plaintext found")
-        let keychainWorks = Keychain.get("state-encryption-key") != nil
-        QA.record("Security", "Encryption key stored in Keychain", keychainWorks ? "PASS" : "BLOCKED", keychainWorks ? "key present" : "Keychain not available to this test host (works in the installed app)")
+        let keychainWorks = SecureStore.keyOverrideForTesting == nil && Keychain.get("state-encryption-key") != nil
+        QA.record("Security", "Encryption key stored in Keychain", keychainWorks ? "PASS" : "BLOCKED", keychainWorks ? "key present in the Keychain" : "Keychain not available to this test host; a test key was used for the encryption checks")
         let reloaded = SecureStore.load()
-        QA.record("Security", "Encrypted data reloads", keychainWorks ? (reloaded.authorizedDomains == app.data.authorizedDomains ? "PASS" : "FAIL") : "BLOCKED", "\(reloaded.authorizedDomains)")
+        QA.expect("Security", "Encrypted data reloads correctly", reloaded.authorizedDomains == app.data.authorizedDomains && !reloaded.authorizedDomains.isEmpty, "\(reloaded.authorizedDomains)")
         let attrs = try? FileManager.default.attributesOfItem(atPath: SecureStore.stateFile.path)
         QA.record("Security", "File protection set on app data", (attrs?[.protectionKey] as? FileProtectionType) == .complete ? "PASS" : "BLOCKED",
                   "\(attrs?[.protectionKey] ?? "not reported") (the simulator does not always report Data Protection)")
@@ -589,7 +597,11 @@ final class DeviceLabQATests: XCTestCase {
 
         // No requests to unexpected hosts: everything the fixture saw came from the devices or the harness.
         let reqs = (try? await Fixture.get("/requests?last=5000")) as? [[String: Any]] ?? []
-        let deviceReqs = reqs.filter { ($0["headers"] as? [String: String])?["X-Harness"] == nil }
+        // Exclude the test harness itself (X-Harness header) and the CI machine's curl health check.
+        let deviceReqs = reqs.filter {
+            let h = $0["headers"] as? [String: String] ?? [:]
+            return h["X-Harness"] == nil && !(h["User-Agent"] ?? "").hasPrefix("curl/")
+        }
         let untagged = deviceReqs.filter { !((($0["headers"] as? [String: String])?["User-Agent"] ?? "").contains("DeviceLab-Test")) }
         QA.expect("Traffic", "Every device request carries the test tag", !deviceReqs.isEmpty && untagged.isEmpty, "\(deviceReqs.count) device requests, \(untagged.count) untagged")
     }
@@ -601,20 +613,24 @@ final class DeviceLabQATests: XCTestCase {
         try? await app.startSession(1, actor: .user)
         try await Env.load(1, "/probe?d=ui")
         let tabs: [(AppTab, String)] = [(.dashboard, "dashboard"), (.devices, "devices"), (.claude, "claude"), (.tests, "tests"), (.privacy, "privacy")]
+        var shots: [(String, Data)] = []
         for style in [UIUserInterfaceStyle.light, .dark] {
             Env.window?.overrideUserInterfaceStyle = style
             for (tab, name) in tabs {
                 app.devicePath = []
                 app.selectedTab = tab
-                await Env.screenshotWindow("screen-\(name)-\(style == .dark ? "dark" : "light").png")
+                if let d = await Env.screenshotWindow("screen-\(name)-\(style == .dark ? "dark" : "light").png") { shots.append((name, d)) }
             }
         }
         Env.window?.overrideUserInterfaceStyle = .light
         app.openDevice(1)
-        await Env.screenshotWindow("screen-device1-browser.png")
+        if let d = await Env.screenshotWindow("screen-device1-browser.png") { shots.append(("device1", d)) }
         app.openDevice(5)
-        await Env.screenshotWindow("screen-device5-inactive-or-browser.png")
-        QA.record("UI", "All main screens rendered without crashing (light and dark)", "PASS", "11 screenshots uploaded to results")
+        if let d = await Env.screenshotWindow("screen-device5.png") { shots.append(("device5", d)) }
+        let blank = shots.filter { ImageCheck.isBlank($0.1) }.map(\.0)
+        let distinct = Set(shots.map { $0.1 }).count
+        QA.expect("UI", "Every main screen draws real content (light and dark)", shots.count == 12 && blank.isEmpty && distinct >= 10,
+                  "\(shots.count) screenshots, \(distinct) different, blank: \(blank.isEmpty ? "none" : blank.joined(separator: ", "))")
     }
 
     // MARK: 99. Write the report

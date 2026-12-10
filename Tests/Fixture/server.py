@@ -20,7 +20,12 @@ USERS = {}             # username -> {password, display}
 SESSIONS = {}          # sid -> username
 EVENTS = []            # account / form / upload events
 
-PNG = bytes.fromhex("89504e470d0a1a0a0000000d49484452000000010000000108060000001f15c4890000000d4944415478da63f8cfc0f01f0005000201b3c1e1a40000000049454e44ae426082")
+def _png():
+    import struct, zlib
+    def chunk(t, d): return struct.pack(">I", len(d)) + t + d + struct.pack(">I", zlib.crc32(t + d) & 0xffffffff)
+    raw = b"".join(b"\x00" + bytes([40, 120, 220]) * 8 for _ in range(8))   # 8x8 blue square
+    return b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", 8, 8, 8, 2, 0, 0, 0)) + chunk(b"IDAT", zlib.compress(raw)) + chunk(b"IEND", b"")
+PNG = _png()
 
 PROBE_JS = r"""
 <script>

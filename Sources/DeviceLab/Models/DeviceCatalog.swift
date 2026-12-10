@@ -198,5 +198,13 @@ enum DeviceCatalog {
     /// DeviceLab test traffic. It cannot be turned off.
     static let testTrafficTag = "DeviceLab-Test/1.0 (+automated-testing; emulated-device)"
 
+    /// The tag appended to every device's user agent. It names the emulated device so a site
+    /// owner can tell the five environments apart (several Chrome profiles otherwise send the
+    /// identical reduced UA "Android 10; K").
+    static func trafficTag(deviceID: Int, model: String) -> String {
+        let safe = model.filter { $0.isLetter || $0.isNumber || $0 == " " || $0 == "." || $0 == "-" }
+        return "DeviceLab-Test/1.0 (+automated-testing; emulated-device; device \(deviceID); \(safe))"
+    }
+
     static let emulationNote = "Emulated device: the page runs in Apple WebKit on this iPhone with this phone's screen size, user agent and settings. It is not the real phone, and Android profiles do not use Chrome's Blink engine."
 }

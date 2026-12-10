@@ -50,16 +50,22 @@ jobs:
           xcrun simctl boot "$UDID" || true
           xcrun simctl bootstatus "$UDID" -b
 
-      - name: Build and test
+      - name: Build and test (inside the real app on the simulator)
         run: |
           cd app
-          xcodebuild -list | tee "$GITHUB_WORKSPACE/qa-out/schemes.txt"
-          SCHEME=DeviceLab
-          grep -q "DeviceLab-Package" "$GITHUB_WORKSPACE/qa-out/schemes.txt" && SCHEME=DeviceLab-Package
           set +e
-          xcodebuild test -scheme "$SCHEME" -destination "id=$UDID" -resultBundlePath "$GITHUB_WORKSPACE/qa-out/result.xcresult" \
-            -skipMacroValidation CODE_SIGNING_ALLOWED=NO 2>&1 | tee "$GITHUB_WORKSPACE/xcodebuild.log"
+          xcodebuild test -project Tests/HostApp/DeviceLabHost.xcodeproj -scheme DeviceLabHost -destination "id=$UDID" \
+            -resultBundlePath "$GITHUB_WORKSPACE/qa-out/result.xcresult" -skipMacroValidation 2>&1 | tee "$GITHUB_WORKSPACE/xcodebuild.log"
           echo "${PIPESTATUS[0]}" > "$GITHUB_WORKSPACE/qa-out/xcodebuild-exit.txt"
+          echo "hosted" > "$GITHUB_WORKSPACE/qa-out/mode.txt"
+          if ! grep -q "Test Case" "$GITHUB_WORKSPACE/xcodebuild.log"; then
+            echo "Host app run produced no tests; falling back to package tests" | tee -a "$GITHUB_WORKSPACE/qa-out/mode.txt"
+            cp "$GITHUB_WORKSPACE/xcodebuild.log" "$GITHUB_WORKSPACE/qa-out/hostapp-build.log"
+            rm -rf "$GITHUB_WORKSPACE/qa-out/result.xcresult"
+            xcodebuild test -scheme DeviceLab -destination "id=$UDID" -resultBundlePath "$GITHUB_WORKSPACE/qa-out/result.xcresult" \
+              -skipMacroValidation CODE_SIGNING_ALLOWED=NO 2>&1 | tee "$GITHUB_WORKSPACE/xcodebuild.log"
+            echo "${PIPESTATUS[0]}" > "$GITHUB_WORKSPACE/qa-out/xcodebuild-exit.txt"
+          fi
           true
 
       - name: Collect results
@@ -68,7 +74,7 @@ jobs:
           cd "$GITHUB_WORKSPACE"
           sleep 6
           cp commit.txt qa-out/ || true
-          grep -E "error:|warning: .*DeviceLab|Test Case|Executed|QA \[|\*\* TEST" xcodebuild.log > qa-out/xcodebuild-summary.txt || true
+          grep -E "error:|Test Case|Executed|QA \[|\*\* TEST" xcodebuild.log > qa-out/xcodebuild-summary.txt || true
           tail -n 400 xcodebuild.log > qa-out/xcodebuild-tail.txt || true
           xcrun xcresulttool get test-results tests --path qa-out/result.xcresult > qa-out/test-results.json 2>/dev/null || true
           rm -rf qa-out/result.xcresult

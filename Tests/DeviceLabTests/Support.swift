@@ -3,6 +3,7 @@ import SwiftUI
 import UIKit
 import WebKit
 import Darwin
+import CryptoKit
 @testable import DeviceLab
 
 /// Collects PASS / FAIL / BLOCKED / NOT APPLICABLE results with evidence and
@@ -71,6 +72,15 @@ enum Env {
     static func setUp() async throws {
         if app != nil { return }
         SecureStore.wipeEverything()
+        // Can this test host use the Keychain? (A signed app can; a bare test runner cannot.)
+        do {
+            try Keychain.set(Data("probe".utf8), for: "qa-keychain-probe")
+            Keychain.delete("qa-keychain-probe")
+            QA.record("Setup", "Keychain available to test host", "PASS", "write + delete succeeded")
+        } catch {
+            SecureStore.keyOverrideForTesting = SymmetricKey(size: .bits256)
+            QA.record("Setup", "Keychain available to test host", "BLOCKED", "\(error.localizedDescription) Using an in-memory test key.")
+        }
         app = AppState()
         XCTAssertTrue(app.addAuthorizedDomain("127.0.0.1"))
         let w: UIWindow
@@ -130,12 +140,32 @@ enum Env {
         }
     }
 
-    static func screenshotWindow(_ name: String) async {
-        guard let w = window else { return }
-        try? await Task.sleep(nanoseconds: 600_000_000)
+    @discardableResult
+    static func screenshotWindow(_ name: String) async -> Data? {
+        guard let w = window else { return nil }
+        try? await Task.sleep(nanoseconds: 900_000_000)
         let renderer = UIGraphicsImageRenderer(bounds: w.bounds)
         let image = renderer.image { _ in w.drawHierarchy(in: w.bounds, afterScreenUpdates: true) }
-        if let png = image.pngData() { await Fixture.upload(name, png) }
+        guard let png = image.pngData() else { return nil }
+        await Fixture.upload(name, png)
+        return png
+    }
+}
+
+/// Detects screenshots that are a single flat colour (nothing was drawn).
+enum ImageCheck {
+    static func isBlank(_ data: Data) -> Bool {
+        guard let image = UIImage(data: data)?.cgImage else { return true }
+        let w = 48, h = 96
+        var pixels = [UInt8](repeating: 0, count: w * h * 4)
+        guard let ctx = CGContext(data: &pixels, width: w, height: h, bitsPerComponent: 8, bytesPerRow: w * 4,
+                                  space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return true }
+        ctx.draw(image, in: CGRect(x: 0, y: 0, width: w, height: h))
+        var lo = [255, 255, 255], hi = [0, 0, 0]
+        for i in stride(from: 0, to: pixels.count, by: 4) {
+            for c in 0..<3 { let v = Int(pixels[i + c]); lo[c] = min(lo[c], v); hi[c] = max(hi[c], v) }
+        }
+        return (0..<3).allSatisfy { hi[$0] - lo[$0] < 12 }
     }
 }
 

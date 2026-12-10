@@ -25,7 +25,7 @@ struct EnvironmentConfig: Codable, Identifiable, Hashable {
         let base = browser == .custom && !customUserAgent.trimmingCharacters(in: .whitespaces).isEmpty
             ? customUserAgent
             : DeviceCatalog.userAgent(spec: spec, osVersion: osVersion, browser: browser)
-        return base + " " + DeviceCatalog.testTrafficTag
+        return base + " " + DeviceCatalog.trafficTag(deviceID: id, model: "\(spec.manufacturer) \(spec.model)")
     }
 
     var osText: String { "\(spec.platform.rawValue) \(osVersion)" }

@@ -63,7 +63,11 @@ enum SecureStore {
         return url
     }
 
+    /// Tests only: a key to use when the test host has no Keychain access.
+    static var keyOverrideForTesting: SymmetricKey?
+
     private static func key() throws -> SymmetricKey {
+        if let k = keyOverrideForTesting { return k }
         if let data = Keychain.get(keyAccount), data.count == 32 { return SymmetricKey(data: data) }
         let key = SymmetricKey(size: .bits256)
         try Keychain.set(key.withUnsafeBytes { Data($0) }, for: keyAccount)

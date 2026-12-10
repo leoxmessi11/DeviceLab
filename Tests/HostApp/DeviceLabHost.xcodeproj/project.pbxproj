@@ -1,0 +1,45 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 60;
+	objects = {
+		01EB6B67F52F5C99D073EC0B = {isa = PBXGroup; children = (4EE10481494F7874AA365F8D, DB1269FDB6A16A6DB2C3C5DC, ); name = Products; sourceTree = "<group>"; };
+		09B0D4C980A1A46B9FE46AB3 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (4ED76543F75C0142E19D654D, ); runOnlyForDeploymentPostprocessing = 0; };
+		0E7D2752C7433A7E6943D4CB = {isa = XCSwiftPackageProductDependency; package = A46A1BCE0B67C45BEC8F435B; productName = DeviceLab; };
+		1756A4CC452E4AD0D5C6ADDE = {isa = PBXBuildFile; productRef = D0606A00E5A561947869F1FE; };
+		1BA064F05FFD7A4F4FD660FE = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceLabQATests.swift; sourceTree = "<group>"; };
+		28E9FF6F0783F74028BCD3FC = {isa = XCBuildConfiguration; buildSettings = { PRODUCT_NAME = DeviceLabTests; PRODUCT_BUNDLE_IDENTIFIER = com.leoxmessi11.DeviceLab.qatests; GENERATE_INFOPLIST_FILE = YES; TEST_HOST = "$(BUILT_PRODUCTS_DIR)/DeviceLabHost.app/DeviceLabHost"; BUNDLE_LOADER = "$(TEST_HOST)"; CODE_SIGN_IDENTITY = "-"; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks"; }; name = Debug; };
+		431387EB7262E1CFC79B125E = {isa = PBXContainerItemProxy; containerPortal = 46F86FAA6BBF9AC94A7E4595; proxyType = 1; remoteGlobalIDString = F01C2E624E08A72BC055B46F; remoteInfo = DeviceLabHost; };
+		46F86FAA6BBF9AC94A7E4595 = {isa = PBXProject; attributes = {BuildIndependentTargetsInParallel = 1; LastSwiftUpdateCheck = 1600; LastUpgradeCheck = 1600; TargetAttributes = {BF7A7D35C945289B6BFD3C14 = {TestTargetID = F01C2E624E08A72BC055B46F; }; }; }; buildConfigurationList = C5CF5D04182E85C0B0DE63B4; compatibilityVersion = "Xcode 15.0"; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en, Base, ); mainGroup = CD842F8ACDA6DB0F9356BED2; packageReferences = (A46A1BCE0B67C45BEC8F435B, ); productRefGroup = 01EB6B67F52F5C99D073EC0B; projectDirPath = ""; projectRoot = ""; targets = (F01C2E624E08A72BC055B46F, BF7A7D35C945289B6BFD3C14, ); };
+		4ED76543F75C0142E19D654D = {isa = PBXBuildFile; fileRef = CD78C3D32F6C1A673D33CAAF; };
+		4EE10481494F7874AA365F8D = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DeviceLabHost.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		5244435607A3CE9487AC8E7A = {isa = PBXGroup; children = (1BA064F05FFD7A4F4FD660FE, A9720ACF3ECB727A9D235DDC, ); name = DeviceLabTests; path = ../DeviceLabTests; sourceTree = "<group>"; };
+		635E309245C19E648C9F66C7 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (1756A4CC452E4AD0D5C6ADDE, ); runOnlyForDeploymentPostprocessing = 0; };
+		67084547CFF0121DA55E0D28 = {isa = XCConfigurationList; buildConfigurations = (28E9FF6F0783F74028BCD3FC, 6B82E262F30D1BBAB979EFAF, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Debug; };
+		684AE24A8570FEE78B0E71FE = {isa = XCBuildConfiguration; buildSettings = { PRODUCT_NAME = DeviceLabHost; PRODUCT_BUNDLE_IDENTIFIER = com.leoxmessi11.DeviceLab.qahost; INFOPLIST_FILE = ../../Info.plist; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_KEY_UILaunchScreen_Generation = YES; INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES; CODE_SIGN_IDENTITY = "-"; DEAD_CODE_STRIPPING = NO; MARKETING_VERSION = 1.0; CURRENT_PROJECT_VERSION = 1; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks"; }; name = Debug; };
+		6ADEFAA3B8EC409B8E35232A = {isa = PBXBuildFile; fileRef = 1BA064F05FFD7A4F4FD660FE; };
+		6B82E262F30D1BBAB979EFAF = {isa = XCBuildConfiguration; buildSettings = { PRODUCT_NAME = DeviceLabTests; PRODUCT_BUNDLE_IDENTIFIER = com.leoxmessi11.DeviceLab.qatests; GENERATE_INFOPLIST_FILE = YES; TEST_HOST = "$(BUILT_PRODUCTS_DIR)/DeviceLabHost.app/DeviceLabHost"; BUNDLE_LOADER = "$(TEST_HOST)"; CODE_SIGN_IDENTITY = "-"; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks"; }; name = Release; };
+		6B932A9C14695D91A5EEC4AE = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = ( ); runOnlyForDeploymentPostprocessing = 0; };
+		6E068AFE4DD0112ECF4F53EF = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = Info.plist; path = ../../Info.plist; sourceTree = "<group>"; };
+		A46A1BCE0B67C45BEC8F435B = {isa = XCLocalSwiftPackageReference; relativePath = ../..; };
+		A6AD18A245B2D137763234A4 = {isa = XCBuildConfiguration; buildSettings = { ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; IPHONEOS_DEPLOYMENT_TARGET = 17.0; SDKROOT = iphoneos; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = "1,2"; ENABLE_TESTABILITY = YES; SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG; ONLY_ACTIVE_ARCH = YES; DEBUG_INFORMATION_FORMAT = dwarf; CODE_SIGN_STYLE = Manual; }; name = Debug; };
+		A752CD51616FEF8E8554B5CD = {isa = PBXTargetDependency; target = F01C2E624E08A72BC055B46F; targetProxy = 431387EB7262E1CFC79B125E; };
+		A9720ACF3ECB727A9D235DDC = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Support.swift; sourceTree = "<group>"; };
+		B70787A4AD1FD12CD72B1E82 = {isa = PBXBuildFile; fileRef = A9720ACF3ECB727A9D235DDC; };
+		B9186594D7BBCE6A100133FD = {isa = XCBuildConfiguration; buildSettings = { PRODUCT_NAME = DeviceLabHost; PRODUCT_BUNDLE_IDENTIFIER = com.leoxmessi11.DeviceLab.qahost; INFOPLIST_FILE = ../../Info.plist; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_KEY_UILaunchScreen_Generation = YES; INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES; CODE_SIGN_IDENTITY = "-"; DEAD_CODE_STRIPPING = NO; MARKETING_VERSION = 1.0; CURRENT_PROJECT_VERSION = 1; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks"; }; name = Release; };
+		BC9F87D7A0E6538DF8B2A6C1 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = ( ); runOnlyForDeploymentPostprocessing = 0; };
+		BF7A7D35C945289B6BFD3C14 = {isa = PBXNativeTarget; buildConfigurationList = 67084547CFF0121DA55E0D28; buildPhases = (CA22E46B5E68BA59FE244DDB, 6B932A9C14695D91A5EEC4AE, ); buildRules = ( ); dependencies = (A752CD51616FEF8E8554B5CD, ); name = DeviceLabTests; packageProductDependencies = (0E7D2752C7433A7E6943D4CB, ); productName = DeviceLabTests; productReference = DB1269FDB6A16A6DB2C3C5DC; productType = "com.apple.product-type.bundle.unit-test"; };
+		C5CF5D04182E85C0B0DE63B4 = {isa = XCConfigurationList; buildConfigurations = (A6AD18A245B2D137763234A4, E7FB0C58CE76BDAECEF13BA4, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Debug; };
+		CA22E46B5E68BA59FE244DDB = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (6ADEFAA3B8EC409B8E35232A, B70787A4AD1FD12CD72B1E82, ); runOnlyForDeploymentPostprocessing = 0; };
+		CD78C3D32F6C1A673D33CAAF = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HostLink.swift; sourceTree = "<group>"; };
+		CD842F8ACDA6DB0F9356BED2 = {isa = PBXGroup; children = (CD78C3D32F6C1A673D33CAAF, 6E068AFE4DD0112ECF4F53EF, 5244435607A3CE9487AC8E7A, 01EB6B67F52F5C99D073EC0B, ); sourceTree = "<group>"; };
+		D0606A00E5A561947869F1FE = {isa = XCSwiftPackageProductDependency; package = A46A1BCE0B67C45BEC8F435B; productName = DeviceLab; };
+		D37797F9F0F736442D8766EE = {isa = XCConfigurationList; buildConfigurations = (684AE24A8570FEE78B0E71FE, B9186594D7BBCE6A100133FD, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Debug; };
+		DB1269FDB6A16A6DB2C3C5DC = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = DeviceLabTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		E7FB0C58CE76BDAECEF13BA4 = {isa = XCBuildConfiguration; buildSettings = { ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; IPHONEOS_DEPLOYMENT_TARGET = 17.0; SDKROOT = iphoneos; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = "1,2"; ENABLE_TESTABILITY = YES; SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG; ONLY_ACTIVE_ARCH = YES; DEBUG_INFORMATION_FORMAT = dwarf; CODE_SIGN_STYLE = Manual; }; name = Release; };
+		F01C2E624E08A72BC055B46F = {isa = PBXNativeTarget; buildConfigurationList = D37797F9F0F736442D8766EE; buildPhases = (09B0D4C980A1A46B9FE46AB3, 635E309245C19E648C9F66C7, BC9F87D7A0E6538DF8B2A6C1, ); buildRules = ( ); dependencies = ( ); name = DeviceLabHost; packageProductDependencies = (D0606A00E5A561947869F1FE, ); productName = DeviceLabHost; productReference = 4EE10481494F7874AA365F8D; productType = "com.apple.product-type.application"; };
+	};
+	rootObject = 46F86FAA6BBF9AC94A7E4595;
+}
