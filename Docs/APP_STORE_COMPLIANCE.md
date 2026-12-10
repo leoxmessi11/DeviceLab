@@ -49,7 +49,8 @@ Apple updates it several times a year.
 | Permission | Requested? | Reason |
 |---|---|---|
 | Location | No | Simulated values only |
-| Camera, microphone, photos, contacts | No | Not needed. Screenshots and recordings are shared with the Share sheet, which needs no permission |
+| Camera, microphone | Only if a website you test asks for them | `NSCameraUsageDescription` / `NSMicrophoneUsageDescription`. DeviceLab itself never uses them; the keys stop iOS from closing the app when a test page uses a camera input or `getUserMedia`. iOS asks you each time |
+| Photos, contacts | No | Not needed. Screenshots, recordings and downloads are shared with the Share sheet, which needs no permission |
 | Local network | Only if you open a site on your own network | `NSLocalNetworkUsageDescription`: to test a site running on your own computer on the same Wi-Fi |
 | Screen recording | Asked by iOS each time you record | ReplayKit system prompt |
 | Tracking (ATT) | No | No tracking |
@@ -131,7 +132,7 @@ not use other browsers' engines. Test only websites you own or have permission t
 
 ## 6. Pre-submission checklist
 
-- [ ] Build in Xcode or with `xtool dev` and fix any compiler messages (the code has not been compiled yet; see TESTING.md)
+- [x] Builds with Xcode 16 for the iOS Simulator with no errors, and the QA suite passes (see TESTING.md). Still to do: build with `xtool dev` for your iPhone
 - [ ] Run the on-device checklist in TESTING.md on iOS 17 and on the newest iOS
 - [ ] Generate the privacy report in Xcode; confirm the manifest is found
 - [ ] Host the privacy policy (text in `PrivacyView.swift` → `PrivacyPolicyView.text`) and add the URL and a support URL
