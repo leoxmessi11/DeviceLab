@@ -1,5 +1,7 @@
 import Foundation
+#if canImport(CoreGraphics)
 import CoreGraphics
+#endif
 
 /// Persisted configuration of one of the five device environments.
 struct EnvironmentConfig: Codable, Identifiable, Hashable {

@@ -36,7 +36,7 @@ struct DeviceSpec: Codable, Hashable {
     var viewportText: String {
         "\(cssViewportWidth) × \(cssViewportHeight) CSS px" + (cssViewportEstimated ? " (est.)" : "")
     }
-    var displayText: String { String(format: "%.2f\" %@, %ld ppi, %ld Hz", displayInches, displayTech, ppi, refreshRateHz) }
+    var displayText: String { "\(String(format: "%.2f", displayInches))\" \(displayTech), \(ppi) ppi, \(refreshRateHz) Hz" }
 }
 
 enum BrowserProfile: String, Codable, CaseIterable, Identifiable {
@@ -204,6 +204,11 @@ enum DeviceCatalog {
     static func trafficTag(deviceID: Int, model: String) -> String {
         let safe = model.filter { $0.isLetter || $0.isNumber || $0 == " " || $0 == "." || $0 == "-" }
         return "DeviceLab-Test/1.0 (+automated-testing; emulated-device; device \(deviceID); \(safe))"
+    }
+
+    /// The tag added to a real device's own user agent (real browser engine, custom kind).
+    static func realTrafficTag(deviceID: Int) -> String {
+        "DeviceLab-Test/1.0 (+automated-testing; real-browser; device \(deviceID))"
     }
 
     static let emulationNote = "Emulated device: the page runs in Apple WebKit on this iPhone with this phone's screen size, user agent and settings. It is not the real phone, and Android profiles do not use Chrome's Blink engine."

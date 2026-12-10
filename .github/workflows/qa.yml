@@ -8,7 +8,7 @@ name: QA on iOS Simulator
 on:
   push:
     branches: [main]
-    paths-ignore: ["Docs/**", "**.md"]
+    paths-ignore: ["Docs/**", "**.md", "Tests/AndroidLab/**", ".github/workflows/android.yml"]
   workflow_dispatch:
 
 permissions:
