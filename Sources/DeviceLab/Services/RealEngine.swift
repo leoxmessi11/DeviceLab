@@ -385,6 +385,10 @@ enum SignalProbe {
     out.innerW = window.innerWidth; out.innerH = window.innerHeight;
     try { out.timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) { out.timeZone = ''; }
     out.hasChrome = typeof window.chrome === 'object' && window.chrome !== null;
+    // Engine features that a user agent or profile script cannot change.
+    out.webkitOnly = false;
+    try { out.webkitOnly = ('GestureEvent' in window) || CSS.supports('-webkit-touch-callout', 'none'); } catch (e) {}
+    out.blinkOnly = !!navigator.userAgentData || (typeof window.chrome === 'object' && window.chrome !== null && !out.webkitOnly);
     out.webdriver = navigator.webdriver === true;
     out.deviceLabFlag = typeof window.__deviceLab !== 'undefined';
     out.touchPoints = navigator.maxTouchPoints || 0;

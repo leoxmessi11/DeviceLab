@@ -878,8 +878,8 @@ final class DeviceLabQATests: XCTestCase {
             let screen = js["screen"] as? [String: Any] ?? [:]
             QA.expect(area, "Screen, density, language and time zone = profile",
                       (screen["w"] as? Int) == Int(config.viewportSize.width) && abs(((js["dpr"] as? NSNumber)?.doubleValue ?? 0) - config.spec.devicePixelRatio) < 0.01
-                        && (js["language"] as? String) == config.location.language && (js["timeZone"] as? String) == config.location.timeZoneID,
-                      "screen \(screen["w"] ?? "?"), dpr \(js["dpr"] ?? "?"), language \(js["language"] ?? "?"), zone \(js["timeZone"] ?? "?")")
+                        && (js["language"] as? String) == config.location.language && SignalAudit.sameZone(js["timeZone"] as? String ?? "", config.location.timeZoneID),
+                      "screen \(screen["w"] ?? "?"), dpr \(js["dpr"] ?? "?"), language \(js["language"] ?? "?"), zone \(js["timeZone"] ?? "?") (configured \(config.location.timeZoneID); two names of one zone count as equal)")
             QA.record(area, "Automation detectable by the website", (js["webdriver"] as? Bool == true) ? "PASS" : "FAIL",
                       "navigator.webdriver=\(js["webdriver"] ?? "?") and the DeviceLab tag in the user agent. Nothing is hidden.")
             if let report = try? await SignalAudit.real(runtime) {

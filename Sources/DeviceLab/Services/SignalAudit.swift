@@ -67,10 +67,20 @@ enum SignalAudit {
         return config.browser == .samsungInternet ? "Chromium Blink (Samsung Internet)" : "Chromium Blink (Chrome)"
     }
 
+    /// Decided from engine features, not from the user agent or vendor (which a profile can change).
     private static func measuredEngine(_ s: [String: Any]) -> String {
-        if s["hasChrome"] as? Bool == true || s["uaData"] != nil { return "Chromium Blink" }
-        if (s["vendor"] as? String ?? "").contains("Apple") { return "Apple WebKit" }
+        if s["webkitOnly"] as? Bool == true { return "Apple WebKit" }
+        if s["blinkOnly"] as? Bool == true { return "Chromium Blink" }
         return "Other (\(s["vendor"] as? String ?? "unknown vendor"))"
+    }
+
+    /// Two names for the same time zone (for example Asia/Kolkata and Asia/Calcutta) count as equal.
+    static func sameZone(_ a: String, _ b: String) -> Bool {
+        if a == b { return true }
+        guard let x = TimeZone(identifier: a), let y = TimeZone(identifier: b) else { return false }
+        let now = Date(), later = Date().addingTimeInterval(182 * 86_400)
+        return x.secondsFromGMT(for: now) == y.secondsFromGMT(for: now) && x.secondsFromGMT(for: later) == y.secondsFromGMT(for: later)
+            && a.split(separator: "/").first == b.split(separator: "/").first
     }
 
     /// Rows shared by both engines, from one probe result.
@@ -96,7 +106,7 @@ enum SignalAudit {
                                   status: sameLanguage(language, config.location.language) ? .matches : .differs, note: "navigator.language."))
             let zone = s["timeZone"] as? String ?? ""
             rows.append(SignalRow(signal: "Time zone", channel: .script, configured: config.location.timeZoneID, actual: zone,
-                                  status: zone == config.location.timeZoneID ? .matches : .differs, note: "Simulated. Pages read it from the date functions."))
+                                  status: sameZone(zone, config.location.timeZoneID) ? .matches : .differs, note: "Simulated. Pages read it from the date functions."))
         }
         let gpu = s["gpu"] as? String ?? ""
         rows.append(SignalRow(signal: "Graphics chip (WebGL)", channel: .script, configured: "not configurable", actual: gpu.isEmpty ? "not reported" : gpu,
