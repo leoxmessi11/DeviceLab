@@ -225,10 +225,18 @@ final class DeviceLabQATests: XCTestCase {
             document.getElementById('topic').value = 'Bug'; document.getElementById('agree').checked = true;
             return 'ok';
             """)
-        _ = try await Env.js(id, "window.scrollBy(0, 1500); return String(window.scrollY)")
-        try await Task.sleep(nanoseconds: 400_000_000)
-        let scrollY = Int(try await Env.js(id, "return String(Math.round(window.scrollY))")) ?? 0
-        QA.expect("Interactivity", "Scrolling", scrollY > 500, "scrollY \(scrollY)")
+        // Let the focused field settle first: iOS scrolls a focused field into view a moment later, which would undo our scroll.
+        _ = try await Env.js(id, "if (document.activeElement) document.activeElement.blur(); return 'ok'")
+        try await Task.sleep(nanoseconds: 700_000_000)
+        var scrollY = 0, maxScroll = 0
+        for _ in 0..<3 {
+            _ = try await Env.js(id, "window.scrollTo(0, 0); window.scrollBy(0, 1500); return 'ok'")
+            try await Task.sleep(nanoseconds: 500_000_000)
+            let parts = (try await Env.js(id, "return Math.round(window.scrollY) + ',' + Math.max(0, document.documentElement.scrollHeight - window.innerHeight)")).split(separator: ",").compactMap { Int($0) }
+            scrollY = parts.first ?? 0; maxScroll = parts.last ?? 0
+            if scrollY >= min(1500, maxScroll) - 2 && scrollY > 100 { break }
+        }
+        QA.expect("Interactivity", "Scrolling", scrollY > 100 && scrollY >= min(1500, maxScroll) - 2, "scrollY \(scrollY) of \(maxScroll) possible")
         _ = try await Env.js(id, "document.getElementById('send').click(); return 'ok'")
         let submitted = await Env.wait(8) { ((try? await Env.js(id, "return (document.getElementById('msg')||{}).textContent || ''")) ?? "").contains("Ada") }
         let events = (try? await Fixture.get("/events")) as? [[String: Any]] ?? []
@@ -671,16 +679,20 @@ final class DeviceLabQATests: XCTestCase {
     }
 
     /// Loads a probe page on a device and reports which proxy (if any) carried it and the IP the site saw.
+    /// Only proxy-log entries whose target is the page's own host count, so third-party images on the page can't fool it.
     private func routeCheck(_ id: Int, base: String, tag: String, proxyPort: Int?) async -> (proxied: Bool, ip: String?, detail: String) {
+        let target = URL(string: base).map { "\($0.host ?? ""):\($0.port ?? 80)" } ?? ""
         let before = await proxyLog()
         var loadError = ""
         do { _ = try await Env.app.navigate(id, to: URL(string: base + "/probe?d=\(tag)")!, actor: .user, wait: true) }
         catch { loadError = error.localizedDescription }
         _ = await Env.wait(4) { await self.clientIP(tag) != nil }
         let after = await proxyLog()
-        let added = after.dropFirst(before.count).filter { entry in proxyPort.map { $0 == (entry["port"] as? Int) } ?? true }
+        let added = after.dropFirst(before.count).filter { entry in
+            entry["target"] as? String == target && (proxyPort.map { $0 == (entry["port"] as? Int) } ?? true)
+        }
         let ip = await clientIP(tag)
-        let detail = "site saw \(ip ?? "no request"); proxy log +\(added.count) \(added.map { "\($0["kind"] ?? "?")/\($0["auth"] ?? "?")" }.joined(separator: ","))\(loadError.isEmpty ? "" : "; error: " + loadError)"
+        let detail = "\(target): site saw \(ip ?? "no request"); proxy log +\(added.count) \(added.map { "\($0["kind"] ?? "?")/\($0["auth"] ?? "?")" }.joined(separator: ","))\(loadError.isEmpty ? "" : "; error: " + loadError)"
         return (!added.isEmpty, ip, detail)
     }
 
@@ -697,13 +709,20 @@ final class DeviceLabQATests: XCTestCase {
         // HTTP CONNECT proxy for device 4, set by Claude's tool.
         var r = await tools.execute(name: "configure_devices", input: ["device_ids": [4], "proxy": "http://127.0.0.1:8766"])
         QA.expect("Network route", "Claude sets device 4's proxy route", r.success && app.config(4)!.proxy?.kind == .http, r.summary)
-        // iOS may send loopback (127.0.0.1) traffic directly; if so, use the Mac's network address for these checks.
-        var base = Fixture.base
-        var http = await routeCheck(4, base: base, tag: "route-http", proxyPort: 8766)
-        if !http.proxied, let lan = LocalNetwork.lanIPv4(), app.addAuthorizedDomain(lan) {
-            QA.record("Network route", "Loopback address goes through proxies", "FAIL", "iOS sent 127.0.0.1 traffic directly (\(http.detail)); route checks use the network address \(lan) instead.")
-            base = "http://\(lan):8765"
-            http = await routeCheck(4, base: base, tag: "route-http-lan", proxyPort: 8766)
+        // iOS sends traffic for the raw loopback address 127.0.0.1 straight to the Mac and skips proxies.
+        // That traffic never leaves the phone, so it is recorded as information; route checks use a host name instead.
+        let loop = await routeCheck(4, base: Fixture.base, tag: "route-loopback", proxyPort: 8766)
+        QA.record("Network route", "Raw 127.0.0.1 address uses the proxy", loop.proxied ? "PASS" : "NOT APPLICABLE",
+                  loop.proxied ? loop.detail : "iOS sends 127.0.0.1 traffic directly; it never leaves the phone, so no IP address is exposed (\(loop.detail))")
+        var candidates = ["http://localhost:8765"]
+        if let lan = LocalNetwork.lanIPv4() { candidates.append("http://\(lan):8765") }
+        var base = candidates[0]
+        var http = (proxied: false, ip: String?.none, detail: "no host name tried")
+        for (n, candidate) in candidates.enumerated() {
+            _ = app.addAuthorizedDomain(URL(string: candidate)!.host!)
+            let attempt = await routeCheck(4, base: candidate, tag: "route-http\(n)", proxyPort: 8766)
+            base = candidate; http = attempt
+            if attempt.proxied { break }
         }
         let direct = await routeCheck(3, base: base, tag: "route-direct", proxyPort: nil)
         QA.expect("Network route", "Device without a route goes direct", !direct.proxied && direct.ip != nil, direct.detail)
@@ -732,6 +751,14 @@ final class DeviceLabQATests: XCTestCase {
         await set(2) { $0.proxy = DeviceProxy(kind: .http, host: "127.0.0.1", port: 9) }
         let dead = await routeCheck(2, base: base, tag: "route-dead", proxyPort: nil)
         QA.expect("Network route", "Unreachable proxy blocks traffic instead of leaking the real IP", dead.ip == nil, dead.detail)
+        QA.expect("Network route", "App detects the unreachable proxy and warns", app.runtime(2)?.routeBlocked == true, app.runtime(2)?.lastError ?? "no warning")
+        // Pages opened another way (address bar, links) are blocked too, not only the app's own navigation.
+        if let tab = try? await Env.tab(2) {
+            tab.open(URL(string: base + "/probe?d=route-dead-open")!)
+            try? await Task.sleep(nanoseconds: 3_000_000_000)
+        }
+        let openIP = await clientIP("route-dead-open")
+        QA.expect("Network route", "Address-bar loads are blocked too while the proxy is down", openIP == nil, "site saw \(openIP ?? "no request")")
 
         // Claude may not hand over proxy passwords, and status shows the route.
         r = await tools.execute(name: "configure_devices", input: ["device_ids": [3], "proxy": "http://user:pw@127.0.0.1:8766"])

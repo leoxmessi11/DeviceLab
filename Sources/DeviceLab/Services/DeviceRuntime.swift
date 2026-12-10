@@ -31,8 +31,14 @@ final class DeviceRuntime: ObservableObject, Identifiable {
     @Published var lastError: String?
     @Published var downloads: [URL] = []
 
+    /// True while this device's proxy route can't be reached. All of the device's web traffic is
+    /// then blocked, so pages never fall back to the iPhone's own connection and real IP address.
+    @Published private(set) var routeBlocked = false
+
     private var dataStore: WKWebsiteDataStore?
     private var ruleList: WKContentRuleList?
+    private var blockAllList: WKContentRuleList?
+    private var routeMonitor: Task<Void, Never>?
 
     init(config: EnvironmentConfig) {
         self.id = config.id
@@ -59,6 +65,11 @@ final class DeviceRuntime: ObservableObject, Identifiable {
         do {
             dataStore = makeDataStore()
             ruleList = try await Self.compileRules(for: config.network)
+            if config.proxy != nil {
+                blockAllList = try await Self.compileBlockAll()
+                await checkRoute()
+                startRouteMonitor()
+            }
             sessionStarted = Date()
             let tab = newTab()
             if let url = BrowserTab.normalize(config.homeURL), url.absoluteString != "about:blank" { tab.open(url) }
@@ -79,6 +90,9 @@ final class DeviceRuntime: ObservableObject, Identifiable {
     }
 
     func stop() {
+        routeMonitor?.cancel()
+        routeMonitor = nil
+        routeBlocked = false
         for tab in tabs { tab.teardown() }
         tabs.removeAll()
         activeTabID = nil
@@ -119,6 +133,78 @@ final class DeviceRuntime: ObservableObject, Identifiable {
         }
     }
 
+    // MARK: Network route guard (fail closed)
+
+    static func compileBlockAll() async throws -> WKContentRuleList? {
+        let json = #"[{"trigger":{"url-filter":".*"},"action":{"type":"block"}}]"#
+        return try await withCheckedThrowingContinuation { continuation in
+            WKContentRuleListStore.default().compileContentRuleList(forIdentifier: "devicelab-route-blocked", encodedContentRuleList: json) { list, error in
+                if let error { continuation.resume(throwing: error) } else { continuation.resume(returning: list) }
+            }
+        }
+    }
+
+    /// Checks that the proxy accepts connections and blocks or unblocks the device's traffic to match.
+    func checkRoute() async {
+        guard let proxy = config.proxy else { setRouteBlocked(false, proxy: nil); return }
+        let reachable = await Self.canConnect(host: proxy.host, port: proxy.port)
+        guard config.proxy == proxy else { return }
+        setRouteBlocked(!reachable, proxy: proxy)
+    }
+
+    private func setRouteBlocked(_ blocked: Bool, proxy: DeviceProxy?) {
+        guard blocked != routeBlocked else { return }
+        routeBlocked = blocked
+        if let blockAllList {
+            for tab in tabs {
+                let ucc = tab.webView.configuration.userContentController
+                if blocked { ucc.add(blockAllList) } else { ucc.remove(blockAllList) }
+            }
+        }
+        if blocked {
+            touch("Proxy \(proxy?.displayText ?? "") can't be reached: all traffic of this device is blocked so your real IP address stays hidden", isError: true)
+        } else {
+            lastError = nil
+            touch("Proxy \(proxy?.displayText ?? "") reachable again: traffic allowed")
+        }
+    }
+
+    private func startRouteMonitor() {
+        routeMonitor?.cancel()
+        routeMonitor = Task { [weak self] in
+            while !Task.isCancelled {
+                try? await Task.sleep(nanoseconds: 5_000_000_000)
+                guard !Task.isCancelled, let self else { return }
+                await self.checkRoute()
+            }
+        }
+    }
+
+    /// Opens a plain TCP connection to the proxy. Fails after `timeout` seconds or when refused.
+    nonisolated static func canConnect(host: String, port: Int, timeout: TimeInterval = 3) async -> Bool {
+        guard let nwPort = NWEndpoint.Port(rawValue: UInt16(clamping: port)) else { return false }
+        let connection = NWConnection(host: NWEndpoint.Host(host), port: nwPort, using: .tcp)
+        let once = OnceFlag()
+        let queue = DispatchQueue(label: "devicelab.route-check")
+        return await withCheckedContinuation { (continuation: CheckedContinuation<Bool, Never>) in
+            let finish: (Bool) -> Void = { ok in
+                guard once.claim() else { return }
+                connection.stateUpdateHandler = nil
+                connection.cancel()
+                continuation.resume(returning: ok)
+            }
+            connection.stateUpdateHandler = { state in
+                switch state {
+                case .ready: finish(true)
+                case .waiting, .failed, .cancelled: finish(false)
+                default: break
+                }
+            }
+            connection.start(queue: queue)
+            queue.asyncAfter(deadline: .now() + timeout) { finish(false) }
+        }
+    }
+
     /// This device's own persistent data store, with its own network route if one is set.
     private func makeDataStore() -> WKWebsiteDataStore {
         let store = WKWebsiteDataStore(forIdentifier: config.storeID)
@@ -141,6 +227,7 @@ final class DeviceRuntime: ObservableObject, Identifiable {
         ucc.addUserScript(WKUserScript(source: WebScripts.emulationShim(config: config), injectionTime: .atDocumentStart, forMainFrameOnly: false))
         ucc.addUserScript(WKUserScript(source: WebScripts.errorCapture, injectionTime: .atDocumentStart, forMainFrameOnly: true))
         if let ruleList { ucc.add(ruleList) }
+        if routeBlocked, let blockAllList { ucc.add(blockAllList) }
         c.userContentController = ucc
         return c
     }
@@ -229,5 +316,17 @@ extension DeviceProxy {
         if !username.isEmpty { route.applyCredential(username: username, password: password) }
         route.allowFailover = false   // if the proxy is unreachable, fail instead of using the real connection
         return route
+    }
+}
+
+/// Lets exactly one caller through, from any thread.
+final class OnceFlag: @unchecked Sendable {
+    private let lock = NSLock()
+    private var done = false
+    func claim() -> Bool {
+        lock.lock(); defer { lock.unlock() }
+        if done { return false }
+        done = true
+        return true
     }
 }

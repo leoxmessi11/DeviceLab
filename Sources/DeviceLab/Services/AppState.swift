@@ -143,6 +143,11 @@ final class AppState: ObservableObject {
         let r = try requireRuntime(id)
         let config = r.config
         let tab = try await r.ensureTab()
+        if r.routeBlocked, let proxy = config.proxy {
+            let message = "Device \(id)'s proxy \(proxy.displayText) can't be reached, so its traffic is blocked to keep your real IP address hidden. Start the proxy, or change or remove the route in device settings."
+            log(actor, "Navigate", device: id, "\(url.absoluteString): \(message)", success: false)
+            throw LabError(message)
+        }
         if !wait {
             tab.open(url)
             log(actor, "Navigate", device: id, url.absoluteString)

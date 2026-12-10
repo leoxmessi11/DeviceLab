@@ -132,7 +132,7 @@ final class ClaudeTools {
             "screen": c.spec.resolutionText, "viewport": c.spec.viewportText, "orientation": c.orientation.rawValue,
             "simulated_location": c.locationEnabled ? "\(c.location.summary) (\(c.location.timeZoneID), \(c.location.language))" : "off",
             "network_profile": c.network.rawValue, "javascript": c.javaScriptEnabled, "testing_profile": c.testingProfile.rawValue,
-            "network_route": c.proxy.map { "proxy \($0.displayText)" } ?? "direct (iPhone's own connection and IP)",
+            "network_route": c.proxy.map { "proxy \($0.displayText)" + (r.routeBlocked ? " (UNREACHABLE: traffic blocked)" : "") } ?? "direct (iPhone's own connection and IP)",
             "accept_language": c.acceptLanguage ?? "system default",
             "session": r.status.rawValue, "open_tabs": r.tabs.count,
             "active_url": r.activeTab?.urlText ?? "",

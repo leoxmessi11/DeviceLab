@@ -183,6 +183,10 @@ struct BrowserChrome: View {
             if tab.isLoading {
                 ProgressView(value: tab.progress).padding(.horizontal)
             }
+            if runtime.routeBlocked {
+                Label("Proxy can't be reached. This device's traffic is blocked so your real IP address stays hidden.", systemImage: "network.slash")
+                    .font(.caption).foregroundStyle(Theme.bad).padding(.horizontal).lineLimit(3)
+            }
             if let error = tab.lastError {
                 Text(error).font(.caption).foregroundStyle(Theme.bad).padding(.horizontal).lineLimit(2)
             }
