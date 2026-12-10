@@ -128,6 +128,8 @@ final class TestRunner: ObservableObject {
         // Let late scripts and resources settle, then measure inside the page.
         progress[id] = "Measuring"
         try? await Task.sleep(nanoseconds: 1_500_000_000)
+        // WebKit can report "finished" before the title is set; read it again once settled.
+        if let settled = tab.webView.title, !settled.isEmpty { result.pageTitle = settled }
         var metrics: PageMetrics?
         if config.javaScriptEnabled {
             if let json = try? await tab.runJS(WebScripts.collectMetrics), let data = json.data(using: .utf8) {

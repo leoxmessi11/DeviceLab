@@ -527,6 +527,8 @@ final class DeviceLabQATests: XCTestCase {
         let runSeconds = Date().timeIntervalSince(t1)
         QA.expect("Tests", "Compatibility test ran on all five", run.results.count == 5, run.summary)
         let broken = run.results.allSatisfy { $0.brokenLinks.contains { $0.contains("/missing") } }
+        QA.expect("Tests", "Every device reports the page title", run.results.allSatisfy { $0.pageTitle == "Links" } && !run.crossDeviceNotes.contains { $0.contains("different page titles") },
+                  run.results.map { "\($0.deviceID): '\($0.pageTitle ?? "nil")'" }.joined(separator: " "))
         QA.expect("Tests", "Broken link found on every device", broken, run.results.map { "\($0.deviceID): \($0.brokenLinks.count)" }.joined(separator: " "))
         QA.expect("Tests", "Measurements collected (timing, widths, forms)", run.results.allSatisfy { $0.domContentLoadedMs != nil && $0.documentWidth != nil && $0.formCount != nil }, run.results.map { "\($0.deviceID): dcl \($0.domContentLoadedMs ?? -1)" }.joined(separator: " "))
         QA.record("Performance", "Five-device compatibility test", runSeconds < 60 ? "PASS" : "FAIL", String(format: "%.1f s total", runSeconds))
