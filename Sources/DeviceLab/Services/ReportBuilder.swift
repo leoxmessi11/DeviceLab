@@ -41,7 +41,7 @@ enum ReportBuilder {
     static func markdown(runs: [TestRun], app: AppState) -> String {
         var md = "# DeviceLab Test Report\n\n"
         md += "Generated \(Date().formatted(date: .long, time: .standard)).\n\n"
-        md += "> All devices are **emulated** in Apple WebKit (screen size, user agent, simulated location). They are not physical phones; Android profiles do not use Chrome's Blink engine in the built-in browser. Results marked "real browser" come from a genuine remote browser. Test traffic carries the user-agent tag `\(DeviceCatalog.testTrafficTag)`.\n\n"
+        md += "> All devices are **emulated** in Apple WebKit (screen size, user agent, simulated location). They are not physical phones; Android profiles do not use Chrome's Blink engine in the built-in browser. Results in a **Real browser results** table come from a genuine remote browser. Test traffic carries the user-agent tag `\(DeviceCatalog.testTrafficTag)`.\n\n"
         for run in runs {
             md += "## \(run.kind): \(run.url)\n\n"
             md += "- Date: \(run.date.formatted(date: .abbreviated, time: .standard))\n- Requested by: \(run.requestedBy.rawValue)\n- Summary: \(run.summary)\n\n"
