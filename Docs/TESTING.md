@@ -1,34 +1,23 @@
 # Testing record
 
-## Done in the cloud build environment (results are real)
+## Automated tests (results are real)
 
-The cloud machine has **no Swift compiler and no Apple SDK**, and no iPhone, so the Swift app could not be built or
-run there. What could be checked was checked:
+1. **The full app, on an iPhone simulator.** `.github/workflows/qa.yml` runs on a GitHub cloud Mac on every push.
+   It builds the app, opens it on an iPhone simulator, and runs `Tests/DeviceLabTests` inside the running app
+   against the test website `Tests/Fixture/server.py`. The results go to the `ci-results` branch.
+   Latest: **12 of 12 test groups passed, 197 checks PASS**. The remaining 10 FAIL are iOS limits, explained in
+   [QA_REPORT.md](QA_REPORT.md).
+2. **The injected JavaScript, in Chromium.** `Tests/WebScripts`: 26 of 26 checks pass.
 
-| Check | How | Result |
-|---|---|---|
-| Injected JavaScript: pixel ratio and screen size shim | `Tests/WebScripts` in headless Chromium (Playwright) | Pass |
-| Simulated location: language(s), geolocation, `Intl` time zone, `getTimezoneOffset` (Tokyo = −540), `toLocaleString`, `__deviceLab` flag | same | Pass (8 checks) |
-| Error capture: JS errors, `console.error`, unhandled rejections | same | Pass (3 checks) |
-| Metrics: title, horizontal overflow, missing viewport tag, small tap targets, small text, forms and unlabeled fields, same-site links with hashes removed, timing numbers | same | Pass (8 checks) |
-| Network inspector script | same | Pass |
-| **Total** | `node run.js` | **20 of 20 passed** |
-| Info.plist and PrivacyInfo.xcprivacy are valid property lists | Python `plistlib` | Pass |
-| Network-profile content rules are valid JSON | Python `json` | Pass |
-| All Swift files have matched brackets and closed strings | custom checker | Pass (4,271 lines) |
+   ```
+   cd Tests/WebScripts && python3 extract.py && node run.js
+   ```
 
-Not done yet (needs your laptop and iPhone): **compiling the Swift code, running the app, live Claude calls, and
-App Store submission.** The code was written carefully against the iOS 17 APIs and reviewed by hand, but it has
-**never been compiled**, so expect to fix a few compiler messages on the first build. Paste them into a new chat
-and they can be fixed quickly.
+The QA report has every bug found and fixed, the performance numbers, and answers to the 15 QA questions.
+Private repos: GitHub counts each macOS minute as 10 of your free Actions minutes. One run takes about 5 minutes.
 
-Rerun the script tests any time:
-
-```
-cd Tests/WebScripts
-python3 extract.py
-node run.js
-```
+Not tested automatically: a live Claude conversation (needs your API key), choosing a file in the iOS file picker
+(needs a person), and running on your real iPhone.
 
 ## On-device test checklist (run after `xtool dev`)
 

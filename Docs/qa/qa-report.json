@@ -1,0 +1,1271 @@
+{
+  "checks" : [
+    {
+      "area" : "Setup",
+      "check" : "Keychain available to test host",
+      "evidence" : "write + delete succeeded",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Setup",
+      "check" : "UIApplication present in test host",
+      "evidence" : "yes",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Setup",
+      "check" : "Window scene available",
+      "evidence" : "Hosted in a UIWindowScene",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Setup",
+      "check" : "Fixture website reachable from the simulator",
+      "evidence" : "http:\/\/127.0.0.1:8765",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Independence",
+      "check" : "Exactly five device environments",
+      "evidence" : "5 configs, 5 runtimes",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Devices",
+      "check" : "Required models in order",
+      "evidence" : "Apple iPhone 8, Samsung Galaxy S25 Ultra, vivo X200 Pro, Google Pixel 9 Pro, Xiaomi 15 Ultra",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Independence",
+      "check" : "Unique website data store per device",
+      "evidence" : "8B2B8B1C 55039A56 7CA0BF66 C696346C 5A28D64A",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Independence",
+      "check" : "Unique user agent per device",
+      "evidence" : "5 distinct",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Independence",
+      "check" : "Unique viewport per device",
+      "evidence" : "375x667, 384x832, 420x933, 427x952, 411x914",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Independence",
+      "check" : "Different simulated location per device",
+      "evidence" : "San Francisco, London, Mumbai, Berlin, Shenzhen",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Traffic",
+      "check" : "Every user agent carries the test-traffic tag",
+      "evidence" : "viceLab-Test\/1.0 (+automated-testing; emulated-device; device 1; Apple iPhone 8) | st\/1.0 (+automated-testing; emulated-device; device 2; Samsung Galaxy S25 Ultra) | eviceLab-Test\/1.0 (+automated-testing; emulated-device; device 3; vivo X200 Pro) | Lab-Test\/1.0 (+automated-testing; emulated-device; device 4; Google Pixel 9 Pro) | iceLab-Test\/1.0 (+automated-testing; emulated-device; device 5; Xiaomi 15 Ultra)",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Detection D1",
+      "check" : "Page load",
+      "evidence" : "HTTP 200 in 1.52 s",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Detection D1",
+      "check" : "User-Agent header matches configuration",
+      "evidence" : "Mozilla\/5.0 (iPhone; CPU iPhone OS 16_7 like Mac OS X) AppleWebKit\/605.1.15 (KHTML, like Gecko) Version\/16.6 Mobile\/15E148 Safari\/604.1 DeviceLab-Test\/1.0 (+automated-testing; emulated-device; device 1; Apple iPhone 8)",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Detection D1",
+      "check" : "navigator.userAgent matches header",
+      "evidence" : "Mozilla\/5.0 (iPhone; CPU iPhone OS 16_7 like Mac OS X) AppleWebKit\/605.1.15 (KHTML, like Gecko) Version\/16.6 Mobile\/15E148 Safari\/604.1 DeviceLab-Test\/1.0 (+automated-testing; emulated-device; device 1; Apple iPhone 8)",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Detection D1",
+      "check" : "screen.width\/height = emulated viewport",
+      "evidence" : "375x667",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Detection D1",
+      "check" : "Layout viewport (innerWidth) = emulated width",
+      "evidence" : "innerWidth 375 vs 375",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Detection D1",
+      "check" : "devicePixelRatio = profile",
+      "evidence" : "2",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Detection D1",
+      "check" : "navigator.language = simulated language",
+      "evidence" : "en-US",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Detection D1",
+      "check" : "Time zone = simulated",
+      "evidence" : "America\/Los_Angeles",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Detection D1",
+      "check" : "getTimezoneOffset = simulated zone",
+      "evidence" : "480 vs 480",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Detection D1",
+      "check" : "Geolocation = simulated coordinates",
+      "evidence" : "[\"acc\": 30, \"lat\": 37.7749, \"lon\": -122.4194]",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Detection D1",
+      "check" : "navigator.platform consistent with profile",
+      "evidence" : "iPhone",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Detection D1",
+      "check" : "Page can see the DeviceLab emulation flag",
+      "evidence" : "{\n    device = \"Apple iPhone 8\";\n    emulated = 1;\n    note = \"DeviceLab emulated test environment, not a physical device\";\n    simulatedLocation = 1;\n}",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Detection D1",
+      "check" : "Accept-Language header follows simulated language",
+      "evidence" : "Header 'en-US,en;q=0.9' vs simulated 'en-US'. WebKit sets this from the iPhone's own language; apps cannot change it per web view.",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Detection D1",
+      "check" : "CSS resolution media query follows profile",
+      "evidence" : "min-resolution:3dppx = true; profile DPR 2.0. CSS sees the real screen density.",
+      "status" : "FAIL"
+    },
+    {
+      "area" : "Detection D1",
+      "check" : "Automation detectable by the website",
+      "evidence" : "Declared: UA tag 'DeviceLab-Test\/1.0 (+automated-testing; emulated-device)' and window.__deviceLab. webdriver=0; script-made click isTrusted=0.",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Detection D2",
+      "check" : "Page load",
+      "evidence" : "HTTP 200 in 0.40 s",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Detection D2",
+      "check" : "User-Agent header matches configuration",
+      "evidence" : "Mozilla\/5.0 (Linux; Android 15; SM-S938B) AppleWebKit\/537.36 (KHTML, like Gecko) SamsungBrowser\/27.0 Chrome\/125.0.0.0 Mobile Safari\/537.36 DeviceLab-Test\/1.0 (+automated-testing; emulated-device; device 2; Samsung Galaxy S25 Ultra)",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Detection D2",
+      "check" : "navigator.userAgent matches header",
+      "evidence" : "Mozilla\/5.0 (Linux; Android 15; SM-S938B) AppleWebKit\/537.36 (KHTML, like Gecko) SamsungBrowser\/27.0 Chrome\/125.0.0.0 Mobile Safari\/537.36 DeviceLab-Test\/1.0 (+automated-testing; emulated-device; device 2; Samsung Galaxy S25 Ultra)",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Detection D2",
+      "check" : "screen.width\/height = emulated viewport",
+      "evidence" : "384x832",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Detection D2",
+      "check" : "Layout viewport (innerWidth) = emulated width",
+      "evidence" : "innerWidth 384 vs 384",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Detection D2",
+      "check" : "devicePixelRatio = profile",
+      "evidence" : "3.75",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Detection D2",
+      "check" : "navigator.language = simulated language",
+      "evidence" : "en-GB",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Detection D2",
+      "check" : "Time zone = simulated",
+      "evidence" : "Europe\/London",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Detection D2",
+      "check" : "getTimezoneOffset = simulated zone",
+      "evidence" : "0 vs 0",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Detection D2",
+      "check" : "Geolocation = simulated coordinates",
+      "evidence" : "[\"lon\": -0.1278, \"lat\": 51.5074, \"acc\": 30]",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Detection D2",
+      "check" : "navigator.platform consistent with profile",
+      "evidence" : "Linux armv81",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Detection D2",
+      "check" : "Page can see the DeviceLab emulation flag",
+      "evidence" : "{\n    device = \"Samsung Galaxy S25 Ultra\";\n    emulated = 1;\n    note = \"DeviceLab emulated test environment, not a physical device\";\n    simulatedLocation = 1;\n}",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Detection D2",
+      "check" : "Accept-Language header follows simulated language",
+      "evidence" : "Header 'en-US,en;q=0.9' vs simulated 'en-GB'. WebKit sets this from the iPhone's own language; apps cannot change it per web view.",
+      "status" : "FAIL"
+    },
+    {
+      "area" : "Detection D2",
+      "check" : "CSS resolution media query follows profile",
+      "evidence" : "min-resolution:3dppx = true; profile DPR 3.75. CSS sees the real screen density.",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Detection D2",
+      "check" : "Engine signals consistent with Chrome\/Samsung UA",
+      "evidence" : "window.chrome=0, userAgentData=<null>, WebGL 'Apple GPU'. Pages render in WebKit, so engine checks reveal it.",
+      "status" : "FAIL"
+    },
+    {
+      "area" : "Detection D2",
+      "check" : "Automation detectable by the website",
+      "evidence" : "Declared: UA tag 'DeviceLab-Test\/1.0 (+automated-testing; emulated-device)' and window.__deviceLab. webdriver=0; script-made click isTrusted=0.",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Detection D3",
+      "check" : "Page load",
+      "evidence" : "HTTP 200 in 0.42 s",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Detection D3",
+      "check" : "User-Agent header matches configuration",
+      "evidence" : "Mozilla\/5.0 (Linux; Android 10; K) AppleWebKit\/537.36 (KHTML, like Gecko) Chrome\/131.0.0.0 Mobile Safari\/537.36 DeviceLab-Test\/1.0 (+automated-testing; emulated-device; device 3; vivo X200 Pro)",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Detection D3",
+      "check" : "navigator.userAgent matches header",
+      "evidence" : "Mozilla\/5.0 (Linux; Android 10; K) AppleWebKit\/537.36 (KHTML, like Gecko) Chrome\/131.0.0.0 Mobile Safari\/537.36 DeviceLab-Test\/1.0 (+automated-testing; emulated-device; device 3; vivo X200 Pro)",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Detection D3",
+      "check" : "screen.width\/height = emulated viewport",
+      "evidence" : "420x933",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Detection D3",
+      "check" : "Layout viewport (innerWidth) = emulated width",
+      "evidence" : "innerWidth 420 vs 420",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Detection D3",
+      "check" : "devicePixelRatio = profile",
+      "evidence" : "3",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Detection D3",
+      "check" : "navigator.language = simulated language",
+      "evidence" : "hi-IN",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Detection D3",
+      "check" : "Time zone = simulated",
+      "evidence" : "Asia\/Kolkata",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Detection D3",
+      "check" : "getTimezoneOffset = simulated zone",
+      "evidence" : "-330 vs -330",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Detection D3",
+      "check" : "Geolocation = simulated coordinates",
+      "evidence" : "[\"lon\": 72.8777, \"lat\": 19.076, \"acc\": 30]",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Detection D3",
+      "check" : "navigator.platform consistent with profile",
+      "evidence" : "Linux armv81",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Detection D3",
+      "check" : "Page can see the DeviceLab emulation flag",
+      "evidence" : "{\n    device = \"vivo X200 Pro\";\n    emulated = 1;\n    note = \"DeviceLab emulated test environment, not a physical device\";\n    simulatedLocation = 1;\n}",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Detection D3",
+      "check" : "Accept-Language header follows simulated language",
+      "evidence" : "Header 'en-US,en;q=0.9' vs simulated 'hi-IN'. WebKit sets this from the iPhone's own language; apps cannot change it per web view.",
+      "status" : "FAIL"
+    },
+    {
+      "area" : "Detection D3",
+      "check" : "CSS resolution media query follows profile",
+      "evidence" : "min-resolution:3dppx = true; profile DPR 3.0. CSS sees the real screen density.",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Detection D3",
+      "check" : "Engine signals consistent with Chrome\/Samsung UA",
+      "evidence" : "window.chrome=0, userAgentData=<null>, WebGL 'Apple GPU'. Pages render in WebKit, so engine checks reveal it.",
+      "status" : "FAIL"
+    },
+    {
+      "area" : "Detection D3",
+      "check" : "Automation detectable by the website",
+      "evidence" : "Declared: UA tag 'DeviceLab-Test\/1.0 (+automated-testing; emulated-device)' and window.__deviceLab. webdriver=0; script-made click isTrusted=0.",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Detection D4",
+      "check" : "Page load",
+      "evidence" : "HTTP 200 in 0.37 s",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Detection D4",
+      "check" : "User-Agent header matches configuration",
+      "evidence" : "Mozilla\/5.0 (Linux; Android 10; K) AppleWebKit\/537.36 (KHTML, like Gecko) Chrome\/131.0.0.0 Mobile Safari\/537.36 DeviceLab-Test\/1.0 (+automated-testing; emulated-device; device 4; Google Pixel 9 Pro)",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Detection D4",
+      "check" : "navigator.userAgent matches header",
+      "evidence" : "Mozilla\/5.0 (Linux; Android 10; K) AppleWebKit\/537.36 (KHTML, like Gecko) Chrome\/131.0.0.0 Mobile Safari\/537.36 DeviceLab-Test\/1.0 (+automated-testing; emulated-device; device 4; Google Pixel 9 Pro)",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Detection D4",
+      "check" : "screen.width\/height = emulated viewport",
+      "evidence" : "427x952",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Detection D4",
+      "check" : "Layout viewport (innerWidth) = emulated width",
+      "evidence" : "innerWidth 427 vs 427",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Detection D4",
+      "check" : "devicePixelRatio = profile",
+      "evidence" : "3",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Detection D4",
+      "check" : "navigator.language = simulated language",
+      "evidence" : "de-DE",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Detection D4",
+      "check" : "Time zone = simulated",
+      "evidence" : "Europe\/Berlin",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Detection D4",
+      "check" : "getTimezoneOffset = simulated zone",
+      "evidence" : "-60 vs -60",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Detection D4",
+      "check" : "Geolocation = simulated coordinates",
+      "evidence" : "[\"acc\": 30, \"lon\": 13.405, \"lat\": 52.52]",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Detection D4",
+      "check" : "navigator.platform consistent with profile",
+      "evidence" : "Linux armv81",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Detection D4",
+      "check" : "Page can see the DeviceLab emulation flag",
+      "evidence" : "{\n    device = \"Google Pixel 9 Pro\";\n    emulated = 1;\n    note = \"DeviceLab emulated test environment, not a physical device\";\n    simulatedLocation = 1;\n}",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Detection D4",
+      "check" : "Accept-Language header follows simulated language",
+      "evidence" : "Header 'en-US,en;q=0.9' vs simulated 'de-DE'. WebKit sets this from the iPhone's own language; apps cannot change it per web view.",
+      "status" : "FAIL"
+    },
+    {
+      "area" : "Detection D4",
+      "check" : "CSS resolution media query follows profile",
+      "evidence" : "min-resolution:3dppx = true; profile DPR 3.0. CSS sees the real screen density.",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Detection D4",
+      "check" : "Engine signals consistent with Chrome\/Samsung UA",
+      "evidence" : "window.chrome=0, userAgentData=<null>, WebGL 'Apple GPU'. Pages render in WebKit, so engine checks reveal it.",
+      "status" : "FAIL"
+    },
+    {
+      "area" : "Detection D4",
+      "check" : "Automation detectable by the website",
+      "evidence" : "Declared: UA tag 'DeviceLab-Test\/1.0 (+automated-testing; emulated-device)' and window.__deviceLab. webdriver=0; script-made click isTrusted=0.",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Detection D5",
+      "check" : "Page load",
+      "evidence" : "HTTP 200 in 0.37 s",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Detection D5",
+      "check" : "User-Agent header matches configuration",
+      "evidence" : "Mozilla\/5.0 (Linux; Android 10; K) AppleWebKit\/537.36 (KHTML, like Gecko) Chrome\/131.0.0.0 Mobile Safari\/537.36 DeviceLab-Test\/1.0 (+automated-testing; emulated-device; device 5; Xiaomi 15 Ultra)",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Detection D5",
+      "check" : "navigator.userAgent matches header",
+      "evidence" : "Mozilla\/5.0 (Linux; Android 10; K) AppleWebKit\/537.36 (KHTML, like Gecko) Chrome\/131.0.0.0 Mobile Safari\/537.36 DeviceLab-Test\/1.0 (+automated-testing; emulated-device; device 5; Xiaomi 15 Ultra)",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Detection D5",
+      "check" : "screen.width\/height = emulated viewport",
+      "evidence" : "411x914",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Detection D5",
+      "check" : "Layout viewport (innerWidth) = emulated width",
+      "evidence" : "innerWidth 411 vs 411",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Detection D5",
+      "check" : "devicePixelRatio = profile",
+      "evidence" : "3.5",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Detection D5",
+      "check" : "navigator.language = simulated language",
+      "evidence" : "zh-CN",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Detection D5",
+      "check" : "Time zone = simulated",
+      "evidence" : "Asia\/Shanghai",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Detection D5",
+      "check" : "getTimezoneOffset = simulated zone",
+      "evidence" : "-480 vs -480",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Detection D5",
+      "check" : "Geolocation = simulated coordinates",
+      "evidence" : "[\"lon\": 114.0579, \"lat\": 22.5431, \"acc\": 30]",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Detection D5",
+      "check" : "navigator.platform consistent with profile",
+      "evidence" : "Linux armv81",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Detection D5",
+      "check" : "Page can see the DeviceLab emulation flag",
+      "evidence" : "{\n    device = \"Xiaomi 15 Ultra\";\n    emulated = 1;\n    note = \"DeviceLab emulated test environment, not a physical device\";\n    simulatedLocation = 1;\n}",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Detection D5",
+      "check" : "Accept-Language header follows simulated language",
+      "evidence" : "Header 'en-US,en;q=0.9' vs simulated 'zh-CN'. WebKit sets this from the iPhone's own language; apps cannot change it per web view.",
+      "status" : "FAIL"
+    },
+    {
+      "area" : "Detection D5",
+      "check" : "CSS resolution media query follows profile",
+      "evidence" : "min-resolution:3dppx = true; profile DPR 3.5. CSS sees the real screen density.",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Detection D5",
+      "check" : "Engine signals consistent with Chrome\/Samsung UA",
+      "evidence" : "window.chrome=0, userAgentData=<null>, WebGL 'Apple GPU'. Pages render in WebKit, so engine checks reveal it.",
+      "status" : "FAIL"
+    },
+    {
+      "area" : "Detection D5",
+      "check" : "Automation detectable by the website",
+      "evidence" : "Declared: UA tag 'DeviceLab-Test\/1.0 (+automated-testing; emulated-device)' and window.__deviceLab. webdriver=0; script-made click isTrusted=0.",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Detection",
+      "check" : "Network identity (IP) per device",
+      "evidence" : "All devices reached the site from 127.0.0.1. Devices share the iPhone's connection; IP and network route are not simulated (by design).",
+      "status" : "FAIL"
+    },
+    {
+      "area" : "Isolation",
+      "check" : "Device 1 stored cookie, localStorage, sessionStorage, IndexedDB",
+      "evidence" : "marker device-1",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Isolation",
+      "check" : "Device 2 stored cookie, localStorage, sessionStorage, IndexedDB",
+      "evidence" : "marker device-2",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Isolation",
+      "check" : "Device 3 stored cookie, localStorage, sessionStorage, IndexedDB",
+      "evidence" : "marker device-3",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Isolation",
+      "check" : "Device 4 stored cookie, localStorage, sessionStorage, IndexedDB",
+      "evidence" : "marker device-4",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Isolation",
+      "check" : "Device 5 stored cookie, localStorage, sessionStorage, IndexedDB",
+      "evidence" : "marker device-5",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Isolation",
+      "check" : "Device 1 sees only its own cookie, localStorage, IndexedDB and server cookie",
+      "evidence" : "{\"cookie\":\"device-1\",\"ls\":\"device-1\",\"idb\":\"device-1\",\"server\":\"server saw cookie st=device-1\"}",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Isolation",
+      "check" : "Device 2 sees only its own cookie, localStorage, IndexedDB and server cookie",
+      "evidence" : "{\"cookie\":\"device-2\",\"ls\":\"device-2\",\"idb\":\"device-2\",\"server\":\"server saw cookie st=device-2\"}",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Isolation",
+      "check" : "Device 3 sees only its own cookie, localStorage, IndexedDB and server cookie",
+      "evidence" : "{\"cookie\":\"device-3\",\"ls\":\"device-3\",\"idb\":\"device-3\",\"server\":\"server saw cookie st=device-3\"}",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Isolation",
+      "check" : "Device 4 sees only its own cookie, localStorage, IndexedDB and server cookie",
+      "evidence" : "{\"cookie\":\"device-4\",\"ls\":\"device-4\",\"idb\":\"device-4\",\"server\":\"server saw cookie st=device-4\"}",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Isolation",
+      "check" : "Device 5 sees only its own cookie, localStorage, IndexedDB and server cookie",
+      "evidence" : "{\"cookie\":\"device-5\",\"ls\":\"device-5\",\"idb\":\"device-5\",\"server\":\"server saw cookie st=device-5\"}",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Isolation",
+      "check" : "Built-in isolation test (cookie stores)",
+      "evidence" : "All 5 environments are isolated: each one saw only its own cookie.",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Isolation",
+      "check" : "Deleting device 1 data clears device 1",
+      "evidence" : "|",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Isolation",
+      "check" : "Deleting device 1 data leaves device 2 intact",
+      "evidence" : "st=device-2; probe_seen_det2=1|device-2",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Isolation",
+      "check" : "Separate activity history per device",
+      "evidence" : "400 chars, 301 chars, 234 chars, 234 chars, 234 chars",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Accounts D1",
+      "check" : "Register through the page form",
+      "evidence" : "qa-user-1-1796937358",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Accounts D1",
+      "check" : "Signed in after registering",
+      "evidence" : "Signed in as qa-user-1-1796937358",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Accounts D1",
+      "check" : "Change account settings",
+      "evidence" : "display name Tester 1",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Accounts D1",
+      "check" : "Sign out",
+      "evidence" : "Not signed in",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Accounts D1",
+      "check" : "Sign in again",
+      "evidence" : "qa-user-1-1796937358",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Accounts D2",
+      "check" : "Register through the page form",
+      "evidence" : "qa-user-2-1796937360",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Accounts D2",
+      "check" : "Signed in after registering",
+      "evidence" : "Signed in as qa-user-2-1796937360",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Accounts D2",
+      "check" : "Change account settings",
+      "evidence" : "display name Tester 2",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Accounts D2",
+      "check" : "Device 1 not signed in as device 2's user",
+      "evidence" : "Signed in as qa-user-1-1796937358",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Accounts D2",
+      "check" : "Sign out",
+      "evidence" : "Not signed in",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Accounts D2",
+      "check" : "Sign in again",
+      "evidence" : "qa-user-2-1796937360",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Accounts D3",
+      "check" : "Register through the page form",
+      "evidence" : "qa-user-3-1796937362",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Accounts D3",
+      "check" : "Signed in after registering",
+      "evidence" : "Signed in as qa-user-3-1796937362",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Accounts D3",
+      "check" : "Change account settings",
+      "evidence" : "display name Tester 3",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Accounts D3",
+      "check" : "Device 2 not signed in as device 3's user",
+      "evidence" : "Signed in as qa-user-2-1796937360",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Accounts D3",
+      "check" : "Sign out",
+      "evidence" : "Not signed in",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Accounts D3",
+      "check" : "Sign in again",
+      "evidence" : "qa-user-3-1796937362",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Accounts D4",
+      "check" : "Register through the page form",
+      "evidence" : "qa-user-4-1796937364",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Accounts D4",
+      "check" : "Signed in after registering",
+      "evidence" : "Signed in as qa-user-4-1796937364",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Accounts D4",
+      "check" : "Change account settings",
+      "evidence" : "display name Tester 4",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Accounts D4",
+      "check" : "Device 3 not signed in as device 4's user",
+      "evidence" : "Signed in as qa-user-3-1796937362",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Accounts D4",
+      "check" : "Sign out",
+      "evidence" : "Not signed in",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Accounts D4",
+      "check" : "Sign in again",
+      "evidence" : "qa-user-4-1796937364",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Accounts D5",
+      "check" : "Register through the page form",
+      "evidence" : "qa-user-5-1796937366",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Accounts D5",
+      "check" : "Signed in after registering",
+      "evidence" : "Signed in as qa-user-5-1796937366",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Accounts D5",
+      "check" : "Change account settings",
+      "evidence" : "display name Tester 5",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Accounts D5",
+      "check" : "Device 4 not signed in as device 5's user",
+      "evidence" : "Signed in as qa-user-4-1796937364",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Accounts D5",
+      "check" : "Sign out",
+      "evidence" : "Not signed in",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Accounts D5",
+      "check" : "Sign in again",
+      "evidence" : "qa-user-5-1796937366",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Interactivity",
+      "check" : "Scrolling",
+      "evidence" : "scrollY 1686",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Interactivity",
+      "check" : "Type into fields, pick option, tick checkbox, submit form",
+      "evidence" : "[\"topic\": Bug, \"name\": Ada, \"email\": ada@example.com, \"agree\": yes, \"message\": Hello from device 3]",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Interactivity",
+      "check" : "Back button",
+      "evidence" : "http:\/\/127.0.0.1:8765\/form",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Interactivity",
+      "check" : "Forward button",
+      "evidence" : "http:\/\/127.0.0.1:8765\/form",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Interactivity",
+      "check" : "Reload",
+      "evidence" : "http:\/\/127.0.0.1:8765\/links",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Interactivity",
+      "check" : "Tap a link",
+      "evidence" : "http:\/\/127.0.0.1:8765\/page2",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Interactivity",
+      "check" : "Open a new tab",
+      "evidence" : "2 tabs",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Interactivity",
+      "check" : "Close a tab",
+      "evidence" : "1 tabs",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Interactivity",
+      "check" : "Link with target=_blank opens a new tab",
+      "evidence" : "2 tabs",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Interactivity",
+      "check" : "Page alert shown as a native dialog",
+      "evidence" : "Hello from the page",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Interactivity",
+      "check" : "Download a file",
+      "evidence" : "D3-20261210-211611-104-report.txt",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Interactivity",
+      "check" : "Upload a file (multipart from the page)",
+      "evidence" : "[\"event\": upload, \"contains_payload\": 1, \"content_type\": multipart\/form-data, \"bytes\": 206]",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Interactivity",
+      "check" : "Choosing a file in the iOS file picker",
+      "evidence" : "WebKit shows the system picker for <input type=file>; it needs a person to choose a file and cannot be automated in this test.",
+      "status" : "BLOCKED"
+    },
+    {
+      "area" : "Interactivity",
+      "check" : "Run ordinary mobile apps inside a device",
+      "evidence" : "Each device is a browser environment, not a phone operating system. Native Android\/iOS apps cannot run in it.",
+      "status" : "NOT APPLICABLE"
+    },
+    {
+      "area" : "Network",
+      "check" : "Control: standard profile loads page images",
+      "evidence" : "2 image request(s)",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Network",
+      "check" : "Block images profile blocks image requests",
+      "evidence" : "[\"\/probe\"]",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Network",
+      "check" : "Block third-party profile blocks other-domain requests",
+      "evidence" : "[\"\/probe\", \"\/img.png\"]",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Network",
+      "check" : "Offline profile blocks all requests",
+      "evidence" : "The URL was blocked by a content blocker (blocked by this device's network profile)",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Network",
+      "check" : "JavaScript off stops page scripts",
+      "evidence" : "0 script posts",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Network",
+      "check" : "Back to standard after offline",
+      "evidence" : "device 5 online again",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Location",
+      "check" : "Location change applies (Sydney)",
+      "evidence" : "Australia\/Sydney",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Devices",
+      "check" : "Landscape orientation swaps the viewport",
+      "evidence" : "innerWidth 832",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Claude tools",
+      "check" : "Open device 1",
+      "evidence" : "Showing device 1",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Claude tools",
+      "check" : "Open device 2",
+      "evidence" : "Showing device 2",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Claude tools",
+      "check" : "Launch the browser on device 3 (only device 3 starts)",
+      "evidence" : "Started 1\/1 session(s)",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Claude tools",
+      "check" : "Visit a test website on all five devices at once",
+      "evidence" : "Loaded 127.0.0.1 on 5\/5 device(s); 5 distinct user agents; 1.2 s for all five",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Claude tools",
+      "check" : "Change device 4's configuration",
+      "evidence" : "Configured 1 device(s)",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Claude tools",
+      "check" : "Change device 5's location (website sees Tokyo)",
+      "evidence" : "Configured 1 device(s); page saw Asia\/Tokyo",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Claude tools",
+      "check" : "Take screenshots of all devices",
+      "evidence" : "Saved 5\/5 screenshot(s); 5 files. ",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Claude tools",
+      "check" : "Device screenshots show the page (not blank)",
+      "evidence" : "0 of 5 blank",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Claude tools",
+      "check" : "Close device 2 (others keep running)",
+      "evidence" : "Stopped 1 session(s)",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Claude tools",
+      "check" : "Restart device 3",
+      "evidence" : "Restarted 1\/1 session(s)",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Claude tools",
+      "check" : "Show the status of all devices (matches live state)",
+      "evidence" : "1:Active 2:Inactive 3:Active 4:Active 5:Active",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Claude tools",
+      "check" : "Invalid device number is refused",
+      "evidence" : "device_id must be 1-5.",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Claude tools",
+      "check" : "Unauthorized domain is refused",
+      "evidence" : "not-authorized.example.org is not on your authorized-domains list. Add it in Privacy → Authorized domains after confirming you own it or have permission to test it.",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Claude tools",
+      "check" : "Permission switch blocks Claude",
+      "evidence" : "The user has turned off Claude's permission to run tests (Privacy → Claude permissions).",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Simultaneous",
+      "check" : "Three overlapping commands all succeed",
+      "evidence" : "Loaded 127.0.0.1 on 2\/2 device(s) | Status of device 3: Active | Loaded 127.0.0.1 on 1\/1 device(s) in 0.2 s",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Simultaneous",
+      "check" : "Correct device responded to each",
+      "evidence" : "D1 http:\/\/127.0.0.1:8765\/page2?d=sim · D4 http:\/\/127.0.0.1:8765\/page2?d=sim · D5 http:\/\/127.0.0.1:8765\/page3?d=sim",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Reliability",
+      "check" : "10 repeated five-device navigations",
+      "evidence" : "10\/10 fully succeeded",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Claude loop",
+      "check" : "Blocked until the user consents to data sharing",
+      "evidence" : "Before Claude can be used, review and accept what is sent to Anthropic (Privacy tab → Claude data sharing).",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Claude loop",
+      "check" : "Two API rounds",
+      "evidence" : "2 requests",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Claude loop",
+      "check" : "Headers: key, API version, fallback beta",
+      "evidence" : "[\"anthropic-version\": \"2026-10-21\", \"Content-Length\": \"8048\", \"Content-Type\": \"application\/json\", \"anthropic-beta\": \"server-side-fallback-2026-07-01\"]",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Claude loop",
+      "check" : "Request has model, adaptive thinking, effort, all tools",
+      "evidence" : "model claude-opus-5-5, 15 tools",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Claude loop",
+      "check" : "Both tool results returned together, ids matched",
+      "evidence" : "[toolu_1, toolu_2]",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Claude loop",
+      "check" : "Tool really ran (device 2 started)",
+      "evidence" : "Active",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Claude loop",
+      "check" : "Final answer shown",
+      "evidence" : "user,tool,tool,assistant",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Claude loop",
+      "check" : "Command recorded in history",
+      "evidence" : "Device 2 is now running.",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Claude loop",
+      "check" : "Retries a 529 overload and succeeds",
+      "evidence" : "2 requests",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Claude loop",
+      "check" : "Clear message for a rejected key",
+      "evidence" : "The API key was rejected (401). Check it in Privacy → Claude settings.",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Claude loop",
+      "check" : "History stays valid after an error",
+      "evidence" : "last role assistant, 6 messages",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Claude loop",
+      "check" : "Refusal reported, history rolled back",
+      "evidence" : "Claude declined this request.",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Claude loop",
+      "check" : "Tool errors sent back with is_error",
+      "evidence" : "{\"error\":\"blocked.example.org is not on your authorized-domains list. Add it in Privacy → Authorized domains after confirming you own it or have permission to test it.\",\"recoverable\":false}",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Claude loop",
+      "check" : "Live natural-language control with the real Claude API",
+      "evidence" : "No Anthropic API key is available in the test environment. Add your key in the app to run the live commands; the loop, tools and error handling above are tested with a scripted API.",
+      "status" : "BLOCKED"
+    },
+    {
+      "area" : "Performance",
+      "check" : "Start all five sessions",
+      "evidence" : "0.05 s",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Tests",
+      "check" : "Compatibility test ran on all five",
+      "evidence" : "5 device(s): 0 passed, 0 with warnings, 5 failed.",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Tests",
+      "check" : "Every device reports the page title",
+      "evidence" : "1: 'Links' 2: 'Links' 3: 'Links' 4: 'Links' 5: 'Links'",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Tests",
+      "check" : "Broken link found on every device",
+      "evidence" : "1: 1 2: 1 3: 1 4: 1 5: 1",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Tests",
+      "check" : "Measurements collected (timing, widths, forms)",
+      "evidence" : "1: dcl 49.0 2: dcl 108.0 3: dcl 111.0 4: dcl 58.0 5: dcl 47.0",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Performance",
+      "check" : "Five-device compatibility test",
+      "evidence" : "2.8 s total",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Tests",
+      "check" : "Test screenshots are not blank",
+      "evidence" : "0 of 5 blank",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Tests",
+      "check" : "Screenshots captured during test",
+      "evidence" : "5\/5 (snapshots need an on-screen window)",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Tests",
+      "check" : "Screenshot comparison with previous run",
+      "evidence" : "0.0% 0.0% 0.0% 0.0% 0.0%",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Tests",
+      "check" : "Cross-device comparison notes produced",
+      "evidence" : "Page height ranges from 667 px (Device 1) to 952 px (Device 4). | Load time ranged from 47 ms (Device 5) to 112 ms (Device 3).",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Performance",
+      "check" : "App memory with 5 devices × 3 tabs",
+      "evidence" : "app process 90 MB (was 88 MB). Web pages run in separate WebKit processes not counted here.",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Performance",
+      "check" : "App CPU time for the whole sequence",
+      "evidence" : "2.5 s CPU over 8.1 s",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Stability",
+      "check" : "All devices still active after load",
+      "evidence" : "1:Active 2:Active 3:Active 4:Active 5:Active",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Performance",
+      "check" : "Save + load 200 test runs (encrypted)",
+      "evidence" : "save 0.03 s, load 0.04 s, 1.0 MB",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Security",
+      "check" : "App data file is encrypted (no readable content)",
+      "evidence" : "54814 bytes, no plaintext found",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Security",
+      "check" : "Encryption key stored in Keychain",
+      "evidence" : "key present in the Keychain",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Security",
+      "check" : "Encrypted data reloads correctly",
+      "evidence" : "[\"127.0.0.1\"]",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Security",
+      "check" : "File protection set on app data",
+      "evidence" : "not reported (the simulator does not always report Data Protection)",
+      "status" : "BLOCKED"
+    },
+    {
+      "area" : "Privacy",
+      "check" : "Retention deletes data older than the limit",
+      "evidence" : "40-day-old run removed with 30-day retention",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Privacy",
+      "check" : "Delete all test results and files",
+      "evidence" : "runs 0, screenshots 0",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Privacy",
+      "check" : "Audit log records who did what",
+      "evidence" : "192 entries",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Privacy",
+      "check" : "Claude requests counted for the privacy screen",
+      "evidence" : "8 requests, 92639 bytes",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Traffic",
+      "check" : "Every device request carries the test tag",
+      "evidence" : "250 device requests, 0 untagged",
+      "status" : "PASS"
+    },
+    {
+      "area" : "UI",
+      "check" : "Every main screen draws real content (light and dark)",
+      "evidence" : "12 screenshots, 12 different, blank: none",
+      "status" : "PASS"
+    }
+  ],
+  "generated" : "2026-12-10T21:16:48Z"
+}

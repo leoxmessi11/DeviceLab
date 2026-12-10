@@ -87,6 +87,9 @@ SwiftUI views ──▶ AppState (single source of truth, @MainActor)
 | Network inspector | URLs, types, timing and sizes from Resource Timing; no headers or bodies | WebKit doesn't expose them to apps. |
 | Screen recording | Records the DeviceLab screen (ReplayKit) | Captures the device screen you are looking at. |
 | Background | Sessions pause when the app is in the background | iOS suspends apps; tests should run with the app open. |
+| Language header | Pages see the simulated language in JavaScript, but the `Accept-Language` request header follows the iPhone's own language | WKWebView sets this header itself; apps can't change it per web view. (Measured in QA.) |
+| Engine checks | Android profiles have no `window.chrome` or `userAgentData`, and WebGL reports "Apple GPU" | They really run on WebKit. Faking these is not done, because that would be bot-detection evasion. |
+| Native apps | Devices can't install or run Android or iOS apps | Each device is a browser environment, not a phone operating system. |
 
 ## 5. Scaling and hardware
 

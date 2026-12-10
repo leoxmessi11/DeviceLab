@@ -91,6 +91,9 @@ Sources/DeviceLab/Services                device sessions, browser tabs, test ru
 Sources/DeviceLab/Views                   dashboard, devices, device screen, settings, Claude, tests, privacy
 Sources/DeviceLab/Resources               PrivacyInfo.xcprivacy (privacy manifest)
 Tests/WebScripts                          browser tests for the injected JavaScript
+Tests/DeviceLabTests, Tests/HostApp       full-app QA suite, run inside the app on an iPhone simulator
+Tests/Fixture                             the test website the QA suite visits
+.github/workflows/qa.yml                  runs the QA suite on a GitHub cloud Mac on every push
 Docs/                                     architecture, App Store compliance report, test record
 ```
 
@@ -98,4 +101,5 @@ Docs/                                     architecture, App Store compliance rep
 
 - [Docs/ARCHITECTURE.md](Docs/ARCHITECTURE.md): design, why native iOS, data flow, limits and scaling
 - [Docs/APP_STORE_COMPLIANCE.md](Docs/APP_STORE_COMPLIANCE.md): optional, only needed for an App Store release
+- [Docs/QA_REPORT.md](Docs/QA_REPORT.md): full QA results, bugs fixed, performance, and the 15 QA answers
 - [Docs/TESTING.md](Docs/TESTING.md): what was tested and how, and the on-device test checklist
