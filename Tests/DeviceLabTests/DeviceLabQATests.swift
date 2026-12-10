@@ -751,7 +751,7 @@ final class DeviceLabQATests: XCTestCase {
         await set(2) { $0.proxy = DeviceProxy(kind: .http, host: "127.0.0.1", port: 9) }
         let dead = await routeCheck(2, base: base, tag: "route-dead", proxyPort: nil)
         QA.expect("Network route", "Unreachable proxy blocks traffic instead of leaking the real IP", dead.ip == nil, dead.detail)
-        QA.expect("Network route", "App detects the unreachable proxy and warns", app.runtime(2)?.routeBlocked == true, app.runtime(2)?.lastError ?? "no warning")
+        QA.expect("Network route", "App detects the unreachable proxy and warns", app.runtime(2)?.routeBlocked == true && (app.runtime(2)?.lastError ?? "").contains("proxy"), app.runtime(2)?.lastError ?? "no warning")
         // Pages opened another way (address bar, links) are blocked too, not only the app's own navigation.
         if let tab = try? await Env.tab(2) {
             tab.open(URL(string: base + "/probe?d=route-dead-open")!)

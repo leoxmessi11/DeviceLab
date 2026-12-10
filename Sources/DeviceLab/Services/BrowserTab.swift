@@ -260,7 +260,9 @@ final class BrowserTab: NSObject, ObservableObject, Identifiable, WKNavigationDe
         if ns.domain == "WebKitErrorDomain" && ns.code == 102 { return }
         var message = error.localizedDescription
         if ns.domain == "WebKitErrorDomain" && ns.code == 104 || message.lowercased().contains("content blocker") {
-            message += " (blocked by this device's network profile)"
+            message += owner?.routeBlocked == true
+                ? " (blocked because this device's proxy can't be reached; this keeps your real IP address hidden)"
+                : " (blocked by this device's network profile)"
         }
         lastError = message
         owner?.touch("Error: \(message)", isError: true)
