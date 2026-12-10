@@ -35,8 +35,8 @@ emulated phones at once, from one dashboard, with Claude as an optional natural-
 - **Real browser engine** (optional, per device): iOS only allows Apple's WebKit inside apps, so the built-in browser
   can't be real Chrome. A device can also drive a genuine browser that runs elsewhere, with the device's profile.
   Free way: on your laptop, download ChromeDriver from Google's "Chrome for Testing" page, run
-  `chromedriver --port=9515 --allowed-ips=` and enter `http://<laptop-ip>:9515` in the device's settings
-  (phone and laptop on the same Wi-Fi). Android phones (Appium) and device services work with the custom kind.
+  `chromedriver --port=9515 --allowed-ips=<iphone-ip>` (your iPhone's Wi-Fi address) and enter `http://<laptop-ip>:9515` in the device's settings
+  (phone and laptop on the same Wi-Fi). This laptop setup was tested on a cloud Mac with the iPhone simulator, not yet on a real phone and Windows laptop. Android phones (Appium) and device services work with the custom kind.
 - **What websites see**: for each device, the configured value next to the value measured in the page, and whether
   it is sent with requests, read by scripts or seen by style sheets. iOS limits are labelled, not hidden.
 - **Tests** (authorized domains only): page load and HTTP status, responsiveness (horizontal overflow, viewport tag),
