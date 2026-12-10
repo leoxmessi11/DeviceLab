@@ -5,9 +5,9 @@
 1. **The full app, on an iPhone simulator.** `.github/workflows/qa.yml` runs on a GitHub cloud Mac on every push.
    It builds the app, opens it on an iPhone simulator, and runs `Tests/DeviceLabTests` inside the running app
    against the test website `Tests/Fixture/server.py`. The results go to the `ci-results` branch.
-   Latest: **12 of 12 test groups passed, 197 checks PASS**. The remaining 10 FAIL are iOS limits, explained in
+   Latest: **13 of 13 test groups passed, 233 checks PASS**. The remaining 9 FAIL are iOS limits, explained in
    [QA_REPORT.md](QA_REPORT.md).
-2. **The injected JavaScript, in Chromium.** `Tests/WebScripts`: 26 of 26 checks pass.
+2. **The injected JavaScript, in Chromium.** `Tests/WebScripts`: 32 of 32 checks pass.
 
    ```
    cd Tests/WebScripts && python3 extract.py && node run.js

@@ -28,8 +28,10 @@ emulated phones at once, from one dashboard, with Claude as an optional natural-
   with the iOS consent prompt); an inspector for JavaScript errors, network resources and activity; device settings.
 - **Per-device settings**: OS version, browser profile or custom user agent, JavaScript on or off, start page,
   orientation, simulated location (country, region, city, time zone, language, locale, coordinates, 10 city presets),
-  network profile (Standard, Block images, Block third-party, Offline; enforced by WebKit content rules) and testing
-  profile (Quick, Standard, Thorough).
+  network profile (Standard, Block images, Block third-party, Offline; enforced by WebKit content rules), testing
+  profile (Quick, Standard, Thorough) and an optional **network route**: your own HTTP or SOCKS5 proxy for that device,
+  so websites see that proxy's IP address. If the proxy goes down, the device's traffic is blocked instead of using
+  your real connection.
 - **Tests** (authorized domains only): page load and HTTP status, responsiveness (horizontal overflow, viewport tag),
   tap target size, small text, forms (unlabeled fields), navigation (same-site links checked), JavaScript errors,
   failed resources, performance timing (TTFB, DOM ready, load, bytes), slowest resources, screenshots, screenshot

@@ -1,6 +1,6 @@
 # QA report: DeviceLab
 
-Date: 10 December 2026. Tested code: commit `eeec054` (branch `main`).
+Date: 10 December 2026. Tested code: commit `e353393` (branch `main`).
 
 ## How it was tested
 
@@ -13,16 +13,16 @@ Date: 10 December 2026. Tested code: commit `eeec054` (branch `main`).
   - `qa-report.json`: every check with its evidence.
   - `detection-report.json`: what the website saw from each device.
   - Screenshots.
-- The JavaScript checks (`Tests/WebScripts`, 26 checks) also pass in Chromium.
+- The JavaScript checks (`Tests/WebScripts`, 32 checks) also pass in Chromium.
 
-**Final run:** 12 of 12 test groups passed. 211 checks:
+**Final run:** 13 of 13 test groups passed (0 test failures). 247 checks:
 
 | Result | Count |
 |---|---|
-| PASS | 197 |
-| FAIL | 10 (all are iOS limits, listed below) |
-| BLOCKED | 3 |
-| NOT APPLICABLE | 1 |
+| PASS | 233 |
+| FAIL | 9 (all are iOS limits that no app can change, listed in question 5) |
+| BLOCKED | 3 (need your API key, a person, or a real iPhone) |
+| NOT APPLICABLE | 2 |
 
 ## Bugs found and fixed during QA
 
@@ -36,52 +36,63 @@ Date: 10 December 2026. Tested code: commit `eeec054` (branch `main`).
 | 6 | A website asking for the camera or microphone could make iOS close the app | Added the camera and microphone usage notes. iOS now asks you instead | Info.plist valid |
 | 7 | There was no "restart device" command for Claude | Added the `restart_sessions` tool | "Restart device 3": PASS |
 | 8 | The simulated time zone was ignored by `getHours()` and `Date.toString()`. Android profiles also reported an iPhone platform | Fixed in the injected script | JavaScript checks: PASS |
-| 9 | Problems in the test setup itself: the back-button test checked too early, the cloud machine's own curl request was counted as device traffic, and the test image was corrupt | Fixed in the tests | PASS |
+| 9 | Every device used the iPhone's own IP address, with no way to change it | New per-device **network route**: an HTTP or SOCKS5 proxy for each device (device settings, or Claude). Passwords can only be typed in settings and are stored encrypted | Website saw a different IP for device 4 (HTTP proxy), device 5 (SOCKS5) and device 1 (proxy with password); device 3 stayed direct: PASS |
+| 10 | If a device's proxy was down, its traffic could have gone out over your real connection | The app checks the proxy at start and every 5 seconds. While it can't be reached, **all of that device's traffic is blocked** and a red warning is shown | Dead proxy: the website got no request at all, from the app or the address bar: PASS |
+| 11 | The `Accept-Language` header always used the iPhone's language | Page loads, links, redirects and page script requests (`fetch`, XHR) now send the simulated language | 4 checks per device: PASS |
+| 12 | CSS screen-density checks in page scripts (`matchMedia`) saw the real screen | They now answer for the device's own pixel ratio | JavaScript check: PASS |
+| 13 | Web addresses sent to Claude had escaped slashes (`\/`) | Fixed in the JSON encoder | PASS |
+| 14 | Problems in the test setup itself: the back-button and scroll tests checked too early, the route test counted a third-party image as proxied, the cloud machine's own curl request was counted as device traffic, and the test image was corrupt | Fixed in the tests | PASS |
 
 ## Measured performance (iPhone simulator)
 
 | What | Result |
 |---|---|
-| Start all 5 device sessions | 0.05 s |
+| Start all 5 device sessions | 0.04 s |
 | Load a page on all 5 devices at once | 1.5–2.0 s |
-| Full 5-device compatibility test (load, measure, check links, screenshot) | 2.8 s |
-| App memory with 5 devices × 3 tabs | about 90 MB (web pages run in separate WebKit processes) |
-| App CPU time for the whole test sequence | 2.5 s over 8.1 s |
+| Full 5-device compatibility test (load, measure, check links, screenshot) | 3.0 s |
+| App memory with 5 devices × 3 tabs | about 93 MB (web pages run in separate WebKit processes) |
+| App CPU time for the whole test sequence | 2.6 s over 8.3 s |
 | Encrypted save and load of 200 test runs (1 MB) | 0.03 s and 0.04 s |
 | 10 repeated five-device navigations | 10 of 10 succeeded |
 
 ## The 15 questions
 
 **1. Is traffic from all five devices correctly generated and reported? — PASS**
-All 250 requests the devices made carried the DeviceLab test tag, and 0 were untagged. Every device's page loads
+All 257 requests the devices made carried the DeviceLab test tag, and 0 were untagged. Every device's page loads
 were recorded with HTTP status and timing. Reports are built from those results.
 
 **2. Does each device have independently configured information? — PASS**
 5 different website data stores, user agents, screen sizes (375×667 to 427×952), pixel ratios and simulated
 locations. Changing device 4 or device 5 did not change any other device.
 
-**3. Are location and network configurations working correctly? — PASS (location and network profiles). Your IP address is not simulated.**
+**3. Are location and network configurations working correctly? — PASS**
 - The website saw each device's simulated time zone, time offset, `navigator.language` and GPS coordinates.
 - A location change made by Claude (device 5 to Tokyo) reached the page as `Asia/Tokyo`.
 - All four network profiles work: block images, block third-party, offline, and back to normal.
 - Turning JavaScript off stopped page scripts.
-- Limit: all devices use your phone's real internet connection and IP address. This is by design: the app does
-  not hide or fake your network.
+- **IP address per device:** a device with a proxy route showed the website the proxy's address. The website saw
+  a different IP for device 4 (HTTP proxy), device 5 (SOCKS5 proxy) and device 1 (proxy with a password), while
+  device 3 kept the direct address. Removing the route made device 4 direct again.
+- **Fails closed:** with an unreachable proxy, device 2 sent nothing at all, so your real IP was not exposed.
+- The app does not supply proxies. You add your own (one you run or rent). Without one, a device uses your phone's
+  connection, and the app shows "direct" for it.
+- NOT APPLICABLE: iOS sends traffic for the raw address `127.0.0.1` (the phone itself) without the proxy. That
+  traffic never leaves the phone.
 
 **4. Are all five environments independent? — PASS**
 Each device stored its own cookie, localStorage, sessionStorage and IndexedDB value. Each device then saw only its
 own values, and the website saw only that device's cookie. Deleting device 1's data left device 2 untouched.
 Activity histories are separate, and accounts did not leak between devices.
 
-**5. Does the website receive the expected device information? — FAIL (70 of 80 checks match)**
+**5. Does the website receive the expected device information? — FAIL (92 of 101 checks match)**
 - **Matches the configuration:** user agent (in both the header and JavaScript), screen size, page width,
-  pixel ratio, JavaScript language, time zone, time offset, coordinates, platform, and the emulation flag.
+  pixel ratio, JavaScript language, time zone, time offset, coordinates, platform, the emulation flag, CSS density
+  queries from scripts, and the `Accept-Language` header of page loads, links, redirects and `fetch`.
 - **Does not match** (iOS limits that an app cannot change):
-  - The `Accept-Language` header comes from the iPhone's own language setting. This affects 4 devices.
+  - Images and style sheets are requested with the iPhone's own `Accept-Language` (4 devices). Form posts too.
   - Android profiles run on Apple's WebKit engine, and engine checks reveal it (no `window.chrome`, Apple GPU).
     This affects 4 devices.
-  - CSS screen-density queries see the real screen. This affects the iPhone 8 profile.
-  - All devices share one IP address.
+  - Screen-density rules inside style sheets see the real screen. This affects the iPhone 8 profile.
 - **Automation is detectable on purpose.** Every request carries "DeviceLab-Test" in the user agent, and pages can
   read `window.__deviceLab`. Clicks made by scripts are marked `isTrusted=false`. The app does not try to fool
   anti-bot systems.
@@ -141,7 +152,7 @@ cannot be installed or run in it.
 - No crashes in any run, and all devices were still active after the load test.
 
 **15. Is the application ready for deployment? — PASS on the simulator. Your iPhone: not yet verified**
-- The code compiles, and the full test suite passes inside the real app.
+- The code compiles, and the full test suite (13 groups) passes inside the real app.
 - Still to do: install it on your iPhone with `xtool dev`, add your Anthropic key, and do one live Claude command.
   That needs your laptop and phone.
 - With a free Apple account, the app stops working after 7 days. Run `xtool dev` again to renew it.

@@ -39,7 +39,7 @@
     {
       "area" : "Independence",
       "check" : "Unique website data store per device",
-      "evidence" : "8B2B8B1C 55039A56 7CA0BF66 C696346C 5A28D64A",
+      "evidence" : "74D04716 F877416C E14225FF FF2DA4A4 733E25AE",
       "status" : "PASS"
     },
     {
@@ -69,7 +69,7 @@
     {
       "area" : "Detection D1",
       "check" : "Page load",
-      "evidence" : "HTTP 200 in 1.52 s",
+      "evidence" : "HTTP 200 in 5.19 s",
       "status" : "PASS"
     },
     {
@@ -140,14 +140,38 @@
     },
     {
       "area" : "Detection D1",
-      "check" : "Accept-Language header follows simulated language",
-      "evidence" : "Header 'en-US,en;q=0.9' vs simulated 'en-US'. WebKit sets this from the iPhone's own language; apps cannot change it per web view.",
+      "check" : "Accept-Language of the page load = simulated language",
+      "evidence" : "'en-US,en;q=0.9' vs 'en-US,en;q=0.9'",
       "status" : "PASS"
     },
     {
       "area" : "Detection D1",
-      "check" : "CSS resolution media query follows profile",
-      "evidence" : "min-resolution:3dppx = true; profile DPR 2.0. CSS sees the real screen density.",
+      "check" : "Accept-Language of page script requests (fetch) = simulated language",
+      "evidence" : "'en-US,en;q=0.9'",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Detection D1",
+      "check" : "Accept-Language after tapping a link = simulated language",
+      "evidence" : "'en-US,en;q=0.9'",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Detection D1",
+      "check" : "Accept-Language of images and style sheets",
+      "evidence" : "'en-US,en;q=0.9'. WebKit requests sub-resources with the iPhone's own language; apps cannot change it per web view.",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Detection D1",
+      "check" : "matchMedia() resolution follows profile",
+      "evidence" : "matchMedia('(min-resolution: 3dppx)') = false; profile DPR 2.0",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Detection D1",
+      "check" : "Stylesheet @media resolution follows profile",
+      "evidence" : "@media (min-resolution: 3dppx) applied = true; profile DPR 2.0. Stylesheets use this iPhone's real screen density; WebKit gives apps no way to change it.",
       "status" : "FAIL"
     },
     {
@@ -159,7 +183,7 @@
     {
       "area" : "Detection D2",
       "check" : "Page load",
-      "evidence" : "HTTP 200 in 0.40 s",
+      "evidence" : "HTTP 200 in 0.62 s",
       "status" : "PASS"
     },
     {
@@ -230,14 +254,38 @@
     },
     {
       "area" : "Detection D2",
-      "check" : "Accept-Language header follows simulated language",
-      "evidence" : "Header 'en-US,en;q=0.9' vs simulated 'en-GB'. WebKit sets this from the iPhone's own language; apps cannot change it per web view.",
+      "check" : "Accept-Language of the page load = simulated language",
+      "evidence" : "'en-GB,en;q=0.9' vs 'en-GB,en;q=0.9'",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Detection D2",
+      "check" : "Accept-Language of page script requests (fetch) = simulated language",
+      "evidence" : "'en-GB,en;q=0.9'",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Detection D2",
+      "check" : "Accept-Language after tapping a link = simulated language",
+      "evidence" : "'en-GB,en;q=0.9'",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Detection D2",
+      "check" : "Accept-Language of images and style sheets",
+      "evidence" : "'en-US,en;q=0.9'. WebKit requests sub-resources with the iPhone's own language; apps cannot change it per web view.",
       "status" : "FAIL"
     },
     {
       "area" : "Detection D2",
-      "check" : "CSS resolution media query follows profile",
-      "evidence" : "min-resolution:3dppx = true; profile DPR 3.75. CSS sees the real screen density.",
+      "check" : "matchMedia() resolution follows profile",
+      "evidence" : "matchMedia('(min-resolution: 3dppx)') = true; profile DPR 3.75",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Detection D2",
+      "check" : "Stylesheet @media resolution follows profile",
+      "evidence" : "@media (min-resolution: 3dppx) applied = true; profile DPR 3.75. Stylesheets use this iPhone's real screen density; WebKit gives apps no way to change it.",
       "status" : "PASS"
     },
     {
@@ -255,7 +303,7 @@
     {
       "area" : "Detection D3",
       "check" : "Page load",
-      "evidence" : "HTTP 200 in 0.42 s",
+      "evidence" : "HTTP 200 in 0.55 s",
       "status" : "PASS"
     },
     {
@@ -309,7 +357,7 @@
     {
       "area" : "Detection D3",
       "check" : "Geolocation = simulated coordinates",
-      "evidence" : "[\"lon\": 72.8777, \"lat\": 19.076, \"acc\": 30]",
+      "evidence" : "[\"acc\": 30, \"lon\": 72.8777, \"lat\": 19.076]",
       "status" : "PASS"
     },
     {
@@ -326,14 +374,38 @@
     },
     {
       "area" : "Detection D3",
-      "check" : "Accept-Language header follows simulated language",
-      "evidence" : "Header 'en-US,en;q=0.9' vs simulated 'hi-IN'. WebKit sets this from the iPhone's own language; apps cannot change it per web view.",
+      "check" : "Accept-Language of the page load = simulated language",
+      "evidence" : "'hi-IN,hi;q=0.9' vs 'hi-IN,hi;q=0.9'",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Detection D3",
+      "check" : "Accept-Language of page script requests (fetch) = simulated language",
+      "evidence" : "'hi-IN,hi;q=0.9'",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Detection D3",
+      "check" : "Accept-Language after tapping a link = simulated language",
+      "evidence" : "'hi-IN,hi;q=0.9'",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Detection D3",
+      "check" : "Accept-Language of images and style sheets",
+      "evidence" : "'en-US,en;q=0.9'. WebKit requests sub-resources with the iPhone's own language; apps cannot change it per web view.",
       "status" : "FAIL"
     },
     {
       "area" : "Detection D3",
-      "check" : "CSS resolution media query follows profile",
-      "evidence" : "min-resolution:3dppx = true; profile DPR 3.0. CSS sees the real screen density.",
+      "check" : "matchMedia() resolution follows profile",
+      "evidence" : "matchMedia('(min-resolution: 3dppx)') = true; profile DPR 3.0",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Detection D3",
+      "check" : "Stylesheet @media resolution follows profile",
+      "evidence" : "@media (min-resolution: 3dppx) applied = true; profile DPR 3.0. Stylesheets use this iPhone's real screen density; WebKit gives apps no way to change it.",
       "status" : "PASS"
     },
     {
@@ -351,7 +423,7 @@
     {
       "area" : "Detection D4",
       "check" : "Page load",
-      "evidence" : "HTTP 200 in 0.37 s",
+      "evidence" : "HTTP 200 in 0.52 s",
       "status" : "PASS"
     },
     {
@@ -422,14 +494,38 @@
     },
     {
       "area" : "Detection D4",
-      "check" : "Accept-Language header follows simulated language",
-      "evidence" : "Header 'en-US,en;q=0.9' vs simulated 'de-DE'. WebKit sets this from the iPhone's own language; apps cannot change it per web view.",
+      "check" : "Accept-Language of the page load = simulated language",
+      "evidence" : "'de-DE,de;q=0.9' vs 'de-DE,de;q=0.9'",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Detection D4",
+      "check" : "Accept-Language of page script requests (fetch) = simulated language",
+      "evidence" : "'de-DE,de;q=0.9'",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Detection D4",
+      "check" : "Accept-Language after tapping a link = simulated language",
+      "evidence" : "'de-DE,de;q=0.9'",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Detection D4",
+      "check" : "Accept-Language of images and style sheets",
+      "evidence" : "'en-US,en;q=0.9'. WebKit requests sub-resources with the iPhone's own language; apps cannot change it per web view.",
       "status" : "FAIL"
     },
     {
       "area" : "Detection D4",
-      "check" : "CSS resolution media query follows profile",
-      "evidence" : "min-resolution:3dppx = true; profile DPR 3.0. CSS sees the real screen density.",
+      "check" : "matchMedia() resolution follows profile",
+      "evidence" : "matchMedia('(min-resolution: 3dppx)') = true; profile DPR 3.0",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Detection D4",
+      "check" : "Stylesheet @media resolution follows profile",
+      "evidence" : "@media (min-resolution: 3dppx) applied = true; profile DPR 3.0. Stylesheets use this iPhone's real screen density; WebKit gives apps no way to change it.",
       "status" : "PASS"
     },
     {
@@ -447,7 +543,7 @@
     {
       "area" : "Detection D5",
       "check" : "Page load",
-      "evidence" : "HTTP 200 in 0.37 s",
+      "evidence" : "HTTP 200 in 0.51 s",
       "status" : "PASS"
     },
     {
@@ -501,7 +597,7 @@
     {
       "area" : "Detection D5",
       "check" : "Geolocation = simulated coordinates",
-      "evidence" : "[\"lon\": 114.0579, \"lat\": 22.5431, \"acc\": 30]",
+      "evidence" : "[\"acc\": 30, \"lon\": 114.0579, \"lat\": 22.5431]",
       "status" : "PASS"
     },
     {
@@ -518,14 +614,38 @@
     },
     {
       "area" : "Detection D5",
-      "check" : "Accept-Language header follows simulated language",
-      "evidence" : "Header 'en-US,en;q=0.9' vs simulated 'zh-CN'. WebKit sets this from the iPhone's own language; apps cannot change it per web view.",
+      "check" : "Accept-Language of the page load = simulated language",
+      "evidence" : "'zh-CN,zh;q=0.9' vs 'zh-CN,zh;q=0.9'",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Detection D5",
+      "check" : "Accept-Language of page script requests (fetch) = simulated language",
+      "evidence" : "'zh-CN,zh;q=0.9'",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Detection D5",
+      "check" : "Accept-Language after tapping a link = simulated language",
+      "evidence" : "'zh-CN,zh;q=0.9'",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Detection D5",
+      "check" : "Accept-Language of images and style sheets",
+      "evidence" : "'en-US,en;q=0.9'. WebKit requests sub-resources with the iPhone's own language; apps cannot change it per web view.",
       "status" : "FAIL"
     },
     {
       "area" : "Detection D5",
-      "check" : "CSS resolution media query follows profile",
-      "evidence" : "min-resolution:3dppx = true; profile DPR 3.5. CSS sees the real screen density.",
+      "check" : "matchMedia() resolution follows profile",
+      "evidence" : "matchMedia('(min-resolution: 3dppx)') = true; profile DPR 3.5",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Detection D5",
+      "check" : "Stylesheet @media resolution follows profile",
+      "evidence" : "@media (min-resolution: 3dppx) applied = true; profile DPR 3.5. Stylesheets use this iPhone's real screen density; WebKit gives apps no way to change it.",
       "status" : "PASS"
     },
     {
@@ -542,9 +662,15 @@
     },
     {
       "area" : "Detection",
-      "check" : "Network identity (IP) per device",
-      "evidence" : "All devices reached the site from 127.0.0.1. Devices share the iPhone's connection; IP and network route are not simulated (by design).",
-      "status" : "FAIL"
+      "check" : "Without a proxy route, devices use the iPhone's real connection (not hidden or faked)",
+      "evidence" : "All devices reached the site from 127.0.0.1. Per-device IP addresses through proxy routes are tested in test 12.",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Detection D1",
+      "check" : "Accept-Language after a server redirect = simulated language",
+      "evidence" : "'en-US,en;q=0.9'",
+      "status" : "PASS"
     },
     {
       "area" : "Isolation",
@@ -627,19 +753,19 @@
     {
       "area" : "Isolation",
       "check" : "Separate activity history per device",
-      "evidence" : "400 chars, 301 chars, 234 chars, 234 chars, 234 chars",
+      "evidence" : "522 chars, 361 chars, 294 chars, 294 chars, 294 chars",
       "status" : "PASS"
     },
     {
       "area" : "Accounts D1",
       "check" : "Register through the page form",
-      "evidence" : "qa-user-1-1796937358",
+      "evidence" : "qa-user-1-1796939840",
       "status" : "PASS"
     },
     {
       "area" : "Accounts D1",
       "check" : "Signed in after registering",
-      "evidence" : "Signed in as qa-user-1-1796937358",
+      "evidence" : "Signed in as qa-user-1-1796939840",
       "status" : "PASS"
     },
     {
@@ -657,19 +783,19 @@
     {
       "area" : "Accounts D1",
       "check" : "Sign in again",
-      "evidence" : "qa-user-1-1796937358",
+      "evidence" : "qa-user-1-1796939840",
       "status" : "PASS"
     },
     {
       "area" : "Accounts D2",
       "check" : "Register through the page form",
-      "evidence" : "qa-user-2-1796937360",
+      "evidence" : "qa-user-2-1796939843",
       "status" : "PASS"
     },
     {
       "area" : "Accounts D2",
       "check" : "Signed in after registering",
-      "evidence" : "Signed in as qa-user-2-1796937360",
+      "evidence" : "Signed in as qa-user-2-1796939843",
       "status" : "PASS"
     },
     {
@@ -681,7 +807,7 @@
     {
       "area" : "Accounts D2",
       "check" : "Device 1 not signed in as device 2's user",
-      "evidence" : "Signed in as qa-user-1-1796937358",
+      "evidence" : "Signed in as qa-user-1-1796939840",
       "status" : "PASS"
     },
     {
@@ -693,19 +819,19 @@
     {
       "area" : "Accounts D2",
       "check" : "Sign in again",
-      "evidence" : "qa-user-2-1796937360",
+      "evidence" : "qa-user-2-1796939843",
       "status" : "PASS"
     },
     {
       "area" : "Accounts D3",
       "check" : "Register through the page form",
-      "evidence" : "qa-user-3-1796937362",
+      "evidence" : "qa-user-3-1796939846",
       "status" : "PASS"
     },
     {
       "area" : "Accounts D3",
       "check" : "Signed in after registering",
-      "evidence" : "Signed in as qa-user-3-1796937362",
+      "evidence" : "Signed in as qa-user-3-1796939846",
       "status" : "PASS"
     },
     {
@@ -717,7 +843,7 @@
     {
       "area" : "Accounts D3",
       "check" : "Device 2 not signed in as device 3's user",
-      "evidence" : "Signed in as qa-user-2-1796937360",
+      "evidence" : "Signed in as qa-user-2-1796939843",
       "status" : "PASS"
     },
     {
@@ -729,19 +855,19 @@
     {
       "area" : "Accounts D3",
       "check" : "Sign in again",
-      "evidence" : "qa-user-3-1796937362",
+      "evidence" : "qa-user-3-1796939846",
       "status" : "PASS"
     },
     {
       "area" : "Accounts D4",
       "check" : "Register through the page form",
-      "evidence" : "qa-user-4-1796937364",
+      "evidence" : "qa-user-4-1796939848",
       "status" : "PASS"
     },
     {
       "area" : "Accounts D4",
       "check" : "Signed in after registering",
-      "evidence" : "Signed in as qa-user-4-1796937364",
+      "evidence" : "Signed in as qa-user-4-1796939848",
       "status" : "PASS"
     },
     {
@@ -753,7 +879,7 @@
     {
       "area" : "Accounts D4",
       "check" : "Device 3 not signed in as device 4's user",
-      "evidence" : "Signed in as qa-user-3-1796937362",
+      "evidence" : "Signed in as qa-user-3-1796939846",
       "status" : "PASS"
     },
     {
@@ -765,19 +891,19 @@
     {
       "area" : "Accounts D4",
       "check" : "Sign in again",
-      "evidence" : "qa-user-4-1796937364",
+      "evidence" : "qa-user-4-1796939848",
       "status" : "PASS"
     },
     {
       "area" : "Accounts D5",
       "check" : "Register through the page form",
-      "evidence" : "qa-user-5-1796937366",
+      "evidence" : "qa-user-5-1796939850",
       "status" : "PASS"
     },
     {
       "area" : "Accounts D5",
       "check" : "Signed in after registering",
-      "evidence" : "Signed in as qa-user-5-1796937366",
+      "evidence" : "Signed in as qa-user-5-1796939850",
       "status" : "PASS"
     },
     {
@@ -789,7 +915,7 @@
     {
       "area" : "Accounts D5",
       "check" : "Device 4 not signed in as device 5's user",
-      "evidence" : "Signed in as qa-user-4-1796937364",
+      "evidence" : "Signed in as qa-user-4-1796939848",
       "status" : "PASS"
     },
     {
@@ -801,19 +927,19 @@
     {
       "area" : "Accounts D5",
       "check" : "Sign in again",
-      "evidence" : "qa-user-5-1796937366",
+      "evidence" : "qa-user-5-1796939850",
       "status" : "PASS"
     },
     {
       "area" : "Interactivity",
       "check" : "Scrolling",
-      "evidence" : "scrollY 1686",
+      "evidence" : "scrollY 1500 of 2740 possible",
       "status" : "PASS"
     },
     {
       "area" : "Interactivity",
       "check" : "Type into fields, pick option, tick checkbox, submit form",
-      "evidence" : "[\"topic\": Bug, \"name\": Ada, \"email\": ada@example.com, \"agree\": yes, \"message\": Hello from device 3]",
+      "evidence" : "[\"message\": Hello from device 3, \"name\": Ada, \"topic\": Bug, \"agree\": yes, \"email\": ada@example.com]",
       "status" : "PASS"
     },
     {
@@ -867,13 +993,13 @@
     {
       "area" : "Interactivity",
       "check" : "Download a file",
-      "evidence" : "D3-20261210-211611-104-report.txt",
+      "evidence" : "D3-20261210-215737-357-report.txt",
       "status" : "PASS"
     },
     {
       "area" : "Interactivity",
       "check" : "Upload a file (multipart from the page)",
-      "evidence" : "[\"event\": upload, \"contains_payload\": 1, \"content_type\": multipart\/form-data, \"bytes\": 206]",
+      "evidence" : "[\"bytes\": 206, \"content_type\": multipart\/form-data, \"event\": upload, \"contains_payload\": 1]",
       "status" : "PASS"
     },
     {
@@ -957,7 +1083,7 @@
     {
       "area" : "Claude tools",
       "check" : "Visit a test website on all five devices at once",
-      "evidence" : "Loaded 127.0.0.1 on 5\/5 device(s); 5 distinct user agents; 1.2 s for all five",
+      "evidence" : "Loaded 127.0.0.1 on 5\/5 device(s); 5 distinct user agents; 1.6 s for all five",
       "status" : "PASS"
     },
     {
@@ -1023,7 +1149,7 @@
     {
       "area" : "Simultaneous",
       "check" : "Three overlapping commands all succeed",
-      "evidence" : "Loaded 127.0.0.1 on 2\/2 device(s) | Status of device 3: Active | Loaded 127.0.0.1 on 1\/1 device(s) in 0.2 s",
+      "evidence" : "Loaded 127.0.0.1 on 2\/2 device(s) | Status of device 3: Active | Loaded 127.0.0.1 on 1\/1 device(s) in 0.3 s",
       "status" : "PASS"
     },
     {
@@ -1053,7 +1179,7 @@
     {
       "area" : "Claude loop",
       "check" : "Headers: key, API version, fallback beta",
-      "evidence" : "[\"anthropic-version\": \"2026-10-21\", \"Content-Length\": \"8048\", \"Content-Type\": \"application\/json\", \"anthropic-beta\": \"server-side-fallback-2026-07-01\"]",
+      "evidence" : "[\"Content-Length\": \"8480\", \"anthropic-version\": \"2026-10-21\", \"anthropic-beta\": \"server-side-fallback-2026-07-01\", \"Content-Type\": \"application\/json\"]",
       "status" : "PASS"
     },
     {
@@ -1125,7 +1251,7 @@
     {
       "area" : "Performance",
       "check" : "Start all five sessions",
-      "evidence" : "0.05 s",
+      "evidence" : "0.04 s",
       "status" : "PASS"
     },
     {
@@ -1149,13 +1275,13 @@
     {
       "area" : "Tests",
       "check" : "Measurements collected (timing, widths, forms)",
-      "evidence" : "1: dcl 49.0 2: dcl 108.0 3: dcl 111.0 4: dcl 58.0 5: dcl 47.0",
+      "evidence" : "1: dcl 67.0 2: dcl 71.0 3: dcl 166.0 4: dcl 166.0 5: dcl 93.0",
       "status" : "PASS"
     },
     {
       "area" : "Performance",
       "check" : "Five-device compatibility test",
-      "evidence" : "2.8 s total",
+      "evidence" : "3.0 s total",
       "status" : "PASS"
     },
     {
@@ -1179,19 +1305,19 @@
     {
       "area" : "Tests",
       "check" : "Cross-device comparison notes produced",
-      "evidence" : "Page height ranges from 667 px (Device 1) to 952 px (Device 4). | Load time ranged from 47 ms (Device 5) to 112 ms (Device 3).",
+      "evidence" : "Page height ranges from 667 px (Device 1) to 952 px (Device 4). | Load time ranged from 71 ms (Device 2) to 167 ms (Device 4).",
       "status" : "PASS"
     },
     {
       "area" : "Performance",
       "check" : "App memory with 5 devices × 3 tabs",
-      "evidence" : "app process 90 MB (was 88 MB). Web pages run in separate WebKit processes not counted here.",
+      "evidence" : "app process 93 MB (was 91 MB). Web pages run in separate WebKit processes not counted here.",
       "status" : "PASS"
     },
     {
       "area" : "Performance",
       "check" : "App CPU time for the whole sequence",
-      "evidence" : "2.5 s CPU over 8.1 s",
+      "evidence" : "2.6 s CPU over 8.3 s",
       "status" : "PASS"
     },
     {
@@ -1209,7 +1335,7 @@
     {
       "area" : "Security",
       "check" : "App data file is encrypted (no readable content)",
-      "evidence" : "54814 bytes, no plaintext found",
+      "evidence" : "55034 bytes, no plaintext found",
       "status" : "PASS"
     },
     {
@@ -1245,19 +1371,19 @@
     {
       "area" : "Privacy",
       "check" : "Audit log records who did what",
-      "evidence" : "192 entries",
+      "evidence" : "193 entries",
       "status" : "PASS"
     },
     {
       "area" : "Privacy",
       "check" : "Claude requests counted for the privacy screen",
-      "evidence" : "8 requests, 92639 bytes",
+      "evidence" : "8 requests, 99140 bytes",
       "status" : "PASS"
     },
     {
       "area" : "Traffic",
       "check" : "Every device request carries the test tag",
-      "evidence" : "250 device requests, 0 untagged",
+      "evidence" : "257 device requests, 0 untagged",
       "status" : "PASS"
     },
     {
@@ -1265,7 +1391,97 @@
       "check" : "Every main screen draws real content (light and dark)",
       "evidence" : "12 screenshots, 12 different, blank: none",
       "status" : "PASS"
+    },
+    {
+      "area" : "Network route",
+      "check" : "Claude sets device 4's proxy route",
+      "evidence" : "Configured 1 device(s)",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Network route",
+      "check" : "Raw 127.0.0.1 address uses the proxy",
+      "evidence" : "iOS sends 127.0.0.1 traffic directly; it never leaves the phone, so no IP address is exposed (127.0.0.1:8765: site saw 127.0.0.1; proxy log +0 )",
+      "status" : "NOT APPLICABLE"
+    },
+    {
+      "area" : "Network route",
+      "check" : "Device without a route goes direct",
+      "evidence" : "localhost:8765: site saw 127.0.0.1; proxy log +0 ",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Network route",
+      "check" : "Device 4 traffic goes through its HTTP proxy",
+      "evidence" : "localhost:8765: site saw 127.0.0.2; proxy log +4 http-connect\/none,http-connect\/none,http-connect\/none,http-connect\/none",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Network route",
+      "check" : "Website sees a different IP for device 4",
+      "evidence" : "direct 127.0.0.1 vs device 4 127.0.0.2",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Network route",
+      "check" : "Device 3 is unaffected by device 4's route",
+      "evidence" : "localhost:8765: site saw 127.0.0.1; proxy log +0 ",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Network route",
+      "check" : "Device 5 traffic goes through its SOCKS5 proxy",
+      "evidence" : "localhost:8765: site saw 127.0.0.2; proxy log +4 socks5\/none,socks5\/none,socks5\/none,socks5\/none",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Network route",
+      "check" : "Device 1 signs in to a password-protected proxy",
+      "evidence" : "localhost:8765: site saw 127.0.0.2; proxy log +8 http\/challenged,http-connect\/ok,http\/challenged,http\/challenged,http-connect\/ok,http-connect\/ok,http\/challenged,http-connect\/ok",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Network route",
+      "check" : "Proxy password is encrypted at rest and kept out of the audit log",
+      "evidence" : "searched the data file and 205 audit entries",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Network route",
+      "check" : "Unreachable proxy blocks traffic instead of leaking the real IP",
+      "evidence" : "localhost:8765: site saw no request; proxy log +0 ; error: Device 2's proxy http:\/\/127.0.0.1:9 can't be reached, so its traffic is blocked to keep your real IP address hidden. Start the proxy, or change or remove the route in device settings.",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Network route",
+      "check" : "App detects the unreachable proxy and warns",
+      "evidence" : "Error: The URL was blocked by a content blocker (blocked because this device's proxy can't be reached; this keeps your real IP address hidden)",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Network route",
+      "check" : "Address-bar loads are blocked too while the proxy is down",
+      "evidence" : "site saw no request",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Network route",
+      "check" : "Claude cannot set proxy passwords",
+      "evidence" : "For safety, proxy user names and passwords can only be entered in the device settings screen.",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Network route",
+      "check" : "Status shows each device's route without passwords",
+      "evidence" : "[{\"accept_language\":\"en-US,en;q=0.9\",\"active_url\":\"http:\/\/localhost:8765\/probe?d=route-auth\",\"browser\":\"Safari\",\"device_id\":1,\"emulated\":true,\"javascript\":true,\"last_activity\":\"Loaded http:\/\/localhost",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Network route",
+      "check" : "Removing the route returns device 4 to the direct connection",
+      "evidence" : "localhost:8765: site saw 127.0.0.1; proxy log +0 ",
+      "status" : "PASS"
     }
   ],
-  "generated" : "2026-12-10T21:16:48Z"
+  "generated" : "2026-12-10T21:58:29Z"
 }

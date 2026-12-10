@@ -81,13 +81,13 @@ SwiftUI views ──▶ AppState (single source of truth, @MainActor)
 | Area | Limit | Why |
 |---|---|---|
 | Rendering engine | All devices use WebKit | Required on iOS (Guideline 2.5.6). Blink/Gecko differences are not detected. |
-| Pixel density | CSS media queries see the iPhone's real density; only JavaScript sees the emulated value | WKWebView can't change the backing scale per view. |
+| Pixel density | Rules inside style sheets see the iPhone's real density; JavaScript (`devicePixelRatio`, `matchMedia`) sees the emulated value | WKWebView can't change the backing scale per view. |
 | Android viewports | Estimated from published resolution ÷ typical pixel ratio, marked "(est.)" | Makers don't publish CSS viewports; Android display-size settings change them. |
-| Network | Rules can block images, third parties or everything; no speed throttling or real IP/region change | iOS gives apps no throttling API; changing location is simulated in pages only, by design. |
+| Network | Rules can block images, third parties or everything. Each device can have its own HTTP or SOCKS5 proxy (its own IP address); while the proxy is unreachable that device's traffic is blocked. No speed throttling | iOS gives apps no throttling API. The app doesn't supply proxies: you add your own. iOS sends `127.0.0.1` traffic without the proxy (it never leaves the phone). |
 | Network inspector | URLs, types, timing and sizes from Resource Timing; no headers or bodies | WebKit doesn't expose them to apps. |
 | Screen recording | Records the DeviceLab screen (ReplayKit) | Captures the device screen you are looking at. |
 | Background | Sessions pause when the app is in the background | iOS suspends apps; tests should run with the app open. |
-| Language header | Pages see the simulated language in JavaScript, but the `Accept-Language` request header follows the iPhone's own language | WKWebView sets this header itself; apps can't change it per web view. (Measured in QA.) |
+| Language header | Page loads, links, redirects, `fetch` and XHR send the simulated `Accept-Language`. Images, style sheets and form posts still send the iPhone's own language | WebKit sets those headers itself; apps can't change them per web view. (Measured in QA.) |
 | Engine checks | Android profiles have no `window.chrome` or `userAgentData`, and WebGL reports "Apple GPU" | They really run on WebKit. Faking these is not done, because that would be bot-detection evasion. |
 | Native apps | Devices can't install or run Android or iOS apps | Each device is a browser environment, not a phone operating system. |
 
