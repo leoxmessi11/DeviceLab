@@ -36,6 +36,15 @@ jobs:
           cd app && RESULTS_DIR="$GITHUB_WORKSPACE/qa-out" nohup python3 Tests/Fixture/server.py > "$GITHUB_WORKSPACE/qa-out/fixture.log" 2>&1 &
           for i in $(seq 1 30); do curl -sf http://127.0.0.1:8765/health && break; sleep 1; done
 
+      - name: Start a real Chrome driver (for the real-browser checks)
+        run: |
+          # Google Chrome and ChromeDriver are preinstalled on GitHub's Mac. Nothing is downloaded.
+          DRIVER="${CHROMEWEBDRIVER:-/usr/local/share/chromedriver-mac-arm64}/chromedriver"
+          { echo "driver: $DRIVER"; "$DRIVER" --version; "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --version; } > "$GITHUB_WORKSPACE/qa-out/real-engine.txt" 2>&1 || true
+          nohup "$DRIVER" --port=9515 > "$GITHUB_WORKSPACE/qa-out/chromedriver.log" 2>&1 &
+          for i in $(seq 1 20); do curl -sf http://127.0.0.1:9515/status && break; sleep 1; done
+          curl -s http://127.0.0.1:9515/status >> "$GITHUB_WORKSPACE/qa-out/real-engine.txt" || echo "chromedriver did not start" >> "$GITHUB_WORKSPACE/qa-out/real-engine.txt"
+
       - name: Pick an iPhone simulator
         run: |
           UDID=$(xcrun simctl list devices available -j | python3 -c '

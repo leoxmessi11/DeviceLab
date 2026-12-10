@@ -45,7 +45,7 @@ struct DeviceSettingsView: View {
                 } header: {
                     Text("Operating system & browser")
                 } footer: {
-                    Text("The DeviceLab test tag is always added to the user agent so site owners can identify test traffic. Pages render with Apple WebKit on every profile.")
+                    Text("The DeviceLab test tag is always added to the user agent so site owners can identify test traffic. The built-in browser renders with Apple WebKit on every profile; for a genuine Chrome engine see \"Real browser engine\" below.")
                 }
 
                 Section {
@@ -122,6 +122,43 @@ struct DeviceSettingsView: View {
                 }
 
                 Section {
+                    Toggle("Use a real browser for this device", isOn: Binding(
+                        get: { config.realEngine != nil },
+                        set: { config.realEngine = $0 ? (config.realEngine ?? RealEngine()) : nil }))
+                    if config.realEngine != nil {
+                        Picker("Kind", selection: Binding(get: { config.realEngine?.kind ?? .chromeProfile }, set: { config.realEngine?.kind = $0 })) {
+                            ForEach(RealEngine.Kind.allCases) { Text($0.rawValue).tag($0) }
+                        }
+                        TextField("WebDriver address (http://computer:9515)", text: Binding(get: { config.realEngine?.hubURL ?? "" }, set: { config.realEngine?.hubURL = $0 }))
+                            .textInputAutocapitalization(.never).autocorrectionDisabled().keyboardType(.URL)
+                        TextField("User name (optional)", text: Binding(get: { config.realEngine?.username ?? "" }, set: { config.realEngine?.username = $0 }))
+                            .textInputAutocapitalization(.never).autocorrectionDisabled()
+                        SecureField("Access key (optional)", text: Binding(get: { config.realEngine?.accessKey ?? "" }, set: { config.realEngine?.accessKey = $0 }))
+                        if config.realEngine?.kind == .chromeProfile {
+                            Toggle("Run Chrome without a window (headless)", isOn: Binding(get: { config.realEngine?.headless ?? true }, set: { config.realEngine?.headless = $0 }))
+                            if config.spec.platform == .iOS {
+                                Text("This profile is an iPhone with Safari. Chrome is a different engine, so results show Chrome's behaviour at this screen size. For genuine Safari on a real iPhone, choose the custom kind with a real-device service.")
+                                    .font(.caption).foregroundStyle(.secondary)
+                            }
+                        } else {
+                            TextField("Capabilities (JSON)", text: Binding(get: { config.realEngine?.customCapabilities ?? "" }, set: { config.realEngine?.customCapabilities = $0 }), axis: .vertical)
+                                .font(.caption.monospaced()).textInputAutocapitalization(.never).autocorrectionDisabled().lineLimit(3...10)
+                            Button("Fill in an Android phone example (Appium)") {
+                                config.realEngine?.customCapabilities = "{\"platformName\": \"Android\", \"browserName\": \"Chrome\", \"appium:automationName\": \"UiAutomator2\", \"appium:deviceName\": \"\(config.spec.manufacturer) \(config.spec.model)\"}"
+                            }
+                        }
+                        if config.realEngine?.isValid == false {
+                            Text(config.realEngine?.url == nil ? "Enter an address that starts with http:// or https://, without a user name in it." : "The capabilities must be a JSON object, for example {\"browserName\": \"chrome\"}.")
+                                .font(.caption).foregroundStyle(.red)
+                        }
+                    }
+                } header: {
+                    Text("Real browser engine")
+                } footer: {
+                    Text("iOS only allows Apple's WebKit inside apps, so the built-in browser can't be real Chrome or real Android. A real browser runs somewhere else and is remote-controlled with the standard WebDriver protocol: Chrome with ChromeDriver on your computer (free), an Android phone or emulator with Appium, or a real-device service. Pages you open in it, and its screenshots, pass through that service. The access key is stored encrypted on this iPhone and is never sent to Claude.")
+                }
+
+                Section {
                     Button("Delete this device's website data", role: .destructive) { confirmClear = true }
                 } footer: {
                     Text("Deletes this device's cookies, local storage, IndexedDB and cache. Other devices are not affected.")
@@ -145,12 +182,13 @@ struct DeviceSettingsView: View {
         (-90...90).contains(config.location.latitude) && (-180...180).contains(config.location.longitude)
             && !config.osVersion.trimmingCharacters(in: .whitespaces).isEmpty
             && (config.proxy?.isValid ?? true)
+            && (config.realEngine?.isValid ?? true)
     }
 
     private func save() {
         saving = true
         Task {
-            await app.updateConfig(config, actor: .user, summary: "Settings saved (\(config.osText), \(config.browser.rawValue), \(config.network.rawValue), location \(config.locationEnabled ? config.location.city : "off"), route \(config.proxy?.displayText ?? "direct"))")
+            await app.updateConfig(config, actor: .user, summary: "Settings saved (\(config.osText), \(config.browser.rawValue), \(config.network.rawValue), location \(config.locationEnabled ? config.location.city : "off"), route \(config.proxy?.displayText ?? "direct"), real browser \(config.realEngine?.displayText ?? "none"))")
             saving = false
             dismiss()
         }

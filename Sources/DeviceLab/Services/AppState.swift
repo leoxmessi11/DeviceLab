@@ -137,6 +137,7 @@ final class AppState: ObservableObject {
         let r = try requireRuntime(id)
         r.stop()
         log(actor, "Stop session", device: id, "Session stopped")
+        if r.real.state != .off { Task { await self.disconnectReal(id, actor: actor) } }
     }
 
     func navigate(_ id: Int, to url: URL, actor: Actor, wait: Bool) async throws -> LoadOutcome? {
@@ -161,6 +162,51 @@ final class AppState: ObservableObject {
             log(actor, "Navigate", device: id, "\(url.absoluteString): \(error.localizedDescription)", success: false)
             throw error
         }
+    }
+
+    // MARK: Real browser engine (remote, over WebDriver)
+
+    func connectReal(_ id: Int, actor: Actor) async throws {
+        let r = try requireRuntime(id)
+        do {
+            try await r.real.connect(config: r.config)
+            r.touch("Real browser connected: \(r.real.engineSummary)")
+            log(actor, "Real browser", device: id, "Connected \(r.config.realEngine?.displayText ?? ""): \(r.real.engineSummary)")
+        } catch {
+            r.touch("Real browser could not connect: \(error.localizedDescription)", isError: true)
+            log(actor, "Real browser", device: id, error.localizedDescription, success: false)
+            throw error
+        }
+    }
+
+    func disconnectReal(_ id: Int, actor: Actor) async {
+        guard let r = runtime(id), r.real.state != .off else { return }
+        await r.real.disconnect()
+        r.touch("Real browser disconnected")
+        log(actor, "Real browser", device: id, "Disconnected")
+    }
+
+    /// Opens a page in the device's real browser, connecting it first if needed.
+    func navigateReal(_ id: Int, to url: URL, actor: Actor) async throws -> RealLoad {
+        let r = try requireRuntime(id)
+        if !r.real.isConnected { try await connectReal(id, actor: actor) }
+        do {
+            let load = try await r.real.open(url, timeout: r.config.testingProfile.loadTimeout)
+            log(actor, "Real browser navigate", device: id, "\(url.absoluteString) → \(load.title)")
+            return load
+        } catch {
+            log(actor, "Real browser navigate", device: id, "\(url.absoluteString): \(error.localizedDescription)", success: false)
+            throw error
+        }
+    }
+
+    func screenshotReal(_ id: Int, actor: Actor) async throws -> URL {
+        let r = try requireRuntime(id)
+        let png = try await r.real.screenshotPNG()
+        let url = SecureStore.screenshotDirectory.appendingPathComponent("D\(id)-real-\(Self.fileStamp()).png")
+        try SecureStore.writeProtected(png, to: url)
+        log(actor, "Real browser screenshot", device: id, url.lastPathComponent)
+        return url
     }
 
     func updateConfig(_ config: EnvironmentConfig, actor: Actor, summary: String) async {
@@ -233,7 +279,7 @@ final class AppState: ObservableObject {
     }
 
     func factoryReset() async {
-        for r in runtimes { await r.clearWebsiteData(); r.stop() }
+        for r in runtimes { await r.clearWebsiteData(); r.stop(); await r.real.disconnect() }
         claude.clearConversation()
         SecureStore.wipeEverything()
         data = AppData()

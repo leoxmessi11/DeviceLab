@@ -20,6 +20,9 @@ struct EnvironmentConfig: Codable, Identifiable, Hashable {
     /// Optional network route for this device only (a proxy the user owns or may use).
     /// nil = the iPhone's own connection.
     var proxy: DeviceProxy? = nil
+    /// Optional genuine remote browser for this device (real Chrome, or a real phone in a device cloud),
+    /// driven over the standard WebDriver protocol. nil = only the built-in WebKit emulation.
+    var realEngine: RealEngine? = nil
 
     /// Accept-Language value matching the simulated language, or nil to leave the system value.
     var acceptLanguage: String? {
@@ -134,6 +137,23 @@ struct DeviceTestResult: Codable, Identifiable, Hashable {
     var baselineDiffPercent: Double?
     var durationSeconds: Double
     var attempts: Int
+    /// The same page in this device's genuine remote browser, when one is set up.
+    var realEngine: RealEngineResult? = nil
+}
+
+/// What the device's real browser (remote, over WebDriver) reported for the tested page.
+struct RealEngineResult: Codable, Hashable {
+    var engine: String
+    var title: String?
+    var finalURL: String?
+    var loadSeconds: Double?
+    var viewportWidth: Int?
+    var documentWidth: Int?
+    var documentHeight: Int?
+    var screenshotFile: String?
+    /// Differences between the real browser and the built-in emulation of the same device.
+    var differences: [String] = []
+    var error: String?
 }
 
 struct TestRun: Codable, Identifiable, Hashable {
@@ -226,5 +246,58 @@ struct DeviceProxy: Codable, Hashable {
         let p = DeviceProxy(kind: kind, host: host, port: port)
         guard p.isValid else { throw LabError("Proxy port must be 1-65535.") }
         return p
+    }
+}
+
+/// A genuine browser that runs outside this iPhone and is remote-controlled over the W3C WebDriver
+/// protocol: ChromeDriver or Selenium Grid on a computer, Appium with an Android phone or emulator,
+/// or a real-device cloud. It gives real engine results where iOS only allows WebKit.
+struct RealEngine: Codable, Hashable {
+    enum Kind: String, Codable, CaseIterable, Identifiable {
+        case chromeProfile = "Chrome with this device's profile"
+        case custom = "Real device or other browser (custom)"
+        var id: String { rawValue }
+    }
+    var kind: Kind = .chromeProfile
+    /// WebDriver address, e.g. http://192.168.1.20:9515 or https://hub.example.com/wd/hub
+    var hubURL = ""
+    var username = ""
+    var accessKey = ""
+    var headless = true
+    /// JSON object with WebDriver capabilities, used when kind is .custom.
+    var customCapabilities = ""
+
+    var url: URL? {
+        let text = hubURL.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard let u = URL(string: text), let scheme = u.scheme?.lowercased(), scheme == "http" || scheme == "https",
+              let host = u.host, !host.isEmpty, u.user == nil, u.password == nil else { return nil }
+        return u
+    }
+
+    var customCapabilitiesObject: [String: Any]? {
+        guard let data = customCapabilities.data(using: .utf8),
+              let object = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else { return nil }
+        return object
+    }
+
+    var isValid: Bool { url != nil && (kind == .chromeProfile || customCapabilitiesObject != nil) }
+
+    /// Shown in lists, logs and to Claude: never contains the user name or access key.
+    var displayText: String {
+        guard let u = url else { return "not set up" }
+        return "\(kind == .chromeProfile ? "Chrome" : "custom browser") at \(u.host ?? "")\(u.port.map { ":\($0)" } ?? "")"
+    }
+
+    /// Parses a WebDriver address given without credentials (used by Claude's tool).
+    static func parseURL(_ text: String) throws -> String {
+        let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard let comps = URLComponents(string: trimmed), let scheme = comps.scheme?.lowercased(),
+              scheme == "http" || scheme == "https", let host = comps.host, !host.isEmpty else {
+            throw LabError("The real-browser address must look like http://host:port or https://host/path.")
+        }
+        guard comps.user == nil, comps.password == nil else {
+            throw LabError("For safety, user names and access keys for a real-browser service can only be entered in the device settings screen.")
+        }
+        return trimmed
     }
 }

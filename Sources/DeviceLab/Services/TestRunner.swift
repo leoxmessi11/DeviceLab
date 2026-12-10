@@ -166,6 +166,12 @@ final class TestRunner: ObservableObject {
             result.brokenLinks = await checkLinks(links, userAgent: config.effectiveUserAgent)
         }
 
+        // The same page in this device's genuine remote browser, when one is set up.
+        if config.realEngine?.isValid == true {
+            progress[id] = "Real browser"
+            result.realEngine = await testReal(id, runtime: runtime, url: url, builtIn: result)
+        }
+
         result.issues = evaluate(result, config: config, jsDisabled: !config.javaScriptEnabled)
         result.verdict = result.issues.contains { $0.severity == .error } ? .failed
             : (result.issues.contains { $0.severity == .warning } ? .warning : .passed)
@@ -173,6 +179,40 @@ final class TestRunner: ObservableObject {
         runtime.touch("Test \(result.verdict.rawValue.lowercased()): \(url.host ?? "")")
         progress[id] = "Done"
         return result
+    }
+
+    /// Loads the page in the real browser, measures it there and compares it with the built-in result.
+    private func testReal(_ id: Int, runtime: DeviceRuntime, url: URL, builtIn: DeviceTestResult) async -> RealEngineResult {
+        var real = RealEngineResult(engine: runtime.config.realEngine?.displayText ?? "real browser")
+        do {
+            let load = try await app.navigateReal(id, to: url, actor: .system)
+            real.engine = runtime.real.engineSummary
+            real.title = load.title; real.finalURL = load.finalURL; real.loadSeconds = load.seconds
+            try? await Task.sleep(nanoseconds: 800_000_000)
+            let script = "return [window.innerWidth, document.documentElement.scrollWidth, document.documentElement.scrollHeight];"
+            if let sizes = try await runtime.real.evaluate(script) as? [Any] {
+                let numbers = sizes.map { ($0 as? NSNumber)?.intValue }
+                if numbers.count == 3 { real.viewportWidth = numbers[0]; real.documentWidth = numbers[1]; real.documentHeight = numbers[2] }
+            }
+            if let png = try? await runtime.real.screenshotPNG() {
+                let name = "D\(id)-real-\(AppState.fileStamp()).png"
+                if (try? SecureStore.writeProtected(png, to: SecureStore.screenshotDirectory.appendingPathComponent(name))) != nil {
+                    real.screenshotFile = name
+                }
+            }
+            if let a = builtIn.pageTitle, let b = real.title, a != b { real.differences.append("Page title: built-in \"\(a)\", real browser \"\(b)\".") }
+            let realOverflow = (real.documentWidth ?? 0) > (real.viewportWidth ?? Int.max) + 2
+            let builtInOverflow = (builtIn.documentWidth ?? 0) > (builtIn.viewportWidth ?? Int.max) + 2
+            if realOverflow != builtInOverflow {
+                real.differences.append("Horizontal scrolling only in the \(realOverflow ? "real browser" : "built-in browser") (\(real.documentWidth ?? 0) px vs \(builtIn.documentWidth ?? 0) px wide).")
+            }
+            if let a = builtIn.documentHeight, let b = real.documentHeight, a > 0, abs(Double(a - b)) / Double(a) > 0.15 {
+                real.differences.append("Page height: built-in \(a) px, real browser \(b) px.")
+            }
+        } catch {
+            real.error = error.localizedDescription
+        }
+        return real
     }
 
     private func failure(_ id: Int, name: String, url: URL, message: String, started: Date, attempts: Int) -> DeviceTestResult {
@@ -220,6 +260,16 @@ final class TestRunner: ObservableObject {
         if let ms = r.ttfbMs, ms > 1800 { issues.append(.init(severity: .warning, category: "Performance", message: "Time to first byte was \(Int(ms)) ms.")) }
         if !r.brokenLinks.isEmpty { issues.append(.init(severity: .error, category: "Navigation", message: "\(r.brokenLinks.count) broken link(s).")) }
         if let d = r.baselineDiffPercent, d > 8 { issues.append(.init(severity: .info, category: "Visual", message: String(format: "Screenshot differs %.1f%% from this device's previous run.", d))) }
+        if let real = r.realEngine {
+            if let error = real.error {
+                issues.append(.init(severity: .warning, category: "Real browser", message: "The real browser check did not run: \(error)"))
+            } else {
+                if let vw = real.viewportWidth, let dw = real.documentWidth, dw > vw + 2 {
+                    issues.append(.init(severity: .error, category: "Real browser", message: "Horizontal scrolling in \(real.engine): the page is \(dw) px wide on a \(vw) px viewport."))
+                }
+                for difference in real.differences { issues.append(.init(severity: .info, category: "Real browser", message: difference)) }
+            }
+        }
         if jsDisabled { issues.append(.init(severity: .info, category: "Setup", message: "JavaScript is off for this device, so in-page measurements were skipped.")) }
         if config.network != .standard { issues.append(.init(severity: .info, category: "Setup", message: "Network profile: \(config.network.rawValue).")) }
         return issues

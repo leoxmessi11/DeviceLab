@@ -35,6 +35,9 @@ final class DeviceRuntime: ObservableObject, Identifiable {
     /// then blocked, so pages never fall back to the iPhone's own connection and real IP address.
     @Published private(set) var routeBlocked = false
 
+    /// This device's genuine remote browser (off until the user or Claude connects it).
+    let real = RealBrowser()
+
     private var dataStore: WKWebsiteDataStore?
     private var ruleList: WKContentRuleList?
     private var blockAllList: WKContentRuleList?
@@ -110,6 +113,8 @@ final class DeviceRuntime: ObservableObject, Identifiable {
     func apply(_ newConfig: EnvironmentConfig) async {
         let wasActive = isActive
         let urls = tabs.compactMap { $0.webView.url }
+        // The real browser was started with the old profile: close it so it can't show stale settings.
+        if newConfig != config, real.state != .off { await real.disconnect(); touch("Real browser disconnected (settings changed)") }
         config = newConfig
         guard wasActive else { return }
         stop()

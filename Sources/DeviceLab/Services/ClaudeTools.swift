@@ -38,6 +38,7 @@ final class ClaudeTools {
         p["testing_profile"] = ["type": "string", "enum": TestingProfile.allCases.map(\.rawValue)] as [String: Any]
         p["orientation"] = ["type": "string", "enum": Orientation.allCases.map(\.rawValue)] as [String: Any]
         p["proxy"] = ["type": "string", "description": "Network route for these devices: http://host:port or socks5://host:port of a proxy the user owns or may use, or an empty string for the iPhone's own connection. Passwords are not accepted here; the user enters them in device settings."] as [String: Any]
+        p["real_browser_url"] = ["type": "string", "description": "WebDriver address (http://host:port) of a ChromeDriver or Selenium service the user runs, to give these devices a genuine Chrome engine with the device's profile. Empty string removes it. User names and access keys are not accepted here; the user enters them in device settings."] as [String: Any]
         p["browser"] = ["type": "string", "enum": [BrowserProfile.safari.rawValue, BrowserProfile.chrome.rawValue, BrowserProfile.samsungInternet.rawValue]] as [String: Any]
         return p
     }()
@@ -87,6 +88,14 @@ final class ClaudeTools {
         ["name": "generate_report",
          "description": "Create a Markdown report file from test runs (the latest run, or the last N runs) and show it in the Tests tab.",
          "input_schema": schema(["last_runs": ["type": "integer", "minimum": 1, "maximum": 20] as [String: Any]])],
+        ["name": "real_browser",
+         "description": "Control a device's genuine remote browser (real Chrome engine or a real phone, over WebDriver), which exists next to the built-in WebKit emulation. Actions: connect, disconnect, status, open (needs url, authorized domains only), back, forward, reload, screenshot. The device must have a real browser set up in its settings.",
+         "input_schema": schema(["device_id": deviceID,
+                                 "action": ["type": "string", "enum": ["connect", "disconnect", "status", "open", "back", "forward", "reload", "screenshot"]] as [String: Any],
+                                 "url": ["type": "string"]], required: ["device_id", "action"])],
+        ["name": "signal_report",
+         "description": "Measure what a website can actually see from one device, next to the configured value: user agent, language, screen, pixel density (scripts and style sheets), engine, operating system, IP route. Each line says how it is transmitted and whether it matches, differs or is an iOS platform limitation. engine: built_in (WebKit on the iPhone) or real (the remote real browser).",
+         "input_schema": schema(["device_id": deviceID, "engine": ["type": "string", "enum": ["built_in", "real"]] as [String: Any]], required: ["device_id"])],
         ["name": "list_authorized_domains",
          "description": "List the domains the user has confirmed they own or may test.",
          "input_schema": schema([:])],
@@ -134,11 +143,13 @@ final class ClaudeTools {
             "network_profile": c.network.rawValue, "javascript": c.javaScriptEnabled, "testing_profile": c.testingProfile.rawValue,
             "network_route": c.proxy.map { "proxy \($0.displayText)" + (r.routeBlocked ? " (UNREACHABLE: traffic blocked)" : "") } ?? "direct (iPhone's own connection and IP)",
             "accept_language": c.acceptLanguage ?? "system default",
+            "real_browser": c.realEngine.map { "\($0.displayText): \(r.real.state.rawValue)" + (r.real.isConnected ? " (\(r.real.engineSummary))" : "") } ?? "not set up",
             "session": r.status.rawValue, "open_tabs": r.tabs.count,
             "active_url": r.activeTab?.urlText ?? "",
             "last_activity": r.lastActivityText,
             "last_activity_at": r.lastActivity?.formatted(date: .omitted, time: .standard) ?? "never",
             "emulated": true,
+            "engine_note": "The built-in browser is Apple WebKit with this device's profile. Only the real browser, when connected, is a genuine other engine.",
         ]
     }
 
@@ -275,6 +286,14 @@ final class ClaudeTools {
                     if v.trimmingCharacters(in: .whitespaces).isEmpty { c.proxy = nil; notes.append("network route direct") }
                     else { let p = try DeviceProxy.parse(v); c.proxy = p; notes.append("network route proxy \(p.displayText)") }
                 }
+                if let v = input["real_browser_url"] as? String {
+                    if v.trimmingCharacters(in: .whitespaces).isEmpty { c.realEngine = nil; notes.append("real browser removed") }
+                    else {
+                        var engine = c.realEngine ?? RealEngine()
+                        engine.hubURL = try RealEngine.parseURL(v)
+                        c.realEngine = engine; notes.append("real browser \(engine.displayText)")
+                    }
+                }
                 if let v = input["browser"] as? String, let b = BrowserProfile(rawValue: v) {
                     guard DeviceCatalog.browsers(for: c.spec.platform).contains(b) else { throw LabError("\(v) is not available on \(c.spec.platform.rawValue) devices.") }
                     c.browser = b; notes.append("browser \(v)")
@@ -283,7 +302,7 @@ final class ClaudeTools {
                 await app.updateConfig(c, actor: .claude, summary: notes.joined(separator: ", "))
                 changed.append("Device \(n): " + notes.joined(separator: ", "))
             }
-            return ("Configured \(changed.count) device(s)", ["changed": changed, "note": "Locations are simulated inside the web pages (JavaScript and the language header). The IP address changes only if a proxy route is set."] as [String: Any])
+            return ("Configured \(changed.count) device(s)", ["changed": changed, "note": "Locations are simulated inside the web pages (JavaScript and the language header). The IP address changes only if a proxy route is set. The built-in browser is always Apple WebKit; a genuine Chrome engine needs the real browser."] as [String: Any])
 
         case "take_screenshots":
             try require(perms.allowScreenshots, "take screenshots")
@@ -319,6 +338,56 @@ final class ClaudeTools {
             app.selectedTab = .tests
             return ("Report saved: \(url.lastPathComponent)", ["file": url.lastPathComponent, "runs": runs.count,
                                                               "preview": String(ReportBuilder.markdown(runs: runs, app: app).prefix(3000))] as [String: Any])
+
+        case "real_browser":
+            let r = try app.requireRuntime(try id(input))
+            let action = input["action"] as? String ?? ""
+            guard r.config.realEngine?.isValid == true else {
+                throw LabError("Device \(r.id) has no real browser set up. The user can add one in the device settings (a ChromeDriver address on their computer, or a real-device service).")
+            }
+            func state() -> [String: Any] {
+                ["device_id": r.id, "real_browser": r.config.realEngine?.displayText ?? "", "state": r.real.state.rawValue,
+                 "engine": r.real.engineSummary, "url": r.real.urlText, "title": r.real.title,
+                 "profile_settings_applied": r.real.applied, "not_applied": r.real.notApplied, "error": nn(r.real.lastError)]
+            }
+            switch action {
+            case "status":
+                return ("Real browser of device \(r.id): \(r.real.state.rawValue)", state())
+            case "connect":
+                try require(perms.allowSessionControl, "control sessions")
+                try await app.connectReal(r.id, actor: .claude)
+                return ("Real browser connected on device \(r.id): \(r.real.engineSummary)", state())
+            case "disconnect":
+                try require(perms.allowSessionControl, "control sessions")
+                await app.disconnectReal(r.id, actor: .claude)
+                return ("Real browser disconnected on device \(r.id)", state())
+            case "open":
+                try require(perms.allowNavigation, "navigate")
+                let url = try app.tests.authorizedURL(input["url"] as? String ?? "")
+                let load = try await app.navigateReal(r.id, to: url, actor: .claude)
+                var out = state()
+                out["seconds"] = (load.seconds * 10).rounded() / 10
+                return ("Real browser of device \(r.id) loaded \(url.host ?? "")", out)
+            case "back", "forward", "reload":
+                try require(perms.allowNavigation, "navigate")
+                if action == "back" { try await r.real.back() } else if action == "forward" { try await r.real.forward() } else { try await r.real.reload() }
+                app.log(.claude, "Real browser \(action)", device: r.id, r.real.urlText)
+                return ("Real browser of device \(r.id): \(action)", state())
+            case "screenshot":
+                try require(perms.allowScreenshots, "take screenshots")
+                let file = try await app.screenshotReal(r.id, actor: .claude)
+                var out = state()
+                out["file"] = file.lastPathComponent
+                return ("Saved a real-browser screenshot of device \(r.id)", out)
+            default:
+                throw LabError("Unknown action \(action).")
+            }
+
+        case "signal_report":
+            let r = try app.requireRuntime(try id(input))
+            let report: SignalReport
+            if (input["engine"] as? String) == "real" { report = try await SignalAudit.real(r) } else { report = try await SignalAudit.builtIn(r) }
+            return ("Device \(r.id) signals (\(report.engine)): \(report.limitations) platform limitation(s), \(report.differences) difference(s)", report.json)
 
         case "list_authorized_domains":
             return ("\(app.data.authorizedDomains.count) authorized domain(s)", ["domains": app.data.authorizedDomains])

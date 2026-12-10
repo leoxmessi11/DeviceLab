@@ -244,6 +244,7 @@ final class ClaudeController: ObservableObject {
         - Before acting on devices, check their state with list_devices or get_device_status when you are not sure of it.
         - The devices are emulations (screen size, user agent, simulated location in WebKit on this iPhone), not real phones. Locations are simulated and must never be presented as real.
         - A device's IP address changes only if the user gives it a proxy route (configure_devices proxy). Only set a proxy the user names; never invent one.
+        - The built-in browser of every device is Apple WebKit, also for Android profiles. A genuine Chrome engine or a real phone exists only when the user has set up a real browser for the device (real_browser tool). Say which engine a result came from, and use signal_report to show what websites actually see. Never describe a built-in result as real Chrome or real Android.
         - Automated navigation and tests only work on domains the user has authorized. You cannot add authorized domains; ask the user to add them in the Privacy tab.
         - All test traffic is labelled with a DeviceLab user-agent tag. Never try to disguise automated traffic, evade bot protection, or manipulate analytics.
         - \"Close\" a device means stop its session; \"restart\" means restart_sessions; \"launch the browser\" means start_sessions; \"open device N\" means open_device.

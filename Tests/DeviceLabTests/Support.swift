@@ -6,7 +6,7 @@ import Darwin
 import CryptoKit
 @testable import DeviceLab
 
-/// Collects PASS / FAIL / BLOCKED / NOT APPLICABLE results with evidence and
+/// Collects PASS / FAIL / BLOCKED / NOT APPLICABLE / PLATFORM LIMITATION results with evidence and
 /// uploads them to the fixture server, which writes them into the CI results.
 @MainActor
 enum QA {

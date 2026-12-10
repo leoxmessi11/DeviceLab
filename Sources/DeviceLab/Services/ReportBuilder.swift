@@ -27,6 +27,12 @@ enum ReportBuilder {
                     "screenshot_diff_vs_previous_percent": nn(r.baselineDiffPercent.map { ($0 * 10).rounded() / 10 }),
                     "issues": r.issues.map { "[\($0.severity.rawValue)] \($0.category): \($0.message)" },
                     "attempts": r.attempts, "seconds": (r.durationSeconds * 10).rounded() / 10,
+                    "real_browser": r.realEngine.map { real -> Any in
+                        ["engine": real.engine, "title": nn(real.title), "final_url": nn(real.finalURL),
+                         "load_seconds": nn(real.loadSeconds.map { ($0 * 10).rounded() / 10 }),
+                         "viewport_width": nn(real.viewportWidth), "document_width": nn(real.documentWidth),
+                         "screenshot": nn(real.screenshotFile), "differences_vs_built_in": real.differences, "error": nn(real.error)] as [String: Any]
+                    } ?? NSNull(),
                 ]
             },
         ]
@@ -35,7 +41,7 @@ enum ReportBuilder {
     static func markdown(runs: [TestRun], app: AppState) -> String {
         var md = "# DeviceLab Test Report\n\n"
         md += "Generated \(Date().formatted(date: .long, time: .standard)).\n\n"
-        md += "> All devices are **emulated** in Apple WebKit (screen size, user agent, simulated location). They are not physical phones; Android profiles do not use Chrome's Blink engine. Test traffic carries the user-agent tag `\(DeviceCatalog.testTrafficTag)`.\n\n"
+        md += "> All devices are **emulated** in Apple WebKit (screen size, user agent, simulated location). They are not physical phones; Android profiles do not use Chrome's Blink engine in the built-in browser. Results marked "real browser" come from a genuine remote browser. Test traffic carries the user-agent tag `\(DeviceCatalog.testTrafficTag)`.\n\n"
         for run in runs {
             md += "## \(run.kind): \(run.url)\n\n"
             md += "- Date: \(run.date.formatted(date: .abbreviated, time: .standard))\n- Requested by: \(run.requestedBy.rawValue)\n- Summary: \(run.summary)\n\n"
@@ -43,6 +49,16 @@ enum ReportBuilder {
             for r in run.results {
                 let width = r.documentWidth.map { "\($0)/\(r.viewportWidth ?? 0)" } ?? "–"
                 md += "| \(r.deviceName) | \(r.verdict.rawValue) | \(r.httpStatus.map(String.init) ?? "–") | \(r.loadMs.map { String(Int($0)) } ?? "–") | \(width) | \(r.jsErrors.count) | \(r.brokenLinks.count) |\n"
+            }
+            let realResults = run.results.filter { $0.realEngine != nil }
+            if !realResults.isEmpty {
+                md += "\n### Real browser results\n\nThe same page in each device's genuine remote browser.\n\n| Device | Real browser | Title | Load (s) | Width (doc/viewport) | Differences from built-in |\n|---|---|---|---|---|---|\n"
+                for r in realResults {
+                    guard let real = r.realEngine else { continue }
+                    if let error = real.error { md += "| \(r.deviceName) | \(real.engine) | did not run: \(error) | – | – | – |\n"; continue }
+                    let width = real.documentWidth.map { "\($0)/\(real.viewportWidth ?? 0)" } ?? "–"
+                    md += "| \(r.deviceName) | \(real.engine) | \(real.title ?? "–") | \(real.loadSeconds.map { String(format: "%.1f", $0) } ?? "–") | \(width) | \(real.differences.isEmpty ? "none" : real.differences.joined(separator: " ")) |\n"
+                }
             }
             md += "\n### Differences between devices\n\n" + run.crossDeviceNotes.map { "- \($0)" }.joined(separator: "\n") + "\n\n"
             for r in run.results where !r.issues.isEmpty || !r.jsErrors.isEmpty {
@@ -56,7 +72,7 @@ enum ReportBuilder {
         }
         md += "## Device configurations\n\n"
         for c in app.data.configs {
-            md += "- **Device \(c.id)** \(c.spec.manufacturer) \(c.spec.model): \(c.spec.viewportText), \(c.osText), \(c.browser.rawValue), simulated location \(c.locationEnabled ? c.location.summary : "off"), network \(c.network.rawValue), route \(c.proxy?.displayText ?? "direct")\n"
+            md += "- **Device \(c.id)** \(c.spec.manufacturer) \(c.spec.model): \(c.spec.viewportText), \(c.osText), \(c.browser.rawValue), simulated location \(c.locationEnabled ? c.location.summary : "off"), network \(c.network.rawValue), route \(c.proxy?.displayText ?? "direct"), real browser \(c.realEngine?.displayText ?? "none")\n"
         }
         return md
     }

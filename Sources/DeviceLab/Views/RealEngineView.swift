@@ -1,0 +1,271 @@
+import SwiftUI
+
+/// "What websites see": configured values next to values measured in the page.
+struct SignalReportView: View {
+    @ObservedObject var runtime: DeviceRuntime
+    @ObservedObject var real: RealBrowser
+    @Environment(\.dismiss) private var dismiss
+    @State private var useReal = false
+    @State private var report: SignalReport?
+    @State private var errorText: String?
+    @State private var loading = false
+
+    init(runtime: DeviceRuntime) {
+        self.runtime = runtime
+        self.real = runtime.real
+    }
+
+    var body: some View {
+        NavigationStack {
+            List {
+                if real.isConnected {
+                    Picker("Browser", selection: $useReal) {
+                        Text("Built-in").tag(false)
+                        Text("Real browser").tag(true)
+                    }
+                    .pickerStyle(.segmented)
+                    .listRowBackground(Color.clear)
+                }
+                if loading { ProgressView("Measuring in the page…") }
+                if let errorText { Text(errorText).font(.callout).foregroundStyle(Theme.bad) }
+                if let report {
+                    Section {
+                        LabeledContent("Browser", value: report.engine)
+                        LabeledContent("Page", value: report.pageURL.isEmpty ? "–" : report.pageURL)
+                        LabeledContent("Platform limitations", value: "\(report.limitations)")
+                        LabeledContent("Differences", value: "\(report.differences)")
+                    } footer: {
+                        Text("\"Measured\" values are read inside the page, exactly as a website reads them. \"Platform limitation\" means iOS does not let any app change that value.")
+                    }
+                    ForEach(SignalRow.Channel.allShown, id: \.self) { channel in
+                        let rows = report.rows.filter { $0.channel == channel }
+                        if !rows.isEmpty {
+                            Section(channel.rawValue) {
+                                ForEach(rows) { row in SignalRowView(row: row) }
+                            }
+                        }
+                    }
+                }
+            }
+            .navigationTitle("What websites see")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) { Button("Done") { dismiss() } }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button { Task { await measure() } } label: { Image(systemName: "arrow.clockwise") }
+                        .accessibilityLabel("Measure again").disabled(loading)
+                }
+            }
+            .task { await measure() }
+            .onChange(of: useReal) { _, _ in Task { await measure() } }
+        }
+    }
+
+    private func measure() async {
+        loading = true
+        errorText = nil
+        defer { loading = false }
+        do {
+            if useReal && real.isConnected { report = try await SignalAudit.real(runtime) } else { report = try await SignalAudit.builtIn(runtime) }
+        } catch {
+            report = nil
+            errorText = error.localizedDescription
+        }
+    }
+}
+
+extension SignalRow.Channel {
+    static let allShown: [SignalRow.Channel] = [.request, .script, .style, .network, .local]
+}
+
+private struct SignalRowView: View {
+    let row: SignalRow
+
+    private var color: Color {
+        switch row.status {
+        case .matches: return Theme.good
+        case .limitation: return Theme.warn
+        case .differs: return Theme.bad
+        case .info: return .secondary
+        }
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            HStack(alignment: .firstTextBaseline) {
+                Text(row.signal).font(.subheadline.weight(.semibold))
+                Spacer()
+                Text(row.status.rawValue).font(.caption2.weight(.semibold))
+                    .padding(.horizontal, 7).padding(.vertical, 2)
+                    .background(color.opacity(0.15), in: Capsule()).foregroundStyle(color)
+            }
+            Text("Configured: \(row.configured)").font(.caption).foregroundStyle(.secondary).lineLimit(3)
+            Text("Measured: \(row.actual)").font(.caption).lineLimit(3)
+            Text(row.note).font(.caption2).foregroundStyle(.secondary)
+        }
+        .padding(.vertical, 2)
+        .accessibilityElement(children: .combine)
+    }
+}
+
+/// The device's genuine remote browser: a live picture you can tap, with address bar and controls.
+struct RealEngineView: View {
+    @EnvironmentObject var app: AppState
+    @ObservedObject var runtime: DeviceRuntime
+    @ObservedObject var real: RealBrowser
+    @Environment(\.dismiss) private var dismiss
+    @State private var address = ""
+    @State private var typed = ""
+    @State private var errorText: String?
+    @State private var showSignals = false
+
+    init(runtime: DeviceRuntime) {
+        self.runtime = runtime
+        self.real = runtime.real
+    }
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(spacing: 12) {
+                    if runtime.config.realEngine?.isValid != true {
+                        notSetUp
+                    } else {
+                        statusCard
+                        if real.isConnected { browser }
+                    }
+                    if let errorText { Text(errorText).font(.caption).foregroundStyle(Theme.bad) }
+                }
+                .padding()
+            }
+            .background(Theme.page)
+            .navigationTitle("Real browser · Device \(runtime.id)")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) { Button("Done") { dismiss() } }
+                ToolbarItem(placement: .confirmationAction) {
+                    if real.isConnected {
+                        Button { showSignals = true } label: { Image(systemName: "eye") }.accessibilityLabel("What websites see")
+                    }
+                }
+            }
+            .sheet(isPresented: $showSignals) { SignalReportView(runtime: runtime) }
+            .onChange(of: real.urlText) { _, new in address = new }
+            .onAppear { address = real.urlText }
+        }
+    }
+
+    private var notSetUp: some View {
+        Card {
+            VStack(alignment: .leading, spacing: 8) {
+                Label("No real browser set up", systemImage: "globe.badge.chevron.backward").font(.headline)
+                Text("The built-in browser of every device is Apple WebKit, because iOS allows no other engine. For genuine Chrome results, or a real Android phone or iPhone, connect a real browser: Chrome with ChromeDriver on your computer, or a real-device service.")
+                    .font(.callout).foregroundStyle(.secondary)
+                Text("Open the device settings (slider button) and fill in \"Real browser engine\".").font(.callout)
+            }
+        }
+    }
+
+    private var statusCard: some View {
+        Card {
+            VStack(alignment: .leading, spacing: 8) {
+                HStack {
+                    Circle().fill(real.isConnected ? Theme.good : (real.state == .failed ? Theme.bad : Color.secondary)).frame(width: 10, height: 10)
+                    Text(real.state.rawValue).font(.headline)
+                    Spacer()
+                    if real.state == .connecting || real.busy { ProgressView() }
+                    Button(real.isConnected ? "Disconnect" : "Connect") {
+                        Task {
+                            errorText = nil
+                            if real.isConnected { await app.disconnectReal(runtime.id, actor: .user) }
+                            else { do { try await app.connectReal(runtime.id, actor: .user) } catch { errorText = error.localizedDescription } }
+                        }
+                    }
+                    .buttonStyle(.borderedProminent).disabled(real.state == .connecting)
+                }
+                Text(runtime.config.realEngine?.displayText ?? "").font(.caption).foregroundStyle(.secondary)
+                if real.isConnected {
+                    Text("Running: \(real.engineSummary)").font(.caption)
+                    ForEach(real.applied, id: \.self) { Label($0, systemImage: "checkmark.circle").font(.caption2).foregroundStyle(Theme.good) }
+                    ForEach(real.notApplied, id: \.self) { Label($0, systemImage: "info.circle").font(.caption2).foregroundStyle(.secondary) }
+                } else if let error = real.lastError {
+                    Text(error).font(.caption).foregroundStyle(Theme.bad)
+                }
+            }
+        }
+    }
+
+    private var browser: some View {
+        VStack(spacing: 10) {
+            HStack(spacing: 8) {
+                TextField("Web address", text: $address)
+                    .keyboardType(.URL).textInputAutocapitalization(.never).autocorrectionDisabled().submitLabel(.go)
+                    .onSubmit(go)
+                Button(action: go) { Image(systemName: "arrow.right.circle.fill") }.accessibilityLabel("Open address")
+            }
+            .padding(.horizontal, 12).padding(.vertical, 9)
+            .background(Theme.card, in: RoundedRectangle(cornerRadius: 11))
+
+            if let image = real.screenshot {
+                Image(uiImage: image)
+                    .resizable().scaledToFit()
+                    .overlay {
+                        GeometryReader { geometry in
+                            Color.clear.contentShape(Rectangle())
+                                .gesture(SpatialTapGesture().onEnded { tap in
+                                    let x = tap.location.x / max(geometry.size.width, 1), y = tap.location.y / max(geometry.size.height, 1)
+                                    run { try await real.tap(xFraction: x, yFraction: y) }
+                                })
+                        }
+                    }
+                    .clipShape(RoundedRectangle(cornerRadius: 12))
+                    .overlay(RoundedRectangle(cornerRadius: 12).stroke(Color.secondary.opacity(0.3)))
+                    .accessibilityLabel("Picture of the real browser. Tap a spot to tap the page there.")
+                Text(real.title.isEmpty ? "Tap the picture to tap the page." : "\(real.title) · tap the picture to tap the page").font(.caption).foregroundStyle(.secondary)
+            } else {
+                Text("Open a web address to see the real browser.").font(.callout).foregroundStyle(.secondary).padding(.vertical, 30)
+            }
+
+            HStack {
+                Button { run { try await real.back() } } label: { Image(systemName: "chevron.backward") }.accessibilityLabel("Back")
+                Spacer()
+                Button { run { try await real.forward() } } label: { Image(systemName: "chevron.forward") }.accessibilityLabel("Forward")
+                Spacer()
+                Button { run { try await real.reload() } } label: { Image(systemName: "arrow.clockwise") }.accessibilityLabel("Reload")
+                Spacer()
+                Button { run { try await real.scroll(by: -500) } } label: { Image(systemName: "arrow.up") }.accessibilityLabel("Scroll up")
+                Spacer()
+                Button { run { try await real.scroll(by: 500) } } label: { Image(systemName: "arrow.down") }.accessibilityLabel("Scroll down")
+                Spacer()
+                Button { run { _ = try await app.screenshotReal(runtime.id, actor: .user) } } label: { Image(systemName: "camera") }.accessibilityLabel("Save screenshot")
+            }
+            .font(.title3).padding(.horizontal, 8)
+
+            HStack(spacing: 8) {
+                TextField("Type into the focused field", text: $typed)
+                    .textInputAutocapitalization(.never).autocorrectionDisabled()
+                Button("Send") {
+                    let text = typed
+                    typed = ""
+                    run { try await real.type(text) }
+                }
+                .disabled(typed.isEmpty)
+            }
+            .padding(.horizontal, 12).padding(.vertical, 9)
+            .background(Theme.card, in: RoundedRectangle(cornerRadius: 11))
+        }
+        .disabled(real.busy)
+    }
+
+    private func go() {
+        guard let url = BrowserTab.normalize(address.trimmingCharacters(in: .whitespaces)) else { errorText = "That is not a web address."; return }
+        run { _ = try await app.navigateReal(runtime.id, to: url, actor: .user) }
+    }
+
+    private func run(_ work: @escaping () async throws -> Void) {
+        Task {
+            errorText = nil
+            do { try await work() } catch { errorText = error.localizedDescription }
+        }
+    }
+}

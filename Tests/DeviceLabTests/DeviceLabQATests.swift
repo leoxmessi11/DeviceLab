@@ -88,17 +88,17 @@ final class DeviceLabQATests: XCTestCase {
             let linkLang = (linkReq?["headers"] as? [String: String])?["Accept-Language"] ?? "(no request)"
             QA.expect(area, "Accept-Language after tapping a link = simulated language", linkLang == expectedLang, "'\(linkLang)'")
             let imgLang = langHeader("/img.png", tag)
-            QA.record(area, "Accept-Language of images and style sheets", imgLang == expectedLang ? "PASS" : "FAIL",
-                      "'\(imgLang)'. WebKit requests sub-resources with the iPhone's own language; apps cannot change it per web view.")
+            QA.record(area, "Accept-Language of images and style sheets", imgLang == expectedLang ? "PASS" : "PLATFORM LIMITATION",
+                      "Built-in browser sent '\(imgLang)', configured '\(expectedLang)'. Verified not working in the built-in browser: WebKit requests sub-resources with the iPhone's own language and iOS gives apps no per-device setting. The real-browser check for this device is in the Real engine section.")
             let dppx3 = ((js["cssResolution"] as? [String: Any])?["dppx3"] as? Bool) ?? false
             QA.expect(area, "matchMedia() resolution follows profile", dppx3 == (config.spec.devicePixelRatio >= 3),
                       "matchMedia('(min-resolution: 3dppx)') = \(dppx3); profile DPR \(config.spec.devicePixelRatio)")
             let cssDppx3 = (js["cssStylesheetDppx3"] as? Bool) ?? false
-            QA.record(area, "Stylesheet @media resolution follows profile", cssDppx3 == (config.spec.devicePixelRatio >= 3) ? "PASS" : "FAIL",
-                      "@media (min-resolution: 3dppx) applied = \(cssDppx3); profile DPR \(config.spec.devicePixelRatio). Stylesheets use this iPhone's real screen density; WebKit gives apps no way to change it.")
+            QA.record(area, "Stylesheet @media resolution follows profile", cssDppx3 == (config.spec.devicePixelRatio >= 3) ? "PASS" : "PLATFORM LIMITATION",
+                      "@media (min-resolution: 3dppx) applied = \(cssDppx3); profile DPR \(config.spec.devicePixelRatio). Verified not working in the built-in browser: style sheets use this iPhone's real screen density (\(UIScreen.main.scale)x) and iOS has no setting to change it.")
             if config.spec.platform == .android {
-                QA.record(area, "Engine signals consistent with Chrome/Samsung UA", (js["hasChromeObject"] as? Bool == true) ? "PASS" : "FAIL",
-                          "window.chrome=\(js["hasChromeObject"] ?? "?"), userAgentData=\(js["userAgentData"] ?? "null"), WebGL '\(js["webglRenderer"] ?? "?")'. Pages render in WebKit, so engine checks reveal it.")
+                QA.record(area, "Engine signals consistent with Chrome/Samsung UA", (js["hasChromeObject"] as? Bool == true) ? "PASS" : "PLATFORM LIMITATION",
+                          "window.chrome=\(js["hasChromeObject"] ?? "?"), userAgentData=\(js["userAgentData"] ?? "null"), WebGL '\(js["webglRenderer"] ?? "?")'. Verified not working in the built-in browser: iOS requires WebKit, and DeviceLab does not fake Chrome's signals. The real-browser check for this device is in the Real engine section.")
             }
             QA.record(area, "Automation detectable by the website", "PASS",
                       "Declared: UA tag '\(DeviceCatalog.testTrafficTag)' and window.__deviceLab. webdriver=\(js["webdriver"] ?? "?"); script-made click isTrusted=\(js["syntheticClickIsTrusted"] ?? "?").")
@@ -770,6 +770,183 @@ final class DeviceLabQATests: XCTestCase {
         r = await tools.execute(name: "configure_devices", input: ["device_ids": [1, 2, 4, 5], "proxy": ""])
         let back = await routeCheck(4, base: base, tag: "route-back", proxyPort: nil)
         QA.expect("Network route", "Removing the route returns device 4 to the direct connection", r.success && !back.proxied && back.ip == direct.ip, back.detail)
+    }
+
+    // MARK: 13. Real browser engine (genuine Chrome over WebDriver) and the "What websites see" report
+
+    private func probeData(_ tag: String) async -> [String: Any]? {
+        _ = await Env.wait(12) { (((try? await Fixture.results(device: tag))?["collected"] as? [Any])?.isEmpty == false) }
+        return ((try? await Fixture.results(device: tag))?["collected"] as? [[String: Any]])?.first
+    }
+
+    private func headerLanguage(_ path: String, _ tag: String) async -> String {
+        let all = (try? await Fixture.get("/requests?last=6000")) as? [[String: Any]] ?? []
+        let r = all.last { $0["path"] as? String == path && ($0["query"] as? [String: String])?["d"] == tag }
+        return (r?["headers"] as? [String: String])?["Accept-Language"] ?? "(no request)"
+    }
+
+    func test13_RealEngineAndSignalReport() async throws {
+        let app = Env.app!
+        let tools = app.claude.tools
+        let hub = "http://127.0.0.1:9515"
+
+        // Part 1: the report measures the built-in browser and names its limits instead of hiding them.
+        for id in 1...5 { try? await app.startSession(id, actor: .user) }
+        for id in [1, 2] {
+            _ = try? await Env.load(id, "/probe?d=sig\(id)")
+            let runtime = try app.requireRuntime(id)
+            let report = try? await SignalAudit.builtIn(runtime)
+            let rows = report?.rows ?? []
+            func row(_ name: String) -> SignalRow? { rows.first { $0.signal == name } }
+            let density = row("Pixel density for style sheets")
+            let realScale = Double(UIScreen.main.scale)
+            QA.expect("Signal report D\(id)", "Style-sheet density is measured and shown next to the profile value",
+                      density != nil && density?.actual == (realScale == realScale.rounded() ? "\(Int(realScale))x" : "\(realScale)x")
+                        && (density?.status == .limitation) == (realScale != runtime.config.spec.devicePixelRatio),
+                      "configured \(density?.configured ?? "?"), measured \(density?.actual ?? "?"), status \(density?.status.rawValue ?? "?")")
+            let engine = row("Browser engine")
+            QA.expect("Signal report D\(id)", "Engine is reported as it really is",
+                      engine?.actual == "Apple WebKit" && engine?.status == (id == 1 ? SignalRow.Status.matches : SignalRow.Status.limitation),
+                      "configured \(engine?.configured ?? "?"), measured \(engine?.actual ?? "?"), status \(engine?.status.rawValue ?? "?")")
+            let ua = row("User agent")
+            QA.expect("Signal report D\(id)", "Measured user agent matches the configured one", ua?.status == .matches, String((ua?.actual ?? "?").suffix(70)))
+            let language = row("Language of images, style sheets and form posts")
+            QA.expect("Signal report D\(id)", "Sub-resource language shows the iPhone's own value, not the profile's",
+                      language?.actual == SignalAudit.systemAcceptLanguage, "configured \(language?.configured ?? "?"), actual \(language?.actual ?? "?"), status \(language?.status.rawValue ?? "?")")
+        }
+        var r = await tools.execute(name: "signal_report", input: ["device_id": 2])
+        QA.expect("Signal report", "Claude can read the report (signal_report tool)", r.success && r.json.contains("Platform limitation") && r.json.contains("Apple WebKit"), r.summary)
+
+        // Part 2: genuine Chrome. Needs ChromeDriver on the test Mac; without it these checks are BLOCKED, not passed.
+        var hubUp = false
+        if let url = URL(string: hub + "/status"), let answer = try? await URLSession.shared.data(from: url) {
+            hubUp = String(decoding: answer.0, as: UTF8.self).contains("ready")
+        }
+        guard hubUp else {
+            QA.record("Real engine", "Genuine Chrome engine checks", "BLOCKED", "No ChromeDriver is running at \(hub) on the test machine, so the real-browser checks could not run.")
+            return
+        }
+        r = await tools.execute(name: "configure_devices", input: ["device_ids": [3], "real_browser_url": "http://user:key@127.0.0.1:9515"])
+        QA.expect("Real engine", "Claude cannot set real-browser credentials", !r.success && app.config(3)!.realEngine == nil, r.summary)
+        r = await tools.execute(name: "configure_devices", input: ["device_ids": [2, 3, 4, 5], "real_browser_url": hub])
+        QA.expect("Real engine", "Claude sets the real browser for devices 2-5", r.success && app.config(4)!.realEngine?.isValid == true, r.summary)
+        var first = app.config(1)!
+        first.realEngine = RealEngine(kind: .chromeProfile, hubURL: hub, username: "qa-user", accessKey: "qa-access-key-123")
+        await app.updateConfig(first, actor: .user, summary: "QA real browser")
+
+        for id in 1...5 {
+            let runtime = try app.requireRuntime(id)
+            let config = runtime.config
+            let area = "Real engine D\(id)"
+            let tag = "real\(id)"
+            do { try await app.connectReal(id, actor: .user) } catch {
+                QA.expect(area, "Real Chrome starts with this device's profile", false, error.localizedDescription)
+                continue
+            }
+            QA.expect(area, "Real Chrome starts with this device's profile", runtime.real.isConnected && runtime.real.browserName.contains("chrome"),
+                      "\(runtime.real.engineSummary); applied: \(runtime.real.applied.joined(separator: "; "))")
+            let load = try? await app.navigateReal(id, to: Fixture.url("/probe?d=\(tag)"), actor: .user)
+            guard let js = await probeData(tag) else {
+                QA.expect(area, "Probe page reports from the real browser", false, "no data; load \(load?.title ?? "failed"); \(runtime.real.lastError ?? "")")
+                continue
+            }
+            let server = js["_server"] as? [String: Any] ?? [:]
+            let headers = server["headers"] as? [String: String] ?? [:]
+            let expectedLang = config.acceptLanguage ?? ""
+            QA.expect(area, "User-Agent header = profile, with the test tag", headers["User-Agent"] == config.effectiveUserAgent && (headers["User-Agent"] ?? "").contains("DeviceLab-Test"), String((headers["User-Agent"] ?? "").suffix(90)))
+            // The three checks that are platform limitations in the built-in browser, run unchanged here.
+            let imgLang = await headerLanguage("/img.png", tag)
+            // Chrome may send the full list or only the first language; the first language must be the configured one.
+            func firstLanguage(_ header: String) -> String { header.split(separator: ",").first.map { String($0.split(separator: ";")[0]) } ?? "" }
+            QA.expect(area, "Accept-Language of images and style sheets", firstLanguage(imgLang) == config.location.language, "'\(imgLang)' vs configured '\(expectedLang)'")
+            let docLang = await headerLanguage("/probe", tag)
+            QA.expect(area, "Accept-Language of the page load", firstLanguage(docLang) == config.location.language, "'\(docLang)'")
+            let cssDppx3 = (js["cssStylesheetDppx3"] as? Bool) ?? false
+            QA.expect(area, "Stylesheet @media resolution follows profile", cssDppx3 == (config.spec.devicePixelRatio >= 3),
+                      "@media (min-resolution: 3dppx) applied = \(cssDppx3); profile DPR \(config.spec.devicePixelRatio)")
+            let hasChrome = js["hasChromeObject"] as? Bool == true
+            let uaData = js["userAgentData"]
+            if config.spec.platform == .android {
+                QA.expect(area, "Engine signals consistent with Chrome/Samsung UA", hasChrome && uaData != nil && !(uaData is NSNull),
+                          "window.chrome=\(hasChrome), userAgentData=\(uaData ?? "null"), WebGL '\(js["webglRenderer"] ?? "?")'. These are Chrome's own signals; nothing is imitated.")
+                QA.record(area, "Genuine Android operating system and hardware", "BLOCKED",
+                          "This run used real Chrome (\(runtime.real.engineSummary)) in phone mode on the test Mac: a genuine Blink engine, not an Android phone. A real \(config.spec.manufacturer) \(config.spec.model) needs your own Android device or a device service (custom kind); none was available to the test.")
+            } else {
+                QA.record(area, "Genuine Safari on a real iPhone 8 (2x screen)", "BLOCKED",
+                          "Chrome can show this profile's 2x density to style sheets (checked above), but it is not Safari. A real iPhone 8 needs a physical device or a device service (custom kind); none was available to the test.")
+            }
+            let screen = js["screen"] as? [String: Any] ?? [:]
+            QA.expect(area, "Screen, density, language and time zone = profile",
+                      (screen["w"] as? Int) == Int(config.viewportSize.width) && abs(((js["dpr"] as? NSNumber)?.doubleValue ?? 0) - config.spec.devicePixelRatio) < 0.01
+                        && (js["language"] as? String) == config.location.language && (js["timeZone"] as? String) == config.location.timeZoneID,
+                      "screen \(screen["w"] ?? "?"), dpr \(js["dpr"] ?? "?"), language \(js["language"] ?? "?"), zone \(js["timeZone"] ?? "?")")
+            QA.record(area, "Automation detectable by the website", (js["webdriver"] as? Bool == true) ? "PASS" : "FAIL",
+                      "navigator.webdriver=\(js["webdriver"] ?? "?") and the DeviceLab tag in the user agent. Nothing is hidden.")
+            if let report = try? await SignalAudit.real(runtime) {
+                let engine = report.rows.first { $0.signal == "Browser engine" }
+                let system = report.rows.first { $0.signal == "Operating system" }
+                QA.expect(area, "Report tells real engine from real phone",
+                          (engine?.actual ?? "").contains("Chromium Blink") && system?.status == .differs && report.rows.first { $0.signal == "Pixel density for style sheets" }?.status == .matches,
+                          "engine: \(engine?.actual ?? "?") [\(engine?.status.rawValue ?? "?")]; system: \(system?.actual ?? "?") [\(system?.status.rawValue ?? "?")]")
+            } else {
+                QA.expect(area, "Report tells real engine from real phone", false, "no report")
+            }
+        }
+
+        // Interaction in the real browser: tap a link, type into a field, screenshot.
+        let two = try app.requireRuntime(2)
+        if two.real.isConnected {
+            _ = try? await app.navigateReal(2, to: Fixture.url("/probe?d=realtap"), actor: .user)
+            let spot = (try? await two.real.evaluate("const b = document.getElementById('next').getBoundingClientRect(); return [(b.left + b.width / 2) / window.innerWidth, (b.top + b.height / 2) / window.innerHeight];")) as? [Any] ?? []
+            if spot.count == 2, let x = (spot[0] as? NSNumber)?.doubleValue, let y = (spot[1] as? NSNumber)?.doubleValue {
+                try? await two.real.tap(xFraction: x, yFraction: y)
+                let moved = await Env.wait(6) { await two.real.refreshView(); return two.real.urlText.contains("/page2") }
+                QA.expect("Real engine", "Tapping the picture taps the real page", moved, two.real.urlText)
+            } else {
+                QA.expect("Real engine", "Tapping the picture taps the real page", false, "link position not found: \(spot)")
+            }
+            _ = try? await app.navigateReal(2, to: Fixture.url("/form"), actor: .user)
+            _ = try? await two.real.evaluate("document.getElementById('name').focus(); return true;")
+            try? await two.real.type("Ada Lovelace")
+            let typed = (try? await two.real.evaluate("return document.getElementById('name').value;")) as? String ?? ""
+            QA.expect("Real engine", "Typing reaches the real page", typed == "Ada Lovelace", "'\(typed)'")
+            let png = (try? await two.real.screenshotPNG()) ?? Data()
+            QA.expect("Real engine", "Real-browser screenshot shows content", !png.isEmpty && !ImageCheck.isBlank(png), "\(png.count) bytes")
+            await Fixture.upload("real-browser-device2.png", png)
+        }
+
+        // Claude's tools and the compatibility test use the real browser too.
+        r = await tools.execute(name: "real_browser", input: ["device_id": 4, "action": "open", "url": Fixture.base + "/page2?d=realclaude"])
+        QA.expect("Real engine", "Claude opens a page in the real browser", r.success && r.json.contains("page2"), r.summary)
+        r = await tools.execute(name: "real_browser", input: ["device_id": 4, "action": "screenshot"])
+        QA.expect("Real engine", "Claude takes a real-browser screenshot", r.success && r.json.contains("-real-"), r.summary)
+        r = await tools.execute(name: "signal_report", input: ["device_id": 4, "engine": "real"])
+        QA.expect("Real engine", "Claude reads the real-browser signal report", r.success && r.json.contains("Chromium Blink"), r.summary)
+        r = await tools.execute(name: "real_browser", input: ["device_id": 4, "action": "open", "url": "https://example.org/"])
+        QA.expect("Real engine", "Real browser refuses unauthorized websites", !r.success, r.summary)
+        let run = try? await app.tests.runCompatibility(url: Fixture.base + "/page2?d=realcompat", deviceIDs: [3, 5], actor: .user)
+        let reals = run?.results.compactMap(\.realEngine) ?? []
+        QA.expect("Real engine", "Compatibility test adds real-browser results", reals.count == 2 && reals.allSatisfy { $0.error == nil && $0.title?.isEmpty == false && $0.screenshotFile != nil },
+                  reals.map { "\($0.engine): '\($0.title ?? "?")' \($0.documentWidth ?? 0)/\($0.viewportWidth ?? 0) \($0.error ?? "")" }.joined(separator: " | "))
+        if let run {
+            let md = ReportBuilder.markdown(runs: [run], app: app)
+            QA.expect("Real engine", "Report has a real-browser section", md.contains("Real browser results"), "\(md.count) characters")
+        }
+
+        // Secrets, list output and cleanup.
+        app.saveNow()
+        let stored = String(decoding: (try? Data(contentsOf: SecureStore.stateFile)) ?? Data(), as: UTF8.self)
+        r = await tools.execute(name: "list_devices", input: [:])
+        QA.expect("Real engine", "Access key is encrypted at rest and hidden from Claude and the audit log",
+                  !stored.isEmpty && !stored.contains("qa-access-key-123") && !r.json.contains("qa-access-key-123") && !r.json.contains("qa-user")
+                    && !app.data.audit.contains { $0.detail.contains("qa-access-key-123") },
+                  "searched the data file, list_devices and \(app.data.audit.count) audit entries")
+        r = await tools.execute(name: "configure_devices", input: ["device_ids": [1, 2, 3, 4, 5], "real_browser_url": ""])
+        let off = await Env.wait(5) { app.runtimes.allSatisfy { $0.real.state == .off } }
+        QA.expect("Real engine", "Removing the real browser disconnects it; built-in browsers keep working", r.success && off && app.runtimes.allSatisfy { $0.isActive },
+                  app.runtimes.map { "D\($0.id) \($0.real.state.rawValue)/\($0.status.rawValue)" }.joined(separator: ", "))
+        let after = try? await Env.load(3, "/page2?d=afterreal")
+        QA.expect("Real engine", "Built-in browser still loads pages afterwards", after?.httpStatus == 200, "HTTP \(after?.httpStatus ?? 0)")
     }
 
     // MARK: 99. Write the report
