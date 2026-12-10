@@ -1,0 +1,100 @@
+# DeviceLab architecture
+
+## 1. The key decision: a native iOS app, everything on the device
+
+The brief suggested Next.js, PostgreSQL, Playwright, Docker and WebSockets. Those fit a web dashboard driving browsers
+on a server, but the hard requirement here is **App Store distribution**. That changes the right design:
+
+| Brief suggestion | Problem on the App Store | What DeviceLab uses instead |
+|---|---|---|
+| Next.js dashboard in a wrapper | Guideline 4.2: a wrapped website is a common rejection | Native SwiftUI app |
+| Playwright + Chromium/Docker | Guideline 2.5.6: iOS apps that browse the web must use WebKit; 2.5.2: no downloading or running other engines | One `WKWebView` per tab, five isolated `WKWebsiteDataStore`s |
+| PostgreSQL server | Needs a hosted backend, accounts and more personal data | Encrypted file on the phone (AES-256-GCM, key in Keychain) |
+| WebSockets for live status | No server to push from | SwiftUI `ObservableObject` state; the UI updates the moment an event happens |
+| Claude API on a server | A server would hold user data | The app calls the Claude Messages API directly with the user's own key |
+
+Result: no DeviceLab server, no accounts, no analytics, and nothing leaves the phone except the web pages you load and,
+only if you allow it, Claude requests.
+
+## 2. Components
+
+```
+SwiftUI views ──▶ AppState (single source of truth, @MainActor)
+                    ├─ AppData (configs, test runs, audit log, commands, domains, settings) ─▶ SecureStore (encrypted file)
+                    ├─ DeviceRuntime ×5 (one per device)
+                    │     ├─ WKWebsiteDataStore(forIdentifier: storeID)   ← separate cookies/storage/cache per device
+                    │     ├─ WKContentRuleList (network profile)
+                    │     └─ BrowserTab ×N (WKWebView, delegates, error capture, load-and-wait)
+                    ├─ TestRunner (compatibility + isolation tests, screenshots, image diff, link checks)
+                    └─ ClaudeController ─▶ api.anthropic.com/v1/messages
+                          └─ ClaudeTools (14 tools → the same AppState operations the UI uses)
+```
+
+- **AppState** (`Services/AppState.swift`): all operations (start/stop session, navigate, configure, screenshot,
+  delete data), the audit log, authorized domains and retention. The UI and Claude call the same functions, so Claude
+  can't do anything the app doesn't really do, and every action is logged with who did it (You, Claude, System).
+- **DeviceRuntime** (`Services/DeviceRuntime.swift`): a device's live state. Status values come only from real events:
+  `Inactive` → `Starting` → `Active` → `Testing` (or `Error`). Starting a session opens a persistent data store
+  identified by the device's `storeID` and compiles its network rules. Changing settings on a running device restarts
+  it with the new user agent, scripts and rules, and reopens its pages.
+- **BrowserTab** (`Services/BrowserTab.swift`): a real `WKWebView` sized to the device's CSS viewport. `load(_:timeout:)`
+  waits for `didFinish`, a failure or a timeout, and marks network failures as *recoverable* so callers can retry.
+  Pop-ups open as new tabs. Page `alert`/`confirm` dialogs are shown natively.
+- **Injected scripts** (`Services/WebScripts.swift`):
+  - *Emulation shim*: `devicePixelRatio`, `screen.width/height`, and, when enabled, the **simulated** location:
+    `navigator.geolocation`, `navigator.language(s)`, default `Intl.DateTimeFormat` time zone, `Date.getTimezoneOffset`,
+    `toLocaleString`. It also sets `window.__deviceLab = {emulated: true, simulatedLocation: …}` so the page can tell.
+  - *Error capture*: JavaScript errors, unhandled promise rejections, `console.error` and failed sub-resources.
+  - *Metrics*: Navigation and Resource Timing, layout width versus viewport, viewport meta, small tap targets
+    (<24 CSS px, WCAG 2.2), small text (<12 px), forms and unlabeled fields, same-site links.
+- **Device screen** (`Views/Components.swift`): the web view keeps its emulated CSS size and is scaled with a transform
+  to fit a phone-shaped frame, so the layout is exactly the device's width while it fits your screen. Web views not on
+  screen are "parked" in a 1×1 view inside the window so they keep rendering and can be snapshotted during tests.
+- **TestRunner** (`Services/TestRunner.swift`): runs devices in parallel; loads (one retry on temporary failures),
+  waits for late resources, measures, screenshots, compares with the previous screenshot of the same URL on that
+  device (grayscale grid difference), checks up to 0/5/15 same-site links (Quick/Standard/Thorough) with labelled
+  requests, grades each device (Passed / Warnings / Failed), then writes cross-device notes (overflow, height range,
+  device-only errors, different titles or redirects, load-time range).
+- **Isolation test**: writes a unique cookie into each device's store and checks that each store sees only its own.
+- **ClaudeController** (`Services/ClaudeController.swift`): a manual tool-use loop on the Messages API
+  (`anthropic-version: 2026-10-21`, adaptive thinking, effort from settings, server-side refusal fallback).
+  Each assistant turn is kept exactly as returned; all tool results go back in one message; up to 16 rounds; HTTP 408,
+  429, 5xx and 529 are retried with backoff (honouring `retry-after`); clear messages for 400/401/403/404; a stop button;
+  and the history is rolled back to a valid state after an error. The default model is `claude-opus-5-5`
+  (Sonnet 5.5 and Haiku 5.5 can be chosen). The API has no official Swift SDK, so the app uses HTTPS directly.
+- **SecureStore** (`Services/SecureStore.swift`): `AppData` as JSON, sealed with AES-GCM (CryptoKit). The 256-bit key and
+  the API key live in the Keychain with `AfterFirstUnlockThisDeviceOnly`. Files are written with `completeFileProtection`.
+
+## 3. Privacy and security design
+
+- Five separate, persistent `WKWebsiteDataStore`s: cookies, localStorage, IndexedDB, cache and service workers do not
+  leak between devices (checked by the isolation test). Deleting one device's data does not touch the others.
+- Encrypted app data, Keychain-only secrets, file protection on screenshots, reports and recordings.
+- Claude: off until the user reads the disclosure and taps Allow (App Review Guideline 5.1.2(i)); per-capability
+  permission switches; Claude cannot add authorized domains, delete data or read cookies.
+- Automated actions are limited to user-authorized domains. Traffic is labelled. No bot-detection evasion.
+- Retention: automatic deletion after 7/30/90/365 days, or keep until deleted. Full reset deletes everything.
+- No third-party SDKs at all. Only Apple frameworks: SwiftUI, WebKit, CryptoKit, Security, Charts, ReplayKit.
+
+## 4. Honest limits
+
+| Area | Limit | Why |
+|---|---|---|
+| Rendering engine | All devices use WebKit | Required on iOS (Guideline 2.5.6). Blink/Gecko differences are not detected. |
+| Pixel density | CSS media queries see the iPhone's real density; only JavaScript sees the emulated value | WKWebView can't change the backing scale per view. |
+| Android viewports | Estimated from published resolution ÷ typical pixel ratio, marked "(est.)" | Makers don't publish CSS viewports; Android display-size settings change them. |
+| Network | Rules can block images, third parties or everything; no speed throttling or real IP/region change | iOS gives apps no throttling API; changing location is simulated in pages only, by design. |
+| Network inspector | URLs, types, timing and sizes from Resource Timing; no headers or bodies | WebKit doesn't expose them to apps. |
+| Screen recording | Records the DeviceLab screen (ReplayKit) | Captures the device screen you are looking at. |
+| Background | Sessions pause when the app is in the background | iOS suspends apps; tests should run with the app open. |
+
+## 5. Scaling and hardware
+
+- Five devices: each running session uses a WebKit content process. Expect about 60–200 MB per active tab depending on
+  the page. Five active devices fit comfortably on a phone with 4 GB RAM or more (iPhone 11 and later, all iPads with
+  iOS 17). If iOS ends a content process, the tab reports it and reloads.
+- More devices: `DeviceCatalog.specs` and `EnvironmentConfig.makeDefaults()` drive everything; the UI, tests and Claude
+  tools read the list, apart from the tool schema's 1–5 limit and the "exactly five" wording. Adding a profile is a data change.
+- Real-engine coverage: the cleanest extension is a separate, optional desktop "runner" (Playwright with Chromium and
+  WebKit) that the app talks to over HTTPS on your own network. It is not included, because it would be a second,
+  self-hosted product. The Claude tool layer is designed so a remote runner could be added as one more tool.

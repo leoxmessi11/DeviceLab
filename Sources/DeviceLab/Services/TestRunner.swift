@@ -1,0 +1,288 @@
+import Foundation
+import UIKit
+import WebKit
+
+private struct PageMetrics: Decodable {
+    var title: String?
+    var href: String?
+    var ttfb: Double?
+    var dcl: Double?
+    var load: Double?
+    var transferKB: Double?
+    var resourceCount: Int?
+    var viewportWidth: Int?
+    var docWidth: Int?
+    var docHeight: Int?
+    var viewportMeta: Bool?
+    var smallTapTargets: Int?
+    var smallText: Int?
+    var forms: Int?
+    var unlabeledInputs: Int?
+    var links: [String]?
+    var failedResources: Int?
+    var slowest: [ResourceEntry]?
+}
+
+/// Runs real website tests inside the device environments. Only domains the
+/// user has confirmed they own or may test are allowed.
+@MainActor
+final class TestRunner: ObservableObject {
+    unowned let app: AppState
+    @Published var isRunning = false
+    @Published var progress: [Int: String] = [:]
+
+    init(app: AppState) { self.app = app }
+
+    func authorizedURL(_ text: String) throws -> URL {
+        guard let url = BrowserTab.normalize(text), url.scheme?.hasPrefix("http") == true else {
+            throw LabError("\"\(text)\" is not a valid http(s) web address.")
+        }
+        guard app.isAuthorized(url) else {
+            throw LabError("\(url.host ?? text) is not on your authorized-domains list. Add it in Privacy → Authorized domains after confirming you own it or have permission to test it.")
+        }
+        return url
+    }
+
+    // MARK: Compatibility test
+
+    func runCompatibility(url text: String, deviceIDs: [Int], actor: Actor) async throws -> TestRun {
+        guard !isRunning else { throw LabError("A test is already running. Wait for it to finish.", recoverable: true) }
+        let url = try authorizedURL(text)
+        let ids = deviceIDs.isEmpty ? app.runtimes.map(\.id) : Array(Set(deviceIDs)).sorted()
+        for id in ids { _ = try app.requireRuntime(id) }
+        isRunning = true
+        progress = [:]
+        defer { isRunning = false; progress = [:] }
+        app.log(actor, "Compatibility test", "Started on devices \(ids.map(String.init).joined(separator: ", ")) for \(url.absoluteString)")
+
+        let baselines = latestBaselines(for: url.absoluteString)
+        var results: [DeviceTestResult] = []
+        await withTaskGroup(of: DeviceTestResult.self) { group in
+            for id in ids {
+                group.addTask { @MainActor in await self.testDevice(id, url: url, baseline: baselines[id]) }
+            }
+            for await result in group { results.append(result) }
+        }
+        results.sort { $0.deviceID < $1.deviceID }
+        let notes = crossDeviceNotes(results)
+        let failed = results.filter { $0.verdict == .failed }.count
+        let warned = results.filter { $0.verdict == .warning }.count
+        let summary = "\(results.count) device(s): \(results.count - failed - warned) passed, \(warned) with warnings, \(failed) failed."
+        let run = TestRun(kind: "Compatibility", url: url.absoluteString, requestedBy: actor, results: results,
+                          crossDeviceNotes: notes, summary: summary)
+        app.data.testRuns.insert(run, at: 0)
+        app.log(actor, "Compatibility test", summary, success: failed == 0)
+        return run
+    }
+
+    private func latestBaselines(for url: String) -> [Int: String] {
+        var map: [Int: String] = [:]
+        for run in app.data.testRuns where run.url == url {
+            for r in run.results where map[r.deviceID] == nil {
+                if let file = r.screenshotFile { map[r.deviceID] = file }
+            }
+        }
+        return map
+    }
+
+    private func testDevice(_ id: Int, url: URL, baseline: String?) async -> DeviceTestResult {
+        let started = Date()
+        guard let runtime = app.runtime(id) else {
+            return failure(id, name: "Device \(id)", url: url, message: "Device not found", started: started, attempts: 0)
+        }
+        let config = runtime.config
+        var result = DeviceTestResult(deviceID: id, deviceName: config.title, url: url.absoluteString, verdict: .passed,
+                                      issues: [], brokenLinks: [], jsErrors: [], slowestResources: [], durationSeconds: 0, attempts: 0)
+        progress[id] = "Starting session"
+        let tab: BrowserTab
+        do { tab = try await runtime.ensureTab() } catch {
+            return failure(id, name: config.title, url: url, message: "Session could not start: \(error.localizedDescription)", started: started, attempts: 0)
+        }
+        runtime.status = .testing
+        defer { if runtime.status == .testing { runtime.status = .active } }
+
+        // Load, retrying once when the failure looks temporary.
+        var outcome: LoadOutcome?
+        var lastError: Error?
+        for attempt in 1...2 {
+            result.attempts = attempt
+            progress[id] = attempt == 1 ? "Loading page" : "Retrying load"
+            do {
+                outcome = try await tab.load(url, timeout: config.testingProfile.loadTimeout)
+                break
+            } catch {
+                lastError = error
+                if (error as? LabError)?.recoverable != true { break }
+            }
+        }
+        guard let outcome else {
+            var r = failure(id, name: config.title, url: url, message: "Page did not load: \(lastError?.localizedDescription ?? "unknown error")",
+                            started: started, attempts: result.attempts)
+            r.jsErrors = tab.jsErrors
+            return r
+        }
+        result.finalURL = outcome.finalURL
+        result.pageTitle = outcome.title
+        result.httpStatus = outcome.httpStatus
+
+        // Let late scripts and resources settle, then measure inside the page.
+        progress[id] = "Measuring"
+        try? await Task.sleep(nanoseconds: 1_500_000_000)
+        var metrics: PageMetrics?
+        if config.javaScriptEnabled {
+            if let json = try? await tab.runJS(WebScripts.collectMetrics), let data = json.data(using: .utf8) {
+                metrics = try? JSONDecoder().decode(PageMetrics.self, from: data)
+            }
+        }
+        if let m = metrics {
+            result.ttfbMs = m.ttfb; result.domContentLoadedMs = m.dcl; result.loadMs = m.load
+            result.transferKB = m.transferKB; result.resourceCount = m.resourceCount
+            result.viewportWidth = m.viewportWidth; result.documentWidth = m.docWidth; result.documentHeight = m.docHeight
+            result.hasViewportMeta = m.viewportMeta; result.smallTapTargets = m.smallTapTargets; result.smallTextElements = m.smallText
+            result.formCount = m.forms; result.unlabeledInputs = m.unlabeledInputs
+            result.failedResources = m.failedResources; result.slowestResources = m.slowest ?? []
+        }
+        result.jsErrors = tab.jsErrors
+
+        // Screenshot and comparison with this device's previous run of the same URL.
+        progress[id] = "Screenshot"
+        if let image = await tab.snapshot(), let png = image.pngData() {
+            let name = "D\(id)-\(AppState.fileStamp()).png"
+            if (try? SecureStore.writeProtected(png, to: SecureStore.screenshotDirectory.appendingPathComponent(name))) != nil {
+                result.screenshotFile = name
+            }
+            if let baseline, let old = UIImage(contentsOfFile: SecureStore.screenshotDirectory.appendingPathComponent(baseline).path) {
+                result.baselineDiffPercent = ImageDiff.percentDifference(old, image)
+            }
+        }
+
+        // Navigation test: check same-site links with clearly labelled requests.
+        let links = Array((metrics?.links ?? []).prefix(config.testingProfile.linksToCheck))
+        if !links.isEmpty {
+            progress[id] = "Checking \(links.count) links"
+            result.linksChecked = links.count
+            result.brokenLinks = await checkLinks(links, userAgent: config.effectiveUserAgent)
+        }
+
+        result.issues = evaluate(result, config: config, jsDisabled: !config.javaScriptEnabled)
+        result.verdict = result.issues.contains { $0.severity == .error } ? .failed
+            : (result.issues.contains { $0.severity == .warning } ? .warning : .passed)
+        result.durationSeconds = Date().timeIntervalSince(started)
+        runtime.touch("Test \(result.verdict.rawValue.lowercased()): \(url.host ?? "")")
+        progress[id] = "Done"
+        return result
+    }
+
+    private func failure(_ id: Int, name: String, url: URL, message: String, started: Date, attempts: Int) -> DeviceTestResult {
+        DeviceTestResult(deviceID: id, deviceName: name, url: url.absoluteString, verdict: .failed,
+                         issues: [TestIssue(severity: .error, category: "Loading", message: message)],
+                         brokenLinks: [], jsErrors: [], slowestResources: [],
+                         durationSeconds: Date().timeIntervalSince(started), attempts: attempts)
+    }
+
+    private func checkLinks(_ links: [String], userAgent: String) async -> [String] {
+        let configuration = URLSessionConfiguration.ephemeral
+        configuration.timeoutIntervalForRequest = 15
+        configuration.httpAdditionalHeaders = ["User-Agent": userAgent, "X-DeviceLab-Test": "link-check"]
+        let session = URLSession(configuration: configuration)
+        defer { session.finishTasksAndInvalidate() }
+        var broken: [String] = []
+        for link in links {
+            guard let url = URL(string: link) else { continue }
+            var request = URLRequest(url: url)
+            request.httpMethod = "HEAD"
+            var status = (try? await session.data(for: request).1 as? HTTPURLResponse)?.statusCode
+            if status == 405 || status == 501 {
+                request.httpMethod = "GET"
+                status = (try? await session.data(for: request).1 as? HTTPURLResponse)?.statusCode
+            }
+            if let s = status, s < 400 { continue }
+            broken.append("\(link) → \(status.map { "HTTP \($0)" } ?? "no response")")
+        }
+        return broken
+    }
+
+    private func evaluate(_ r: DeviceTestResult, config: EnvironmentConfig, jsDisabled: Bool) -> [TestIssue] {
+        var issues: [TestIssue] = []
+        if let s = r.httpStatus, s >= 400 { issues.append(.init(severity: .error, category: "Loading", message: "Server answered HTTP \(s).")) }
+        if let vw = r.viewportWidth, let dw = r.documentWidth, dw > vw + 2 {
+            issues.append(.init(severity: .error, category: "Responsive", message: "Horizontal scrolling: the page is \(dw) px wide on a \(vw) px viewport."))
+        }
+        if r.hasViewportMeta == false { issues.append(.init(severity: .warning, category: "Responsive", message: "No <meta name=\"viewport\"> tag; mobile browsers will zoom out.")) }
+        if let n = r.smallTapTargets, n > 0 { issues.append(.init(severity: .warning, category: "Usability", message: "\(n) tap target(s) smaller than 24×24 CSS px (WCAG 2.2 minimum).")) }
+        if let n = r.smallTextElements, n > 5 { issues.append(.init(severity: .warning, category: "Usability", message: "\(n) text element(s) use a font smaller than 12 px.")) }
+        if !r.jsErrors.isEmpty { issues.append(.init(severity: .error, category: "JavaScript", message: "\(r.jsErrors.count) JavaScript error(s) or failed resource(s) reported.")) }
+        if let n = r.failedResources, n > 0 { issues.append(.init(severity: .warning, category: "Network", message: "\(n) sub-resource(s) returned HTTP 400 or higher.")) }
+        if let n = r.unlabeledInputs, n > 0 { issues.append(.init(severity: .warning, category: "Forms", message: "\(n) form field(s) have no label.")) }
+        if let ms = r.loadMs, ms > 5000 { issues.append(.init(severity: .warning, category: "Performance", message: String(format: "Full load took %.1f s.", ms / 1000))) }
+        if let ms = r.ttfbMs, ms > 1800 { issues.append(.init(severity: .warning, category: "Performance", message: "Time to first byte was \(Int(ms)) ms.")) }
+        if !r.brokenLinks.isEmpty { issues.append(.init(severity: .error, category: "Navigation", message: "\(r.brokenLinks.count) broken link(s).")) }
+        if let d = r.baselineDiffPercent, d > 8 { issues.append(.init(severity: .info, category: "Visual", message: String(format: "Screenshot differs %.1f%% from this device's previous run.", d))) }
+        if jsDisabled { issues.append(.init(severity: .info, category: "Setup", message: "JavaScript is off for this device, so in-page measurements were skipped.")) }
+        if config.network != .standard { issues.append(.init(severity: .info, category: "Setup", message: "Network profile: \(config.network.rawValue).")) }
+        return issues
+    }
+
+    private func crossDeviceNotes(_ results: [DeviceTestResult]) -> [String] {
+        var notes: [String] = []
+        let loaded = results.filter { $0.documentHeight != nil }
+        let overflow = results.filter { r in (r.documentWidth ?? 0) > (r.viewportWidth ?? Int.max) + 2 }
+        if !overflow.isEmpty { notes.append("Horizontal overflow on: " + overflow.map { "Device \($0.deviceID)" }.joined(separator: ", ") + ".") }
+        if let tall = loaded.max(by: { ($0.documentHeight ?? 0) < ($1.documentHeight ?? 0) }),
+           let short = loaded.min(by: { ($0.documentHeight ?? 0) < ($1.documentHeight ?? 0) }), tall.deviceID != short.deviceID {
+            notes.append("Page height ranges from \(short.documentHeight ?? 0) px (Device \(short.deviceID)) to \(tall.documentHeight ?? 0) px (Device \(tall.deviceID)).")
+        }
+        let withErrors = results.filter { !$0.jsErrors.isEmpty }
+        if !withErrors.isEmpty && withErrors.count < results.count {
+            notes.append("JavaScript errors only on: " + withErrors.map { "Device \($0.deviceID)" }.joined(separator: ", ") + " (possible user-agent or viewport dependent bug).")
+        }
+        let titles = Set(results.compactMap { $0.pageTitle })
+        if titles.count > 1 { notes.append("Devices received different page titles: " + titles.sorted().joined(separator: " | ") + ".") }
+        let finals = Set(results.compactMap { $0.finalURL })
+        if finals.count > 1 { notes.append("Devices were redirected to different addresses (mobile/desktop or locale redirects).") }
+        if let fastest = loaded.filter({ $0.loadMs != nil }).min(by: { $0.loadMs! < $1.loadMs! }),
+           let slowest = loaded.filter({ $0.loadMs != nil }).max(by: { $0.loadMs! < $1.loadMs! }), fastest.deviceID != slowest.deviceID {
+            notes.append("Load time ranged from \(Int(fastest.loadMs!)) ms (Device \(fastest.deviceID)) to \(Int(slowest.loadMs!)) ms (Device \(slowest.deviceID)).")
+        }
+        if notes.isEmpty { notes.append("No layout, error or redirect differences were detected between devices.") }
+        return notes
+    }
+
+    // MARK: Session isolation test
+
+    /// Writes a unique marker cookie into each environment's data store and
+    /// checks that no environment can see another environment's marker.
+    func runIsolation(actor: Actor) async -> TestRun {
+        let domain = "isolation-check.devicelab.invalid"
+        let name = "devicelab_isolation"
+        for runtime in app.runtimes {
+            if let cookie = HTTPCookie(properties: [.domain: domain, .path: "/", .name: name,
+                                                    .value: "device-\(runtime.id)", .expires: Date().addingTimeInterval(600)]) {
+                await runtime.websiteDataStore.httpCookieStore.setCookie(cookie)
+            }
+        }
+        var results: [DeviceTestResult] = []
+        for runtime in app.runtimes {
+            let started = Date()
+            let cookies = await runtime.websiteDataStore.httpCookieStore.allCookies().filter { $0.domain.contains(domain) }
+            let values = cookies.map(\.value).sorted()
+            let ok = values == ["device-\(runtime.id)"]
+            let issue = ok
+                ? TestIssue(severity: .info, category: "Isolation", message: "Sees only its own marker cookie.")
+                : TestIssue(severity: .error, category: "Isolation", message: "Saw markers \(values) instead of only device-\(runtime.id).")
+            results.append(DeviceTestResult(deviceID: runtime.id, deviceName: runtime.config.title, url: "cookie://\(domain)",
+                                            verdict: ok ? .passed : .failed, issues: [issue], brokenLinks: [], jsErrors: [],
+                                            slowestResources: [], durationSeconds: Date().timeIntervalSince(started), attempts: 1))
+            for cookie in cookies { await runtime.websiteDataStore.httpCookieStore.deleteCookie(cookie) }
+        }
+        let failed = results.filter { $0.verdict == .failed }.count
+        let summary = failed == 0 ? "All 5 environments are isolated: each one saw only its own cookie."
+                                  : "\(failed) environment(s) could see another environment's data."
+        let run = TestRun(kind: "Session isolation", url: "cookie://\(domain)", requestedBy: actor, results: results,
+                          crossDeviceNotes: ["Each environment uses its own persistent WKWebsiteDataStore (cookies, localStorage, IndexedDB, cache)."],
+                          summary: summary)
+        app.data.testRuns.insert(run, at: 0)
+        app.log(actor, "Isolation test", summary, success: failed == 0)
+        return run
+    }
+}

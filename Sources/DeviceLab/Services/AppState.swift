@@ -1,0 +1,234 @@
+import Foundation
+import SwiftUI
+import UIKit
+import Combine
+
+enum AppTab: Hashable { case dashboard, devices, claude, tests, privacy }
+
+/// The application's single source of truth: persisted data, the five live
+/// device runtimes, and every operation the UI and Claude can perform.
+@MainActor
+final class AppState: ObservableObject {
+    @Published var data: AppData { didSet { scheduleSave() } }
+    let runtimes: [DeviceRuntime]
+    @Published var selectedTab: AppTab = .dashboard
+    @Published var devicePath: [Int] = []
+    @Published var banner: String?
+
+    lazy var tests = TestRunner(app: self)
+    lazy var claude = ClaudeController(app: self)
+    private var saveTask: Task<Void, Never>?
+    private var cancellables: Set<AnyCancellable> = []
+
+    init() {
+        let loaded = SecureStore.load()
+        data = loaded
+        runtimes = loaded.configs.map { DeviceRuntime(config: $0) }
+        // Re-publish runtime changes so dashboard numbers stay live.
+        for runtime in runtimes {
+            runtime.objectWillChange
+                .receive(on: RunLoop.main)
+                .sink { [weak self] _ in self?.objectWillChange.send() }
+                .store(in: &cancellables)
+        }
+        purgeExpired()
+    }
+
+    // MARK: Persistence
+
+    private func scheduleSave() {
+        saveTask?.cancel()
+        saveTask = Task { [weak self] in
+            try? await Task.sleep(nanoseconds: 400_000_000)
+            guard let self, !Task.isCancelled else { return }
+            self.saveNow()
+        }
+    }
+
+    func saveNow() {
+        do { try SecureStore.save(data) } catch { banner = "Could not save: \(error.localizedDescription)" }
+    }
+
+    // MARK: Lookup
+
+    func runtime(_ id: Int) -> DeviceRuntime? { runtimes.first { $0.id == id } }
+    func config(_ id: Int) -> EnvironmentConfig? { data.configs.first { $0.id == id } }
+
+    func requireRuntime(_ id: Int) throws -> DeviceRuntime {
+        guard let r = runtime(id) else { throw LabError("There is no device \(id). Devices are numbered 1 to 5.") }
+        return r
+    }
+
+    // MARK: Audit log
+
+    func log(_ actor: Actor, _ action: String, device: Int? = nil, _ detail: String, success: Bool = true) {
+        data.audit.insert(AuditEntry(actor: actor, action: action, deviceID: device, detail: detail, success: success), at: 0)
+        if data.audit.count > 2000 { data.audit.removeLast(data.audit.count - 2000) }
+    }
+
+    func recordCommand(_ text: String, outcome: String, success: Bool) {
+        data.commands.insert(CommandRecord(text: text, outcome: outcome, success: success), at: 0)
+        if data.commands.count > 300 { data.commands.removeLast(data.commands.count - 300) }
+    }
+
+    // MARK: Authorized domains
+
+    static func cleanDomain(_ input: String) -> String? {
+        var text = input.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        if let url = URL(string: text), let host = url.host { text = host }
+        if text.hasPrefix("*.") { text.removeFirst(2) }
+        text = text.trimmingCharacters(in: CharacterSet(charactersIn: "/"))
+        guard !text.isEmpty, !text.contains(" "), !text.contains("/") else { return nil }
+        guard text.contains(".") || text == "localhost" else { return nil }
+        return text
+    }
+
+    func addAuthorizedDomain(_ input: String) -> Bool {
+        guard let domain = Self.cleanDomain(input) else { return false }
+        if !data.authorizedDomains.contains(domain) {
+            data.authorizedDomains.append(domain)
+            data.authorizedDomains.sort()
+            log(.user, "Authorize domain", "Confirmed permission to test \(domain) and its subdomains")
+        }
+        return true
+    }
+
+    func removeAuthorizedDomain(_ domain: String) {
+        data.authorizedDomains.removeAll { $0 == domain }
+        log(.user, "Remove domain", domain)
+    }
+
+    func isAuthorized(_ url: URL) -> Bool {
+        guard let host = url.host?.lowercased() else { return false }
+        return data.authorizedDomains.contains { host == $0 || host.hasSuffix("." + $0) }
+    }
+
+    // MARK: Device operations
+
+    func openDevice(_ id: Int) {
+        selectedTab = .devices
+        devicePath = [id]
+    }
+
+    func startSession(_ id: Int, actor: Actor) async throws {
+        let r = try requireRuntime(id)
+        if r.isActive { return }
+        do {
+            try await r.start()
+            log(actor, "Start session", device: id, "Session started")
+        } catch {
+            log(actor, "Start session", device: id, error.localizedDescription, success: false)
+            throw error
+        }
+    }
+
+    func stopSession(_ id: Int, actor: Actor) throws {
+        let r = try requireRuntime(id)
+        r.stop()
+        log(actor, "Stop session", device: id, "Session stopped")
+    }
+
+    func navigate(_ id: Int, to url: URL, actor: Actor, wait: Bool) async throws -> LoadOutcome? {
+        let r = try requireRuntime(id)
+        let config = r.config
+        let tab = try await r.ensureTab()
+        if !wait {
+            tab.open(url)
+            log(actor, "Navigate", device: id, url.absoluteString)
+            return nil
+        }
+        do {
+            let outcome = try await tab.load(url, timeout: config.testingProfile.loadTimeout)
+            log(actor, "Navigate", device: id, "\(url.absoluteString) → HTTP \(outcome.httpStatus.map(String.init) ?? "n/a")")
+            return outcome
+        } catch {
+            log(actor, "Navigate", device: id, "\(url.absoluteString): \(error.localizedDescription)", success: false)
+            throw error
+        }
+    }
+
+    func updateConfig(_ config: EnvironmentConfig, actor: Actor, summary: String) async {
+        guard let index = data.configs.firstIndex(where: { $0.id == config.id }) else { return }
+        data.configs[index] = config
+        await runtime(config.id)?.apply(config)
+        log(actor, "Configure", device: config.id, summary)
+    }
+
+    func screenshot(_ id: Int, actor: Actor) async throws -> URL {
+        let r = try requireRuntime(id)
+        guard r.isActive, let tab = r.activeTab else { throw LabError("Device \(id) has no active session. Start it first.") }
+        guard let image = await tab.snapshot(), let png = image.pngData() else {
+            throw LabError("WebKit returned no image for device \(id).", recoverable: true)
+        }
+        let url = SecureStore.screenshotDirectory.appendingPathComponent("D\(id)-\(Self.fileStamp()).png")
+        try SecureStore.writeProtected(png, to: url)
+        r.touch("Screenshot saved")
+        log(actor, "Screenshot", device: id, url.lastPathComponent)
+        return url
+    }
+
+    func clearWebsiteData(_ id: Int, actor: Actor) async {
+        guard let r = runtime(id) else { return }
+        await r.clearWebsiteData()
+        log(actor, "Delete session data", device: id, "Cookies, storage and cache deleted")
+    }
+
+    static func fileStamp() -> String {
+        let f = DateFormatter()
+        f.dateFormat = "yyyyMMdd-HHmmss-SSS"
+        f.locale = Locale(identifier: "en_US_POSIX")
+        return f.string(from: Date())
+    }
+
+    // MARK: Data retention and deletion
+
+    func purgeExpired() {
+        guard data.settings.retentionDays > 0 else { return }
+        let cutoff = Date().addingTimeInterval(-Double(data.settings.retentionDays) * 86_400)
+        let oldRuns = data.testRuns.filter { $0.date < cutoff }
+        for run in oldRuns { deleteFiles(of: run) }
+        data.testRuns.removeAll { $0.date < cutoff }
+        data.audit.removeAll { $0.date < cutoff }
+        data.commands.removeAll { $0.date < cutoff }
+    }
+
+    private func deleteFiles(of run: TestRun) {
+        for result in run.results {
+            if let file = result.screenshotFile {
+                try? FileManager.default.removeItem(at: SecureStore.screenshotDirectory.appendingPathComponent(file))
+            }
+        }
+    }
+
+    func deleteAllTestResults() {
+        data.testRuns.removeAll()
+        SecureStore.wipeFolder(SecureStore.screenshotDirectory)
+        SecureStore.wipeFolder(SecureStore.reportDirectory)
+        SecureStore.wipeFolder(SecureStore.recordingDirectory)
+        log(.user, "Delete data", "All test results, screenshots, reports and recordings deleted")
+    }
+
+    func deleteAuditLog() {
+        data.audit.removeAll()
+        data.commands.removeAll()
+        log(.user, "Delete data", "Audit log and command history cleared")
+    }
+
+    func factoryReset() async {
+        for r in runtimes { await r.clearWebsiteData(); r.stop() }
+        claude.clearConversation()
+        SecureStore.wipeEverything()
+        data = AppData()
+        for r in runtimes { if let c = config(r.id) { await r.apply(c) } }
+        saveNow()
+        banner = "All DeviceLab data was deleted."
+    }
+
+    // MARK: Dashboard numbers
+
+    var activeCount: Int { runtimes.filter { $0.isActive }.count }
+    var openTabCount: Int { runtimes.reduce(0) { $0 + $1.tabs.count } }
+    var allResults: [DeviceTestResult] { data.testRuns.flatMap { $0.results } }
+    var failedTests: Int { allResults.filter { $0.verdict == .failed }.count }
+    var completedTests: Int { allResults.count }
+}
