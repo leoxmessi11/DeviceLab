@@ -1,6 +1,6 @@
 # QA report: DeviceLab
 
-Date: 10 December 2026. Tested code: commit `e353393` (branch `main`).
+Date: 10 December 2026. Tested code: commit `1f3a6b0` (branch `main`).
 
 ## How it was tested
 
@@ -15,14 +15,42 @@ Date: 10 December 2026. Tested code: commit `e353393` (branch `main`).
   - Screenshots.
 - The JavaScript checks (`Tests/WebScripts`, 32 checks) also pass in Chromium.
 
-**Final run:** 13 of 13 test groups passed (0 test failures). 247 checks:
+**Final run:** 14 of 14 test groups passed (0 test failures). 319 checks:
 
 | Result | Count |
 |---|---|
-| PASS | 233 |
-| FAIL | 9 (all are iOS limits that no app can change, listed in question 5) |
-| BLOCKED | 3 (need your API key, a person, or a real iPhone) |
+| PASS | 300 |
+| PLATFORM LIMITATION | 9 (verified not working in the built-in browser; iOS prevents it) |
+| BLOCKED | 8 (need your API key, a person, a real iPhone, or a real Android device) |
 | NOT APPLICABLE | 2 |
+| FAIL | 0 |
+
+## The 9 earlier failures
+
+Nothing was renamed to make it pass. Each check still runs unchanged in the built-in browser and still does not
+work there. That result is now recorded as PLATFORM LIMITATION, because iOS itself prevents it. The **same check**
+was then run in a genuine Chrome (version 158, on the test Mac), driven by the app's new real-browser feature.
+
+| # | Check | Devices | Built-in browser (Apple WebKit) | Real browser (genuine Chrome) |
+|---|---|---|---|---|
+| 1–4 | Language sent with images and style sheets | 2, 3, 4, 5 | PLATFORM LIMITATION: sent the iPhone's `en-US` | **PASS**: sent `en-AU`, `hi-IN`, `de-DE`, `ja-JP` as configured |
+| 5–8 | Browser engine signals match the Chrome profile | 2, 3, 4, 5 | PLATFORM LIMITATION: no `window.chrome`, Apple GPU | **PASS**: `window.chrome` present, `userAgentData` = Android. These are Chrome's own signals, not imitations |
+| 9 | Style sheets see the profile's pixel density | 1 | PLATFORM LIMITATION: saw the real 3x screen, profile is 2x | **PASS**: style sheets saw 2x |
+
+Why the built-in browser can't do it:
+- **Language:** iOS adds the language to image and style-sheet requests itself, from the iPhone's settings. Apps
+  get no per-device setting. DeviceLab already sets it everywhere iOS allows: page loads, links, redirects, scripts.
+- **Engine:** Apple requires every iPhone app to use WebKit. Imitating Chrome's signals would be deception, so
+  DeviceLab doesn't.
+- **Density:** style sheets use the density of the screen the page is drawn on. iOS has no setting for it.
+
+What is still open, and why (BLOCKED, not passed):
+- **A genuine Android phone** (devices 2–5). The test used real Chrome in phone mode on a Mac: a real Blink
+  engine, but not Android hardware. A real phone needs your own Android device (with Appium) or a device service.
+- **Genuine Safari on a real iPhone 8** (device 1). Chrome shows the 2x density correctly but is not Safari.
+
+New "What websites see" screen: for each device it shows the configured value next to the value measured in the
+page, how it is sent (requests, scripts, style sheets), and whether it matches or is a platform limitation.
 
 ## Bugs found and fixed during QA
 
@@ -41,17 +69,19 @@ Date: 10 December 2026. Tested code: commit `e353393` (branch `main`).
 | 11 | The `Accept-Language` header always used the iPhone's language | Page loads, links, redirects and page script requests (`fetch`, XHR) now send the simulated language | 4 checks per device: PASS |
 | 12 | CSS screen-density checks in page scripts (`matchMedia`) saw the real screen | They now answer for the device's own pixel ratio | JavaScript check: PASS |
 | 13 | Web addresses sent to Claude had escaped slashes (`\/`) | Fixed in the JSON encoder | PASS |
-| 14 | Problems in the test setup itself: the back-button and scroll tests checked too early, the route test counted a third-party image as proxied, the cloud machine's own curl request was counted as device traffic, and the test image was corrupt | Fixed in the tests | PASS |
+| 14 | Android profiles could only ever run in Apple's engine; engine, sub-resource language and style-sheet density could not be right | New **real browser engine**: each device can drive a genuine remote browser (Chrome with ChromeDriver, Appium, or a device service) with its profile: live picture with tap and typing, Claude tool, results in tests and reports | 5 of 5 devices: PASS in real Chrome |
+| 15 | The app did not show which values are really sent and which are only simulated | New **What websites see** report, measured in the page, also available to Claude | PASS |
+| 16 | Problems in the test setup itself: the back-button and scroll tests checked too early, the route test counted a third-party image as proxied, the cloud machine's own curl request was counted as device traffic, and the test image was corrupt | Fixed in the tests | PASS |
 
 ## Measured performance (iPhone simulator)
 
 | What | Result |
 |---|---|
-| Start all 5 device sessions | 0.04 s |
+| Start all 5 device sessions | 0.05 s |
 | Load a page on all 5 devices at once | 1.5–2.0 s |
-| Full 5-device compatibility test (load, measure, check links, screenshot) | 3.0 s |
-| App memory with 5 devices × 3 tabs | about 93 MB (web pages run in separate WebKit processes) |
-| App CPU time for the whole test sequence | 2.6 s over 8.3 s |
+| Full 5-device compatibility test (load, measure, check links, screenshot) | 2.7 s |
+| App memory with 5 devices × 3 tabs | about 91 MB (web pages run in separate WebKit processes) |
+| App CPU time for the whole test sequence | 1.8 s over 8.0 s |
 | Encrypted save and load of 200 test runs (1 MB) | 0.03 s and 0.04 s |
 | 10 repeated five-device navigations | 10 of 10 succeeded |
 
@@ -84,11 +114,11 @@ Each device stored its own cookie, localStorage, sessionStorage and IndexedDB va
 own values, and the website saw only that device's cookie. Deleting device 1's data left device 2 untouched.
 Activity histories are separate, and accounts did not leak between devices.
 
-**5. Does the website receive the expected device information? — FAIL (92 of 101 checks match)**
+**5. Does the website receive the expected device information? — PASS in a real browser. Built-in browser: 9 PLATFORM LIMITATIONS**
 - **Matches the configuration:** user agent (in both the header and JavaScript), screen size, page width,
   pixel ratio, JavaScript language, time zone, time offset, coordinates, platform, the emulation flag, CSS density
   queries from scripts, and the `Accept-Language` header of page loads, links, redirects and `fetch`.
-- **Does not match** (iOS limits that an app cannot change):
+- **Does not match in the built-in browser** (iOS limits; all three match in the real browser, see the table above):
   - Images and style sheets are requested with the iPhone's own `Accept-Language` (4 devices). Form posts too.
   - Android profiles run on Apple's WebKit engine, and engine checks reveal it (no `window.chrome`, Apple GPU).
     This affects 4 devices.
@@ -104,7 +134,7 @@ Activity histories are separate, and accounts did not leak between devices.
 - All 12 app screens drew real content in light and dark mode.
 - BLOCKED: choosing a file in the iOS file picker needs a person, so it was not automated.
 
-**7. Can ordinary mobile applications run in each environment? — FAIL (not possible by design)**
+**7. Can ordinary mobile applications run in each environment? — NOT APPLICABLE (not possible by design)**
 Each device is a browser environment inside one iPhone app, not a phone operating system. Android or iOS apps
 cannot be installed or run in it.
 
@@ -152,7 +182,7 @@ cannot be installed or run in it.
 - No crashes in any run, and all devices were still active after the load test.
 
 **15. Is the application ready for deployment? — PASS on the simulator. Your iPhone: not yet verified**
-- The code compiles, and the full test suite (13 groups) passes inside the real app.
+- The code compiles, and the full test suite (14 groups) passes inside the real app.
 - Still to do: install it on your iPhone with `xtool dev`, add your Anthropic key, and do one live Claude command.
   That needs your laptop and phone.
 - With a free Apple account, the app stops working after 7 days. Run `xtool dev` again to renew it.

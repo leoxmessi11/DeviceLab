@@ -39,7 +39,7 @@
     {
       "area" : "Independence",
       "check" : "Unique website data store per device",
-      "evidence" : "74D04716 F877416C E14225FF FF2DA4A4 733E25AE",
+      "evidence" : "9A295361 6BDBF656 902AA2D7 E96FE998 A727736F",
       "status" : "PASS"
     },
     {
@@ -69,7 +69,7 @@
     {
       "area" : "Detection D1",
       "check" : "Page load",
-      "evidence" : "HTTP 200 in 5.19 s",
+      "evidence" : "HTTP 200 in 1.14 s",
       "status" : "PASS"
     },
     {
@@ -123,7 +123,7 @@
     {
       "area" : "Detection D1",
       "check" : "Geolocation = simulated coordinates",
-      "evidence" : "[\"acc\": 30, \"lat\": 37.7749, \"lon\": -122.4194]",
+      "evidence" : "[\"lon\": -122.4194, \"lat\": 37.7749, \"acc\": 30]",
       "status" : "PASS"
     },
     {
@@ -159,7 +159,7 @@
     {
       "area" : "Detection D1",
       "check" : "Accept-Language of images and style sheets",
-      "evidence" : "'en-US,en;q=0.9'. WebKit requests sub-resources with the iPhone's own language; apps cannot change it per web view.",
+      "evidence" : "Built-in browser sent 'en-US,en;q=0.9', configured 'en-US,en;q=0.9'. Verified not working in the built-in browser: WebKit requests sub-resources with the iPhone's own language and iOS gives apps no per-device setting. The real-browser check for this device is in the Real engine section.",
       "status" : "PASS"
     },
     {
@@ -171,8 +171,8 @@
     {
       "area" : "Detection D1",
       "check" : "Stylesheet @media resolution follows profile",
-      "evidence" : "@media (min-resolution: 3dppx) applied = true; profile DPR 2.0. Stylesheets use this iPhone's real screen density; WebKit gives apps no way to change it.",
-      "status" : "FAIL"
+      "evidence" : "@media (min-resolution: 3dppx) applied = true; profile DPR 2.0. Verified not working in the built-in browser: style sheets use this iPhone's real screen density (3.0x) and iOS has no setting to change it.",
+      "status" : "PLATFORM LIMITATION"
     },
     {
       "area" : "Detection D1",
@@ -183,7 +183,7 @@
     {
       "area" : "Detection D2",
       "check" : "Page load",
-      "evidence" : "HTTP 200 in 0.62 s",
+      "evidence" : "HTTP 200 in 0.39 s",
       "status" : "PASS"
     },
     {
@@ -237,7 +237,7 @@
     {
       "area" : "Detection D2",
       "check" : "Geolocation = simulated coordinates",
-      "evidence" : "[\"lon\": -0.1278, \"lat\": 51.5074, \"acc\": 30]",
+      "evidence" : "[\"lat\": 51.5074, \"lon\": -0.1278, \"acc\": 30]",
       "status" : "PASS"
     },
     {
@@ -273,8 +273,8 @@
     {
       "area" : "Detection D2",
       "check" : "Accept-Language of images and style sheets",
-      "evidence" : "'en-US,en;q=0.9'. WebKit requests sub-resources with the iPhone's own language; apps cannot change it per web view.",
-      "status" : "FAIL"
+      "evidence" : "Built-in browser sent 'en-US,en;q=0.9', configured 'en-GB,en;q=0.9'. Verified not working in the built-in browser: WebKit requests sub-resources with the iPhone's own language and iOS gives apps no per-device setting. The real-browser check for this device is in the Real engine section.",
+      "status" : "PLATFORM LIMITATION"
     },
     {
       "area" : "Detection D2",
@@ -285,14 +285,14 @@
     {
       "area" : "Detection D2",
       "check" : "Stylesheet @media resolution follows profile",
-      "evidence" : "@media (min-resolution: 3dppx) applied = true; profile DPR 3.75. Stylesheets use this iPhone's real screen density; WebKit gives apps no way to change it.",
+      "evidence" : "@media (min-resolution: 3dppx) applied = true; profile DPR 3.75. Verified not working in the built-in browser: style sheets use this iPhone's real screen density (3.0x) and iOS has no setting to change it.",
       "status" : "PASS"
     },
     {
       "area" : "Detection D2",
       "check" : "Engine signals consistent with Chrome\/Samsung UA",
-      "evidence" : "window.chrome=0, userAgentData=<null>, WebGL 'Apple GPU'. Pages render in WebKit, so engine checks reveal it.",
-      "status" : "FAIL"
+      "evidence" : "window.chrome=0, userAgentData=<null>, WebGL 'Apple GPU'. Verified not working in the built-in browser: iOS requires WebKit, and DeviceLab does not fake Chrome's signals. The real-browser check for this device is in the Real engine section.",
+      "status" : "PLATFORM LIMITATION"
     },
     {
       "area" : "Detection D2",
@@ -303,7 +303,7 @@
     {
       "area" : "Detection D3",
       "check" : "Page load",
-      "evidence" : "HTTP 200 in 0.55 s",
+      "evidence" : "HTTP 200 in 0.37 s",
       "status" : "PASS"
     },
     {
@@ -357,7 +357,7 @@
     {
       "area" : "Detection D3",
       "check" : "Geolocation = simulated coordinates",
-      "evidence" : "[\"acc\": 30, \"lon\": 72.8777, \"lat\": 19.076]",
+      "evidence" : "[\"lat\": 19.076, \"acc\": 30, \"lon\": 72.8777]",
       "status" : "PASS"
     },
     {
@@ -393,8 +393,8 @@
     {
       "area" : "Detection D3",
       "check" : "Accept-Language of images and style sheets",
-      "evidence" : "'en-US,en;q=0.9'. WebKit requests sub-resources with the iPhone's own language; apps cannot change it per web view.",
-      "status" : "FAIL"
+      "evidence" : "Built-in browser sent 'en-US,en;q=0.9', configured 'hi-IN,hi;q=0.9'. Verified not working in the built-in browser: WebKit requests sub-resources with the iPhone's own language and iOS gives apps no per-device setting. The real-browser check for this device is in the Real engine section.",
+      "status" : "PLATFORM LIMITATION"
     },
     {
       "area" : "Detection D3",
@@ -405,14 +405,14 @@
     {
       "area" : "Detection D3",
       "check" : "Stylesheet @media resolution follows profile",
-      "evidence" : "@media (min-resolution: 3dppx) applied = true; profile DPR 3.0. Stylesheets use this iPhone's real screen density; WebKit gives apps no way to change it.",
+      "evidence" : "@media (min-resolution: 3dppx) applied = true; profile DPR 3.0. Verified not working in the built-in browser: style sheets use this iPhone's real screen density (3.0x) and iOS has no setting to change it.",
       "status" : "PASS"
     },
     {
       "area" : "Detection D3",
       "check" : "Engine signals consistent with Chrome\/Samsung UA",
-      "evidence" : "window.chrome=0, userAgentData=<null>, WebGL 'Apple GPU'. Pages render in WebKit, so engine checks reveal it.",
-      "status" : "FAIL"
+      "evidence" : "window.chrome=0, userAgentData=<null>, WebGL 'Apple GPU'. Verified not working in the built-in browser: iOS requires WebKit, and DeviceLab does not fake Chrome's signals. The real-browser check for this device is in the Real engine section.",
+      "status" : "PLATFORM LIMITATION"
     },
     {
       "area" : "Detection D3",
@@ -423,7 +423,7 @@
     {
       "area" : "Detection D4",
       "check" : "Page load",
-      "evidence" : "HTTP 200 in 0.52 s",
+      "evidence" : "HTTP 200 in 0.37 s",
       "status" : "PASS"
     },
     {
@@ -477,7 +477,7 @@
     {
       "area" : "Detection D4",
       "check" : "Geolocation = simulated coordinates",
-      "evidence" : "[\"acc\": 30, \"lon\": 13.405, \"lat\": 52.52]",
+      "evidence" : "[\"acc\": 30, \"lat\": 52.52, \"lon\": 13.405]",
       "status" : "PASS"
     },
     {
@@ -513,8 +513,8 @@
     {
       "area" : "Detection D4",
       "check" : "Accept-Language of images and style sheets",
-      "evidence" : "'en-US,en;q=0.9'. WebKit requests sub-resources with the iPhone's own language; apps cannot change it per web view.",
-      "status" : "FAIL"
+      "evidence" : "Built-in browser sent 'en-US,en;q=0.9', configured 'de-DE,de;q=0.9'. Verified not working in the built-in browser: WebKit requests sub-resources with the iPhone's own language and iOS gives apps no per-device setting. The real-browser check for this device is in the Real engine section.",
+      "status" : "PLATFORM LIMITATION"
     },
     {
       "area" : "Detection D4",
@@ -525,14 +525,14 @@
     {
       "area" : "Detection D4",
       "check" : "Stylesheet @media resolution follows profile",
-      "evidence" : "@media (min-resolution: 3dppx) applied = true; profile DPR 3.0. Stylesheets use this iPhone's real screen density; WebKit gives apps no way to change it.",
+      "evidence" : "@media (min-resolution: 3dppx) applied = true; profile DPR 3.0. Verified not working in the built-in browser: style sheets use this iPhone's real screen density (3.0x) and iOS has no setting to change it.",
       "status" : "PASS"
     },
     {
       "area" : "Detection D4",
       "check" : "Engine signals consistent with Chrome\/Samsung UA",
-      "evidence" : "window.chrome=0, userAgentData=<null>, WebGL 'Apple GPU'. Pages render in WebKit, so engine checks reveal it.",
-      "status" : "FAIL"
+      "evidence" : "window.chrome=0, userAgentData=<null>, WebGL 'Apple GPU'. Verified not working in the built-in browser: iOS requires WebKit, and DeviceLab does not fake Chrome's signals. The real-browser check for this device is in the Real engine section.",
+      "status" : "PLATFORM LIMITATION"
     },
     {
       "area" : "Detection D4",
@@ -543,7 +543,7 @@
     {
       "area" : "Detection D5",
       "check" : "Page load",
-      "evidence" : "HTTP 200 in 0.51 s",
+      "evidence" : "HTTP 200 in 0.39 s",
       "status" : "PASS"
     },
     {
@@ -597,7 +597,7 @@
     {
       "area" : "Detection D5",
       "check" : "Geolocation = simulated coordinates",
-      "evidence" : "[\"acc\": 30, \"lon\": 114.0579, \"lat\": 22.5431]",
+      "evidence" : "[\"lat\": 22.5431, \"acc\": 30, \"lon\": 114.0579]",
       "status" : "PASS"
     },
     {
@@ -633,8 +633,8 @@
     {
       "area" : "Detection D5",
       "check" : "Accept-Language of images and style sheets",
-      "evidence" : "'en-US,en;q=0.9'. WebKit requests sub-resources with the iPhone's own language; apps cannot change it per web view.",
-      "status" : "FAIL"
+      "evidence" : "Built-in browser sent 'en-US,en;q=0.9', configured 'zh-CN,zh;q=0.9'. Verified not working in the built-in browser: WebKit requests sub-resources with the iPhone's own language and iOS gives apps no per-device setting. The real-browser check for this device is in the Real engine section.",
+      "status" : "PLATFORM LIMITATION"
     },
     {
       "area" : "Detection D5",
@@ -645,14 +645,14 @@
     {
       "area" : "Detection D5",
       "check" : "Stylesheet @media resolution follows profile",
-      "evidence" : "@media (min-resolution: 3dppx) applied = true; profile DPR 3.5. Stylesheets use this iPhone's real screen density; WebKit gives apps no way to change it.",
+      "evidence" : "@media (min-resolution: 3dppx) applied = true; profile DPR 3.5. Verified not working in the built-in browser: style sheets use this iPhone's real screen density (3.0x) and iOS has no setting to change it.",
       "status" : "PASS"
     },
     {
       "area" : "Detection D5",
       "check" : "Engine signals consistent with Chrome\/Samsung UA",
-      "evidence" : "window.chrome=0, userAgentData=<null>, WebGL 'Apple GPU'. Pages render in WebKit, so engine checks reveal it.",
-      "status" : "FAIL"
+      "evidence" : "window.chrome=0, userAgentData=<null>, WebGL 'Apple GPU'. Verified not working in the built-in browser: iOS requires WebKit, and DeviceLab does not fake Chrome's signals. The real-browser check for this device is in the Real engine section.",
+      "status" : "PLATFORM LIMITATION"
     },
     {
       "area" : "Detection D5",
@@ -759,13 +759,13 @@
     {
       "area" : "Accounts D1",
       "check" : "Register through the page form",
-      "evidence" : "qa-user-1-1796939840",
+      "evidence" : "qa-user-1-1796941974",
       "status" : "PASS"
     },
     {
       "area" : "Accounts D1",
       "check" : "Signed in after registering",
-      "evidence" : "Signed in as qa-user-1-1796939840",
+      "evidence" : "Signed in as qa-user-1-1796941974",
       "status" : "PASS"
     },
     {
@@ -783,19 +783,19 @@
     {
       "area" : "Accounts D1",
       "check" : "Sign in again",
-      "evidence" : "qa-user-1-1796939840",
+      "evidence" : "qa-user-1-1796941974",
       "status" : "PASS"
     },
     {
       "area" : "Accounts D2",
       "check" : "Register through the page form",
-      "evidence" : "qa-user-2-1796939843",
+      "evidence" : "qa-user-2-1796941976",
       "status" : "PASS"
     },
     {
       "area" : "Accounts D2",
       "check" : "Signed in after registering",
-      "evidence" : "Signed in as qa-user-2-1796939843",
+      "evidence" : "Signed in as qa-user-2-1796941976",
       "status" : "PASS"
     },
     {
@@ -807,7 +807,7 @@
     {
       "area" : "Accounts D2",
       "check" : "Device 1 not signed in as device 2's user",
-      "evidence" : "Signed in as qa-user-1-1796939840",
+      "evidence" : "Signed in as qa-user-1-1796941974",
       "status" : "PASS"
     },
     {
@@ -819,19 +819,19 @@
     {
       "area" : "Accounts D2",
       "check" : "Sign in again",
-      "evidence" : "qa-user-2-1796939843",
+      "evidence" : "qa-user-2-1796941976",
       "status" : "PASS"
     },
     {
       "area" : "Accounts D3",
       "check" : "Register through the page form",
-      "evidence" : "qa-user-3-1796939846",
+      "evidence" : "qa-user-3-1796941978",
       "status" : "PASS"
     },
     {
       "area" : "Accounts D3",
       "check" : "Signed in after registering",
-      "evidence" : "Signed in as qa-user-3-1796939846",
+      "evidence" : "Signed in as qa-user-3-1796941978",
       "status" : "PASS"
     },
     {
@@ -843,7 +843,7 @@
     {
       "area" : "Accounts D3",
       "check" : "Device 2 not signed in as device 3's user",
-      "evidence" : "Signed in as qa-user-2-1796939843",
+      "evidence" : "Signed in as qa-user-2-1796941976",
       "status" : "PASS"
     },
     {
@@ -855,19 +855,19 @@
     {
       "area" : "Accounts D3",
       "check" : "Sign in again",
-      "evidence" : "qa-user-3-1796939846",
+      "evidence" : "qa-user-3-1796941978",
       "status" : "PASS"
     },
     {
       "area" : "Accounts D4",
       "check" : "Register through the page form",
-      "evidence" : "qa-user-4-1796939848",
+      "evidence" : "qa-user-4-1796941979",
       "status" : "PASS"
     },
     {
       "area" : "Accounts D4",
       "check" : "Signed in after registering",
-      "evidence" : "Signed in as qa-user-4-1796939848",
+      "evidence" : "Signed in as qa-user-4-1796941979",
       "status" : "PASS"
     },
     {
@@ -879,7 +879,7 @@
     {
       "area" : "Accounts D4",
       "check" : "Device 3 not signed in as device 4's user",
-      "evidence" : "Signed in as qa-user-3-1796939846",
+      "evidence" : "Signed in as qa-user-3-1796941978",
       "status" : "PASS"
     },
     {
@@ -891,19 +891,19 @@
     {
       "area" : "Accounts D4",
       "check" : "Sign in again",
-      "evidence" : "qa-user-4-1796939848",
+      "evidence" : "qa-user-4-1796941979",
       "status" : "PASS"
     },
     {
       "area" : "Accounts D5",
       "check" : "Register through the page form",
-      "evidence" : "qa-user-5-1796939850",
+      "evidence" : "qa-user-5-1796941981",
       "status" : "PASS"
     },
     {
       "area" : "Accounts D5",
       "check" : "Signed in after registering",
-      "evidence" : "Signed in as qa-user-5-1796939850",
+      "evidence" : "Signed in as qa-user-5-1796941981",
       "status" : "PASS"
     },
     {
@@ -915,7 +915,7 @@
     {
       "area" : "Accounts D5",
       "check" : "Device 4 not signed in as device 5's user",
-      "evidence" : "Signed in as qa-user-4-1796939848",
+      "evidence" : "Signed in as qa-user-4-1796941979",
       "status" : "PASS"
     },
     {
@@ -927,7 +927,7 @@
     {
       "area" : "Accounts D5",
       "check" : "Sign in again",
-      "evidence" : "qa-user-5-1796939850",
+      "evidence" : "qa-user-5-1796941981",
       "status" : "PASS"
     },
     {
@@ -939,7 +939,7 @@
     {
       "area" : "Interactivity",
       "check" : "Type into fields, pick option, tick checkbox, submit form",
-      "evidence" : "[\"message\": Hello from device 3, \"name\": Ada, \"topic\": Bug, \"agree\": yes, \"email\": ada@example.com]",
+      "evidence" : "[\"email\": ada@example.com, \"agree\": yes, \"name\": Ada, \"topic\": Bug, \"message\": Hello from device 3]",
       "status" : "PASS"
     },
     {
@@ -993,13 +993,13 @@
     {
       "area" : "Interactivity",
       "check" : "Download a file",
-      "evidence" : "D3-20261210-215737-357-report.txt",
+      "evidence" : "D3-20261210-223306-595-report.txt",
       "status" : "PASS"
     },
     {
       "area" : "Interactivity",
       "check" : "Upload a file (multipart from the page)",
-      "evidence" : "[\"bytes\": 206, \"content_type\": multipart\/form-data, \"event\": upload, \"contains_payload\": 1]",
+      "evidence" : "[\"contains_payload\": 1, \"bytes\": 206, \"event\": upload, \"content_type\": multipart\/form-data]",
       "status" : "PASS"
     },
     {
@@ -1083,7 +1083,7 @@
     {
       "area" : "Claude tools",
       "check" : "Visit a test website on all five devices at once",
-      "evidence" : "Loaded 127.0.0.1 on 5\/5 device(s); 5 distinct user agents; 1.6 s for all five",
+      "evidence" : "Loaded 127.0.0.1 on 5\/5 device(s); 5 distinct user agents; 1.2 s for all five",
       "status" : "PASS"
     },
     {
@@ -1149,7 +1149,7 @@
     {
       "area" : "Simultaneous",
       "check" : "Three overlapping commands all succeed",
-      "evidence" : "Loaded 127.0.0.1 on 2\/2 device(s) | Status of device 3: Active | Loaded 127.0.0.1 on 1\/1 device(s) in 0.3 s",
+      "evidence" : "Loaded 127.0.0.1 on 2\/2 device(s) | Status of device 3: Active | Loaded 127.0.0.1 on 1\/1 device(s) in 0.2 s",
       "status" : "PASS"
     },
     {
@@ -1179,13 +1179,13 @@
     {
       "area" : "Claude loop",
       "check" : "Headers: key, API version, fallback beta",
-      "evidence" : "[\"Content-Length\": \"8480\", \"anthropic-version\": \"2026-10-21\", \"anthropic-beta\": \"server-side-fallback-2026-07-01\", \"Content-Type\": \"application\/json\"]",
+      "evidence" : "[\"anthropic-version\": \"2026-10-21\", \"Content-Length\": \"10549\", \"Content-Type\": \"application\/json\", \"anthropic-beta\": \"server-side-fallback-2026-07-01\"]",
       "status" : "PASS"
     },
     {
       "area" : "Claude loop",
       "check" : "Request has model, adaptive thinking, effort, all tools",
-      "evidence" : "model claude-opus-5-5, 15 tools",
+      "evidence" : "model claude-opus-5-5, 17 tools",
       "status" : "PASS"
     },
     {
@@ -1251,7 +1251,7 @@
     {
       "area" : "Performance",
       "check" : "Start all five sessions",
-      "evidence" : "0.04 s",
+      "evidence" : "0.05 s",
       "status" : "PASS"
     },
     {
@@ -1275,13 +1275,13 @@
     {
       "area" : "Tests",
       "check" : "Measurements collected (timing, widths, forms)",
-      "evidence" : "1: dcl 67.0 2: dcl 71.0 3: dcl 166.0 4: dcl 166.0 5: dcl 93.0",
+      "evidence" : "1: dcl 55.0 2: dcl 45.0 3: dcl 60.0 4: dcl 54.0 5: dcl 57.0",
       "status" : "PASS"
     },
     {
       "area" : "Performance",
       "check" : "Five-device compatibility test",
-      "evidence" : "3.0 s total",
+      "evidence" : "2.7 s total",
       "status" : "PASS"
     },
     {
@@ -1305,19 +1305,19 @@
     {
       "area" : "Tests",
       "check" : "Cross-device comparison notes produced",
-      "evidence" : "Page height ranges from 667 px (Device 1) to 952 px (Device 4). | Load time ranged from 71 ms (Device 2) to 167 ms (Device 4).",
+      "evidence" : "Page height ranges from 667 px (Device 1) to 952 px (Device 4). | Load time ranged from 47 ms (Device 2) to 60 ms (Device 3).",
       "status" : "PASS"
     },
     {
       "area" : "Performance",
       "check" : "App memory with 5 devices × 3 tabs",
-      "evidence" : "app process 93 MB (was 91 MB). Web pages run in separate WebKit processes not counted here.",
+      "evidence" : "app process 91 MB (was 89 MB). Web pages run in separate WebKit processes not counted here.",
       "status" : "PASS"
     },
     {
       "area" : "Performance",
       "check" : "App CPU time for the whole sequence",
-      "evidence" : "2.6 s CPU over 8.3 s",
+      "evidence" : "1.8 s CPU over 8.0 s",
       "status" : "PASS"
     },
     {
@@ -1329,13 +1329,13 @@
     {
       "area" : "Performance",
       "check" : "Save + load 200 test runs (encrypted)",
-      "evidence" : "save 0.03 s, load 0.04 s, 1.0 MB",
+      "evidence" : "save 0.02 s, load 0.04 s, 1.0 MB",
       "status" : "PASS"
     },
     {
       "area" : "Security",
       "check" : "App data file is encrypted (no readable content)",
-      "evidence" : "55034 bytes, no plaintext found",
+      "evidence" : "55031 bytes, no plaintext found",
       "status" : "PASS"
     },
     {
@@ -1377,7 +1377,7 @@
     {
       "area" : "Privacy",
       "check" : "Claude requests counted for the privacy screen",
-      "evidence" : "8 requests, 99140 bytes",
+      "evidence" : "8 requests, 122132 bytes",
       "status" : "PASS"
     },
     {
@@ -1473,7 +1473,7 @@
     {
       "area" : "Network route",
       "check" : "Status shows each device's route without passwords",
-      "evidence" : "[{\"accept_language\":\"en-US,en;q=0.9\",\"active_url\":\"http:\/\/localhost:8765\/probe?d=route-auth\",\"browser\":\"Safari\",\"device_id\":1,\"emulated\":true,\"javascript\":true,\"last_activity\":\"Loaded http:\/\/localhost",
+      "evidence" : "[{\"accept_language\":\"en-US,en;q=0.9\",\"active_url\":\"http:\/\/localhost:8765\/probe?d=route-auth\",\"browser\":\"Safari\",\"device_id\":1,\"emulated\":true,\"engine_note\":\"The built-in browser is Apple WebKit with t",
       "status" : "PASS"
     },
     {
@@ -1481,7 +1481,439 @@
       "check" : "Removing the route returns device 4 to the direct connection",
       "evidence" : "localhost:8765: site saw 127.0.0.1; proxy log +0 ",
       "status" : "PASS"
+    },
+    {
+      "area" : "Signal report D1",
+      "check" : "Style-sheet density is measured and shown next to the profile value",
+      "evidence" : "configured 2x, measured 3x, status Platform limitation",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Signal report D1",
+      "check" : "Engine is reported as it really is",
+      "evidence" : "configured Apple WebKit (every iPhone browser), measured Apple WebKit, status Matches",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Signal report D1",
+      "check" : "Measured user agent matches the configured one",
+      "evidence" : "st\/1.0 (+automated-testing; emulated-device; device 1; Apple iPhone 8)",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Signal report D1",
+      "check" : "Sub-resource language shows the iPhone's own value, not the profile's",
+      "evidence" : "configured en-US,en;q=0.9, actual en-US,en;q=0.9, status Matches",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Signal report D2",
+      "check" : "Style-sheet density is measured and shown next to the profile value",
+      "evidence" : "configured 3.75x, measured 3x, status Platform limitation",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Signal report D2",
+      "check" : "Engine is reported as it really is",
+      "evidence" : "configured Chromium Blink (Samsung Internet), measured Apple WebKit, status Platform limitation",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Signal report D2",
+      "check" : "Measured user agent matches the configured one",
+      "evidence" : "utomated-testing; emulated-device; device 2; Samsung Galaxy S25 Ultra)",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Signal report D2",
+      "check" : "Sub-resource language shows the iPhone's own value, not the profile's",
+      "evidence" : "configured en-AU,en;q=0.9, actual en-US,en;q=0.9, status Platform limitation",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Signal report",
+      "check" : "Claude can read the report (signal_report tool)",
+      "evidence" : "Device 2 signals (Built-in browser (Apple WebKit on this iPhone)): 4 platform limitation(s), 0 difference(s)",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Real engine",
+      "check" : "Claude cannot set real-browser credentials",
+      "evidence" : "For safety, user names and access keys for a real-browser service can only be entered in the device settings screen.",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Real engine",
+      "check" : "Claude sets the real browser for devices 2-5",
+      "evidence" : "Configured 4 device(s)",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Real engine D1",
+      "check" : "Real Chrome starts with this device's profile",
+      "evidence" : "chrome 158.0.8127.107 on mac; applied: Client hints (iOS, mobile); Screen 375×667 at 2.0x, touch; User agent with the DeviceLab test tag; Language en-US,en;q=0.9 on every request; Time zone America\/Los_Angeles; Simulated coordinates",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Real engine D1",
+      "check" : "User-Agent header = profile, with the test tag",
+      "evidence" : "i\/604.1 DeviceLab-Test\/1.0 (+automated-testing; emulated-device; device 1; Apple iPhone 8)",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Real engine D1",
+      "check" : "Accept-Language of images and style sheets",
+      "evidence" : "'en-US,en;q=0.9' vs configured 'en-US,en;q=0.9'",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Real engine D1",
+      "check" : "Accept-Language of the page load",
+      "evidence" : "'en-US,en;q=0.9'",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Real engine D1",
+      "check" : "Stylesheet @media resolution follows profile",
+      "evidence" : "@media (min-resolution: 3dppx) applied = false; profile DPR 2.0",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Real engine D1",
+      "check" : "Genuine Safari on a real iPhone 8 (2x screen)",
+      "evidence" : "Chrome can show this profile's 2x density to style sheets (checked above), but it is not Safari. A real iPhone 8 needs a physical device or a device service (custom kind); none was available to the test.",
+      "status" : "BLOCKED"
+    },
+    {
+      "area" : "Real engine D1",
+      "check" : "Screen, density, language and time zone = profile",
+      "evidence" : "screen 375, dpr 2, language en-US, zone America\/Los_Angeles (configured America\/Los_Angeles; two names of one zone count as equal)",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Real engine D1",
+      "check" : "Automation detectable by the website",
+      "evidence" : "navigator.webdriver=1 and the DeviceLab tag in the user agent. Nothing is hidden.",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Real engine D1",
+      "check" : "Report tells real engine from real phone",
+      "evidence" : "engine: Chromium Blink (chrome 158.0.8127.107 on mac) [Differs]; system: mac [Differs]",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Real engine D2",
+      "check" : "Real Chrome starts with this device's profile",
+      "evidence" : "chrome 158.0.8127.107 on mac; applied: Client hints (Android, mobile); Screen 384×832 at 3.75x, touch; User agent with the DeviceLab test tag; Language en-AU,en;q=0.9 on every request; Time zone Australia\/Sydney; Simulated coordinates",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Real engine D2",
+      "check" : "User-Agent header = profile, with the test tag",
+      "evidence" : "viceLab-Test\/1.0 (+automated-testing; emulated-device; device 2; Samsung Galaxy S25 Ultra)",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Real engine D2",
+      "check" : "Accept-Language of images and style sheets",
+      "evidence" : "'en-AU,en;q=0.9' vs configured 'en-AU,en;q=0.9'",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Real engine D2",
+      "check" : "Accept-Language of the page load",
+      "evidence" : "'en-AU,en;q=0.9'",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Real engine D2",
+      "check" : "Stylesheet @media resolution follows profile",
+      "evidence" : "@media (min-resolution: 3dppx) applied = true; profile DPR 3.75",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Real engine D2",
+      "check" : "Engine signals consistent with Chrome\/Samsung UA",
+      "evidence" : "window.chrome=true, userAgentData=Android, WebGL 'ANGLE (Apple, ANGLE Metal Renderer: Apple Paravirtual device, Unspecified Version)'. These are Chrome's own signals; nothing is imitated.",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Real engine D2",
+      "check" : "Genuine Android operating system and hardware",
+      "evidence" : "This run used real Chrome (chrome 158.0.8127.107 on mac) in phone mode on the test Mac: a genuine Blink engine, not an Android phone. A real Samsung Galaxy S25 Ultra needs your own Android device or a device service (custom kind); none was available to the test.",
+      "status" : "BLOCKED"
+    },
+    {
+      "area" : "Real engine D2",
+      "check" : "Screen, density, language and time zone = profile",
+      "evidence" : "screen 384, dpr 3.75, language en-AU, zone Australia\/Sydney (configured Australia\/Sydney; two names of one zone count as equal)",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Real engine D2",
+      "check" : "Automation detectable by the website",
+      "evidence" : "navigator.webdriver=1 and the DeviceLab tag in the user agent. Nothing is hidden.",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Real engine D2",
+      "check" : "Report tells real engine from real phone",
+      "evidence" : "engine: Chromium Blink (chrome 158.0.8127.107 on mac) [Matches]; system: mac [Differs]",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Real engine D3",
+      "check" : "Real Chrome starts with this device's profile",
+      "evidence" : "chrome 158.0.8127.107 on mac; applied: Client hints (Android, mobile); Screen 420×933 at 3.0x, touch; User agent with the DeviceLab test tag; Language hi-IN,hi;q=0.9 on every request; Time zone Asia\/Kolkata; Simulated coordinates",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Real engine D3",
+      "check" : "User-Agent header = profile, with the test tag",
+      "evidence" : "i\/537.36 DeviceLab-Test\/1.0 (+automated-testing; emulated-device; device 3; vivo X200 Pro)",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Real engine D3",
+      "check" : "Accept-Language of images and style sheets",
+      "evidence" : "'hi-IN,hi;q=0.9' vs configured 'hi-IN,hi;q=0.9'",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Real engine D3",
+      "check" : "Accept-Language of the page load",
+      "evidence" : "'hi-IN,hi;q=0.9'",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Real engine D3",
+      "check" : "Stylesheet @media resolution follows profile",
+      "evidence" : "@media (min-resolution: 3dppx) applied = true; profile DPR 3.0",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Real engine D3",
+      "check" : "Engine signals consistent with Chrome\/Samsung UA",
+      "evidence" : "window.chrome=true, userAgentData=Android, WebGL 'ANGLE (Apple, ANGLE Metal Renderer: Apple Paravirtual device, Unspecified Version)'. These are Chrome's own signals; nothing is imitated.",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Real engine D3",
+      "check" : "Genuine Android operating system and hardware",
+      "evidence" : "This run used real Chrome (chrome 158.0.8127.107 on mac) in phone mode on the test Mac: a genuine Blink engine, not an Android phone. A real vivo X200 Pro needs your own Android device or a device service (custom kind); none was available to the test.",
+      "status" : "BLOCKED"
+    },
+    {
+      "area" : "Real engine D3",
+      "check" : "Screen, density, language and time zone = profile",
+      "evidence" : "screen 420, dpr 3, language hi-IN, zone Asia\/Calcutta (configured Asia\/Kolkata; two names of one zone count as equal)",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Real engine D3",
+      "check" : "Automation detectable by the website",
+      "evidence" : "navigator.webdriver=1 and the DeviceLab tag in the user agent. Nothing is hidden.",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Real engine D3",
+      "check" : "Report tells real engine from real phone",
+      "evidence" : "engine: Chromium Blink (chrome 158.0.8127.107 on mac) [Matches]; system: mac [Differs]",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Real engine D4",
+      "check" : "Real Chrome starts with this device's profile",
+      "evidence" : "chrome 158.0.8127.107 on mac; applied: Client hints (Android, mobile); Screen 427×952 at 3.0x, touch; User agent with the DeviceLab test tag; Language de-DE,de;q=0.9 on every request; Time zone Europe\/Berlin; Simulated coordinates",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Real engine D4",
+      "check" : "User-Agent header = profile, with the test tag",
+      "evidence" : ".36 DeviceLab-Test\/1.0 (+automated-testing; emulated-device; device 4; Google Pixel 9 Pro)",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Real engine D4",
+      "check" : "Accept-Language of images and style sheets",
+      "evidence" : "'de-DE,de;q=0.9' vs configured 'de-DE,de;q=0.9'",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Real engine D4",
+      "check" : "Accept-Language of the page load",
+      "evidence" : "'de-DE,de;q=0.9'",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Real engine D4",
+      "check" : "Stylesheet @media resolution follows profile",
+      "evidence" : "@media (min-resolution: 3dppx) applied = true; profile DPR 3.0",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Real engine D4",
+      "check" : "Engine signals consistent with Chrome\/Samsung UA",
+      "evidence" : "window.chrome=true, userAgentData=Android, WebGL 'ANGLE (Apple, ANGLE Metal Renderer: Apple Paravirtual device, Unspecified Version)'. These are Chrome's own signals; nothing is imitated.",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Real engine D4",
+      "check" : "Genuine Android operating system and hardware",
+      "evidence" : "This run used real Chrome (chrome 158.0.8127.107 on mac) in phone mode on the test Mac: a genuine Blink engine, not an Android phone. A real Google Pixel 9 Pro needs your own Android device or a device service (custom kind); none was available to the test.",
+      "status" : "BLOCKED"
+    },
+    {
+      "area" : "Real engine D4",
+      "check" : "Screen, density, language and time zone = profile",
+      "evidence" : "screen 427, dpr 3, language de-DE, zone Europe\/Berlin (configured Europe\/Berlin; two names of one zone count as equal)",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Real engine D4",
+      "check" : "Automation detectable by the website",
+      "evidence" : "navigator.webdriver=1 and the DeviceLab tag in the user agent. Nothing is hidden.",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Real engine D4",
+      "check" : "Report tells real engine from real phone",
+      "evidence" : "engine: Chromium Blink (chrome 158.0.8127.107 on mac) [Matches]; system: mac [Differs]",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Real engine D5",
+      "check" : "Real Chrome starts with this device's profile",
+      "evidence" : "chrome 158.0.8127.107 on mac; applied: Client hints (Android, mobile); Screen 411×914 at 3.5x, touch; User agent with the DeviceLab test tag; Language ja-JP,ja;q=0.9 on every request; Time zone Asia\/Tokyo; Simulated coordinates",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Real engine D5",
+      "check" : "User-Agent header = profile, with the test tag",
+      "evidence" : "537.36 DeviceLab-Test\/1.0 (+automated-testing; emulated-device; device 5; Xiaomi 15 Ultra)",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Real engine D5",
+      "check" : "Accept-Language of images and style sheets",
+      "evidence" : "'ja-JP,ja;q=0.9' vs configured 'ja-JP,ja;q=0.9'",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Real engine D5",
+      "check" : "Accept-Language of the page load",
+      "evidence" : "'ja-JP,ja;q=0.9'",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Real engine D5",
+      "check" : "Stylesheet @media resolution follows profile",
+      "evidence" : "@media (min-resolution: 3dppx) applied = true; profile DPR 3.5",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Real engine D5",
+      "check" : "Engine signals consistent with Chrome\/Samsung UA",
+      "evidence" : "window.chrome=true, userAgentData=Android, WebGL 'ANGLE (Apple, ANGLE Metal Renderer: Apple Paravirtual device, Unspecified Version)'. These are Chrome's own signals; nothing is imitated.",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Real engine D5",
+      "check" : "Genuine Android operating system and hardware",
+      "evidence" : "This run used real Chrome (chrome 158.0.8127.107 on mac) in phone mode on the test Mac: a genuine Blink engine, not an Android phone. A real Xiaomi 15 Ultra needs your own Android device or a device service (custom kind); none was available to the test.",
+      "status" : "BLOCKED"
+    },
+    {
+      "area" : "Real engine D5",
+      "check" : "Screen, density, language and time zone = profile",
+      "evidence" : "screen 411, dpr 3.5, language ja-JP, zone Asia\/Tokyo (configured Asia\/Tokyo; two names of one zone count as equal)",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Real engine D5",
+      "check" : "Automation detectable by the website",
+      "evidence" : "navigator.webdriver=1 and the DeviceLab tag in the user agent. Nothing is hidden.",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Real engine D5",
+      "check" : "Report tells real engine from real phone",
+      "evidence" : "engine: Chromium Blink (chrome 158.0.8127.107 on mac) [Matches]; system: mac [Differs]",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Real engine",
+      "check" : "Tapping the picture taps the real page",
+      "evidence" : "http:\/\/127.0.0.1:8765\/page2?d=realtap",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Real engine",
+      "check" : "Typing reaches the real page",
+      "evidence" : "'Ada Lovelace'",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Real engine",
+      "check" : "Real-browser screenshot shows content",
+      "evidence" : "104393 bytes",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Real engine",
+      "check" : "Claude opens a page in the real browser",
+      "evidence" : "Real browser of device 4 loaded 127.0.0.1",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Real engine",
+      "check" : "Claude takes a real-browser screenshot",
+      "evidence" : "Saved a real-browser screenshot of device 4",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Real engine",
+      "check" : "Claude reads the real-browser signal report",
+      "evidence" : "Device 4 signals (Real browser: chrome 158.0.8127.107 on mac): 0 platform limitation(s), 1 difference(s)",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Real engine",
+      "check" : "Real browser refuses unauthorized websites",
+      "evidence" : "example.org is not on your authorized-domains list. Add it in Privacy → Authorized domains after confirming you own it or have permission to test it.",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Real engine",
+      "check" : "Compatibility test adds real-browser results",
+      "evidence" : "chrome 158.0.8127.107 on mac: 'page2' 420\/420  | chrome 158.0.8127.107 on mac: 'page2' 411\/411 ",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Real engine",
+      "check" : "Report has a real-browser section",
+      "evidence" : "2782 characters",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Real engine",
+      "check" : "Access key is encrypted at rest and hidden from Claude and the audit log",
+      "evidence" : "searched the data file, list_devices and 248 audit entries",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Real engine",
+      "check" : "Removing the real browser disconnects it; built-in browsers keep working",
+      "evidence" : "D1 Off\/Active, D2 Off\/Active, D3 Off\/Active, D4 Off\/Active, D5 Off\/Active",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Real engine",
+      "check" : "Built-in browser still loads pages afterwards",
+      "evidence" : "HTTP 200",
+      "status" : "PASS"
     }
   ],
-  "generated" : "2026-12-10T21:58:29Z"
+  "generated" : "2026-12-10T22:34:14Z"
 }

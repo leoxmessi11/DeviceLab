@@ -32,6 +32,13 @@ emulated phones at once, from one dashboard, with Claude as an optional natural-
   profile (Quick, Standard, Thorough) and an optional **network route**: your own HTTP or SOCKS5 proxy for that device,
   so websites see that proxy's IP address. If the proxy goes down, the device's traffic is blocked instead of using
   your real connection.
+- **Real browser engine** (optional, per device): iOS only allows Apple's WebKit inside apps, so the built-in browser
+  can't be real Chrome. A device can also drive a genuine browser that runs elsewhere, with the device's profile.
+  Free way: on your laptop, download ChromeDriver from Google's "Chrome for Testing" page, run
+  `chromedriver --port=9515 --allowed-ips=` and enter `http://<laptop-ip>:9515` in the device's settings
+  (phone and laptop on the same Wi-Fi). Android phones (Appium) and device services work with the custom kind.
+- **What websites see**: for each device, the configured value next to the value measured in the page, and whether
+  it is sent with requests, read by scripts or seen by style sheets. iOS limits are labelled, not hidden.
 - **Tests** (authorized domains only): page load and HTTP status, responsiveness (horizontal overflow, viewport tag),
   tap target size, small text, forms (unlabeled fields), navigation (same-site links checked), JavaScript errors,
   failed resources, performance timing (TTFB, DOM ready, load, bytes), slowest resources, screenshots, screenshot

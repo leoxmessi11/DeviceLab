@@ -76,6 +76,19 @@ SwiftUI views ──▶ AppState (single source of truth, @MainActor)
 - Retention: automatic deletion after 7/30/90/365 days, or keep until deleted. Full reset deletes everything.
 - No third-party SDKs at all. Only Apple frameworks: SwiftUI, WebKit, CryptoKit, Security, Charts, ReplayKit.
 
+## 3b. Two browsers per device
+
+| | Built-in browser | Real browser (optional) |
+|---|---|---|
+| Runs | On the iPhone, in Apple WebKit | On another machine: Chrome with ChromeDriver, Appium with an Android phone or emulator, or a device service |
+| Controlled by | WebKit APIs | The standard W3C WebDriver protocol (`Services/RealEngine.swift`) |
+| Good for | Fast, interactive, private testing of layout and behaviour | Genuine engine results: Chrome's own signals, language on every request, true style-sheet density |
+| Profile | Screen, user agent, language, time zone, coordinates, proxy, network rules | Screen, density, touch, user agent with test tag, client hints, language, time zone, coordinates (Chrome kind). A real device uses its own values |
+| Honest about | Being WebKit: Chrome signals are never imitated | Running on a computer unless a real phone is connected; automation flag `navigator.webdriver` stays on |
+
+`Services/SignalAudit.swift` measures in the page what a website can see, for either browser, and labels each
+value: matches, differs, or platform limitation. It is the "What websites see" screen and Claude's `signal_report`.
+
 ## 4. Honest limits
 
 | Area | Limit | Why |
