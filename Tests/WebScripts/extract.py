@@ -16,6 +16,8 @@ vals = {
  r'\(config.spec.devicePixelRatio)': '3.75', r'\(Int(vp.width))': '384', r'\(Int(vp.height))': '832',
  r'\(jsString(config.spec.manufacturer + " " + config.spec.model))': '"Samsung Galaxy S25 Ultra"',
  r'\(config.locationEnabled)': 'true',
+ r'\(jsString(config.spec.platform == .iOS ? "iPhone" : "Linux armv81"))': '"Linux armv81"',
+ r'\(jsString(config.spec.platform == .iOS ? "Apple Computer, Inc." : "Google Inc."))': '"Google Inc."',
 }
 for k, v in vals.items():
     location_part = location_part.replace(k, v); shim = shim.replace(k, v)

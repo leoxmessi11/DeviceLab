@@ -22,7 +22,10 @@ const read = f => fs.readFileSync(__dirname + '/' + (f.endsWith('.js') ? 'build/
       tz: Intl.DateTimeFormat().resolvedOptions().timeZone,
       offset: new Date('2026-01-15T12:00:00Z').getTimezoneOffset(),
       locale: new Date('2026-01-15T12:00:00Z').toLocaleString(),
-      flag: window.__deviceLab && window.__deviceLab.simulatedLocation };
+      flag: window.__deviceLab && window.__deviceLab.simulatedLocation,
+      hours: new Date('2026-01-15T12:00:00Z').getHours(), day: new Date('2026-01-15T20:00:00Z').getDate(),
+      str: new Date('2026-01-15T12:00:00Z').toString(), dateStr: new Date('2026-01-15T20:00:00Z').toDateString(),
+      platform: navigator.platform, vendor: navigator.vendor };
   });
   check('devicePixelRatio', env.dpr === 3.75, env.dpr);
   check('screen size', env.sw === 384 && env.sh === 832, [env.sw, env.sh]);
@@ -32,6 +35,12 @@ const read = f => fs.readFileSync(__dirname + '/' + (f.endsWith('.js') ? 'build/
   check('tz offset (Tokyo = -540)', env.offset === -540, env.offset);
   check('toLocaleString in Tokyo time', /21/.test(env.locale), env.locale);
   check('simulated flag', env.flag === true, env.flag);
+  check('getHours in Tokyo (12:00Z -> 21)', env.hours === 21, env.hours);
+  check('getDate rolls over in Tokyo (20:00Z -> 16th)', env.day === 16, env.day);
+  check('Date toString uses Tokyo', /21:00:00 GMT\+0900 \(Japan Standard Time\)/.test(env.str), env.str);
+  check('toDateString uses Tokyo date', env.dateStr === 'Fri Jan 16 2026', env.dateStr);
+  check('navigator.platform matches Android profile', env.platform === 'Linux armv81', env.platform);
+  check('navigator.vendor matches Chrome profile', env.vendor === 'Google Inc.', env.vendor);
   const msgs = await page.evaluate(() => window.__msgs);
   check('captures JS error', msgs.some(m => m.kind === 'error' && /nope/.test(m.message)), msgs);
   check('captures console.error', msgs.some(m => m.kind === 'console'), msgs.length);

@@ -49,13 +49,16 @@ final class ClaudeTools {
          "description": "Detailed live status of one device: session state, each open tab's URL/title/HTTP status, recent JavaScript errors and recent activity.",
          "input_schema": schema(["device_id": deviceID], required: ["device_id"])],
         ["name": "open_device",
-         "description": "Show a device's interactive screen to the user in the app.",
+         "description": "Show a device's interactive screen to the user in the app (does not start its browser).",
          "input_schema": schema(["device_id": deviceID], required: ["device_id"])],
         ["name": "start_sessions",
          "description": "Start the browser session (launch the browser) on the given devices.",
          "input_schema": schema(["device_ids": deviceIDs])],
         ["name": "stop_sessions",
          "description": "Stop the browser session on the given devices (closes their tabs; website data is kept).",
+         "input_schema": schema(["device_ids": deviceIDs])],
+        ["name": "restart_sessions",
+         "description": "Restart the browser session on the given devices (stop, then start again; website data is kept).",
          "input_schema": schema(["device_ids": deviceIDs])],
         ["name": "navigate",
          "description": "Open a URL in the active tab of the given devices and wait for it to load. Only works for authorized domains. Starts sessions if needed.",
@@ -170,6 +173,17 @@ final class ClaudeTools {
             let list = try ids(input)
             for n in list { try app.stopSession(n, actor: .claude) }
             return ("Stopped \(list.count) session(s)", ["stopped": list])
+
+        case "restart_sessions":
+            try require(perms.allowSessionControl, "control sessions")
+            var out: [[String: Any]] = []
+            for n in try ids(input) {
+                do { try await app.restartSession(n, actor: .claude); out.append(["device_id": n, "session": "Active (restarted)"]) }
+                catch { out.append(["device_id": n, "error": error.localizedDescription]) }
+            }
+            let ok = out.filter { $0["error"] == nil }.count
+            if ok == 0 { throw LabError("No session could be restarted.", recoverable: true) }
+            return ("Restarted \(ok)/\(out.count) session(s)", out)
 
         case "navigate":
             try require(perms.allowNavigation, "navigate")

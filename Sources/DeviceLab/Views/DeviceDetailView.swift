@@ -276,7 +276,7 @@ struct InspectorView: View {
         NavigationStack {
             VStack {
                 Picker("Section", selection: $section) {
-                    ForEach(["Errors", "Network", "Activity"], id: \.self) { Text($0) }
+                    ForEach(["Errors", "Network", "Downloads", "Activity"], id: \.self) { Text($0) }
                 }
                 .pickerStyle(.segmented).padding(.horizontal)
                 List {
@@ -301,6 +301,20 @@ struct InspectorView: View {
                             }
                         } footer: {
                             Text("From the page's Resource Timing API. Cross-origin servers may hide sizes (shown as 0). Request and response headers are not available to apps on iOS.")
+                        }
+                    case "Downloads":
+                        Section {
+                            if runtime.downloads.isEmpty { Text("No downloads yet.").foregroundStyle(.secondary) }
+                            ForEach(runtime.downloads, id: \.self) { file in
+                                HStack {
+                                    Image(systemName: "doc")
+                                    Text(file.lastPathComponent).font(.caption).lineLimit(2)
+                                    Spacer()
+                                    ShareLink(item: file) { Image(systemName: "square.and.arrow.up") }
+                                }
+                            }
+                        } footer: {
+                            Text("Files a page offers as a download are saved inside DeviceLab. Uploads use the iOS file picker on the page's file field.")
                         }
                     default:
                         ForEach(runtime.activity) { line in

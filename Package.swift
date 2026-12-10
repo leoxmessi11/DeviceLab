@@ -22,6 +22,12 @@ let package = Package(
                 .copy("Resources/PrivacyInfo.xcprivacy"),
             ]
         ),
+        // QA suite: runs the real app code on an iOS Simulator (see .github/workflows/qa.yml).
+        .testTarget(
+            name: "DeviceLabTests",
+            dependencies: ["DeviceLab"],
+            path: "Tests/DeviceLabTests"
+        ),
     ],
     swiftLanguageModes: [.v5]
 )

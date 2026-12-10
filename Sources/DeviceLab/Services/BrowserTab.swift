@@ -23,7 +23,7 @@ struct LoadOutcome {
 /// One browser tab inside one device environment: a real WKWebView that uses
 /// the environment's own isolated website data store.
 @MainActor
-final class BrowserTab: NSObject, ObservableObject, Identifiable, WKNavigationDelegate, WKUIDelegate {
+final class BrowserTab: NSObject, ObservableObject, Identifiable, WKNavigationDelegate, WKUIDelegate, WKDownloadDelegate {
     let id = UUID()
     let webView: WKWebView
     weak var owner: DeviceRuntime?
@@ -39,6 +39,7 @@ final class BrowserTab: NSObject, ObservableObject, Identifiable, WKNavigationDe
     @Published var jsErrors: [String] = []
 
     private var observations: [NSKeyValueObservation] = []
+    private var downloadDestinations: [ObjectIdentifier: URL] = [:]
     private var loadContinuation: CheckedContinuation<LoadOutcome, Error>?
     private var loadStarted = Date()
 
@@ -156,10 +157,48 @@ final class BrowserTab: NSObject, ObservableObject, Identifiable, WKNavigationDe
 
     func webView(_ webView: WKWebView, decidePolicyFor navigationResponse: WKNavigationResponse,
                  decisionHandler: @escaping (WKNavigationResponsePolicy) -> Void) {
-        if navigationResponse.isForMainFrame, let http = navigationResponse.response as? HTTPURLResponse {
-            lastHTTPStatus = http.statusCode
+        let http = navigationResponse.response as? HTTPURLResponse
+        if navigationResponse.isForMainFrame, let http { lastHTTPStatus = http.statusCode }
+        // Files the browser can't show (or that the server marks as attachments) are downloaded.
+        let disposition = http?.value(forHTTPHeaderField: "Content-Disposition")?.lowercased() ?? ""
+        if disposition.hasPrefix("attachment") || !navigationResponse.canShowMIMEType {
+            decisionHandler(.download)
+            return
         }
         decisionHandler(.allow)
+    }
+
+    func webView(_ webView: WKWebView, navigationResponse: WKNavigationResponse, didBecome download: WKDownload) {
+        download.delegate = self
+    }
+
+    func webView(_ webView: WKWebView, navigationAction: WKNavigationAction, didBecome download: WKDownload) {
+        download.delegate = self
+    }
+
+    // MARK: WKDownloadDelegate
+
+    func download(_ download: WKDownload, decideDestinationUsing response: URLResponse, suggestedFilename: String,
+                  completionHandler: @escaping (URL?) -> Void) {
+        let safeName = suggestedFilename.components(separatedBy: CharacterSet(charactersIn: "/\\:")).joined(separator: "_")
+        let url = SecureStore.downloadDirectory.appendingPathComponent("D\(owner?.id ?? 0)-\(AppState.fileStamp())-\(safeName)")
+        downloadDestinations[ObjectIdentifier(download)] = url
+        owner?.touch("Downloading \(suggestedFilename)")
+        completionHandler(url)
+    }
+
+    func downloadDidFinish(_ download: WKDownload) {
+        guard let url = downloadDestinations.removeValue(forKey: ObjectIdentifier(download)) else { return }
+        try? (url as NSURL).setResourceValue(URLFileProtection.complete, forKey: .fileProtectionKey)
+        owner?.downloads.insert(url, at: 0)
+        owner?.touch("Downloaded \(url.lastPathComponent)")
+        finishLoad(.success(LoadOutcome(finalURL: url.absoluteString, title: "Download: \(url.lastPathComponent)",
+                                        httpStatus: lastHTTPStatus, seconds: Date().timeIntervalSince(loadStarted))))
+    }
+
+    func download(_ download: WKDownload, didFailWithError error: Error, resumeData: Data?) {
+        downloadDestinations.removeValue(forKey: ObjectIdentifier(download))
+        owner?.touch("Download failed: \(error.localizedDescription)", isError: true)
     }
 
     func webView(_ webView: WKWebView, didStartProvisionalNavigation navigation: WKNavigation!) {
@@ -183,6 +222,8 @@ final class BrowserTab: NSObject, ObservableObject, Identifiable, WKNavigationDe
     private func handle(_ error: Error) {
         let ns = error as NSError
         if ns.domain == NSURLErrorDomain && ns.code == NSURLErrorCancelled { return }
+        // 102 = "frame load interrupted": expected when a response turns into a download.
+        if ns.domain == "WebKitErrorDomain" && ns.code == 102 { return }
         var message = error.localizedDescription
         if ns.domain == "WebKitErrorDomain" && ns.code == 104 || message.lowercased().contains("content blocker") {
             message += " (blocked by this device's network profile)"
@@ -216,6 +257,14 @@ final class BrowserTab: NSObject, ObservableObject, Identifiable, WKNavigationDe
                  initiatedByFrame frame: WKFrameInfo, completionHandler: @escaping () -> Void) {
         owner?.touch("Page alert: \(message.prefix(120))")
         owner?.pendingDialog = PageDialog(message: message, isConfirm: false) { _ in completionHandler() }
+    }
+
+    /// Camera / microphone requests from web pages: iOS shows its own permission prompt.
+    func webView(_ webView: WKWebView, requestMediaCapturePermissionFor origin: WKSecurityOrigin,
+                 initiatedByFrame frame: WKFrameInfo, type: WKMediaCaptureType,
+                 decisionHandler: @escaping (WKPermissionDecision) -> Void) {
+        owner?.touch("\(origin.host) asked for \(type == .camera ? "camera" : type == .microphone ? "microphone" : "camera and microphone")")
+        decisionHandler(.prompt)
     }
 
     func webView(_ webView: WKWebView, runJavaScriptConfirmPanelWithMessage message: String,

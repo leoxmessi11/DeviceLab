@@ -23,7 +23,10 @@ final class ClaudeController: ObservableObject {
     @Published var statusText = ""
     @Published private(set) var hasAPIKey = false
 
-    private var messages: [[String: Any]] = []
+    private(set) var messages: [[String: Any]] = []
+    /// Injection points for automated tests (mock API server, test key).
+    var urlSession: URLSession = .shared
+    var apiKeyOverride: String?
     private var currentTask: Task<Void, Never>?
     lazy var tools = ClaudeTools(app: app)
 
@@ -36,6 +39,9 @@ final class ClaudeController: ObservableObject {
         self.app = app
         hasAPIKey = Keychain.get(SecureStore.apiKeyAccount) != nil
     }
+
+    /// Lets tests and UI wait until a command has fully finished.
+    func waitUntilIdle() async { await currentTask?.value }
 
     // MARK: API key (stored only in the Keychain)
 
@@ -82,7 +88,7 @@ final class ClaudeController: ObservableObject {
             items.append(ChatItem(kind: .error, text: "Before Claude can be used, review and accept what is sent to Anthropic (Privacy tab → Claude data sharing).", success: false))
             return
         }
-        guard let key = apiKey else {
+        guard let key = apiKeyOverride ?? apiKey else {
             items.append(ChatItem(kind: .error, text: "Add your Anthropic API key in Privacy → Claude settings first.", success: false))
             return
         }
@@ -158,7 +164,8 @@ final class ClaudeController: ObservableObject {
     /// always ends with a complete assistant answer and the next request is valid.
     private func rollbackToStableState() {
         while let last = messages.last {
-            let isFinalAnswer = (last["role"] as? String) == "assistant" && !Self.hasToolUse(last)
+            let hasContent = !((last["content"] as? [[String: Any]])?.isEmpty ?? true)
+            let isFinalAnswer = (last["role"] as? String) == "assistant" && hasContent && !Self.hasToolUse(last)
             if isFinalAnswer { break }
             messages.removeLast()
         }
@@ -201,7 +208,7 @@ final class ClaudeController: ObservableObject {
             app.data.claudeRequestCount += 1
             app.data.claudeBytesSent += payload.count
             do {
-                let (data, response) = try await URLSession.shared.data(for: req)
+                let (data, response) = try await urlSession.data(for: req)
                 let status = (response as? HTTPURLResponse)?.statusCode ?? 0
                 let json = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any] ?? [:]
                 if status == 200 { return json }
@@ -238,6 +245,7 @@ final class ClaudeController: ObservableObject {
         - The devices are emulations (screen size, user agent, simulated location in WebKit on this iPhone), not real phones. Locations are simulated and must never be presented as real.
         - Automated navigation and tests only work on domains the user has authorized. You cannot add authorized domains; ask the user to add them in the Privacy tab.
         - All test traffic is labelled with a DeviceLab user-agent tag. Never try to disguise automated traffic, evade bot protection, or manipulate analytics.
+        - \"Close\" a device means stop its session; \"restart\" means restart_sessions; \"launch the browser\" means start_sessions; \"open device N\" means open_device.
         - Device numbers: 1 iPhone 8, 2 Samsung Galaxy S25 Ultra, 3 vivo X200 Pro, 4 Google Pixel 9 Pro, 5 Xiaomi 15 Ultra. "All devices" means 1-5.
         - Keep replies short and plain: what you did, what happened, and anything the user must do next.
 

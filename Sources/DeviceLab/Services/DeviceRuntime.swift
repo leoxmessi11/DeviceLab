@@ -28,6 +28,7 @@ final class DeviceRuntime: ObservableObject, Identifiable {
     @Published var pendingDialog: PageDialog?
     @Published var sessionStarted: Date?
     @Published var lastError: String?
+    @Published var downloads: [URL] = []
 
     private var dataStore: WKWebsiteDataStore?
     private var ruleList: WKContentRuleList?
@@ -67,6 +68,13 @@ final class DeviceRuntime: ObservableObject, Identifiable {
             touch("Could not start session: \(error.localizedDescription)", isError: true)
             throw error
         }
+    }
+
+    /// Stops and starts the session again (same website data).
+    func restart() async throws {
+        stop()
+        try await start()
+        touch("Session restarted")
     }
 
     func stop() {

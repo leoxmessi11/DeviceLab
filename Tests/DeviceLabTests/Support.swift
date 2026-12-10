@@ -1,0 +1,208 @@
+import XCTest
+import SwiftUI
+import UIKit
+import WebKit
+import Darwin
+@testable import DeviceLab
+
+/// Collects PASS / FAIL / BLOCKED / NOT APPLICABLE results with evidence and
+/// uploads them to the fixture server, which writes them into the CI results.
+@MainActor
+enum QA {
+    static var checks: [[String: Any]] = []
+
+    static func record(_ area: String, _ check: String, _ status: String, _ evidence: String) {
+        checks.append(["area": area, "check": check, "status": status, "evidence": evidence])
+        print("QA [\(status)] \(area) · \(check) · \(evidence)")
+    }
+
+    /// Records PASS/FAIL from a condition and also asserts it.
+    @discardableResult
+    static func expect(_ area: String, _ check: String, _ condition: Bool, _ evidence: String,
+                       file: StaticString = #filePath, line: UInt = #line) -> Bool {
+        record(area, check, condition ? "PASS" : "FAIL", evidence)
+        XCTAssertTrue(condition, "\(area) · \(check): \(evidence)", file: file, line: line)
+        return condition
+    }
+
+    static func flush() async {
+        let payload: [String: Any] = ["generated": ISO8601DateFormatter().string(from: Date()), "checks": checks]
+        if let data = try? JSONSerialization.data(withJSONObject: payload, options: [.prettyPrinted, .sortedKeys]) {
+            await Fixture.upload("qa-report.json", data)
+        }
+    }
+}
+
+enum Fixture {
+    static let base = "http://127.0.0.1:8765"
+
+    static func url(_ path: String) -> URL { URL(string: base + path)! }
+
+    static func get(_ path: String) async throws -> Any {
+        var req = URLRequest(url: url(path))
+        req.setValue("qa-harness", forHTTPHeaderField: "X-Harness")
+        let (data, _) = try await URLSession.shared.data(for: req)
+        return try JSONSerialization.jsonObject(with: data)
+    }
+
+    static func results(device tag: String) async throws -> [String: Any] {
+        (try await get("/results?d=\(tag)")) as? [String: Any] ?? [:]
+    }
+
+    static func upload(_ name: String, _ data: Data) async {
+        var req = URLRequest(url: url("/artifact?name=\(name)"))
+        req.httpMethod = "POST"
+        req.setValue("qa-harness", forHTTPHeaderField: "X-Harness")
+        req.httpBody = data
+        _ = try? await URLSession.shared.data(for: req)
+    }
+
+    static func isUp() async -> Bool {
+        ((try? await get("/health")) as? [String: Any])?["ok"] as? Bool == true
+    }
+}
+
+/// One shared app instance, hosted in a window like the real app.
+@MainActor
+enum Env {
+    static var app: AppState!
+    static var window: UIWindow?
+
+    static func setUp() async throws {
+        if app != nil { return }
+        SecureStore.wipeEverything()
+        app = AppState()
+        XCTAssertTrue(app.addAuthorizedDomain("127.0.0.1"))
+        let w: UIWindow
+        let application = UIApplication.value(forKey: "sharedApplication") as? UIApplication
+        QA.record("Setup", "UIApplication present in test host", application != nil ? "PASS" : "BLOCKED", application != nil ? "yes" : "app-less test host")
+        if let scene = application?.connectedScenes.compactMap({ $0 as? UIWindowScene }).first {
+            w = UIWindow(windowScene: scene)
+            QA.record("Setup", "Window scene available", "PASS", "Hosted in a UIWindowScene")
+        } else {
+            w = UIWindow(frame: CGRect(x: 0, y: 0, width: 430, height: 932))
+            QA.record("Setup", "Window scene available", "BLOCKED", "Test host has no UIWindowScene; using a scene-less window")
+        }
+        let root = RootView()
+            .environmentObject(app)
+            .environmentObject(app.claude)
+            .environmentObject(app.tests)
+            .environmentObject(ScreenRecorder.shared)
+        w.rootViewController = UIHostingController(rootView: root)
+        w.makeKeyAndVisible()
+        window = w
+        try await Task.sleep(nanoseconds: 800_000_000)
+        let fixture = await Fixture.isUp()
+        QA.expect("Setup", "Fixture website reachable from the simulator", fixture, Fixture.base)
+        if !fixture { throw XCTSkip("fixture not reachable") }
+    }
+
+    /// Waits until a condition holds or the timeout passes.
+    @discardableResult
+    static func wait(_ seconds: Double, _ condition: () async -> Bool) async -> Bool {
+        let end = Date().addingTimeInterval(seconds)
+        while Date() < end {
+            if await condition() { return true }
+            try? await Task.sleep(nanoseconds: 150_000_000)
+        }
+        return await condition()
+    }
+
+    static func tab(_ id: Int) async throws -> BrowserTab {
+        try await app.requireRuntime(id).ensureTab()
+    }
+
+    /// Loads a fixture page in a device and waits for it.
+    @discardableResult
+    static func load(_ id: Int, _ path: String) async throws -> LoadOutcome? {
+        try await app.navigate(id, to: Fixture.url(path), actor: .user, wait: true)
+    }
+
+    static func js(_ id: Int, _ body: String) async throws -> String {
+        try await tab(id).runJS(body)
+    }
+
+    /// Waits for the active tab of a device to finish a navigation to `pathPart`.
+    static func waitForPage(_ id: Int, containing pathPart: String, seconds: Double = 10) async -> Bool {
+        await wait(seconds) {
+            guard let t = app.runtime(id)?.activeTab else { return false }
+            return t.urlText.contains(pathPart) && !t.isLoading
+        }
+    }
+
+    static func screenshotWindow(_ name: String) async {
+        guard let w = window else { return }
+        try? await Task.sleep(nanoseconds: 600_000_000)
+        let renderer = UIGraphicsImageRenderer(bounds: w.bounds)
+        let image = renderer.image { _ in w.drawHierarchy(in: w.bounds, afterScreenUpdates: true) }
+        if let png = image.pngData() { await Fixture.upload(name, png) }
+    }
+}
+
+/// Memory and CPU of the test process (which hosts the app code).
+enum ProcessStats {
+    static func footprintMB() -> Double {
+        var info = task_vm_info_data_t()
+        var count = mach_msg_type_number_t(MemoryLayout<task_vm_info_data_t>.size / MemoryLayout<natural_t>.size)
+        let kr = withUnsafeMutablePointer(to: &info) {
+            $0.withMemoryRebound(to: integer_t.self, capacity: Int(count)) {
+                task_info(mach_task_self_, task_flavor_t(TASK_VM_INFO), $0, &count)
+            }
+        }
+        return kr == KERN_SUCCESS ? Double(info.phys_footprint) / 1_048_576 : -1
+    }
+
+    static func cpuSeconds() -> Double {
+        var usage = rusage()
+        getrusage(RUSAGE_SELF, &usage)
+        return Double(usage.ru_utime.tv_sec + usage.ru_stime.tv_sec) + Double(usage.ru_utime.tv_usec + usage.ru_stime.tv_usec) / 1_000_000
+    }
+}
+
+/// Fake Claude API for testing the control loop without a real key.
+final class MockClaudeAPI: URLProtocol {
+    struct Reply { var status: Int; var json: [String: Any] }
+    nonisolated(unsafe) static var replies: [Reply] = []
+    nonisolated(unsafe) static var requests: [(headers: [String: String], body: [String: Any])] = []
+    static let lock = NSLock()
+
+    override class func canInit(with request: URLRequest) -> Bool { request.url?.host == "api.anthropic.com" }
+    override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
+
+    override func startLoading() {
+        var bodyData = request.httpBody ?? Data()
+        if bodyData.isEmpty, let stream = request.httpBodyStream {
+            stream.open()
+            var buffer = [UInt8](repeating: 0, count: 65_536)
+            while stream.hasBytesAvailable {
+                let n = stream.read(&buffer, maxLength: buffer.count)
+                if n <= 0 { break }
+                bodyData.append(buffer, count: n)
+            }
+            stream.close()
+        }
+        let body = (try? JSONSerialization.jsonObject(with: bodyData)) as? [String: Any] ?? [:]
+        Self.lock.lock()
+        Self.requests.append((request.allHTTPHeaderFields ?? [:], body))
+        let reply = Self.replies.isEmpty ? Reply(status: 500, json: ["error": ["message": "no scripted reply"]]) : Self.replies.removeFirst()
+        Self.lock.unlock()
+        let data = (try? JSONSerialization.data(withJSONObject: reply.json)) ?? Data()
+        let response = HTTPURLResponse(url: request.url!, statusCode: reply.status, httpVersion: "HTTP/1.1",
+                                       headerFields: ["content-type": "application/json", "retry-after": "1"])!
+        client?.urlProtocol(self, didReceive: response, cacheStoragePolicy: .notAllowed)
+        client?.urlProtocol(self, didLoad: data)
+        client?.urlProtocolDidFinishLoading(self)
+    }
+
+    override func stopLoading() {}
+
+    static func toolUse(_ calls: [(id: String, name: String, input: [String: Any])]) -> Reply {
+        Reply(status: 200, json: ["id": "msg_test", "type": "message", "role": "assistant", "stop_reason": "tool_use",
+                                  "content": calls.map { ["type": "tool_use", "id": $0.id, "name": $0.name, "input": $0.input] as [String: Any] }])
+    }
+
+    static func text(_ text: String, stop: String = "end_turn") -> Reply {
+        Reply(status: 200, json: ["id": "msg_test", "type": "message", "role": "assistant", "stop_reason": stop,
+                                  "content": [["type": "text", "text": text]]])
+    }
+}

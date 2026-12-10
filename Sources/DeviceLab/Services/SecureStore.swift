@@ -54,6 +54,7 @@ enum SecureStore {
     static var screenshotDirectory: URL { folder("Screenshots") }
     static var reportDirectory: URL { folder("Reports") }
     static var recordingDirectory: URL { folder("Recordings") }
+    static var downloadDirectory: URL { folder("Downloads") }
 
     private static func folder(_ name: String) -> URL {
         let url = baseDirectory.appendingPathComponent(name, isDirectory: true)

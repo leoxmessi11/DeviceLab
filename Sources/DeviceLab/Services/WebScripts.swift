@@ -51,8 +51,27 @@ enum WebScripts {
             const asUTC = Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour % 24, +p.minute, +p.second);
             return Math.round((Math.floor(t / 1000) * 1000 - asUTC) / 60000);
           };
-          const realToLocale = Date.prototype.toLocaleString;
-          Date.prototype.toLocaleString = function (l, o) { return realToLocale.call(this, l === undefined ? lang : l, Object.assign({ timeZone: tz }, o || {})); };
+          const RealDate = Date, DP = Date.prototype;
+          // Local-time getters read the simulated time zone (UTC fields of a shifted copy).
+          const shifted = (d) => new RealDate(d.getTime() - d.getTimezoneOffset() * 60000);
+          [['getFullYear','getUTCFullYear'],['getMonth','getUTCMonth'],['getDate','getUTCDate'],['getDay','getUTCDay'],
+           ['getHours','getUTCHours'],['getMinutes','getUTCMinutes'],['getSeconds','getUTCSeconds']].forEach(function (p) {
+            const utc = DP[p[1]];
+            DP[p[0]] = function () { return isNaN(this.getTime()) ? NaN : utc.call(shifted(this)); };
+          });
+          const pad = (n) => String(n).padStart(2, '0');
+          const days = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+          const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+          const tzName = (d) => { try { const p = new RealDTF('en-US', { timeZone: tz, timeZoneName: 'long' }).formatToParts(d).find(x => x.type === 'timeZoneName'); return p ? p.value : tz; } catch (e) { return tz; } };
+          const gmt = (d) => { const o = -d.getTimezoneOffset(); const s = o >= 0 ? '+' : '-'; const a = Math.abs(o); return 'GMT' + s + pad(Math.floor(a / 60)) + pad(a % 60); };
+          DP.toDateString = function () { if (isNaN(this.getTime())) return 'Invalid Date'; return days[this.getDay()] + ' ' + months[this.getMonth()] + ' ' + pad(this.getDate()) + ' ' + this.getFullYear(); };
+          DP.toTimeString = function () { if (isNaN(this.getTime())) return 'Invalid Date'; return pad(this.getHours()) + ':' + pad(this.getMinutes()) + ':' + pad(this.getSeconds()) + ' ' + gmt(this) + ' (' + tzName(this) + ')'; };
+          DP.toString = function () { if (isNaN(this.getTime())) return 'Invalid Date'; return this.toDateString() + ' ' + this.toTimeString(); };
+          const realToLocale = DP.toLocaleString, realToLocaleDate = DP.toLocaleDateString, realToLocaleTime = DP.toLocaleTimeString;
+          const withTz = (o) => Object.assign({ timeZone: tz }, o || {});
+          DP.toLocaleString = function (l, o) { return realToLocale.call(this, l === undefined ? lang : l, withTz(o)); };
+          DP.toLocaleDateString = function (l, o) { return realToLocaleDate.call(this, l === undefined ? lang : l, withTz(o)); };
+          DP.toLocaleTimeString = function (l, o) { return realToLocaleTime.call(this, l === undefined ? lang : l, withTz(o)); };
         """ : ""
         return """
         (function () {
@@ -63,6 +82,9 @@ enum WebScripts {
             def(Screen.prototype, 'height', () => \(Int(vp.height)));
             def(Screen.prototype, 'availWidth', () => \(Int(vp.width)));
             def(Screen.prototype, 'availHeight', () => \(Int(vp.height)));
+            // Keep navigator.platform/vendor consistent with the profile's user agent.
+            def(Navigator.prototype, 'platform', () => \(jsString(config.spec.platform == .iOS ? "iPhone" : "Linux armv81")));
+            def(Navigator.prototype, 'vendor', () => \(jsString(config.spec.platform == .iOS ? "Apple Computer, Inc." : "Google Inc.")));
             \(locationPart)
             window.__deviceLab = Object.freeze({ emulated: true, device: \(jsString(config.spec.manufacturer + " " + config.spec.model)),
               simulatedLocation: \(config.locationEnabled), note: 'DeviceLab emulated test environment, not a physical device' });

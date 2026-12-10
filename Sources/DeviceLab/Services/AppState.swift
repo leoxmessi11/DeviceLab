@@ -122,6 +122,17 @@ final class AppState: ObservableObject {
         }
     }
 
+    func restartSession(_ id: Int, actor: Actor) async throws {
+        let r = try requireRuntime(id)
+        do {
+            try await r.restart()
+            log(actor, "Restart session", device: id, "Session restarted")
+        } catch {
+            log(actor, "Restart session", device: id, error.localizedDescription, success: false)
+            throw error
+        }
+    }
+
     func stopSession(_ id: Int, actor: Actor) throws {
         let r = try requireRuntime(id)
         r.stop()
@@ -205,7 +216,9 @@ final class AppState: ObservableObject {
         SecureStore.wipeFolder(SecureStore.screenshotDirectory)
         SecureStore.wipeFolder(SecureStore.reportDirectory)
         SecureStore.wipeFolder(SecureStore.recordingDirectory)
-        log(.user, "Delete data", "All test results, screenshots, reports and recordings deleted")
+        SecureStore.wipeFolder(SecureStore.downloadDirectory)
+        for r in runtimes { r.downloads.removeAll() }
+        log(.user, "Delete data", "All test results, screenshots, reports, recordings and downloads deleted")
     }
 
     func deleteAuditLog() {

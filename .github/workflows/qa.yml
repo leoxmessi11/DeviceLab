@@ -1,0 +1,85 @@
+name: QA on iOS Simulator
+
+# Builds DeviceLab and runs Tests/DeviceLabTests on an iPhone simulator against
+# the local fixture website (Tests/Fixture/server.py). Results are pushed to the
+# `ci-results` branch so they can be read without the Actions API.
+# Uses only Apple's tools and plain git: no third-party actions.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  qa:
+    runs-on: macos-15
+    timeout-minutes: 75
+    steps:
+      - name: Get the code
+        run: |
+          git clone --depth 1 --branch "${GITHUB_REF_NAME}" "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" app
+          cd app && git log -1 --format='%H %s' > ../commit.txt
+
+      - name: Tools
+        run: |
+          sw_vers; xcodebuild -version; xcrun simctl list runtimes
+
+      - name: Start the fixture website
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/qa-out"
+          cd app && RESULTS_DIR="$GITHUB_WORKSPACE/qa-out" nohup python3 Tests/Fixture/server.py > "$GITHUB_WORKSPACE/qa-out/fixture.log" 2>&1 &
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:8765/health && break; sleep 1; done
+
+      - name: Pick an iPhone simulator
+        run: |
+          UDID=$(xcrun simctl list devices available -j | python3 -c '
+          import json,sys
+          d=json.load(sys.stdin)["devices"]
+          best=None
+          for rt,devs in d.items():
+              if "iOS" not in rt: continue
+              ver=tuple(int(x) for x in rt.split("iOS-")[-1].split("-") if x.isdigit())
+              for dev in devs:
+                  if dev["name"].startswith("iPhone") and (best is None or ver>best[0]):
+                      best=(ver,dev["udid"],dev["name"],rt)
+          print(best[1]); print(best[2], best[3], file=sys.stderr)')
+          echo "UDID=$UDID" >> "$GITHUB_ENV"
+          xcrun simctl boot "$UDID" || true
+          xcrun simctl bootstatus "$UDID" -b
+
+      - name: Build and test
+        run: |
+          cd app
+          xcodebuild -list | tee "$GITHUB_WORKSPACE/qa-out/schemes.txt"
+          SCHEME=DeviceLab
+          grep -q "DeviceLab-Package" "$GITHUB_WORKSPACE/qa-out/schemes.txt" && SCHEME=DeviceLab-Package
+          set +e
+          xcodebuild test -scheme "$SCHEME" -destination "id=$UDID" -resultBundlePath "$GITHUB_WORKSPACE/qa-out/result.xcresult" \
+            -skipMacroValidation CODE_SIGNING_ALLOWED=NO 2>&1 | tee "$GITHUB_WORKSPACE/xcodebuild.log"
+          echo "${PIPESTATUS[0]}" > "$GITHUB_WORKSPACE/qa-out/xcodebuild-exit.txt"
+          true
+
+      - name: Collect results
+        if: always()
+        run: |
+          cd "$GITHUB_WORKSPACE"
+          sleep 6
+          cp commit.txt qa-out/ || true
+          grep -E "error:|warning: .*DeviceLab|Test Case|Executed|QA \[|\*\* TEST" xcodebuild.log > qa-out/xcodebuild-summary.txt || true
+          tail -n 400 xcodebuild.log > qa-out/xcodebuild-tail.txt || true
+          xcrun xcresulttool get test-results tests --path qa-out/result.xcresult > qa-out/test-results.json 2>/dev/null || true
+          rm -rf qa-out/result.xcresult
+          xcrun simctl io "$UDID" screenshot qa-out/simulator-final.png || true
+
+      - name: Publish results to the ci-results branch
+        if: always()
+        run: |
+          cd "$GITHUB_WORKSPACE/qa-out"
+          git init -q -b ci-results
+          git config user.name "qa-bot"; git config user.email "qa-bot@users.noreply.github.com"
+          echo "run ${{ github.run_id }} attempt ${{ github.run_attempt }}" > RUN.txt
+          git add -A && git commit -qm "QA results for $(cut -c1-12 commit.txt)"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" ci-results
