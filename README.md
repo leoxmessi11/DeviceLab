@@ -49,6 +49,10 @@ Test traffic is always labelled: every request carries the user-agent tag
 
 ## Install on your iPhone (Windows laptop + WSL Ubuntu + xtool)
 
+This app is for personal use on your own iPhone. It is not published on the App Store, and you don't need a paid
+Apple Developer account. `Docs/APP_STORE_COMPLIANCE.md` is only for reference if you ever change your mind.
+
+
 1. On Windows, open **PowerShell as administrator**, plug in the iPhone, then run:
    ```
    usbipd list
@@ -93,6 +97,5 @@ Docs/                                     architecture, App Store compliance rep
 ## Documentation
 
 - [Docs/ARCHITECTURE.md](Docs/ARCHITECTURE.md): design, why native iOS, data flow, limits and scaling
-- [Docs/APP_STORE_COMPLIANCE.md](Docs/APP_STORE_COMPLIANCE.md): guideline by guideline review, rejection risks,
-  privacy label answers, review notes, store text
+- [Docs/APP_STORE_COMPLIANCE.md](Docs/APP_STORE_COMPLIANCE.md): optional, only needed for an App Store release
 - [Docs/TESTING.md](Docs/TESTING.md): what was tested and how, and the on-device test checklist
