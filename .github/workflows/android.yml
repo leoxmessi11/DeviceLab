@@ -110,6 +110,11 @@ jobs:
           mkdir -p "$ANDROID_AVD_HOME"
           echo no | "$SDK/cmdline-tools/latest/bin/avdmanager" create avd --force -n devicelab -k "$IMAGE" --device pixel_6
           echo "virtual phones the emulator can see: $("$SDK/emulator/emulator" -list-avds 2>/dev/null | tr '\n' ' ')"
+          # A smaller data disk for the virtual phone: this machine has about 7 GB free and the default asks for more.
+          CFG="$ANDROID_AVD_HOME/devicelab.avd/config.ini"
+          grep -v '^disk.dataPartition.size' "$CFG" > "$CFG.new"; echo 'disk.dataPartition.size=2G' >> "$CFG.new"; mv "$CFG.new" "$CFG"
+          grep -E '^(disk.dataPartition.size|hw.ramSize|image.sysdir.1)' "$CFG"
+          df -h "$HOME" | tail -1
           # The emulator needs Ubuntu's sound library file (libpulse.so.0) just to start; sound itself stays off.
           # It is Ubuntu's own signed package and passed both safety checks before it was added here.
           sudo apt-get update 2>&1 | tail -2
