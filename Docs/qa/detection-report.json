@@ -38,7 +38,7 @@
       },
       "cssStylesheetDppx3" : true,
       "d" : "det1",
-      "dateString" : "Fri Dec 11 2026 04:47:28 GMT-0800 (Pacific Standard Time)",
+      "dateString" : "Fri Dec 11 2026 05:23:43 GMT-0800 (Pacific Standard Time)",
       "deviceLabFlag" : {
         "device" : "Apple iPhone 8",
         "emulated" : true,
@@ -66,7 +66,7 @@
         "en-US",
         "en"
       ],
-      "localHour" : 4,
+      "localHour" : 5,
       "localStorageKeys" : [
 
       ],
@@ -129,7 +129,7 @@
       },
       "cssStylesheetDppx3" : true,
       "d" : "det2",
-      "dateString" : "Fri Dec 11 2026 12:47:29 GMT+0000 (GMT)",
+      "dateString" : "Fri Dec 11 2026 13:23:44 GMT+0000 (GMT)",
       "deviceLabFlag" : {
         "device" : "Samsung Galaxy S25 Ultra",
         "emulated" : true,
@@ -157,7 +157,7 @@
         "en-GB",
         "en"
       ],
-      "localHour" : 12,
+      "localHour" : 13,
       "localStorageKeys" : [
 
       ],
@@ -220,7 +220,7 @@
       },
       "cssStylesheetDppx3" : true,
       "d" : "det3",
-      "dateString" : "Fri Dec 11 2026 18:17:29 GMT+0530 (India Standard Time)",
+      "dateString" : "Fri Dec 11 2026 18:53:45 GMT+0530 (India Standard Time)",
       "deviceLabFlag" : {
         "device" : "vivo X200 Pro",
         "emulated" : true,
@@ -311,7 +311,7 @@
       },
       "cssStylesheetDppx3" : true,
       "d" : "det4",
-      "dateString" : "Fri Dec 11 2026 13:47:30 GMT+0100 (Central European Standard Time)",
+      "dateString" : "Fri Dec 11 2026 14:23:45 GMT+0100 (Central European Standard Time)",
       "deviceLabFlag" : {
         "device" : "Google Pixel 9 Pro",
         "emulated" : true,
@@ -339,7 +339,7 @@
         "de-DE",
         "de"
       ],
-      "localHour" : 13,
+      "localHour" : 14,
       "localStorageKeys" : [
 
       ],
@@ -402,7 +402,7 @@
       },
       "cssStylesheetDppx3" : true,
       "d" : "det5",
-      "dateString" : "Fri Dec 11 2026 20:47:31 GMT+0800 (China Standard Time)",
+      "dateString" : "Fri Dec 11 2026 21:23:46 GMT+0800 (China Standard Time)",
       "deviceLabFlag" : {
         "device" : "Xiaomi 15 Ultra",
         "emulated" : true,
@@ -430,7 +430,7 @@
         "zh-CN",
         "zh"
       ],
-      "localHour" : 20,
+      "localHour" : 21,
       "localStorageKeys" : [
 
       ],

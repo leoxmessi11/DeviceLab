@@ -39,7 +39,7 @@
     {
       "area" : "Independence",
       "check" : "Unique website data store per device",
-      "evidence" : "2C3B6FC0 3550732C 48A35B8F 2CF7A54A 5C99D2C7",
+      "evidence" : "46B95131 14BC5264 C9EF4FDF 1D60AFF0 08B1597C",
       "status" : "PASS"
     },
     {
@@ -69,7 +69,7 @@
     {
       "area" : "Detection D1",
       "check" : "Page load",
-      "evidence" : "HTTP 200 in 1.27 s",
+      "evidence" : "HTTP 200 in 1.50 s",
       "status" : "PASS"
     },
     {
@@ -123,7 +123,7 @@
     {
       "area" : "Detection D1",
       "check" : "Geolocation = simulated coordinates",
-      "evidence" : "[\"lon\": -122.4194, \"lat\": 37.7749, \"acc\": 30]",
+      "evidence" : "[\"lat\": 37.7749, \"acc\": 30, \"lon\": -122.4194]",
       "status" : "PASS"
     },
     {
@@ -183,7 +183,7 @@
     {
       "area" : "Detection D2",
       "check" : "Page load",
-      "evidence" : "HTTP 200 in 0.41 s",
+      "evidence" : "HTTP 200 in 0.62 s",
       "status" : "PASS"
     },
     {
@@ -303,7 +303,7 @@
     {
       "area" : "Detection D3",
       "check" : "Page load",
-      "evidence" : "HTTP 200 in 0.35 s",
+      "evidence" : "HTTP 200 in 0.49 s",
       "status" : "PASS"
     },
     {
@@ -357,7 +357,7 @@
     {
       "area" : "Detection D3",
       "check" : "Geolocation = simulated coordinates",
-      "evidence" : "[\"lon\": 72.8777, \"lat\": 19.076, \"acc\": 30]",
+      "evidence" : "[\"lat\": 19.076, \"acc\": 30, \"lon\": 72.8777]",
       "status" : "PASS"
     },
     {
@@ -423,7 +423,7 @@
     {
       "area" : "Detection D4",
       "check" : "Page load",
-      "evidence" : "HTTP 200 in 0.37 s",
+      "evidence" : "HTTP 200 in 0.55 s",
       "status" : "PASS"
     },
     {
@@ -477,7 +477,7 @@
     {
       "area" : "Detection D4",
       "check" : "Geolocation = simulated coordinates",
-      "evidence" : "[\"acc\": 30, \"lon\": 13.405, \"lat\": 52.52]",
+      "evidence" : "[\"lon\": 13.405, \"lat\": 52.52, \"acc\": 30]",
       "status" : "PASS"
     },
     {
@@ -543,7 +543,7 @@
     {
       "area" : "Detection D5",
       "check" : "Page load",
-      "evidence" : "HTTP 200 in 0.39 s",
+      "evidence" : "HTTP 200 in 0.53 s",
       "status" : "PASS"
     },
     {
@@ -597,7 +597,7 @@
     {
       "area" : "Detection D5",
       "check" : "Geolocation = simulated coordinates",
-      "evidence" : "[\"acc\": 30, \"lat\": 22.5431, \"lon\": 114.0579]",
+      "evidence" : "[\"lon\": 114.0579, \"acc\": 30, \"lat\": 22.5431]",
       "status" : "PASS"
     },
     {
@@ -759,13 +759,13 @@
     {
       "area" : "Accounts D1",
       "check" : "Register through the page form",
-      "evidence" : "qa-user-1-1796993252",
+      "evidence" : "qa-user-1-1796995428",
       "status" : "PASS"
     },
     {
       "area" : "Accounts D1",
       "check" : "Signed in after registering",
-      "evidence" : "Signed in as qa-user-1-1796993252",
+      "evidence" : "Signed in as qa-user-1-1796995428",
       "status" : "PASS"
     },
     {
@@ -783,19 +783,19 @@
     {
       "area" : "Accounts D1",
       "check" : "Sign in again",
-      "evidence" : "qa-user-1-1796993252",
+      "evidence" : "qa-user-1-1796995428",
       "status" : "PASS"
     },
     {
       "area" : "Accounts D2",
       "check" : "Register through the page form",
-      "evidence" : "qa-user-2-1796993254",
+      "evidence" : "qa-user-2-1796995431",
       "status" : "PASS"
     },
     {
       "area" : "Accounts D2",
       "check" : "Signed in after registering",
-      "evidence" : "Signed in as qa-user-2-1796993254",
+      "evidence" : "Signed in as qa-user-2-1796995431",
       "status" : "PASS"
     },
     {
@@ -807,7 +807,7 @@
     {
       "area" : "Accounts D2",
       "check" : "Device 1 not signed in as device 2's user",
-      "evidence" : "Signed in as qa-user-1-1796993252",
+      "evidence" : "Signed in as qa-user-1-1796995428",
       "status" : "PASS"
     },
     {
@@ -819,19 +819,19 @@
     {
       "area" : "Accounts D2",
       "check" : "Sign in again",
-      "evidence" : "qa-user-2-1796993254",
+      "evidence" : "qa-user-2-1796995431",
       "status" : "PASS"
     },
     {
       "area" : "Accounts D3",
       "check" : "Register through the page form",
-      "evidence" : "qa-user-3-1796993256",
+      "evidence" : "qa-user-3-1796995434",
       "status" : "PASS"
     },
     {
       "area" : "Accounts D3",
       "check" : "Signed in after registering",
-      "evidence" : "Signed in as qa-user-3-1796993256",
+      "evidence" : "Signed in as qa-user-3-1796995434",
       "status" : "PASS"
     },
     {
@@ -843,7 +843,7 @@
     {
       "area" : "Accounts D3",
       "check" : "Device 2 not signed in as device 3's user",
-      "evidence" : "Signed in as qa-user-2-1796993254",
+      "evidence" : "Signed in as qa-user-2-1796995431",
       "status" : "PASS"
     },
     {
@@ -855,19 +855,19 @@
     {
       "area" : "Accounts D3",
       "check" : "Sign in again",
-      "evidence" : "qa-user-3-1796993256",
+      "evidence" : "qa-user-3-1796995434",
       "status" : "PASS"
     },
     {
       "area" : "Accounts D4",
       "check" : "Register through the page form",
-      "evidence" : "qa-user-4-1796993257",
+      "evidence" : "qa-user-4-1796995437",
       "status" : "PASS"
     },
     {
       "area" : "Accounts D4",
       "check" : "Signed in after registering",
-      "evidence" : "Signed in as qa-user-4-1796993257",
+      "evidence" : "Signed in as qa-user-4-1796995437",
       "status" : "PASS"
     },
     {
@@ -879,7 +879,7 @@
     {
       "area" : "Accounts D4",
       "check" : "Device 3 not signed in as device 4's user",
-      "evidence" : "Signed in as qa-user-3-1796993256",
+      "evidence" : "Signed in as qa-user-3-1796995434",
       "status" : "PASS"
     },
     {
@@ -891,19 +891,19 @@
     {
       "area" : "Accounts D4",
       "check" : "Sign in again",
-      "evidence" : "qa-user-4-1796993257",
+      "evidence" : "qa-user-4-1796995437",
       "status" : "PASS"
     },
     {
       "area" : "Accounts D5",
       "check" : "Register through the page form",
-      "evidence" : "qa-user-5-1796993259",
+      "evidence" : "qa-user-5-1796995441",
       "status" : "PASS"
     },
     {
       "area" : "Accounts D5",
       "check" : "Signed in after registering",
-      "evidence" : "Signed in as qa-user-5-1796993259",
+      "evidence" : "Signed in as qa-user-5-1796995441",
       "status" : "PASS"
     },
     {
@@ -915,7 +915,7 @@
     {
       "area" : "Accounts D5",
       "check" : "Device 4 not signed in as device 5's user",
-      "evidence" : "Signed in as qa-user-4-1796993257",
+      "evidence" : "Signed in as qa-user-4-1796995437",
       "status" : "PASS"
     },
     {
@@ -927,7 +927,7 @@
     {
       "area" : "Accounts D5",
       "check" : "Sign in again",
-      "evidence" : "qa-user-5-1796993259",
+      "evidence" : "qa-user-5-1796995441",
       "status" : "PASS"
     },
     {
@@ -939,7 +939,7 @@
     {
       "area" : "Interactivity",
       "check" : "Type into fields, pick option, tick checkbox, submit form",
-      "evidence" : "[\"name\": Ada, \"topic\": Bug, \"email\": ada@example.com, \"message\": Hello from device 3, \"agree\": yes]",
+      "evidence" : "[\"topic\": Bug, \"email\": ada@example.com, \"message\": Hello from device 3, \"agree\": yes, \"name\": Ada]",
       "status" : "PASS"
     },
     {
@@ -993,13 +993,13 @@
     {
       "area" : "Interactivity",
       "check" : "Download a file",
-      "evidence" : "D3-20261211-124744-359-report.txt",
+      "evidence" : "D3-20261211-132407-955-report.txt",
       "status" : "PASS"
     },
     {
       "area" : "Interactivity",
       "check" : "Upload a file (multipart from the page)",
-      "evidence" : "[\"event\": upload, \"contains_payload\": 1, \"content_type\": multipart\/form-data, \"bytes\": 206]",
+      "evidence" : "[\"content_type\": multipart\/form-data, \"bytes\": 206, \"contains_payload\": 1, \"event\": upload]",
       "status" : "PASS"
     },
     {
@@ -1083,7 +1083,7 @@
     {
       "area" : "Claude tools",
       "check" : "Visit a test website on all five devices at once",
-      "evidence" : "Loaded 127.0.0.1 on 5\/5 device(s); 5 distinct user agents; 0.9 s for all five",
+      "evidence" : "Loaded 127.0.0.1 on 5\/5 device(s); 5 distinct user agents; 1.2 s for all five",
       "status" : "PASS"
     },
     {
@@ -1149,7 +1149,7 @@
     {
       "area" : "Simultaneous",
       "check" : "Three overlapping commands all succeed",
-      "evidence" : "Loaded 127.0.0.1 on 2\/2 device(s) | Status of device 3: Active | Loaded 127.0.0.1 on 1\/1 device(s) in 0.1 s",
+      "evidence" : "Loaded 127.0.0.1 on 2\/2 device(s) | Status of device 3: Active | Loaded 127.0.0.1 on 1\/1 device(s) in 0.2 s",
       "status" : "PASS"
     },
     {
@@ -1179,7 +1179,7 @@
     {
       "area" : "Claude loop",
       "check" : "Headers: key, API version, fallback beta",
-      "evidence" : "[\"anthropic-version\": \"2026-10-21\", \"anthropic-beta\": \"server-side-fallback-2026-07-01\", \"Content-Length\": \"12190\", \"Content-Type\": \"application\/json\"]",
+      "evidence" : "[\"Content-Type\": \"application\/json\", \"Content-Length\": \"12190\", \"anthropic-version\": \"2026-10-21\", \"anthropic-beta\": \"server-side-fallback-2026-07-01\"]",
       "status" : "PASS"
     },
     {
@@ -1251,7 +1251,7 @@
     {
       "area" : "Performance",
       "check" : "Start all five sessions",
-      "evidence" : "0.31 s",
+      "evidence" : "0.60 s",
       "status" : "PASS"
     },
     {
@@ -1275,13 +1275,13 @@
     {
       "area" : "Tests",
       "check" : "Measurements collected (timing, widths, forms)",
-      "evidence" : "1: dcl 186.0 2: dcl 241.0 3: dcl 228.0 4: dcl 107.0 5: dcl 41.0",
+      "evidence" : "1: dcl 229.0 2: dcl 145.0 3: dcl 125.0 4: dcl 42.0 5: dcl 54.0",
       "status" : "PASS"
     },
     {
       "area" : "Performance",
       "check" : "Five-device compatibility test",
-      "evidence" : "2.4 s total",
+      "evidence" : "2.5 s total",
       "status" : "PASS"
     },
     {
@@ -1305,19 +1305,19 @@
     {
       "area" : "Tests",
       "check" : "Cross-device comparison reports a real difference between devices",
-      "evidence" : "different-title page: Page height ranges from 667 px (Device 1) to 832 px (Device 2). | Devices received different page titles: Android visitor | iPhone visitor. | Load time ranged from 24 ms (Device 2) to 26 ms (Device 1). || same-title page: Page height ranges from 667 px (Device 1) to 952 px (Device 4). | Load time ranged from 43 ms (Device 5) to 242 ms (Device 2).",
+      "evidence" : "different-title page: Page height ranges from 667 px (Device 1) to 832 px (Device 2). | Devices received different page titles: Android visitor | iPhone visitor. | Load time ranged from 43 ms (Device 1) to 44 ms (Device 2). || same-title page: Page height ranges from 667 px (Device 1) to 952 px (Device 4). | Load time ranged from 43 ms (Device 4) to 231 ms (Device 1).",
       "status" : "PASS"
     },
     {
       "area" : "Performance",
       "check" : "App memory with 5 devices × 3 tabs",
-      "evidence" : "app process 91 MB (was 89 MB), limit 600 MB. Web pages run in separate WebKit processes not counted here.",
+      "evidence" : "app process 95 MB (was 93 MB), limit 600 MB. Web pages run in separate WebKit processes not counted here.",
       "status" : "PASS"
     },
     {
       "area" : "Performance",
       "check" : "App CPU time for the whole sequence",
-      "evidence" : "2.3 s CPU over 9.8 s (limit: less CPU time than elapsed time)",
+      "evidence" : "3.4 s CPU over 10.4 s (limit: less CPU time than elapsed time)",
       "status" : "PASS"
     },
     {
@@ -1329,13 +1329,13 @@
     {
       "area" : "Performance",
       "check" : "Save + load 200 test runs (encrypted)",
-      "evidence" : "save 0.02 s, load 0.04 s, 1.0 MB",
+      "evidence" : "save 0.02 s, load 0.07 s, 1.0 MB",
       "status" : "PASS"
     },
     {
       "area" : "Security",
       "check" : "App data file is encrypted (no readable content)",
-      "evidence" : "57298 bytes, no plaintext found",
+      "evidence" : "57295 bytes, no plaintext found",
       "status" : "PASS"
     },
     {
@@ -1377,7 +1377,7 @@
     {
       "area" : "Privacy",
       "check" : "Claude requests counted for the privacy screen",
-      "evidence" : "8 requests, 135260 bytes",
+      "evidence" : "8 requests, 135225 bytes",
       "status" : "PASS"
     },
     {
@@ -1551,7 +1551,7 @@
     {
       "area" : "Real engine D1",
       "check" : "Real Chrome starts with this device's profile",
-      "evidence" : "chrome 158.0.8127.88 on mac; applied: Client hints (iOS, mobile); Screen 375×667 at 2.0x, touch; User agent with the DeviceLab test tag; Language en-US,en;q=0.9 on every request; Time zone America\/Los_Angeles; Simulated coordinates",
+      "evidence" : "chrome 158.0.8127.107 on mac; applied: Client hints (iOS, mobile); Screen 375×667 at 2.0x, touch; User agent with the DeviceLab test tag; Language en-US,en;q=0.9 on every request; Time zone America\/Los_Angeles; Simulated coordinates",
       "status" : "PASS"
     },
     {
@@ -1599,13 +1599,13 @@
     {
       "area" : "Real engine D1",
       "check" : "Report tells real engine from real phone",
-      "evidence" : "engine: Chromium Blink (chrome 158.0.8127.88 on mac) [Differs]; system: mac [Differs]",
+      "evidence" : "engine: Chromium Blink (chrome 158.0.8127.107 on mac) [Differs]; system: mac [Differs]",
       "status" : "PASS"
     },
     {
       "area" : "Real engine D2",
       "check" : "Real Chrome starts with this device's profile",
-      "evidence" : "chrome 158.0.8127.88 on mac; applied: Client hints (Android, mobile); Screen 384×832 at 3.75x, touch; User agent with the DeviceLab test tag; Language en-AU,en;q=0.9 on every request; Time zone Australia\/Sydney; Simulated coordinates",
+      "evidence" : "chrome 158.0.8127.107 on mac; applied: Client hints (Android, mobile); Screen 384×832 at 3.75x, touch; User agent with the DeviceLab test tag; Language en-AU,en;q=0.9 on every request; Time zone Australia\/Sydney; Simulated coordinates",
       "status" : "PASS"
     },
     {
@@ -1641,7 +1641,7 @@
     {
       "area" : "Real engine D2",
       "check" : "Genuine Android operating system and hardware",
-      "evidence" : "This run used real Chrome (chrome 158.0.8127.88 on mac) in phone mode on the test Mac: a genuine Blink engine, not an Android phone. A real Samsung Galaxy S25 Ultra needs your own Android device or a device service (custom kind); none was available to the test.",
+      "evidence" : "This run used real Chrome (chrome 158.0.8127.107 on mac) in phone mode on the test Mac: a genuine Blink engine, not an Android phone. A real Samsung Galaxy S25 Ultra needs your own Android device or a device service (custom kind); none was available to the test.",
       "status" : "BLOCKED"
     },
     {
@@ -1659,13 +1659,13 @@
     {
       "area" : "Real engine D2",
       "check" : "Report tells real engine from real phone",
-      "evidence" : "engine: Chromium Blink (chrome 158.0.8127.88 on mac) [Matches]; system: mac [Differs]",
+      "evidence" : "engine: Chromium Blink (chrome 158.0.8127.107 on mac) [Matches]; system: mac [Differs]",
       "status" : "PASS"
     },
     {
       "area" : "Real engine D3",
       "check" : "Real Chrome starts with this device's profile",
-      "evidence" : "chrome 158.0.8127.88 on mac; applied: Client hints (Android, mobile); Screen 420×933 at 3.0x, touch; User agent with the DeviceLab test tag; Language hi-IN,hi;q=0.9 on every request; Time zone Asia\/Kolkata; Simulated coordinates",
+      "evidence" : "chrome 158.0.8127.107 on mac; applied: Client hints (Android, mobile); Screen 420×933 at 3.0x, touch; User agent with the DeviceLab test tag; Language hi-IN,hi;q=0.9 on every request; Time zone Asia\/Kolkata; Simulated coordinates",
       "status" : "PASS"
     },
     {
@@ -1701,7 +1701,7 @@
     {
       "area" : "Real engine D3",
       "check" : "Genuine Android operating system and hardware",
-      "evidence" : "This run used real Chrome (chrome 158.0.8127.88 on mac) in phone mode on the test Mac: a genuine Blink engine, not an Android phone. A real vivo X200 Pro needs your own Android device or a device service (custom kind); none was available to the test.",
+      "evidence" : "This run used real Chrome (chrome 158.0.8127.107 on mac) in phone mode on the test Mac: a genuine Blink engine, not an Android phone. A real vivo X200 Pro needs your own Android device or a device service (custom kind); none was available to the test.",
       "status" : "BLOCKED"
     },
     {
@@ -1719,13 +1719,13 @@
     {
       "area" : "Real engine D3",
       "check" : "Report tells real engine from real phone",
-      "evidence" : "engine: Chromium Blink (chrome 158.0.8127.88 on mac) [Matches]; system: mac [Differs]",
+      "evidence" : "engine: Chromium Blink (chrome 158.0.8127.107 on mac) [Matches]; system: mac [Differs]",
       "status" : "PASS"
     },
     {
       "area" : "Real engine D4",
       "check" : "Real Chrome starts with this device's profile",
-      "evidence" : "chrome 158.0.8127.88 on mac; applied: Client hints (Android, mobile); Screen 427×952 at 3.0x, touch; User agent with the DeviceLab test tag; Language de-DE,de;q=0.9 on every request; Time zone Europe\/Berlin; Simulated coordinates",
+      "evidence" : "chrome 158.0.8127.107 on mac; applied: Client hints (Android, mobile); Screen 427×952 at 3.0x, touch; User agent with the DeviceLab test tag; Language de-DE,de;q=0.9 on every request; Time zone Europe\/Berlin; Simulated coordinates",
       "status" : "PASS"
     },
     {
@@ -1761,7 +1761,7 @@
     {
       "area" : "Real engine D4",
       "check" : "Genuine Android operating system and hardware",
-      "evidence" : "This run used real Chrome (chrome 158.0.8127.88 on mac) in phone mode on the test Mac: a genuine Blink engine, not an Android phone. A real Google Pixel 9 Pro needs your own Android device or a device service (custom kind); none was available to the test.",
+      "evidence" : "This run used real Chrome (chrome 158.0.8127.107 on mac) in phone mode on the test Mac: a genuine Blink engine, not an Android phone. A real Google Pixel 9 Pro needs your own Android device or a device service (custom kind); none was available to the test.",
       "status" : "BLOCKED"
     },
     {
@@ -1779,13 +1779,13 @@
     {
       "area" : "Real engine D4",
       "check" : "Report tells real engine from real phone",
-      "evidence" : "engine: Chromium Blink (chrome 158.0.8127.88 on mac) [Matches]; system: mac [Differs]",
+      "evidence" : "engine: Chromium Blink (chrome 158.0.8127.107 on mac) [Matches]; system: mac [Differs]",
       "status" : "PASS"
     },
     {
       "area" : "Real engine D5",
       "check" : "Real Chrome starts with this device's profile",
-      "evidence" : "chrome 158.0.8127.88 on mac; applied: Client hints (Android, mobile); Screen 411×914 at 3.5x, touch; User agent with the DeviceLab test tag; Language ja-JP,ja;q=0.9 on every request; Time zone Asia\/Tokyo; Simulated coordinates",
+      "evidence" : "chrome 158.0.8127.107 on mac; applied: Client hints (Android, mobile); Screen 411×914 at 3.5x, touch; User agent with the DeviceLab test tag; Language ja-JP,ja;q=0.9 on every request; Time zone Asia\/Tokyo; Simulated coordinates",
       "status" : "PASS"
     },
     {
@@ -1821,7 +1821,7 @@
     {
       "area" : "Real engine D5",
       "check" : "Genuine Android operating system and hardware",
-      "evidence" : "This run used real Chrome (chrome 158.0.8127.88 on mac) in phone mode on the test Mac: a genuine Blink engine, not an Android phone. A real Xiaomi 15 Ultra needs your own Android device or a device service (custom kind); none was available to the test.",
+      "evidence" : "This run used real Chrome (chrome 158.0.8127.107 on mac) in phone mode on the test Mac: a genuine Blink engine, not an Android phone. A real Xiaomi 15 Ultra needs your own Android device or a device service (custom kind); none was available to the test.",
       "status" : "BLOCKED"
     },
     {
@@ -1839,7 +1839,7 @@
     {
       "area" : "Real engine D5",
       "check" : "Report tells real engine from real phone",
-      "evidence" : "engine: Chromium Blink (chrome 158.0.8127.88 on mac) [Matches]; system: mac [Differs]",
+      "evidence" : "engine: Chromium Blink (chrome 158.0.8127.107 on mac) [Matches]; system: mac [Differs]",
       "status" : "PASS"
     },
     {
@@ -1857,7 +1857,7 @@
     {
       "area" : "Real engine",
       "check" : "Real-browser screenshot shows content",
-      "evidence" : "104429 bytes",
+      "evidence" : "104327 bytes",
       "status" : "PASS"
     },
     {
@@ -1875,7 +1875,7 @@
     {
       "area" : "Real engine",
       "check" : "Claude reads the real-browser signal report",
-      "evidence" : "Device 4 signals (Real browser: chrome 158.0.8127.88 on mac): 0 platform limitation(s), 1 difference(s)",
+      "evidence" : "Device 4 signals (Real browser: chrome 158.0.8127.107 on mac): 0 platform limitation(s), 1 difference(s)",
       "status" : "PASS"
     },
     {
@@ -1887,13 +1887,13 @@
     {
       "area" : "Real engine",
       "check" : "Compatibility test adds real-browser results",
-      "evidence" : "chrome 158.0.8127.88 on mac: 'page2' 420\/420  | chrome 158.0.8127.88 on mac: 'page2' 411\/411 ",
+      "evidence" : "chrome 158.0.8127.107 on mac: 'page2' 420\/420  | chrome 158.0.8127.107 on mac: 'page2' 411\/411 ",
       "status" : "PASS"
     },
     {
       "area" : "Real engine",
       "check" : "Report has a real-browser section",
-      "evidence" : "2780 characters",
+      "evidence" : "2784 characters",
       "status" : "PASS"
     },
     {
@@ -2259,7 +2259,7 @@
     {
       "area" : "Dialogs",
       "check" : "A page alert with nobody watching is closed automatically and the page carries on",
-      "evidence" : "load took 3.2 s; page went on after the alert: yes ",
+      "evidence" : "load took 3.4 s; page went on after the alert: yes ",
       "status" : "PASS"
     },
     {
@@ -2289,7 +2289,7 @@
     {
       "area" : "Dialogs",
       "check" : "A busy page gives an error after the time limit instead of hanging",
-      "evidence" : "2.0 s: The page did not answer within 2 seconds (it may be busy or waiting in a dialog).",
+      "evidence" : "2.1 s: The page did not answer within 2 seconds (it may be busy or waiting in a dialog).",
       "status" : "PASS"
     },
     {
@@ -2325,7 +2325,7 @@
     {
       "area" : "Downloads",
       "check" : "A link marked 'download' saves the file under the name the page gave",
-      "evidence" : "D3-20261211-124912-423-export.csv",
+      "evidence" : "D3-20261211-132553-818-export.csv",
       "status" : "PASS"
     },
     {
@@ -2337,7 +2337,7 @@
     {
       "area" : "Downloads",
       "check" : "A file made inside the page can be saved",
-      "evidence" : "D3-20261211-124912-570-made-in-page.csv; activity: Downloaded D3-20261211-124912-570-made-in-page.csv (made in the page) | Downloaded D3-20261211-124912-423-export.csv | Downloading export.csv",
+      "evidence" : "D3-20261211-132553-982-made-in-page.csv; activity: Downloaded D3-20261211-132553-982-made-in-page.csv (made in the page) | Downloaded D3-20261211-132553-818-export.csv | Downloading export.csv",
       "status" : "PASS"
     },
     {
@@ -2403,7 +2403,7 @@
     {
       "area" : "Saved data",
       "check" : "A data file that cannot be read is put aside with a plain warning, never silently replaced",
-      "evidence" : "put aside: [\"state-unreadable-1796993358.enc\"]; warning: The saved settings of DeviceLab could not be read (the file is damaged or was made by a different version). DeviceLab started with fresh settings. The old file was kept on this iPhone and is not overwritten.",
+      "evidence" : "put aside: [\"state-unreadable-1796995560.enc\"]; warning: The saved settings of DeviceLab could not be read (the file is damaged or was made by a different version). DeviceLab started with fresh settings. The old file was kept on this iPhone and is not overwritten.",
       "status" : "PASS"
     },
     {
@@ -2419,5 +2419,5 @@
       "status" : "PASS"
     }
   ],
-  "generated" : "2026-12-11T12:49:20Z"
+  "generated" : "2026-12-11T13:26:02Z"
 }

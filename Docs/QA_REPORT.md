@@ -1,6 +1,6 @@
 # QA report: DeviceLab
 
-Date: 11 December 2026. Tested code: commit `1e1c163` (branch `main`).
+Date: 11 December 2026. Tested code: commit `681505b` (branch `main`).
 
 ## How it was tested
 
