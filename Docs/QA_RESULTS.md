@@ -16,18 +16,18 @@ This page is written by `Tests/Report/make_report.py` from the files in `Docs/qa
 
 | Result | Count |
 |---|---|
-| PASS | 733 |
+| PASS | 740 |
 | PARTLY | 18 |
-| BLOCKED | 26 |
+| BLOCKED | 25 |
 | FAIL | 0 |
 | NOT TESTED | 3 |
-| all | 780 |
+| all | 786 |
 
 ## Which test runs these files come from
 
 | Files | Test run | Machine |
 |---|---|---|
-| `qa-report.json`, `genuine/lab-safari-mac.json`, `genuine/lab-safari-simulator.json`, `genuine/lab-simulator-bridge.json`, `genuine/app-tests-mac.txt`, `genuine/bridge-tests-mac.txt` | GitHub run 48863591629 (11 December 2026), finished with success. App tests: 25 test groups, 0 failures. Bridge tests on the Mac: 48 of 48. | GitHub cloud Mac, Xcode, iOS Simulator (Safari 26.2), Safari 27.2 |
+| `qa-report.json`, `genuine/lab-safari-mac.json`, `genuine/lab-safari-simulator.json`, `genuine/lab-simulator-bridge.json`, `genuine/app-tests-mac.txt`, `genuine/bridge-tests-mac.txt` | GitHub run 48897264510 (11 December 2026), finished with success, with the repository secret `ANTHROPIC_API_KEY` set. App tests: 25 test groups, 0 failures; the live Claude API test ran against the real service for the first time (7 PASS). | GitHub cloud Mac, Xcode, iOS Simulator (Safari 26.2), Safari 27.2 |
 | `genuine/lab-desktop.json`, `genuine/lab-android.json`, `genuine/lab-phone.json` | GitHub run 48891731117 (11 December 2026), job "android", finished with success | GitHub Linux machine, 4 processor cores, 16 GB memory; Google's Android Emulator, Android 14 |
 | `genuine/lab-fleet.json`, `genuine/bridge-tests-linux.txt`, `genuine/fleet-D2..D5-browser.png` | GitHub run 48891731117, job "fleet", finished with success. Bridge tests: 49 of 49. | Same kind of Linux machine |
 
@@ -59,15 +59,15 @@ Android shows that message; it did not in this run, so the phone test has 17 che
 | `genuine/lab-safari-mac.json` | 36 | 4 | 5 | 0 | 0 |
 | `genuine/lab-safari-simulator.json` | 38 | 4 | 4 | 0 | 0 |
 | `genuine/lab-simulator-bridge.json` | 18 | 0 | 2 | 0 | 1 |
-| `qa-report.json` | 486 | 10 | 10 | 0 | 1 |
+| `qa-report.json` | 493 | 10 | 9 | 0 | 1 |
 
-Of the 733 PASS results, 50 were confirmed by something other than the tested program (the test website's own record). The rest were read from the app, browser or device under test.
+Of the 740 PASS results, 50 were confirmed by something other than the tested program (the test website's own record). The rest were read from the app, browser or device under test.
 
 ## FAIL (0)
 
 None.
 
-## BLOCKED (26)
+## BLOCKED (25)
 
 ### Android Chrome D2: Genuine Samsung Galaxy S25 Ultra hardware
 
@@ -367,18 +367,6 @@ None.
 | Evidence | This run used five genuine Chrome browsers on the test Mac, each showing one device's profile. No physical handset was connected to the test machine. Physical-phone traffic needs the phones themselves (or a real-device service) linked in the device settings. |
 | Where the evidence is | branch ci-results: qa-report.json (this entry), xcodebuild-summary.txt, qa-run-info.json and the saved screenshots (`qa-report.json`) |
 | Limitations | This run used five genuine Chrome browsers on the test Mac, each showing one device's profile. No physical handset was connected to the test machine. Physical-phone traffic needs the phones themselves (or a real-device service) linked in the device settings. |
-| Independently verified | no: read from the app or browser under test |
-
-### Real Claude API: A real command through the real Anthropic API
-
-| | |
-|---|---|
-| Result | **BLOCKED** |
-| Browser / device | DeviceLab's built-in device (WKWebView emulation, not a handset) inside the app, running in Apple's iOS Simulator on a GitHub Mac |
-| How it was tested | XCTest inside the app, against a local test website that records every request it receives |
-| Evidence | No API key was given to the test run (repository secret ANTHROPIC_API_KEY is not set). The other Claude checks use a stand-in for the API and do not prove the real service works. |
-| Where the evidence is | branch ci-results: qa-report.json (this entry), xcodebuild-summary.txt, qa-run-info.json and the saved screenshots (`qa-report.json`) |
-| Limitations | No API key was given to the test run (repository secret ANTHROPIC_API_KEY is not set). The other Claude checks use a stand-in for the API and do not prove the real service works. |
 | Independently verified | no: read from the app or browser under test |
 
 ## PARTLY (18)
@@ -695,6 +683,7 @@ None.
 | Power (`qa-report.json`) | DeviceLab's built-in device (WKWebView emulation, not a handset) inside the app, running in Apple's iOS Simulator on a GitHub Mac | 1 | 0 |
 | Privacy (`qa-report.json`) | DeviceLab's built-in device (WKWebView emulation, not a handset) inside the app, running in Apple's iOS Simulator on a GitHub Mac | 9 | 0 |
 | QA report rules (`qa-report.json`) | DeviceLab's built-in device (WKWebView emulation, not a handset) inside the app, running in Apple's iOS Simulator on a GitHub Mac | 4 | 1 |
+| Real Claude API (`qa-report.json`) | DeviceLab's built-in device (WKWebView emulation, not a handset) inside the app, running in Apple's iOS Simulator on a GitHub Mac | 7 | 0 |
 | Real engine (`qa-report.json`) | Genuine Chrome (ChromeDriver) on the test Mac, driven by the app running in Apple's iOS Simulator | 14 | 0 |
 | Real engine D1 (`qa-report.json`) | Genuine Chrome (ChromeDriver) on the test Mac, driven by the app running in Apple's iOS Simulator | 8 | 0 |
 | Real engine D2 (`qa-report.json`) | Genuine Chrome (ChromeDriver) on the test Mac, driven by the app running in Apple's iOS Simulator | 9 | 0 |

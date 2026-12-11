@@ -70,11 +70,11 @@ With the real phones: plug them into your computer by USB, switch on USB debuggi
 
 ## Real Claude API
 
-The app talks to the real Anthropic Messages API. The automatic tests use a stand-in for it, which proves the
-loop, the tools and the safety rules, but not the live service. A live check exists (`test22_RealClaudeAPI`): it sends
-one real command and checks that Claude asked for a tool, the tool ran and Claude answered. It runs only when
-the repository has a secret named `ANTHROPIC_API_KEY`; without it the result is BLOCKED, not passed.
+The app talks to the real Anthropic Messages API. Most automatic tests use a stand-in for it, which proves the
+loop, the tools and the safety rules. The live check (`test22_RealClaudeAPI`) runs when the repository has the
+secret `ANTHROPIC_API_KEY`. It ran in run 48897264510 and passed 7 of 7: a real command, a real tool call that
+started device 5, a streamed final answer, the key test, a wrong key refused, and the key shown nowhere.
 
-To switch it on: GitHub → your DeviceLab repository → Settings → Secrets and variables → Actions → New
-repository secret → name `ANTHROPIC_API_KEY`, value your key. Or test it in the app: Privacy & Settings →
-Claude API key, then type a command.
+To set it up: create a key in the Claude Console (console.anthropic.com → API keys). Then GitHub → your DeviceLab
+repository → Settings → Secrets and variables → Actions → New repository secret → name `ANTHROPIC_API_KEY`. In the
+app: Privacy & Settings → Claude API key, then "Test the key". Never paste the key into code or a chat.

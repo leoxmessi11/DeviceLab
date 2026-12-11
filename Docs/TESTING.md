@@ -5,10 +5,10 @@
 1. **The full app, on an iPhone simulator.** `.github/workflows/qa.yml` runs on a GitHub cloud Mac on every push to `main`.
    It builds the app, opens it on an iPhone simulator, and runs `Tests/DeviceLabTests` inside the running app
    against the test website `Tests/Fixture/server.py`. The results go to the `ci-results` branch.
-   Latest (run 48863591629): **25 of 25 test groups passed; 486 PASS, 10 PARTLY, 10 BLOCKED, 1 NOT TESTED, 0 FAIL**.
+   Latest (run 48897264510): **25 of 25 test groups passed; 493 PASS, 10 PARTLY, 9 BLOCKED, 1 NOT TESTED, 0 FAIL**.
    Group 23 checks Claude's streaming, errors and key handling against a stand-in; group 24 checks the Safari
-   inspection code and the report rules. The live Anthropic API check is BLOCKED until the repository has the
-   secret `ANTHROPIC_API_KEY`. The full list is in [QA_RESULTS.md](QA_RESULTS.md); the story is in [QA_REPORT.md](QA_REPORT.md).
+   inspection code and the report rules. The live Anthropic API check ran against the real service with the
+   repository secret `ANTHROPIC_API_KEY`: 7 of 7 PASS. The full list is in [QA_RESULTS.md](QA_RESULTS.md); the story is in [QA_REPORT.md](QA_REPORT.md).
 2. **The injected JavaScript, in Chromium.** `Tests/WebScripts`: 32 of 32 checks pass.
 3. **Real Android and real Chrome.** `.github/workflows/android.yml` (Linux): Swift syntax check of every file, the
    app's real-browser code against desktop Chrome (61 of 61 PASS, with five browsers at once) and against genuine Chrome on Google's Android
@@ -33,7 +33,7 @@
 The QA report has every bug found and fixed, the performance numbers, and answers to the 15 QA questions.
 Private repos: GitHub counts each macOS minute as 10 of your free Actions minutes. One run takes about 5 minutes.
 
-Not tested automatically: a live Claude conversation (needs your API key), choosing a file in the iOS file picker
+Not tested automatically: choosing a file in the iOS file picker
 (needs a person), and running on your real iPhone.
 
 ## On-device test checklist (run after `xtool dev`)

@@ -1,6 +1,6 @@
 # QA report: DeviceLab
 
-Date: 11 December 2026. Tested code: branch `main`, GitHub runs 48863591629 (Mac) and 48863589429 (Linux).
+Date: 11 December 2026. Tested code: branch `main`, GitHub runs 48897264510 (Mac) and 48891731117 (Linux).
 
 ## How it was tested
 
@@ -15,20 +15,20 @@ Date: 11 December 2026. Tested code: branch `main`, GitHub runs 48863591629 (Mac
   - Screenshots.
 - The JavaScript checks (`Tests/WebScripts`, 32 checks) also pass in Chromium.
 
-**Latest run (GitHub run 48863591629, 11 December 2026):** 25 of 25 test groups passed (0 test failures). 507 checks in the app:
+**Latest run (GitHub run 48897264510, 11 December 2026):** 25 of 25 test groups passed (0 test failures). 513 checks in the app:
 
 | Result | Count |
 |---|---|
-| PASS | 486 |
+| PASS | 493 |
 | PARTLY | 10 (works with a stated limit of the built-in browser; before, these were called "platform limitation") |
-| BLOCKED | 10 (need your API key, a person, a real iPhone, or real Android phones) |
+| BLOCKED | 9 (need a person, a real iPhone, or real Android phones) |
 | NOT TESTED | 1 |
 | FAIL | 0 |
 
 Every result now uses one of five words (PASS, PARTLY, BLOCKED, FAIL, NOT TESTED) and says what was tested, on which
 browser or device, how, where the evidence is, its limits, and whether something other than the tested program
-confirmed it. **The full list for all test runs together is [QA_RESULTS.md](QA_RESULTS.md)** (780 results:
-733 PASS, 18 PARTLY, 26 BLOCKED, 0 FAIL, 3 NOT TESTED). That page is made by a program from the saved result
+confirmed it. **The full list for all test runs together is [QA_RESULTS.md](QA_RESULTS.md)** (786 results:
+740 PASS, 18 PARTLY, 25 BLOCKED, 0 FAIL, 3 NOT TESTED). That page is made by a program from the saved result
 files.
 
 ### The work of 11 December: Safari inspection, native touch, bridge, several emulators
@@ -38,7 +38,7 @@ files.
 | Safari network inspection | **PARTLY** | Real requests of the real Safari session: addresses, methods, status codes, failures, start times and durations for requests made after the page loaded (a recorder in the page), and addresses, redirect count and timings for the page load (Safari's own timing list). Not available from Safari at all: the status code of the page itself and of redirect steps, failures during the page load. Safari on a Mac: 36 PASS, 4 PARTLY, 5 BLOCKED. iOS Simulator: 38 PASS, 4 PARTLY, 4 BLOCKED. See [SAFARI_INSPECTION.md](SAFARI_INSPECTION.md). |
 | Safari console and page errors | **PASS on the iOS Simulator (Safari 26.2), PARTLY on a Mac (Safari 27.2)** | On the simulator Safari's own event stream (WebDriver BiDi) delivers every console call and uncaught error with level and time, also during the page load; the recorder adds source place and stack for later errors. On the Mac the stream connects but Safari sends nothing, so only the recorder works there (errors after the page loaded). |
 | iOS Simulator: real finger and keyboard | **PASS without a driver session; BLOCKED together with one** | Apple's XCUITest agent, started by the bridge: tap by name and by point, typing, swipe scrolling, form sent, all seen by the page as trusted events, form confirmed by the website (18 PASS). Safari ignores real fingers while safaridriver holds the page, so the two cannot be combined. In this mode Safari does not announce automation, so the app allows it only on sites you authorized. Physical iPhone: NOT TESTED. |
-| Live Anthropic API | **BLOCKED** | No key was available to the tests (repository secret `ANTHROPIC_API_KEY` is not set). Streaming, errors, key storage and the "Test the key" button are tested against a stand-in (group 23, PASS). The live test exists and runs by itself once the secret is there. |
+| Live Anthropic API | **PASS** | Run 48897264510, with your key as a GitHub secret: the real API answered, asked for tools (`start_sessions`, `list_devices`), the tool really ran (device 5 started), Claude finished with a written answer, the answer arrived as a stream, "Test the key" accepted the real key and named Claude Opus 5.5, a wrong key was refused (401) with a plain message, and the key appeared in nothing the app shows. 7 of 7 PASS. |
 | Physical phones | **BLOCKED / NOT TESTED** | The bridge (`Host/devicelab_bridge.py`) is built and tested with stand-in tools (49 tests) and with real emulators and the real simulator. None of the five handsets has been connected, so none is verified. |
 | Several Android systems at once | **PASS for four** | Four Android emulators ran together on a machine with 4 processor cores and 16 GB (run 48891731117): each its own Android installation, Chrome on all four at the same moment, separate cookies and storage confirmed by the website, own pictures and logs, one emulator stopped and came back. On a smaller machine (2 cores, 7.7 GB) two ran and the bridge refused a third. Two bridge bugs were found and fixed on the way (history in `Docs/qa/RUNS.md`). Five at once on one machine, with the iPhone: NOT TESTED. Five genuine Chrome browsers at once: PASS (61 of 61). |
 
