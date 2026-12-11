@@ -301,7 +301,10 @@ final class RealSession {
                 try await session.begin(config)
             } catch {
                 await session.client.deleteSession()
-                throw error
+                // A browser that could not be reached while starting is started again; other errors are reported.
+                guard attempt < 3, Self.isConnectionProblem(error) else { throw error }
+                session = fresh()
+                continue
             }
             if !(await session.lostConnection()) { return session }
             await session.client.deleteSession()
@@ -317,9 +320,14 @@ final class RealSession {
             _ = try await client.execute("return 1")
             return false
         } catch {
-            let text = error.localizedDescription.lowercased()
-            return ["disconnected", "not connected", "invalid session id", "no such window", "not reachable", "session deleted"].contains { text.contains($0) }
+            return Self.isConnectionProblem(error)
         }
+    }
+
+    /// Errors that mean the browser's connection is gone (as opposed to, say, a refused setting).
+    private static func isConnectionProblem(_ error: Error) -> Bool {
+        let text = error.localizedDescription.lowercased()
+        return ["disconnected", "not connected", "invalid session id", "no such window", "not reachable", "session deleted"].contains { text.contains($0) }
     }
 
     private func begin(_ config: EnvironmentConfig) async throws {

@@ -1,6 +1,6 @@
 # QA report: DeviceLab
 
-Date: 10 December 2026. Tested code: commit `1f3a6b0` (branch `main`).
+Date: 11 December 2026. Tested code: commit `1e1c163` (branch `main`).
 
 ## How it was tested
 
@@ -8,22 +8,56 @@ Date: 10 December 2026. Tested code: commit `1f3a6b0` (branch `main`).
   The tests run **inside the running app** (`Tests/HostApp`), with its real windows, WebKit and Keychain.
 - The devices visited a small test website (`Tests/Fixture/server.py`). That site records everything a website
   can see, and it has test accounts, forms, links, downloads and uploads.
-- The workflow is `.github/workflows/qa.yml`. It runs on every push and publishes the results to the `ci-results`
+- The workflow is `.github/workflows/qa.yml`. It runs on every push to `main` and publishes the results to the `ci-results`
   branch. A copy of the final results is in `Docs/qa/`:
   - `qa-report.json`: every check with its evidence.
   - `detection-report.json`: what the website saw from each device.
   - Screenshots.
 - The JavaScript checks (`Tests/WebScripts`, 32 checks) also pass in Chromium.
 
-**Final run:** 14 of 14 test groups passed (0 test failures). 319 checks:
+**Final run:** 19 of 19 test groups passed (0 test failures). 403 checks:
 
 | Result | Count |
 |---|---|
-| PASS | 300 |
+| PASS | 384 |
 | PLATFORM LIMITATION | 9 (verified not working in the built-in browser; iOS prevents it) |
 | BLOCKED | 8 (need your API key, a person, a real iPhone, or a real Android device) |
 | NOT APPLICABLE | 2 |
 | FAIL | 0 |
+
+## Also tested outside the iPhone simulator
+
+- **Real Android:** `.github/workflows/android.yml` starts Google's Android Emulator (genuine Android 14 with genuine
+  Chrome 113, on a virtual phone) and drives it with the app's own real-browser code through Google's ChromeDriver 113.
+  Result: 43 PASS, 0 FAIL, 4 BLOCKED (a virtual phone is not the physical Samsung, vivo, Pixel or Xiaomi handset).
+- **Real desktop Chrome on Linux:** 17 of 17 PASS.
+- **Syntax check:** all 33 Swift files of the app parse without errors on Linux.
+- **Dates in the simulated time zone:** `Tests/JS/dates` compared 781,128 date results with the real time zone: all equal.
+- **Injected JavaScript in Chromium:** 32 of 32 PASS.
+- Every job turns red if any check fails or does not run, so a green result really means everything passed.
+
+## The second round of fixes (December 11)
+
+A full code review and the new tests (groups 14 to 18) found these problems. All are fixed and re-tested:
+
+| Problem | Fix | Re-test |
+|---|---|---|
+| Text on a web page could try to make Claude change a device's proxy or real-browser address | Claude may only set an address you typed yourself (the whole address, not part of one). Turning a proxy off is always allowed | PASS |
+| A half-written (cut-off) Claude reply could run an incomplete action | Cut-off, paused, refused and empty replies are handled; nothing half-written runs | PASS |
+| The Stop button did not stop an action that was already running | Stop now ends it, and a new command works afterwards | PASS |
+| A redirect or page script could take a test or Claude to a site you had not authorized | Stopped, with a clear note. Your own address bar and buttons are never held back | PASS |
+| A page `alert` or question during an automatic test could hang it | Answered automatically when nobody is watching, and written in the activity list | PASS |
+| A busy page could freeze the app's checks | Every page script has a time limit | PASS |
+| `window.open()` pop-ups got no real window; a pop-up lost its error reports when its opener closed | Real pop-up tabs that can talk to the page that opened them | PASS |
+| A file made inside the page (blob download) was not saved | The app reads it out of the page and saves it under the page's name | PASS |
+| Dates made by page scripts ignored the simulated time zone in many cases | The whole `Date` object follows the device's time zone | PASS (5 devices, 781,128 comparisons) |
+| Passwords inside web addresses could reach the audit log and results | Removed before anything is logged or saved | PASS |
+| Deleting a test run left its screenshots; old loose files were never deleted; exported audit copies stayed | All follow the deletion and retention rules | PASS |
+| An unreadable data file was silently replaced; after a failed start, files could be deleted by the default 30-day rule | The file is put aside with a warning, and no files are deleted until your settings are known | PASS |
+| App data was included in iCloud and computer backups; the old key stayed after reinstall | Backups excluded; old Keychain items removed at the first start after a reinstall | PASS |
+| The iPhone could lock in the middle of a long test | The screen stays on while a test or Claude command runs | PASS |
+| A real browser on Android could drop its connection while starting | The app notices and starts it again (up to three tries) | PASS (Android emulator) |
+| Several test checks could never fail, or tested the wrong thing | Corrected; checks now fail the run when they fail | — |
 
 ## The 9 earlier failures
 
@@ -77,18 +111,18 @@ page, how it is sent (requests, scripts, style sheets), and whether it matches o
 
 | What | Result |
 |---|---|
-| Start all 5 device sessions | 0.05 s |
+| Start all 5 device sessions | 0.31 s |
 | Load a page on all 5 devices at once | 1.5–2.0 s |
-| Full 5-device compatibility test (load, measure, check links, screenshot) | 2.7 s |
+| Full 5-device compatibility test (load, measure, check links, screenshot) | 2.4 s |
 | App memory with 5 devices × 3 tabs | about 91 MB (web pages run in separate WebKit processes) |
-| App CPU time for the whole test sequence | 1.8 s over 8.0 s |
-| Encrypted save and load of 200 test runs (1 MB) | 0.03 s and 0.04 s |
+| App CPU time for the whole test sequence | 2.3 s over 9.8 s |
+| Encrypted save and load of 200 test runs (1 MB) | 0.02 s and 0.04 s |
 | 10 repeated five-device navigations | 10 of 10 succeeded |
 
 ## The 15 questions
 
 **1. Is traffic from all five devices correctly generated and reported? — PASS**
-All 257 requests the devices made carried the DeviceLab test tag, and 0 were untagged. Every device's page loads
+All 260 requests the devices made carried the DeviceLab test tag, and 0 were untagged. Every device's page loads
 were recorded with HTTP status and timing. Reports are built from those results.
 
 **2. Does each device have independently configured information? — PASS**
@@ -182,7 +216,7 @@ cannot be installed or run in it.
 - No crashes in any run, and all devices were still active after the load test.
 
 **15. Is the application ready for deployment? — PASS on the simulator. Your iPhone: not yet verified**
-- The code compiles, and the full test suite (14 groups) passes inside the real app.
+- The code compiles, and the full test suite (19 groups) passes inside the real app.
 - Still to do: install it on your iPhone with `xtool dev`, add your Anthropic key, and do one live Claude command.
   That needs your laptop and phone.
 - With a free Apple account, the app stops working after 7 days. Run `xtool dev` again to renew it.

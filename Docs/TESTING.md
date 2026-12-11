@@ -2,12 +2,17 @@
 
 ## Automated tests (results are real)
 
-1. **The full app, on an iPhone simulator.** `.github/workflows/qa.yml` runs on a GitHub cloud Mac on every push.
+1. **The full app, on an iPhone simulator.** `.github/workflows/qa.yml` runs on a GitHub cloud Mac on every push to `main`.
    It builds the app, opens it on an iPhone simulator, and runs `Tests/DeviceLabTests` inside the running app
    against the test website `Tests/Fixture/server.py`. The results go to the `ci-results` branch.
-   Latest: **14 of 14 test groups passed, 300 checks PASS, 0 FAIL**. The 9 PLATFORM LIMITATION results are iOS limits of the built-in browser; the same checks pass in a real Chrome (preinstalled on the cloud Mac, driven through the app's real-browser feature). They are, explained in
+   Latest: **19 of 19 test groups passed, 384 checks PASS, 0 FAIL**. The 9 PLATFORM LIMITATION results are iOS limits of the built-in browser; the same checks pass in a real Chrome (preinstalled on the cloud Mac, driven through the app's real-browser feature). They are, explained in
    [QA_REPORT.md](QA_REPORT.md).
 2. **The injected JavaScript, in Chromium.** `Tests/WebScripts`: 32 of 32 checks pass.
+3. **Real Android and real Chrome.** `.github/workflows/android.yml` (Linux): Swift syntax check of every file, the
+   app's real-browser code against desktop Chrome (17 of 17 PASS) and against genuine Chrome on Google's Android
+   Emulator, Android 14 (43 PASS, 0 FAIL, 4 BLOCKED: a virtual phone is not the real handset). Results go to the
+   `ci-results-android` branch.
+4. **Dates in the simulated time zone.** `node Tests/JS/dates/run.mjs`: 781,128 of 781,128 results equal.
 
    ```
    cd Tests/WebScripts && python3 extract.py && node run.js
