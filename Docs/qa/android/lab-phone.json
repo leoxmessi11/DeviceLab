@@ -1,0 +1,113 @@
+{
+  "checks" : [
+    {
+      "area" : "Android phone with apps (Appium), D4",
+      "check" : "The screen reader turns Android's screen tree into tappable items",
+      "evidence" : "Wi-Fi & network at 0.500,0.083",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Android phone with apps (Appium), D4",
+      "check" : "Appium connects and the phone reports itself",
+      "evidence" : "Phone: Google sdk_gphone64_x86_64; Android: 14 (API 34); Brand: google; Screen: 1080x2400 at 420 dpi; Language and region: de_DE; Time zone: Etc\/UTC; Mobile network: T-Mobile; Connections: MOBILE, WIFI",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Android phone with apps (Appium), D4",
+      "check" : "Profile settings applied on the phone",
+      "evidence" : "applied: Phone language and region de_DE (the phone reports de_DE); GPS position Berlin (52.52, 13.405), as a test location of this phone (the phone reports 52.52, 13.4049983) | not applied: Time zone: Android keeps its own setting (Etc\/UTC). Change it in the phone's Settings → System → Date & time if needed.; Screen, model and hardware: the phone's own. A real phone is exactly what it is",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Android phone with apps (Appium), D4",
+      "check" : "The phone's own language and region follow the profile",
+      "evidence" : "profile de_DE, phone reports de_DE",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Android phone with apps (Appium), D4",
+      "check" : "The phone's GPS reports the profile's position",
+      "evidence" : "profile 52.52, 13.405; phone 52.52, 13.4049983",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Android phone with apps (Appium), D4",
+      "check" : "A screenshot of the whole phone screen",
+      "evidence" : "1366134 bytes of PNG",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Android phone with apps (Appium), D4",
+      "check" : "Opens an installed app (Settings)",
+      "evidence" : "app in front: com.android.settings",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Android phone with apps (Appium), D4",
+      "check" : "Reads the app's screen (texts and buttons)",
+      "evidence" : "Profilbild, zum Öffnen des Google-Kontos doppeltippen · Einstellungen · Einstellungen durchsuchen · Netzwerk und Internet · Mobile Daten, WLAN, Hotspot · Verbundene Geräte · Bluetooth, Kopplung · Apps · Assistant, kürzlich geöffnete Apps, Standard-Apps · Benachrichtigungen · Benachrichtigungsverlauf, Unterhaltungen · Akku",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Android phone with apps (Appium), D4",
+      "check" : "Taps an item by its text and the app reacts",
+      "evidence" : "tapped \"Netzwerk und Internet\"; screen now: ",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Android phone with apps (Appium), D4",
+      "check" : "The Back key goes back",
+      "evidence" : "after Back: Profilbild, zum Öffnen des Google-Kontos doppeltippen · Einstellungen · Einstellungen durchsuchen · Netzwerk und Internet · Mobile Daten, WLAN, Hotspot · Verbundene Geräte · Bluetooth, Kopplung · Apps",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Android phone with apps (Appium), D4",
+      "check" : "A finger swipe on the screen",
+      "evidence" : "swiped up in Settings",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Android phone with apps (Appium), D4",
+      "check" : "The Home key leaves the app",
+      "evidence" : "app in front after Home: com.google.android.apps.nexuslauncher",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Android phone with apps (Appium), D4",
+      "check" : "Opens a link in the phone's own browser and the website gets the phone's real request",
+      "evidence" : "User-Agent: Mozilla\/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit\/537.36 (KHTML, like Gecko) Chrome\/113.0.0.0 Mobile Safari\/537.36; Accept-Language: en-US,en;q=0.9; page report: none",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Android phone with apps (Appium), D4",
+      "check" : "The link opened in an app",
+      "evidence" : "app in front: com.android.chrome",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Android phone with apps (Appium), D4",
+      "check" : "Types with the phone's keyboard into the web page's form field",
+      "evidence" : "typed into name; fields now: name=\"Hallo42\", email=\"\", message=\"\", com.android.chrome:id\/url_bar=\"localhost:8765\/form?d=phone4\"",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Android phone with apps (Appium), D4",
+      "check" : "Closes an app",
+      "evidence" : "closed com.android.chrome; in front now: com.google.android.apps.nexuslauncher",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Android phone with apps (Appium), D4",
+      "check" : "Knows which apps are installed",
+      "evidence" : "Chrome installed: true; made-up app installed: false",
+      "status" : "PASS"
+    }
+  ],
+  "counts" : {
+    "PASS" : 17
+  },
+  "hub" : "http:\/\/127.0.0.1:4723",
+  "mode" : "phone",
+  "site" : "http:\/\/localhost:8765",
+  "system" : "Android 14 (API 34), device model sdk_gphone64_x86_64, Chrome versionName=113.0.5672.136"
+}

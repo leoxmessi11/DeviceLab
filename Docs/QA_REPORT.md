@@ -1,6 +1,6 @@
 # QA report: DeviceLab
 
-Date: 11 December 2026. Tested code: commit `681505b` (branch `main`).
+Date: 11 December 2026. Tested code: commit `cad279a` (branch `main`).
 
 ## How it was tested
 
@@ -15,11 +15,11 @@ Date: 11 December 2026. Tested code: commit `681505b` (branch `main`).
   - Screenshots.
 - The JavaScript checks (`Tests/WebScripts`, 32 checks) also pass in Chromium.
 
-**Final run:** 19 of 19 test groups passed (0 test failures). 403 checks:
+**Final run:** 20 of 20 test groups passed (0 test failures). 427 checks:
 
 | Result | Count |
 |---|---|
-| PASS | 384 |
+| PASS | 408 |
 | PLATFORM LIMITATION | 9 (verified not working in the built-in browser; iOS prevents it) |
 | BLOCKED | 8 (need your API key, a person, a real iPhone, or a real Android device) |
 | NOT APPLICABLE | 2 |
@@ -27,11 +27,27 @@ Date: 11 December 2026. Tested code: commit `681505b` (branch `main`).
 
 ## Also tested outside the iPhone simulator
 
+- **Android phone with apps (Appium):** Appium 4.1.0 with its Android driver 10.8.1 (pinned, both passed two safety
+  checks) drove Google's Android 14 emulator with the app's own `PhoneControl.swift`. **17 of 17 PASS**: connects and
+  reads what the phone reports; phone language switched to the profile's (de_DE) and confirmed by the phone; GPS set
+  to the profile's Berlin position and read back from the phone (52.52, 13.405); screenshot; opens Settings; reads its
+  screen; taps an item by its text and Back returns; swipe; Home; opens a link in the phone's own Chrome and the test
+  website received the phone's real request (`Android 14; sdk_gphone64_x86_64 … Chrome/113`); types "Hallo42" with the
+  phone's keyboard into the web page's Name field; closes an app; knows which apps are installed. The run also met
+  Android's "System UI isn't responding" message on the slow emulator and answered it with Wait, like a person.
+  Proof picture: `Docs/qa/android/phone-screen-form.png`; details: `Docs/qa/android/lab-phone.json`.
+- **The phone screen and Claude's phone tool on the iPhone simulator:** 24 checks PASS against a stand-in Appium in
+  the test website (the simulator has no Android): settings, Claude's typed-address rule, the access key never
+  reaching Claude, language/GPS/serial sent to the phone, opening apps, reading the screen as untrusted data, tapping
+  by text at the right spot, typing, keys, refusing apps that are not installed or names that are not app names,
+  authorized sites only, the permission switch, screenshots, audit log, the screen drawing, and disconnecting
+  when settings change.
+
 - **Real Android:** `.github/workflows/android.yml` starts Google's Android Emulator (genuine Android 14 with genuine
   Chrome 113, on a virtual phone) and drives it with the app's own real-browser code through Google's ChromeDriver 113.
   Result: 43 PASS, 0 FAIL, 4 BLOCKED (a virtual phone is not the physical Samsung, vivo, Pixel or Xiaomi handset).
 - **Real desktop Chrome on Linux:** 17 of 17 PASS.
-- **Syntax check:** all 33 Swift files of the app parse without errors on Linux.
+- **Syntax check:** all 37 Swift files of the app parse without errors on Linux.
 - **Dates in the simulated time zone:** `Tests/JS/dates` compared 781,128 date results with the real time zone: all equal.
 - **Injected JavaScript in Chromium:** 32 of 32 PASS.
 - Every job turns red if any check fails or does not run, so a green result really means everything passed.
