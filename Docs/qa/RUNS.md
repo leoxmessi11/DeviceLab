@@ -3,14 +3,22 @@
 | Files | Test run | Machine |
 |---|---|---|
 | `qa-report.json`, `genuine/lab-safari-mac.json`, `genuine/lab-safari-simulator.json`, `genuine/lab-simulator-bridge.json`, `genuine/app-tests-mac.txt`, `genuine/bridge-tests-mac.txt` | GitHub run 48863591629 (11 December 2026), finished with success. App tests: 25 test groups, 0 failures. Bridge tests on the Mac: 48 of 48. | GitHub cloud Mac, Xcode, iOS Simulator (Safari 26.2), Safari 27.2 |
-| `genuine/lab-desktop.json`, `genuine/lab-android.json`, `genuine/lab-phone.json` | GitHub run 48863589429, job "android" | GitHub Linux machine, 2 processor cores, 7.7 GB memory; Google's Android Emulator, Android 14 |
-| `genuine/lab-fleet.json`, `genuine/bridge-tests-linux.txt` | GitHub run 48863589429, job "fleet". This job ended with 2 FAIL (shown below, unchanged). | Same kind of Linux machine |
+| `genuine/lab-desktop.json`, `genuine/lab-android.json`, `genuine/lab-phone.json` | GitHub run 48891731117 (11 December 2026), job "android", finished with success | GitHub Linux machine, 4 processor cores, 16 GB memory; Google's Android Emulator, Android 14 |
+| `genuine/lab-fleet.json`, `genuine/bridge-tests-linux.txt`, `genuine/fleet-D2..D5-browser.png` | GitHub run 48891731117, job "fleet", finished with success. Bridge tests: 49 of 49. | Same kind of Linux machine |
 
-About the 2 FAIL results in `genuine/lab-fleet.json`: two Android systems asked the bridge for Chrome at the same
-moment, and the second one was sent to the Chrome driver before the driver was ready. That was a real bug in
-`Host/devicelab_bridge.py`. It is fixed, and a new bridge test covers it (49 of 49 bridge tests pass on the
-development machine). **The fix has not been confirmed on Android emulators yet**: the next run (48865671902) was not
-started by GitHub, with the message "recent account payments have failed or your spending limit needs to be
-increased". Until a new run succeeds, the two results stay FAIL, and "a system disappears and comes back" stays
-NOT TESTED for several systems.
+History of the several-emulators test, nothing left out:
+
+1. Run 48863589429 (machine with 2 cores, 7.7 GB): 2 emulators ran together, the bridge refused a third for lack of
+   memory. 2 FAIL: Chrome started on only one emulator.
+2. Run 48888051578 (4 cores, 16 GB): 4 emulators ran together. 1 FAIL: Chrome started on two of four. Cause: a
+   timing bug in `Host/devicelab_bridge.py` (a request was passed to the Chrome driver before the driver was ready).
+   Fixed in two places, with a bridge test that fails without the fix.
+3. Run 48889874925: Chrome started on all four. 3 FAIL: on one emulator Android showed "System UI isn't responding"
+   and closed Chrome's page, because four emulators filled the machine. The test now waits 45 seconds after the
+   emulators start, and if a first page still does not load it starts that one browser session again, once, and
+   reports that as PARTLY ("Every browser kept working from its first start").
+4. Run 48891731117: 14 PASS, 0 FAIL, and no browser needed a second start.
+
+One check from the phone test ("Android's not-responding message was answered with Wait") appears only in runs where
+Android shows that message; it did not in this run, so the phone test has 17 checks instead of 18.
 

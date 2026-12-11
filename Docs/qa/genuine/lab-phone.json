@@ -64,7 +64,7 @@
       "area" : "Android phone with apps (Appium), D4",
       "check" : "A screenshot of the whole phone screen",
       "environment" : "phone check on Android 14 (API 34), device model sdk_gphone64_x86_64, Chrome versionName=113.0.5672.136",
-      "evidence" : "535582 bytes of PNG",
+      "evidence" : "1371715 bytes of PNG",
       "evidence_location" : "lab-phone.json and .log on the results branch",
       "independently_verified" : "no: read from the browser or device under test",
       "limitations" : "",
@@ -83,18 +83,6 @@
       "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
       "status" : "PASS",
       "what_was_tested" : "Android phone with apps (Appium), D4: Opens an installed app (Settings)"
-    },
-    {
-      "area" : "Android phone with apps (Appium), D4",
-      "check" : "Android's \"not responding\" message was answered with Wait",
-      "environment" : "phone check on Android 14 (API 34), device model sdk_gphone64_x86_64, Chrome versionName=113.0.5672.136",
-      "evidence" : "it covered the Settings app on the emulator",
-      "evidence_location" : "lab-phone.json and .log on the results branch",
-      "independently_verified" : "no: read from the browser or device under test",
-      "limitations" : "",
-      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
-      "status" : "PASS",
-      "what_was_tested" : "Android phone with apps (Appium), D4: Android's \"not responding\" message was answered with Wait"
     },
     {
       "area" : "Android phone with apps (Appium), D4",
@@ -160,7 +148,7 @@
       "area" : "Android phone with apps (Appium), D4",
       "check" : "Opens a link in the phone's own browser and the website gets the phone's real request",
       "environment" : "phone check on Android 14 (API 34), device model sdk_gphone64_x86_64, Chrome versionName=113.0.5672.136",
-      "evidence" : "User-Agent: Mozilla\/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit\/537.36 (KHTML, like Gecko) Chrome\/113.0.0.0 Mobile Safari\/537.36; Accept-Language: en-US,en;q=0.9; page report: received",
+      "evidence" : "User-Agent: Mozilla\/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit\/537.36 (KHTML, like Gecko) Chrome\/113.0.0.0 Mobile Safari\/537.36; Accept-Language: de-DE,de;q=0.9,en-US;q=0.8,en;q=0.7; page report: received",
       "evidence_location" : "lab-phone.json and .log on the results branch",
       "independently_verified" : "no: read from the browser or device under test",
       "limitations" : "",
@@ -218,7 +206,7 @@
     }
   ],
   "counts" : {
-    "PASS" : 18
+    "PASS" : 17
   },
   "hub" : "http:\/\/127.0.0.1:4723",
   "mode" : "phone",

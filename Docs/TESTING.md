@@ -19,10 +19,9 @@
 4. **Safari, native touch and the bridge on the Mac** (same `qa.yml` run): Safari on the Mac 36 PASS, 4 PARTLY,
    5 BLOCKED; Safari on the iOS Simulator 38 PASS, 4 PARTLY, 4 BLOCKED; real finger input through the bridge and
    Apple's XCUITest 18 PASS, 2 BLOCKED, 1 NOT TESTED.
-5. **The bridge's own tests.** `python3 -m unittest Tests/Bridge/test_bridge.py`: 49 of 49 (48 of 48 on the Mac
-   and on Linux in the last runs, before one more test was added).
-6. **Several Android emulators through the bridge** (`android.yml`, job "fleet"): 2 ran together on a machine with
-   2 cores and 7.7 GB; 7 PASS, 2 PARTLY, 1 BLOCKED, 2 NOT TESTED, **2 FAIL** (a bridge bug, fixed, not yet re-run).
+5. **The bridge's own tests.** `python3 -m unittest Tests/Bridge/test_bridge.py`: 49 of 49 here and on Linux (48 of 48 on the Mac, in the run before one more test was added).
+6. **Several Android emulators through the bridge** (`android.yml`, job "fleet", run 48891731117): 4 ran together
+   on a machine with 4 cores and 16 GB; 14 PASS, 1 BLOCKED (they are not handsets), 1 NOT TESTED, 0 FAIL.
 7. **The report maker.** `python3 Tests/Report/test_report.py`: 5 of 5. `python3 Tests/Report/make_report.py`
    rebuilds `Docs/QA_RESULTS.md` from `Docs/qa/`.
 8. **Dates in the simulated time zone.** `node Tests/JS/dates/run.mjs`: 781,128 of 781,128 results equal.

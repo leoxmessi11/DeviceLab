@@ -16,28 +16,36 @@ This page is written by `Tests/Report/make_report.py` from the files in `Docs/qa
 
 | Result | Count |
 |---|---|
-| PASS | 727 |
-| PARTLY | 20 |
+| PASS | 733 |
+| PARTLY | 18 |
 | BLOCKED | 26 |
-| FAIL | 2 |
-| NOT TESTED | 4 |
-| all | 779 |
+| FAIL | 0 |
+| NOT TESTED | 3 |
+| all | 780 |
 
 ## Which test runs these files come from
 
 | Files | Test run | Machine |
 |---|---|---|
 | `qa-report.json`, `genuine/lab-safari-mac.json`, `genuine/lab-safari-simulator.json`, `genuine/lab-simulator-bridge.json`, `genuine/app-tests-mac.txt`, `genuine/bridge-tests-mac.txt` | GitHub run 48863591629 (11 December 2026), finished with success. App tests: 25 test groups, 0 failures. Bridge tests on the Mac: 48 of 48. | GitHub cloud Mac, Xcode, iOS Simulator (Safari 26.2), Safari 27.2 |
-| `genuine/lab-desktop.json`, `genuine/lab-android.json`, `genuine/lab-phone.json` | GitHub run 48863589429, job "android" | GitHub Linux machine, 2 processor cores, 7.7 GB memory; Google's Android Emulator, Android 14 |
-| `genuine/lab-fleet.json`, `genuine/bridge-tests-linux.txt` | GitHub run 48863589429, job "fleet". This job ended with 2 FAIL (shown below, unchanged). | Same kind of Linux machine |
+| `genuine/lab-desktop.json`, `genuine/lab-android.json`, `genuine/lab-phone.json` | GitHub run 48891731117 (11 December 2026), job "android", finished with success | GitHub Linux machine, 4 processor cores, 16 GB memory; Google's Android Emulator, Android 14 |
+| `genuine/lab-fleet.json`, `genuine/bridge-tests-linux.txt`, `genuine/fleet-D2..D5-browser.png` | GitHub run 48891731117, job "fleet", finished with success. Bridge tests: 49 of 49. | Same kind of Linux machine |
 
-About the 2 FAIL results in `genuine/lab-fleet.json`: two Android systems asked the bridge for Chrome at the same
-moment, and the second one was sent to the Chrome driver before the driver was ready. That was a real bug in
-`Host/devicelab_bridge.py`. It is fixed, and a new bridge test covers it (49 of 49 bridge tests pass on the
-development machine). **The fix has not been confirmed on Android emulators yet**: the next run (48865671902) was not
-started by GitHub, with the message "recent account payments have failed or your spending limit needs to be
-increased". Until a new run succeeds, the two results stay FAIL, and "a system disappears and comes back" stays
-NOT TESTED for several systems.
+History of the several-emulators test, nothing left out:
+
+1. Run 48863589429 (machine with 2 cores, 7.7 GB): 2 emulators ran together, the bridge refused a third for lack of
+   memory. 2 FAIL: Chrome started on only one emulator.
+2. Run 48888051578 (4 cores, 16 GB): 4 emulators ran together. 1 FAIL: Chrome started on two of four. Cause: a
+   timing bug in `Host/devicelab_bridge.py` (a request was passed to the Chrome driver before the driver was ready).
+   Fixed in two places, with a bridge test that fails without the fix.
+3. Run 48889874925: Chrome started on all four. 3 FAIL: on one emulator Android showed "System UI isn't responding"
+   and closed Chrome's page, because four emulators filled the machine. The test now waits 45 seconds after the
+   emulators start, and if a first page still does not load it starts that one browser session again, once, and
+   reports that as PARTLY ("Every browser kept working from its first start").
+4. Run 48891731117: 14 PASS, 0 FAIL, and no browser needed a second start.
+
+One check from the phone test ("Android's not-responding message was answered with Wait") appears only in runs where
+Android shows that message; it did not in this run, so the phone test has 17 checks instead of 18.
 
 
 ## By result file
@@ -46,40 +54,18 @@ NOT TESTED for several systems.
 |---|---|---|---|---|---|
 | `genuine/lab-android.json` | 63 | 0 | 4 | 0 | 0 |
 | `genuine/lab-desktop.json` | 61 | 0 | 0 | 0 | 0 |
-| `genuine/lab-fleet.json` | 7 | 2 | 1 | 2 | 2 |
-| `genuine/lab-phone.json` | 18 | 0 | 0 | 0 | 0 |
+| `genuine/lab-fleet.json` | 14 | 0 | 1 | 0 | 1 |
+| `genuine/lab-phone.json` | 17 | 0 | 0 | 0 | 0 |
 | `genuine/lab-safari-mac.json` | 36 | 4 | 5 | 0 | 0 |
 | `genuine/lab-safari-simulator.json` | 38 | 4 | 4 | 0 | 0 |
 | `genuine/lab-simulator-bridge.json` | 18 | 0 | 2 | 0 | 1 |
 | `qa-report.json` | 486 | 10 | 10 | 0 | 1 |
 
-Of the 727 PASS results, 47 were confirmed by something other than the tested program (the test website's own record). The rest were read from the app, browser or device under test.
+Of the 733 PASS results, 50 were confirmed by something other than the tested program (the test website's own record). The rest were read from the app, browser or device under test.
 
-## FAIL (2)
+## FAIL (0)
 
-### Several Android systems at the same time: A genuine Chrome opens on every system, all started together
-
-| | |
-|---|---|
-| Result | **FAIL** |
-| Browser / device | Google's Android Emulator (virtual phones, not handsets) with Chrome for Android, on a GitHub Linux machine () |
-| How it was tested | The app's own bridge client and real-browser code, through Host/devicelab_bridge.py with real adb, emulator and ChromeDriver |
-| Evidence | D2 emulator-5554: chrome 113.0.5672.136 on android, session 4ae401cc; D3 emulator-5556: did not start: Real browser: unknown error (The driver program behind the bridge did not answer: [Errno 111] Connection refused) |
-| Where the evidence is | ci-results-fleet: lab-fleet.json, lab-fleet.log, fleet-*-browser.png, fleet-*-screen.png, fleet-*-logcat.txt, bridge.log (`genuine/lab-fleet.json`) |
-| Limitations | D2 emulator-5554: chrome 113.0.5672.136 on android, session 4ae401cc; D3 emulator-5556: did not start: Real browser: unknown error (The driver program behind the bridge did not answer: [Errno 111] Connection refused) |
-| Independently verified | no: the browsers' own answers |
-
-### Several Android systems at the same time: All of them worked at the same moment (their busy times overlap)
-
-| | |
-|---|---|
-| Result | **FAIL** |
-| Browser / device | Google's Android Emulator (virtual phones, not handsets) with Chrome for Android, on a GitHub Linux machine () |
-| How it was tested | The app's own bridge client and real-browser code, through Host/devicelab_bridge.py with real adb, emulator and ChromeDriver |
-| Evidence | D2: 20:04:24.443 to 20:04:33.517 (UTC); all busy together from 20:04:24.443 to 20:04:33.517 |
-| Where the evidence is | ci-results-fleet: lab-fleet.json, lab-fleet.log, fleet-*-browser.png, fleet-*-screen.png, fleet-*-logcat.txt, bridge.log (`genuine/lab-fleet.json`) |
-| Limitations | D2: 20:04:24.443 to 20:04:33.517 (UTC); all busy together from 20:04:24.443 to 20:04:33.517 |
-| Independently verified | partly: the times are this program's; the website's record below shows the requests |
+None.
 
 ## BLOCKED (26)
 
@@ -395,31 +381,7 @@ Of the 727 PASS results, 47 were confirmed by something other than the tested pr
 | Limitations | No API key was given to the test run (repository secret ANTHROPIC_API_KEY is not set). The other Claude checks use a stand-in for the API and do not prove the real service works. |
 | Independently verified | no: read from the app or browser under test |
 
-## PARTLY (20)
-
-### Several Android systems at the same time: Tested capacity: how many Android systems ran at once
-
-| | |
-|---|---|
-| Result | **PARTLY** |
-| Browser / device | Google's Android Emulator (virtual phones, not handsets) with Chrome for Android, on a GitHub Linux machine () |
-| How it was tested | The app's own bridge client and real-browser code, through Host/devicelab_bridge.py with real adb, emulator and ChromeDriver |
-| Evidence | 2 at once: asked for 4; 4 exist; 2 finished starting within 153 s (limit 480 s), each with 1536 MB and 1 processor core(s), started one after the other. Serials: emulator-5554, emulator-5556 |
-| Where the evidence is | ci-results-fleet: lab-fleet.json, lab-fleet.log, fleet-*-browser.png, fleet-*-screen.png, fleet-*-logcat.txt, bridge.log (`genuine/lab-fleet.json`) |
-| Limitations | 2 at once: asked for 4; 4 exist; 2 finished starting within 153 s (limit 480 s), each with 1536 MB and 1 processor core(s), started one after the other. Serials: emulator-5554, emulator-5556 |
-| Independently verified | no: counted from the bridge's device list |
-
-### Several Android systems at the same time: Four Android systems at once (devices 2 to 5)
-
-| | |
-|---|---|
-| Result | **PARTLY** |
-| Browser / device | Google's Android Emulator (virtual phones, not handsets) with Chrome for Android, on a GitHub Linux machine () |
-| How it was tested | The app's own bridge client and real-browser code, through Host/devicelab_bridge.py with real adb, emulator and ChromeDriver |
-| Evidence | 2 ran together on this machine (2 processor cores, 7776 MB of memory). The bridge answered: Not enough free memory for another emulator: 1355 MB are free and it needs about 2736 MB (2 running now). This computer's capacity is reached. The number is a setting (bridge: --max-emulators; test: LAB_FLEET_WANT); a computer with about 2 GB of free memory and one processor core per emulator runs more. |
-| Where the evidence is | ci-results-fleet: lab-fleet.json, lab-fleet.log, fleet-*-browser.png, fleet-*-screen.png, fleet-*-logcat.txt, bridge.log (`genuine/lab-fleet.json`) |
-| Limitations | 2 ran together on this machine (2 processor cores, 7776 MB of memory). The bridge answered: Not enough free memory for another emulator: 1355 MB are free and it needs about 2736 MB (2 running now). This computer's capacity is reached. The number is a setting (bridge: --max-emulators; test: LAB_FLEET_WANT); a computer with about 2 GB of free memory and one processor core per emulator runs more. |
-| Independently verified | yes: the test website's own record of what each system sent |
+## PARTLY (18)
 
 ### Genuine Safari on a Mac D1: Network: the redirect of the page load
 
@@ -637,7 +599,7 @@ Of the 727 PASS results, 47 were confirmed by something other than the tested pr
 | Limitations | iOS sends 127.0.0.1 traffic directly; it never leaves the phone, so no IP address is exposed (127.0.0.1:8765: site saw 127.0.0.1; proxy log +0 ) |
 | Independently verified | no: read from the app or browser under test |
 
-## NOT TESTED (4)
+## NOT TESTED (3)
 
 ### Several Android systems at the same time: Five environments at once on one machine
 
@@ -646,21 +608,9 @@ Of the 727 PASS results, 47 were confirmed by something other than the tested pr
 | Result | **NOT TESTED** |
 | Browser / device | Google's Android Emulator (virtual phones, not handsets) with Chrome for Android, on a GitHub Linux machine () |
 | How it was tested | The app's own bridge client and real-browser code, through Host/devicelab_bridge.py with real adb, emulator and ChromeDriver |
-| Evidence | Not run here. Device 1 is the iPhone, whose Safari runs on a Mac (tested there); devices 2 to 5 are the Android ones, of which 2 ran together on this machine (2 processor cores, 7776 MB of memory). |
+| Evidence | Not run here. Device 1 is the iPhone, whose Safari runs on a Mac (tested there); devices 2 to 5 are the Android ones, of which 4 ran together on this machine (4 processor cores, 15983 MB of memory). |
 | Where the evidence is | ci-results-fleet: lab-fleet.json, lab-fleet.log, fleet-*-browser.png, fleet-*-screen.png, fleet-*-logcat.txt, bridge.log (`genuine/lab-fleet.json`) |
-| Limitations | Not run here. Device 1 is the iPhone, whose Safari runs on a Mac (tested there); devices 2 to 5 are the Android ones, of which 2 ran together on this machine (2 processor cores, 7776 MB of memory). |
-| Independently verified | yes: the test website's own record of what each system sent |
-
-### Several Android systems at the same time: A system disappears and comes back
-
-| | |
-|---|---|
-| Result | **NOT TESTED** |
-| Browser / device | Google's Android Emulator (virtual phones, not handsets) with Chrome for Android, on a GitHub Linux machine () |
-| How it was tested | The app's own bridge client and real-browser code, through Host/devicelab_bridge.py with real adb, emulator and ChromeDriver |
-| Evidence | Fewer than two systems were running, so there was nothing to compare against. |
-| Where the evidence is | ci-results-fleet: lab-fleet.json, lab-fleet.log, fleet-*-browser.png, fleet-*-screen.png, fleet-*-logcat.txt, bridge.log (`genuine/lab-fleet.json`) |
-| Limitations | Fewer than two systems were running, so there was nothing to compare against. |
+| Limitations | Not run here. Device 1 is the iPhone, whose Safari runs on a Mac (tested there); devices 2 to 5 are the Android ones, of which 4 ran together on this machine (4 processor cores, 15983 MB of memory). |
 | Independently verified | yes: the test website's own record of what each system sent |
 
 ### iOS Simulator: real finger and keyboard input (Apple XCUITest): Native touch on a physical iPhone
@@ -698,8 +648,8 @@ Of the 727 PASS results, 47 were confirmed by something other than the tested pr
 | Desktop Chrome, device profile D2 (`genuine/lab-desktop.json`) | desktop check on the test machine | 25 | 5 |
 | Desktop Chrome, own identity D4 (`genuine/lab-desktop.json`) | desktop check on the test machine | 32 | 5 |
 | Five genuine browsers at the same time (`genuine/lab-desktop.json`) | desktop check on the test machine | 4 | 0 |
-| Several Android systems at the same time (`genuine/lab-fleet.json`) | Google's Android Emulator (virtual phones, not handsets) with Chrome for Android, on a GitHub Linux machine () | 7 | 2 |
-| Android phone with apps (Appium), D4 (`genuine/lab-phone.json`) | phone check on Android 14 (API 34), device model sdk_gphone64_x86_64, Chrome versionName=113.0.5672.136 | 18 | 0 |
+| Several Android systems at the same time (`genuine/lab-fleet.json`) | Google's Android Emulator (virtual phones, not handsets) with Chrome for Android, on a GitHub Linux machine () | 14 | 5 |
+| Android phone with apps (Appium), D4 (`genuine/lab-phone.json`) | phone check on Android 14 (API 34), device model sdk_gphone64_x86_64, Chrome versionName=113.0.5672.136 | 17 | 0 |
 | Genuine Safari on a Mac D1 (`genuine/lab-safari-mac.json`) | safari check on macOS 15.8.3 | 36 | 6 |
 | Genuine Safari on the iOS Simulator D1 (`genuine/lab-safari-simulator.json`) | safari check on macOS 15.8.3 | 38 | 7 |
 | Bridge on a Mac: encrypted link to the iOS Simulator (`genuine/lab-simulator-bridge.json`) | Apple's iOS Simulator (a virtual iPhone, not a handset) with its own Safari, on a GitHub Mac (macOS 15.8.3) | 5 | 0 |

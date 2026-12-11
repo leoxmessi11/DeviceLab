@@ -27,9 +27,9 @@ Date: 11 December 2026. Tested code: branch `main`, GitHub runs 48863591629 (Mac
 
 Every result now uses one of five words (PASS, PARTLY, BLOCKED, FAIL, NOT TESTED) and says what was tested, on which
 browser or device, how, where the evidence is, its limits, and whether something other than the tested program
-confirmed it. **The full list for all test runs together is [QA_RESULTS.md](QA_RESULTS.md)** (779 results:
-727 PASS, 20 PARTLY, 26 BLOCKED, 2 FAIL, 4 NOT TESTED). That page is made by a program from the saved result
-files; the 2 FAIL are explained there and below.
+confirmed it. **The full list for all test runs together is [QA_RESULTS.md](QA_RESULTS.md)** (780 results:
+733 PASS, 18 PARTLY, 26 BLOCKED, 0 FAIL, 3 NOT TESTED). That page is made by a program from the saved result
+files.
 
 ### The work of 11 December: Safari inspection, native touch, bridge, several emulators
 
@@ -40,7 +40,7 @@ files; the 2 FAIL are explained there and below.
 | iOS Simulator: real finger and keyboard | **PASS without a driver session; BLOCKED together with one** | Apple's XCUITest agent, started by the bridge: tap by name and by point, typing, swipe scrolling, form sent, all seen by the page as trusted events, form confirmed by the website (18 PASS). Safari ignores real fingers while safaridriver holds the page, so the two cannot be combined. In this mode Safari does not announce automation, so the app allows it only on sites you authorized. Physical iPhone: NOT TESTED. |
 | Live Anthropic API | **BLOCKED** | No key was available to the tests (repository secret `ANTHROPIC_API_KEY` is not set). Streaming, errors, key storage and the "Test the key" button are tested against a stand-in (group 23, PASS). The live test exists and runs by itself once the secret is there. |
 | Physical phones | **BLOCKED / NOT TESTED** | The bridge (`Host/devicelab_bridge.py`) is built and tested with stand-in tools (49 tests) and with real emulators and the real simulator. None of the five handsets has been connected, so none is verified. |
-| Several Android systems at once | **PARTLY, with 2 FAIL** | The test machine (2 processor cores, 7.7 GB) ran 2 Android emulators together; the bridge refused a third for lack of memory instead of overloading the machine (PASS). Each had its own Android installation. Chrome then started on only one of the two (FAIL, a bridge bug, since fixed but not yet re-run: see QA_RESULTS.md). Five genuine Chrome browsers at once: PASS (61 of 61). |
+| Several Android systems at once | **PASS for four** | Four Android emulators ran together on a machine with 4 processor cores and 16 GB (run 48891731117): each its own Android installation, Chrome on all four at the same moment, separate cookies and storage confirmed by the website, own pictures and logs, one emulator stopped and came back. On a smaller machine (2 cores, 7.7 GB) two ran and the bridge refused a third. Two bridge bugs were found and fixed on the way (history in `Docs/qa/RUNS.md`). Five at once on one machine, with the iPhone: NOT TESTED. Five genuine Chrome browsers at once: PASS (61 of 61). |
 
 ## Genuine browsers and devices (group 22, 22 PASS, 1 BLOCKED; plus the Linux and Mac labs)
 

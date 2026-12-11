@@ -50,7 +50,7 @@ Numbers of the latest runs (11 December 2026): the app on the iPhone simulator, 
 10 PARTLY, 10 BLOCKED, 1 NOT TESTED, 0 FAIL. Linux lab: desktop Chrome 61 of 61, Android Chrome 63 PASS and
 4 BLOCKED (virtual phone is not the handset), Android phone 18 of 18. Mac lab: Safari on the Mac 36 PASS, 4 PARTLY,
 5 BLOCKED; Safari on the iOS Simulator 38 PASS, 4 PARTLY, 4 BLOCKED; real finger input on the simulator 18 PASS.
-Several Android emulators through the bridge: 2 at once on a small machine, with 2 FAIL still open.
+Several Android emulators through the bridge: 4 at once, 14 PASS, 0 FAIL.
 All results in one list: [QA_RESULTS.md](QA_RESULTS.md).
 Every check with its evidence: `Docs/qa/qa-report.json` (areas "Five genuine environments", "Real engine") and
 `Docs/qa/genuine/*.json`.
