@@ -227,7 +227,7 @@ class Handler(BaseHTTPRequestHandler):
               <a id=dl href="/static.csv" download="export.csv">Download the CSV file</a>
               <a id=dlblob href="#">Download a file made in the page</a>
               <script>
-              var blob = new Blob(['made,in,page\n1,2,3\n'], {type: 'text/csv'});
+              var blob = new Blob(['made,in,page\\n1,2,3\\n'], {type: 'text/csv'});
               var link = document.getElementById('dlblob'); link.href = URL.createObjectURL(blob); link.download = 'made-in-page.csv';
               </script>"""))
         if p == "/dates":
