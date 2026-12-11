@@ -784,5 +784,54 @@ class EventStreamPassedOn(unittest.TestCase):
         status, answer = self.rig.call("GET", "/d/R5CX1234567/chrome/events/stream-session-0001")
         self.assertEqual(status, 400)
 
+
+class EmulatorCapacity(unittest.TestCase):
+    """The bridge starts no more emulators than the limit and the computer's memory allow."""
+
+    def make(self, free_mb, limit=5):
+        self.free = [free_mb]
+        self.started = []
+
+        def runner(command, timeout=None, **_):
+            if command[1:] == ["-list-avds"]:
+                return 0, b"devicelab-2\ndevicelab-3\ndevicelab-4\n"
+            return 0, b""
+
+        emulators = B.Emulators({"emulator": "emulator", "adb": "adb"}, limit, True, tempfile.mkdtemp(), runner=runner, reserve_mb=1200,
+                                memory=lambda: (7000, self.free[0]))
+        real_popen = B.subprocess.Popen
+
+        def fake_popen(command, **kwargs):
+            self.started.append(command)
+            self.free[0] -= 2300
+            return FakeProcess()
+
+        B.subprocess.Popen = fake_popen
+        self.addCleanup(lambda: setattr(B.subprocess, "Popen", real_popen))
+        emulators._port_busy = lambda port: False
+        return emulators
+
+    def test_starts_until_memory_would_run_out_then_says_so(self):
+        emulators = self.make(free_mb=6400)
+        self.assertEqual(emulators.start("devicelab-2", 1536, 1), "emulator-5554")
+        self.assertEqual(emulators.start("devicelab-3", 1536, 1), "emulator-5556")
+        with self.assertRaises(RuntimeError) as refused:
+            emulators.start("devicelab-4", 1536, 1)
+        self.assertIn("Not enough free memory", str(refused.exception))
+        self.assertEqual(len(self.started), 2)
+        self.assertIn("-cores", self.started[0])
+        self.assertEqual(emulators.status()["machine"]["memory_mb"], 7000)
+
+    def test_the_limit_still_applies_with_plenty_of_memory(self):
+        emulators = self.make(free_mb=64000, limit=1)
+        emulators.start("devicelab-2", 1536)
+        with self.assertRaises(RuntimeError) as refused:
+            emulators.start("devicelab-3", 1536)
+        self.assertIn("limit of 1", str(refused.exception))
+
+    def test_unknown_emulator_names_are_refused(self):
+        with self.assertRaises(RuntimeError):
+            self.make(free_mb=64000).start("somebody-elses-avd", 1536)
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

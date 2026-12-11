@@ -326,10 +326,10 @@ final class AppState: ObservableObject {
     @Published var bridgeBusy = false
 
     /// Asks the bridge which phones are connected right now. Returns false (with the reason in `bridgeStatus`) when it could not.
-    @discardableResult
     /// The authorized page each simulator was last opened on by native touch (not saved).
     var simulatorTouchPages: [Int: URL] = [:]
 
+    @discardableResult
     func refreshBridge(actor: Actor) async -> Bool {
         guard let link = data.settings.bridge, link.isValid else {
             bridgeStatus = data.settings.bridge?.transportProblem ?? data.settings.bridge?.pinProblem ?? "Enter the bridge's address and key first."

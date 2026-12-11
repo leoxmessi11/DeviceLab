@@ -591,7 +591,7 @@ final class RealSession {
 
     /// Connects to the browser's event stream when the driver named one in its answer.
     private func connectEventStream() async {
-        guard let address = reported["webSocketUrl"] as? String, var parts = URLComponents(string: address) else {
+        guard let address = reported["webSocketUrl"] as? String, let parts = URLComponents(string: address) else {
             if eventStreamProblem.isEmpty { eventStreamProblem = "this browser's driver offered no event stream" }
             return
         }

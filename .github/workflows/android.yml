@@ -375,7 +375,7 @@ jobs:
           true
 
       - name: Publish results to the ci-results-fleet branch
-        if: always()
+        if: ${{ !cancelled() }}
         run: |
           set +e
           cd "$GITHUB_WORKSPACE/out"

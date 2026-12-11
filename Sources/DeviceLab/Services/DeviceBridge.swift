@@ -227,13 +227,18 @@ final class DeviceBridgeClient {
     // MARK: Android emulators on that computer
 
     /// Emulators that exist on the computer, and which of them the bridge started.
-    func emulators() async throws -> (available: [String], limit: Int, running: [String: String]) {
+    func emulators() async throws -> (available: [String], limit: Int, running: [String: String], machine: String) {
         let json = try await object("GET", "/bridge/emulators")
         var running: [String: String] = [:]
         for entry in json["started_by_bridge"] as? [[String: Any]] ?? [] {
             if let name = entry["avd"] as? String, let serial = entry["serial"] as? String { running[name] = serial }
         }
-        return (json["available"] as? [String] ?? [], (json["limit"] as? NSNumber)?.intValue ?? 0, running)
+        var machine = ""
+        if let facts = json["machine"] as? [String: Any] {
+            let cores = (facts["processor_cores"] as? NSNumber)?.intValue, memory = (facts["memory_mb"] as? NSNumber)?.intValue
+            machine = [cores.map { "\($0) processor cores" }, memory.map { "\($0) MB of memory" }].compactMap { $0 }.joined(separator: ", ")
+        }
+        return (json["available"] as? [String] ?? [], (json["limit"] as? NSNumber)?.intValue ?? 0, running, machine)
     }
 
     /// Starts one emulator; returns its serial (it then needs a few minutes until it shows as online).

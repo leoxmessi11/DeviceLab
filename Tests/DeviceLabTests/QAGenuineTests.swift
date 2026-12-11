@@ -213,6 +213,14 @@ extension DeviceLabQATests {
         QA.expect(area, "The tool Claude asked for really ran (device 5 started)", app.runtime(5)!.isActive && toolItems.contains { $0.toolName == "start_sessions" && $0.success },
                   "device 5 is \(app.runtime(5)!.status.rawValue)")
         QA.expect(area, "Claude finishes with a written answer", !answer.isEmpty, String(answer.prefix(240)))
+        QA.expect(area, "The real answer arrived as a stream and was put together correctly", claude.lastAnswerWasStreamed, "streamed: \(claude.lastAnswerWasStreamed)")
+        let test = await claude.testConnection()
+        QA.expect(area, "The key test accepts the real key and names the model", test.ok, String(test.message.prefix(200)))
+        claude.apiKeyOverride = "sk-ant-wrong-key-for-the-test-000000000000"
+        let wrong = await claude.testConnection()
+        QA.expect(area, "The real service refuses a wrong key and the app says so plainly", !wrong.ok && !wrong.message.contains("sk-ant-wrong"), String(wrong.message.prefix(200)))
+        let shown = claude.items.map(\.text).joined(separator: " ") + test.message + wrong.message
+        QA.expect(area, "The real key appears in nothing the app shows", !shown.contains(key), "\(shown.count) characters searched")
         claude.clearConversation()
         claude.urlSession = before.session
         claude.apiKeyOverride = before.key

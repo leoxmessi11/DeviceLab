@@ -584,11 +584,26 @@ class TouchAgents:
             self.stop(udid)
 
 
-class Emulators:
-    """Starts and stops Android emulators that exist on this computer (never more than the limit)."""
+def machine_memory():
+    """(total MB, available MB) of this computer, or (None, None) where it cannot be read (Linux only)."""
+    try:
+        with open("/proc/meminfo") as handle:
+            values = {line.split(":")[0]: int(line.split()[1]) // 1024 for line in handle if ":" in line and line.split()[1].isdigit()}
+        return values.get("MemTotal"), values.get("MemAvailable")
+    except (OSError, ValueError, IndexError):
+        return None, None
 
-    def __init__(self, tools, limit, headless, log_dir, runner=run):
+
+class Emulators:
+    """Starts and stops Android emulators that exist on this computer (never more than the limit).
+
+    A further emulator is also refused when the computer's free memory would not hold it: a machine that
+    runs out of memory stops answering altogether, which helps nobody.
+    """
+
+    def __init__(self, tools, limit, headless, log_dir, runner=run, reserve_mb=1200, memory=machine_memory):
         self.tools, self.limit, self.headless, self.log_dir, self.run = tools, limit, headless, log_dir, runner
+        self.reserve_mb, self.memory = reserve_mb, memory
         self.lock = threading.Lock()
         self.running = {}  # avd name -> (process, port)
 
@@ -602,7 +617,8 @@ class Emulators:
     def status(self):
         with self.lock:
             live = {name: port for name, (process, port) in self.running.items() if process.poll() is None}
-        return {"limit": self.limit, "available": self.available(), "started_by_bridge": [{"avd": n, "serial": "emulator-%d" % p} for n, p in sorted(live.items())]}
+        total, free = self.memory()
+        return {"limit": self.limit, "machine": {"processor_cores": os.cpu_count(), "memory_mb": total, "memory_free_mb": free}, "available": self.available(), "started_by_bridge": [{"avd": n, "serial": "emulator-%d" % p} for n, p in sorted(live.items())]}
 
     def start(self, name, memory_mb=None, cores=None):
         emulator = self.tools.get("emulator")
@@ -616,6 +632,11 @@ class Emulators:
                 return "emulator-%d" % live[name][1]
             if len(live) >= self.limit:
                 raise RuntimeError("The limit of %d emulators at once is reached (change it with --max-emulators)." % self.limit)
+            _, available = self.memory()
+            needed = int(memory_mb or 2048) + self.reserve_mb
+            if available is not None and available < needed:
+                raise RuntimeError("Not enough free memory for another emulator: %d MB are free and it needs about %d MB (%d running now). "
+                                   "This computer's capacity is reached." % (available, needed, len(live)))
             used = {port for _, port in live.values()}
             port = next(p for p in range(5554, 5680, 2) if p not in used and not self._port_busy(p))
             command = [emulator, "-avd", name, "-port", str(port), "-no-snapshot", "-no-boot-anim", "-no-audio", "-no-metrics"]
@@ -1145,7 +1166,7 @@ def build(args, key):
         chromedrivers = [shutil.which("chromedriver")]
     inventory = Inventory(tools, reverse_ports=args.reverse or [])
     drivers = Drivers(tools, chromedrivers, args.appium, log_dir)
-    emulators = Emulators(tools, args.max_emulators, args.headless_emulators, log_dir)
+    emulators = Emulators(tools, args.max_emulators, args.headless_emulators, log_dir, reserve_mb=args.emulator_reserve_mb)
     bridge = Bridge(key, inventory, drivers, emulators, tls=args.tls, allow_any_address=args.allow_any_address)
     agent_project = getattr(args, "touch_agent", None) or os.path.join(os.path.dirname(os.path.abspath(__file__)), "TouchAgent")
     bridge.touch = TouchAgents(tools, agent_project, os.path.join(folder, "touch-agent-build"), log_dir)
@@ -1275,6 +1296,7 @@ def main(argv=None):
     parser.add_argument("--reverse", type=int, action="append", help="a port of this computer the phones should reach as localhost:<port> (repeatable)")
     parser.add_argument("--touch-agent", help="folder of the iOS touch agent (default: TouchAgent next to this file)")
     parser.add_argument("--max-emulators", type=int, default=5)
+    parser.add_argument("--emulator-reserve-mb", type=int, default=1200, help="memory that must stay free when another emulator is started")
     parser.add_argument("--headless-emulators", action="store_true", help="start emulators without a window")
     parser.add_argument("--stop-emulators-on-exit", action="store_true")
     parser.add_argument("--scan-seconds", type=float, default=3.0)

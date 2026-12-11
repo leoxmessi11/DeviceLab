@@ -540,7 +540,7 @@ final class Lab {
         expect(area, "The bridge refuses a wrong key", refusal.contains("refused the key"), refusal, verified: "no: the bridge's own answer")
 
         // Start the emulators.
-        let known: (available: [String], limit: Int, running: [String: String])
+        let known: (available: [String], limit: Int, running: [String: String], machine: String)
         do { known = try await bridge.emulators() } catch {
             record(area, "The bridge answers", "BLOCKED", "The bridge did not answer, so nothing could be started: \(error.localizedDescription)")
             return
@@ -556,6 +556,7 @@ final class Lab {
         let startedAt = Date()
         var serialOf: [String: String] = [:]
         var online: [BridgeDevice] = []
+        var stoppedBecause = ""
         for name in names {
             let began = Date()
             do {
@@ -572,7 +573,9 @@ final class Lab {
                     break
                 }
             } catch {
-                record(area, "Emulator \(name) starts", "FAIL", error.localizedDescription, verified: "no")
+                // The bridge refuses a further emulator when the machine's memory would not hold it: a limit, not a fault.
+                let text = error.localizedDescription
+                if text.contains("Not enough free memory") || text.contains("limit of") { stoppedBecause = text } else { record(area, "Emulator \(name) starts", "FAIL", text, verified: "no") }
                 break
             }
         }
@@ -586,8 +589,14 @@ final class Lab {
         }
         record(area, "Tested capacity: how many Android systems ran at once", online.count >= want ? "PASS" : "PARTLY",
                "\(online.count) at once: \(capacity). Serials: \(online.map(\.id).sorted().joined(separator: ", "))", verified: "no: counted from the bridge's device list")
-        record(area, "Five Android systems at once on one machine", online.count >= 5 ? "PASS" : "NOT TESTED",
-               online.count >= 5 ? "five ran together" : "Only \(online.count) were asked for or could run here: the machine has 4 processor cores and 16 GB of memory. Devices 2 to 5 are the Android ones; device 1 is the iPhone, whose Safari runs on a Mac at the same time in the Mac check.")
+        let machineText = known.machine.isEmpty ? "this machine" : "this machine (\(known.machine))"
+        if !stoppedBecause.isEmpty {
+            record(area, "The bridge stops at the machine's capacity instead of overloading it", "PASS", "After \(online.count): \(stoppedBecause)", verified: "no: the bridge's own answer")
+        }
+        record(area, "Four Android systems at once (devices 2 to 5)", online.count >= 4 ? "PASS" : (online.count >= 2 ? "PARTLY" : "BLOCKED"),
+               online.count >= 4 ? "four ran together" : "\(online.count) ran together on \(machineText). \(stoppedBecause.isEmpty ? "" : stoppedBecause + " ")The number is a setting (bridge: --max-emulators; test: LAB_FLEET_WANT); a computer with about 2 GB of free memory and one processor core per emulator runs more.")
+        record(area, "Five environments at once on one machine", "NOT TESTED",
+               "Not run here. Device 1 is the iPhone, whose Safari runs on a Mac (tested there); devices 2 to 5 are the Android ones, of which \(online.count) ran together on \(machineText).")
         record(area, "These are physical handsets", "BLOCKED",
                "No. Each one is Google's Android Emulator (a genuine Android system on a virtual phone). The bridge reports them as: \(Set(online.map(\.kindText)).joined(separator: ", ")).")
         // Give Android a moment after starting (first-run work in the background).
@@ -1012,8 +1021,14 @@ final class Lab {
 
     private func safariConsoleChecks(_ area: String, _ session: RealSession, tag: String) async {
         let streamInUse = session.eventStream?.connected == true
-        if streamInUse {
-            expect(area, "Console: Safari's own event stream is connected", true, "WebDriver BiDi, switched on with safari:experimentalWebSocketUrl; events so far: \(session.eventStream?.eventCounts.map { "\($0.key) ×\($0.value)" }.sorted().joined(separator: ", ") ?? "")")
+        // A stream that connects but never sends a log line (seen with Safari 27 on a Mac) is not counted as working.
+        let streamDelivers = (session.eventStream?.eventCounts["log.entryAdded"] ?? 0) > 0
+        let counts = session.eventStream?.eventCounts.map { "\($0.key) ×\($0.value)" }.sorted().joined(separator: ", ") ?? ""
+        if streamInUse && streamDelivers {
+            expect(area, "Console: Safari's own event stream is connected and delivers", true, "WebDriver BiDi, switched on with safari:experimentalWebSocketUrl; events so far: \(counts)")
+        } else if streamInUse {
+            record(area, "Console: Safari's own event stream is connected and delivers", "PARTLY",
+                   "The stream connected and accepted the subscription to log events, but this Safari (\(session.summary)) has sent no log event, although the page wrote a console error while loading. Events received: \(counts.isEmpty ? "none" : counts). Console lines therefore come from the page recorder only.")
         } else {
             record(area, "Console: Safari's own event stream is connected", "BLOCKED", "Not in use: \(session.eventStreamProblem.isEmpty ? "no reason given" : session.eventStreamProblem)")
         }
@@ -1053,7 +1068,11 @@ final class Lab {
             }
             let rejection = find("late rejection \(tag)")
             expect(area, "Console: an unhandled promise rejection is read", rejection?.kind == "javascript" && (rejection?.text ?? "").contains("Unhandled Promise Rejection"), "rejection: \(rejection?.text ?? "not listed")")
-            if streamInUse {
+            let streamNow = (session.eventStream?.eventCounts["log.entryAdded"] ?? 0) > 0
+            if streamInUse && !streamNow {
+                record(area, "Console: Safari's event stream reports the same errors as the recorder", "BLOCKED",
+                       "Cannot be compared: this Safari's event stream delivered no log event at all (connected, subscription accepted, nothing sent). The four late messages were read by the page recorder.")
+            } else if streamInUse {
                 let confirmed = second.entries.filter { $0.text.contains(tag) && ($0.confirmedByEventStream || $0.origin == .eventStream) }.count
                 expect(area, "Console: Safari's event stream reports the same errors as the recorder", confirmed >= 3, "\(confirmed) of the 4 late messages are also in the browser's own event stream",
                        verified: "yes: two separate records of the same browser agree")
