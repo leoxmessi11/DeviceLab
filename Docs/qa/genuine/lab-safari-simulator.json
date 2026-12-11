@@ -69,7 +69,7 @@
     {
       "area" : "Genuine Safari on the iOS Simulator D1",
       "check" : "Loading times are measured by the browser",
-      "evidence" : "first byte 28 ms, DOM ready 44 ms, load 105 ms, first paint 46 ms, 3 resources, viewport (\n    402,\n    714\n)",
+      "evidence" : "first byte 59 ms, DOM ready 122 ms, load 263 ms, first paint 124 ms, 3 resources, viewport (\n    402,\n    714\n)",
       "status" : "PASS"
     },
     {
@@ -94,6 +94,18 @@
       "area" : "Genuine Safari on the iOS Simulator D1",
       "check" : "Back and forward",
       "evidence" : "back: http:\/\/127.0.0.1:8765\/net-test?d=safarisimctl; forward: http:\/\/127.0.0.1:8765\/page2?d=safarisimctl",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Genuine Safari on the iOS Simulator D1",
+      "check" : "Refresh loads the page again from the website",
+      "evidence" : "the website received \/page2 1 time(s) before and 2 after the refresh",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Genuine Safari on the iOS Simulator D1",
+      "check" : "Scrolling moves the real page",
+      "evidence" : "the page is scrolled down by 600 points",
       "status" : "PASS"
     },
     {
@@ -123,7 +135,7 @@
     {
       "area" : "Genuine Safari on the iOS Simulator D1",
       "check" : "A screenshot comes back from Safari",
-      "evidence" : "126255 bytes, saved as safari-simulator-device1.png",
+      "evidence" : "127258 bytes, saved as safari-simulator-device1.png",
       "status" : "PASS"
     },
     {
@@ -135,7 +147,7 @@
   ],
   "counts" : {
     "BLOCKED" : 1,
-    "PASS" : 17,
+    "PASS" : 19,
     "PLATFORM LIMITATION" : 4
   },
   "hub" : "http:\/\/127.0.0.1:9516",

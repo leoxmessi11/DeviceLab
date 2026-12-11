@@ -5,13 +5,14 @@
 1. **The full app, on an iPhone simulator.** `.github/workflows/qa.yml` runs on a GitHub cloud Mac on every push to `main`.
    It builds the app, opens it on an iPhone simulator, and runs `Tests/DeviceLabTests` inside the running app
    against the test website `Tests/Fixture/server.py`. The results go to the `ci-results` branch.
-   Latest: **21 of 21 test groups passed, 433 checks PASS, 0 FAIL** (group 20 checks the Android phone screen and Claude's phone tool against a stand-in Appium; group 21 checks site-owner verification, owner-approved test mode, the rate limit, Global Privacy Control and the phone apps Claude may use). The 9 PLATFORM LIMITATION results are iOS limits of the built-in browser; the same checks pass in a real Chrome (preinstalled on the cloud Mac, driven through the app's real-browser feature). They are, explained in
+   Latest: **23 of 23 test groups passed, 455 checks PASS, 0 FAIL** (group 22 runs five genuine Chrome browsers at once through Claude's tools; group 23 is the live Anthropic API and is BLOCKED until the repository has the secret `ANTHROPIC_API_KEY`; group 20 checks the Android phone screen and Claude's phone tool against a stand-in Appium; group 21 checks site-owner verification, owner-approved test mode, the rate limit, Global Privacy Control and the phone apps Claude may use). The 9 PLATFORM LIMITATION results are iOS limits of the built-in browser; the same checks pass in a real Chrome (preinstalled on the cloud Mac, driven through the app's real-browser feature). They are, explained in
    [QA_REPORT.md](QA_REPORT.md).
 2. **The injected JavaScript, in Chromium.** `Tests/WebScripts`: 32 of 32 checks pass.
 3. **Real Android and real Chrome.** `.github/workflows/android.yml` (Linux): Swift syntax check of every file, the
-   app's real-browser code against desktop Chrome (17 of 17 PASS) and against genuine Chrome on Google's Android
-   Emulator, Android 14 (43 PASS, 0 FAIL, 4 BLOCKED: a virtual phone is not the real handset), and the whole
-   Android phone with its apps through Appium 4.1.0 (17 of 17 PASS). Results go to the
+   app's real-browser code against desktop Chrome (61 of 61 PASS, with five browsers at once) and against genuine Chrome on Google's Android
+   Emulator, Android 14 (63 PASS, 0 FAIL, 4 BLOCKED: a virtual phone is not the real handset), and the whole
+   Android phone with its apps through Appium 4.1.0 (18 of 18 PASS). The Mac job runs the same lab against genuine
+   Safari with Apple's safaridriver, on the Mac (20 PASS) and on the iOS Simulator (19 PASS, 1 BLOCKED); Safari's own limits are listed as platform limitations. Results go to the
    `ci-results-android` branch.
 4. **Dates in the simulated time zone.** `node Tests/JS/dates/run.mjs`: 781,128 of 781,128 results equal.
 

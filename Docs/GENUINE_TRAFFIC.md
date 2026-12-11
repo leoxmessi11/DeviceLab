@@ -1,6 +1,6 @@
 # Genuine traffic: what is real, what was measured, what still needs hardware
 
-Date: 11 December 2026. Tested code: commit `111c3a0`.
+Date: 11 December 2026. Tested code: commit `e0b333f`.
 
 ## Three different things
 
@@ -32,14 +32,14 @@ test machines did not have.
 | Network requests, redirects, failures and timings can be inspected | **YES** in Chrome; **PARTLY** in Safari | Chrome's DevTools log: redirect `302 → /net-test`, missing file `404`, failed request `net::ERR_UNSAFE_PORT`, script request `200 fetch`, time and size per request. Safari's driver has no such log: finished requests of the page only, no failures, no redirect hops, no console. |
 | Console messages and page errors | **YES** in Chrome; **BLOCKED** by Safari's driver | `[severe] … "net-test console error"` read from Chrome on Linux, Mac and Android. |
 | Load timing measured by the browser | **YES** | For example Android Chrome: first byte 593 ms, load 14,552 ms; Safari on the simulator: first byte 19 ms, load 110 ms. |
-| Open, navigate, back, forward, refresh, scroll | **YES** | Checked in Chrome (Linux, Mac, Android) and Safari (Mac, simulator). |
+| Open, navigate, back, forward, refresh, scroll | **YES** | Checked in Chrome (Linux, Android) and Safari (Mac, simulator): "the website received /page2 1 time(s) before and 2 after the refresh"; "the page is scrolled down by 600 points". |
 | Tabs: create, switch, close | **YES** | "2 tabs, tab 2 in front" → switch → "1 tab left". The new tab keeps the device's identity and test tag (Chrome). |
 | Click by text or selector | **YES**; **PARTLY** on the iOS Simulator | Real driver input in Chrome and Mac Safari. On the simulator the driver's tap produced no click, so the app clicks by a script and says so (the page can tell it was not a finger). |
 | Type, fill in and submit forms | **YES**; **PARTLY** on the iOS Simulator (same reason) | Website received `name=Grace+android2ctl&email=grace%40example.com`. |
 | Screenshots show the real environment | **YES** | PNG from each browser: five at once, Android Chrome, Safari on Mac and simulator (`Docs/qa/genuine/`). |
 | Device identity and automation are stated honestly | **YES** | Every Chrome request carries `DeviceLab-Test/1.0`; `navigator.webdriver` is true everywhere. Safari does not let its driver add the tag (recorded as a platform limitation); Safari declares automation itself. Nothing hides automation. |
-| Real Chrome on Android | **YES** on a genuine Android 14 system on Google's emulator | 61 checks pass. Physical handset: BLOCKED (below). |
-| Real Safari | **YES** on a Mac and on Apple's iOS Simulator | 18 and 17 checks pass. Needs a Mac. Physical iPhone: BLOCKED (below). |
+| Real Chrome on Android | **YES** on a genuine Android 14 system on Google's emulator | 63 checks pass. Physical handset: BLOCKED (below). |
+| Real Safari | **YES** on a Mac and on Apple's iOS Simulator | 20 and 19 checks pass. Needs a Mac. Physical iPhone: BLOCKED (below). |
 | Whole Android phone with apps (Appium) | **YES** on the emulator | 18 of 18 checks pass; the phone reports "virtual phone". |
 | Claude controls all five genuine environments | **YES** through Claude's tools; real API **BLOCKED** | One `navigate` with `engine: genuine` opened the page in 5 of 5 browsers; screenshots from all five; network, console, timing, click, form and tabs on device 2. Claude is told each environment's kind. The live Anthropic API was not called: the test run has no API key (see below). |
 | Claude stays on authorized sites in the real browser | **YES** | On a site that is not authorized: "Claude does not click or type there"; the page stayed untouched. |
@@ -47,9 +47,9 @@ test machines did not have.
 | Fingerprint spoofing, hiding automation, getting past bot detection | **NO, on purpose** | Left out by the project's rules. For sites that block test traffic, use site-owner permission: [AUTOMATED_TRAFFIC.md](AUTOMATED_TRAFFIC.md). |
 
 Numbers of the final runs: the app on the iPhone simulator, 23 of 23 test groups, 455 PASS, 0 FAIL, 9 platform
-limitations, 10 blocked, 2 not applicable. Linux lab: desktop Chrome 57 of 57, Android Chrome 61 PASS and
-4 BLOCKED (virtual phone is not the handset), Android phone 18 of 18. Mac lab: Safari on the Mac 18 PASS and
-3 platform limitations; Safari on the iOS Simulator 17 PASS, 4 platform limitations, 1 BLOCKED.
+limitations, 10 blocked, 2 not applicable. Linux lab: desktop Chrome 61 of 61, Android Chrome 63 PASS and
+4 BLOCKED (virtual phone is not the handset), Android phone 18 of 18. Mac lab: Safari on the Mac 20 PASS and
+3 platform limitations; Safari on the iOS Simulator 19 PASS, 4 platform limitations, 1 BLOCKED.
 Every check with its evidence: `Docs/qa/qa-report.json` (areas "Five genuine environments", "Real engine") and
 `Docs/qa/genuine/*.json`.
 

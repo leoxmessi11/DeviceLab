@@ -1,6 +1,6 @@
 # QA report: DeviceLab
 
-Date: 11 December 2026. Tested code: commit `0d8a718` (branch `main`).
+Date: 11 December 2026. Tested code: commit `e0b333f` (branch `main`).
 
 ## How it was tested
 
@@ -15,15 +15,33 @@ Date: 11 December 2026. Tested code: commit `0d8a718` (branch `main`).
   - Screenshots.
 - The JavaScript checks (`Tests/WebScripts`, 32 checks) also pass in Chromium.
 
-**Final run:** 21 of 21 test groups passed (0 test failures). 452 checks:
+**Final run:** 23 of 23 test groups passed (0 test failures). 476 checks:
 
 | Result | Count |
 |---|---|
-| PASS | 433 |
+| PASS | 455 |
 | PLATFORM LIMITATION | 9 (verified not working in the built-in browser; iOS prevents it) |
-| BLOCKED | 8 (need your API key, a person, a real iPhone, or a real Android device) |
+| BLOCKED | 10 (need your API key, a person, a real iPhone, or real Android phones) |
 | NOT APPLICABLE | 2 |
 | FAIL | 0 |
+
+## Genuine browsers and devices (group 22, 22 PASS, 1 BLOCKED; plus the Linux and Mac labs)
+
+All five devices got their own genuine Chrome on the test Mac, open at the same time, started by the
+"Connect all" button. Through Claude's tools: one command opened a page in 5 of 5; the website received five
+requests from five tagged identities; cookies and storage stayed apart; a screenshot came from each; on device 2
+the browser's own network log showed the redirect (302), the missing file (404), the failed request and the
+script request, and matched what the website received; console errors and load timing were read; a button and a
+link were clicked as real driver input; a form was filled in and received by the website; a second tab was
+opened, switched and closed; and Claude did not click on a site that is not authorized. Claude is told for each
+environment whether it is emulated, a genuine browser on a computer, a virtual phone or a physical phone.
+BLOCKED: five physical handsets (none can be connected to a cloud test machine), and the live Anthropic API
+(group 23: no API key in the test run).
+
+Genuine Safari was run with Apple's safaridriver on the Mac (20 PASS, 3 platform limitations) and on the iOS
+Simulator (19 PASS, 4 platform limitations, 1 BLOCKED: not a physical iPhone). Genuine Chrome on Linux: 61 of 61.
+Genuine Chrome on Android 14 (emulator): 63 PASS, 4 BLOCKED (not the handsets). The whole table with evidence:
+`Docs/GENUINE_TRAFFIC.md`.
 
 ## Site-owner authorization (group 21, 25 checks, all PASS)
 

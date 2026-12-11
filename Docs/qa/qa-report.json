@@ -39,7 +39,7 @@
     {
       "area" : "Independence",
       "check" : "Unique website data store per device",
-      "evidence" : "E3DD4C06 4F5CBACB FDA04ED3 D25CDA01 379C5EE6",
+      "evidence" : "5E44553A 30D1F597 016477D6 A94DC9BD 5D7BAA94",
       "status" : "PASS"
     },
     {
@@ -69,7 +69,7 @@
     {
       "area" : "Detection D1",
       "check" : "Page load",
-      "evidence" : "HTTP 200 in 1.27 s",
+      "evidence" : "HTTP 200 in 2.46 s",
       "status" : "PASS"
     },
     {
@@ -123,7 +123,7 @@
     {
       "area" : "Detection D1",
       "check" : "Geolocation = simulated coordinates",
-      "evidence" : "[\"acc\": 30, \"lat\": 37.7749, \"lon\": -122.4194]",
+      "evidence" : "[\"lat\": 37.7749, \"lon\": -122.4194, \"acc\": 30]",
       "status" : "PASS"
     },
     {
@@ -183,7 +183,7 @@
     {
       "area" : "Detection D2",
       "check" : "Page load",
-      "evidence" : "HTTP 200 in 0.44 s",
+      "evidence" : "HTTP 200 in 0.74 s",
       "status" : "PASS"
     },
     {
@@ -237,7 +237,7 @@
     {
       "area" : "Detection D2",
       "check" : "Geolocation = simulated coordinates",
-      "evidence" : "[\"acc\": 30, \"lon\": -0.1278, \"lat\": 51.5074]",
+      "evidence" : "[\"lat\": 51.5074, \"acc\": 30, \"lon\": -0.1278]",
       "status" : "PASS"
     },
     {
@@ -303,7 +303,7 @@
     {
       "area" : "Detection D3",
       "check" : "Page load",
-      "evidence" : "HTTP 200 in 0.45 s",
+      "evidence" : "HTTP 200 in 0.68 s",
       "status" : "PASS"
     },
     {
@@ -357,7 +357,7 @@
     {
       "area" : "Detection D3",
       "check" : "Geolocation = simulated coordinates",
-      "evidence" : "[\"lon\": 72.8777, \"lat\": 19.076, \"acc\": 30]",
+      "evidence" : "[\"lon\": 72.8777, \"acc\": 30, \"lat\": 19.076]",
       "status" : "PASS"
     },
     {
@@ -423,7 +423,7 @@
     {
       "area" : "Detection D4",
       "check" : "Page load",
-      "evidence" : "HTTP 200 in 0.41 s",
+      "evidence" : "HTTP 200 in 0.48 s",
       "status" : "PASS"
     },
     {
@@ -477,7 +477,7 @@
     {
       "area" : "Detection D4",
       "check" : "Geolocation = simulated coordinates",
-      "evidence" : "[\"acc\": 30, \"lat\": 52.52, \"lon\": 13.405]",
+      "evidence" : "[\"acc\": 30, \"lon\": 13.405, \"lat\": 52.52]",
       "status" : "PASS"
     },
     {
@@ -543,7 +543,7 @@
     {
       "area" : "Detection D5",
       "check" : "Page load",
-      "evidence" : "HTTP 200 in 0.38 s",
+      "evidence" : "HTTP 200 in 0.48 s",
       "status" : "PASS"
     },
     {
@@ -597,7 +597,7 @@
     {
       "area" : "Detection D5",
       "check" : "Geolocation = simulated coordinates",
-      "evidence" : "[\"lon\": 114.0579, \"acc\": 30, \"lat\": 22.5431]",
+      "evidence" : "[\"acc\": 30, \"lat\": 22.5431, \"lon\": 114.0579]",
       "status" : "PASS"
     },
     {
@@ -759,13 +759,13 @@
     {
       "area" : "Accounts D1",
       "check" : "Register through the page form",
-      "evidence" : "qa-user-1-1797009737",
+      "evidence" : "qa-user-1-1797010472",
       "status" : "PASS"
     },
     {
       "area" : "Accounts D1",
       "check" : "Signed in after registering",
-      "evidence" : "Signed in as qa-user-1-1797009737",
+      "evidence" : "Signed in as qa-user-1-1797010472",
       "status" : "PASS"
     },
     {
@@ -783,19 +783,19 @@
     {
       "area" : "Accounts D1",
       "check" : "Sign in again",
-      "evidence" : "qa-user-1-1797009737",
+      "evidence" : "qa-user-1-1797010472",
       "status" : "PASS"
     },
     {
       "area" : "Accounts D2",
       "check" : "Register through the page form",
-      "evidence" : "qa-user-2-1797009739",
+      "evidence" : "qa-user-2-1797010476",
       "status" : "PASS"
     },
     {
       "area" : "Accounts D2",
       "check" : "Signed in after registering",
-      "evidence" : "Signed in as qa-user-2-1797009739",
+      "evidence" : "Signed in as qa-user-2-1797010476",
       "status" : "PASS"
     },
     {
@@ -807,7 +807,7 @@
     {
       "area" : "Accounts D2",
       "check" : "Device 1 not signed in as device 2's user",
-      "evidence" : "Signed in as qa-user-1-1797009737",
+      "evidence" : "Signed in as qa-user-1-1797010472",
       "status" : "PASS"
     },
     {
@@ -819,19 +819,19 @@
     {
       "area" : "Accounts D2",
       "check" : "Sign in again",
-      "evidence" : "qa-user-2-1797009739",
+      "evidence" : "qa-user-2-1797010476",
       "status" : "PASS"
     },
     {
       "area" : "Accounts D3",
       "check" : "Register through the page form",
-      "evidence" : "qa-user-3-1797009741",
+      "evidence" : "qa-user-3-1797010478",
       "status" : "PASS"
     },
     {
       "area" : "Accounts D3",
       "check" : "Signed in after registering",
-      "evidence" : "Signed in as qa-user-3-1797009741",
+      "evidence" : "Signed in as qa-user-3-1797010478",
       "status" : "PASS"
     },
     {
@@ -843,7 +843,7 @@
     {
       "area" : "Accounts D3",
       "check" : "Device 2 not signed in as device 3's user",
-      "evidence" : "Signed in as qa-user-2-1797009739",
+      "evidence" : "Signed in as qa-user-2-1797010476",
       "status" : "PASS"
     },
     {
@@ -855,19 +855,19 @@
     {
       "area" : "Accounts D3",
       "check" : "Sign in again",
-      "evidence" : "qa-user-3-1797009741",
+      "evidence" : "qa-user-3-1797010478",
       "status" : "PASS"
     },
     {
       "area" : "Accounts D4",
       "check" : "Register through the page form",
-      "evidence" : "qa-user-4-1797009743",
+      "evidence" : "qa-user-4-1797010481",
       "status" : "PASS"
     },
     {
       "area" : "Accounts D4",
       "check" : "Signed in after registering",
-      "evidence" : "Signed in as qa-user-4-1797009743",
+      "evidence" : "Signed in as qa-user-4-1797010481",
       "status" : "PASS"
     },
     {
@@ -879,7 +879,7 @@
     {
       "area" : "Accounts D4",
       "check" : "Device 3 not signed in as device 4's user",
-      "evidence" : "Signed in as qa-user-3-1797009741",
+      "evidence" : "Signed in as qa-user-3-1797010478",
       "status" : "PASS"
     },
     {
@@ -891,19 +891,19 @@
     {
       "area" : "Accounts D4",
       "check" : "Sign in again",
-      "evidence" : "qa-user-4-1797009743",
+      "evidence" : "qa-user-4-1797010481",
       "status" : "PASS"
     },
     {
       "area" : "Accounts D5",
       "check" : "Register through the page form",
-      "evidence" : "qa-user-5-1797009745",
+      "evidence" : "qa-user-5-1797010484",
       "status" : "PASS"
     },
     {
       "area" : "Accounts D5",
       "check" : "Signed in after registering",
-      "evidence" : "Signed in as qa-user-5-1797009745",
+      "evidence" : "Signed in as qa-user-5-1797010484",
       "status" : "PASS"
     },
     {
@@ -915,7 +915,7 @@
     {
       "area" : "Accounts D5",
       "check" : "Device 4 not signed in as device 5's user",
-      "evidence" : "Signed in as qa-user-4-1797009743",
+      "evidence" : "Signed in as qa-user-4-1797010481",
       "status" : "PASS"
     },
     {
@@ -927,7 +927,7 @@
     {
       "area" : "Accounts D5",
       "check" : "Sign in again",
-      "evidence" : "qa-user-5-1797009745",
+      "evidence" : "qa-user-5-1797010484",
       "status" : "PASS"
     },
     {
@@ -939,7 +939,7 @@
     {
       "area" : "Interactivity",
       "check" : "Type into fields, pick option, tick checkbox, submit form",
-      "evidence" : "[\"name\": Ada, \"topic\": Bug, \"agree\": yes, \"message\": Hello from device 3, \"email\": ada@example.com]",
+      "evidence" : "[\"agree\": yes, \"name\": Ada, \"topic\": Bug, \"message\": Hello from device 3, \"email\": ada@example.com]",
       "status" : "PASS"
     },
     {
@@ -993,13 +993,13 @@
     {
       "area" : "Interactivity",
       "check" : "Download a file",
-      "evidence" : "D3-20261211-172232-019-report.txt",
+      "evidence" : "D3-20261211-173450-914-report.txt",
       "status" : "PASS"
     },
     {
       "area" : "Interactivity",
       "check" : "Upload a file (multipart from the page)",
-      "evidence" : "[\"event\": upload, \"content_type\": multipart\/form-data, \"bytes\": 206, \"contains_payload\": 1]",
+      "evidence" : "[\"contains_payload\": 1, \"content_type\": multipart\/form-data, \"bytes\": 206, \"event\": upload]",
       "status" : "PASS"
     },
     {
@@ -1083,7 +1083,7 @@
     {
       "area" : "Claude tools",
       "check" : "Visit a test website on all five devices at once",
-      "evidence" : "Loaded 127.0.0.1 on 5\/5 device(s); 5 distinct user agents; 1.1 s for all five",
+      "evidence" : "Loaded 127.0.0.1 on 5\/5 device(s); 5 distinct user agents; 1.0 s for all five",
       "status" : "PASS"
     },
     {
@@ -1179,7 +1179,7 @@
     {
       "area" : "Claude loop",
       "check" : "Headers: key, API version, fallback beta",
-      "evidence" : "[\"Content-Length\": \"18338\", \"anthropic-beta\": \"server-side-fallback-2026-07-01\", \"anthropic-version\": \"2026-10-21\", \"Content-Type\": \"application\/json\"]",
+      "evidence" : "[\"Content-Type\": \"application\/json\", \"Content-Length\": \"18338\", \"anthropic-beta\": \"server-side-fallback-2026-07-01\", \"anthropic-version\": \"2026-10-21\"]",
       "status" : "PASS"
     },
     {
@@ -1251,7 +1251,7 @@
     {
       "area" : "Performance",
       "check" : "Start all five sessions",
-      "evidence" : "0.39 s",
+      "evidence" : "0.52 s",
       "status" : "PASS"
     },
     {
@@ -1275,7 +1275,7 @@
     {
       "area" : "Tests",
       "check" : "Measurements collected (timing, widths, forms)",
-      "evidence" : "1: dcl 42.0 2: dcl 40.0 3: dcl 35.0 4: dcl 25.0 5: dcl 31.0",
+      "evidence" : "1: dcl 113.0 2: dcl 113.0 3: dcl 34.0 4: dcl 34.0 5: dcl 35.0",
       "status" : "PASS"
     },
     {
@@ -1305,19 +1305,19 @@
     {
       "area" : "Tests",
       "check" : "Cross-device comparison reports a real difference between devices",
-      "evidence" : "different-title page: Page height ranges from 667 px (Device 1) to 832 px (Device 2). | Devices received different page titles: Android visitor | iPhone visitor. | Load time ranged from 34 ms (Device 1) to 42 ms (Device 2). || same-title page: Page height ranges from 667 px (Device 1) to 952 px (Device 4). | Load time ranged from 27 ms (Device 4) to 42 ms (Device 1).",
+      "evidence" : "different-title page: Page height ranges from 667 px (Device 1) to 832 px (Device 2). | Devices received different page titles: Android visitor | iPhone visitor. | Load time ranged from 28 ms (Device 2) to 29 ms (Device 1). || same-title page: Page height ranges from 667 px (Device 1) to 952 px (Device 4). | Load time ranged from 35 ms (Device 3) to 114 ms (Device 1).",
       "status" : "PASS"
     },
     {
       "area" : "Performance",
       "check" : "App memory with 5 devices × 3 tabs",
-      "evidence" : "app process 95 MB (was 93 MB), limit 600 MB. Web pages run in separate WebKit processes not counted here.",
+      "evidence" : "app process 99 MB (was 97 MB), limit 600 MB. Web pages run in separate WebKit processes not counted here.",
       "status" : "PASS"
     },
     {
       "area" : "Performance",
       "check" : "App CPU time for the whole sequence",
-      "evidence" : "2.9 s CPU over 9.9 s (limit: less CPU time than elapsed time)",
+      "evidence" : "2.7 s CPU over 9.9 s (limit: less CPU time than elapsed time)",
       "status" : "PASS"
     },
     {
@@ -1329,13 +1329,13 @@
     {
       "area" : "Performance",
       "check" : "Save + load 200 test runs (encrypted)",
-      "evidence" : "save 0.02 s, load 0.05 s, 1.0 MB",
+      "evidence" : "save 0.02 s, load 0.04 s, 1.0 MB",
       "status" : "PASS"
     },
     {
       "area" : "Security",
       "check" : "App data file is encrypted (no readable content)",
-      "evidence" : "57283 bytes, no plaintext found",
+      "evidence" : "57287 bytes, no plaintext found",
       "status" : "PASS"
     },
     {
@@ -1857,7 +1857,7 @@
     {
       "area" : "Real engine",
       "check" : "Real-browser screenshot shows content",
-      "evidence" : "104327 bytes",
+      "evidence" : "104393 bytes",
       "status" : "PASS"
     },
     {
@@ -2259,7 +2259,7 @@
     {
       "area" : "Dialogs",
       "check" : "A page alert with nobody watching is closed automatically and the page carries on",
-      "evidence" : "load took 3.3 s; page went on after the alert: yes ",
+      "evidence" : "load took 3.4 s; page went on after the alert: yes ",
       "status" : "PASS"
     },
     {
@@ -2289,7 +2289,7 @@
     {
       "area" : "Dialogs",
       "check" : "A busy page gives an error after the time limit instead of hanging",
-      "evidence" : "2.1 s: The page did not answer within 2 seconds (it may be busy or waiting in a dialog).",
+      "evidence" : "2.0 s: The page did not answer within 2 seconds (it may be busy or waiting in a dialog).",
       "status" : "PASS"
     },
     {
@@ -2325,7 +2325,7 @@
     {
       "area" : "Downloads",
       "check" : "A link marked 'download' saves the file under the name the page gave",
-      "evidence" : "D3-20261211-172410-209-export.csv",
+      "evidence" : "D3-20261211-173624-741-export.csv",
       "status" : "PASS"
     },
     {
@@ -2337,7 +2337,7 @@
     {
       "area" : "Downloads",
       "check" : "A file made inside the page can be saved",
-      "evidence" : "D3-20261211-172410-367-made-in-page.csv; activity: Downloaded D3-20261211-172410-367-made-in-page.csv (made in the page) | Downloaded D3-20261211-172410-209-export.csv | Downloading export.csv",
+      "evidence" : "D3-20261211-173624-894-made-in-page.csv; activity: Downloaded D3-20261211-173624-894-made-in-page.csv (made in the page) | Downloaded D3-20261211-173624-741-export.csv | Downloading export.csv",
       "status" : "PASS"
     },
     {
@@ -2403,7 +2403,7 @@
     {
       "area" : "Saved data",
       "check" : "A data file that cannot be read is put aside with a plain warning, never silently replaced",
-      "evidence" : "put aside: [\"state-unreadable-1797009856.enc\"]; warning: The saved settings of DeviceLab could not be read (the file is damaged or was made by a different version). DeviceLab started with fresh settings. The old file was kept on this iPhone and is not overwritten.",
+      "evidence" : "put aside: [\"state-unreadable-1797010591.enc\"]; warning: The saved settings of DeviceLab could not be read (the file is damaged or was made by a different version). DeviceLab started with fresh settings. The old file was kept on this iPhone and is not overwritten.",
       "status" : "PASS"
     },
     {
@@ -2535,7 +2535,7 @@
     {
       "area" : "Android phone (stand-in Appium)",
       "check" : "A phone screenshot is saved",
-      "evidence" : "D4-phone-20261211-172424-464.png",
+      "evidence" : "D4-phone-20261211-173639-283.png",
       "status" : "PASS"
     },
     {
@@ -2595,7 +2595,7 @@
     {
       "area" : "Site-owner authorization",
       "check" : "A different token: not verified",
-      "evidence" : "http:\/\/127.0.0.1:8765\/.well-known\/devicelab-verification.txt does not contain this app's current token (devicelab-verification=85677b88bf95e99c6ab65454).",
+      "evidence" : "http:\/\/127.0.0.1:8765\/.well-known\/devicelab-verification.txt does not contain this app's current token (devicelab-verification=4f7f520fbf09a3f2a276ae97).",
       "status" : "PASS"
     },
     {
@@ -2727,7 +2727,7 @@
     {
       "area" : "Five genuine environments",
       "check" : "Connect all: five separate browsers run at the same time",
-      "evidence" : "D1: chrome 158.0.8127.107 on mac, session c73bc8bf; D2: chrome 158.0.8127.107 on mac, session 29754c80; D3: chrome 158.0.8127.107 on mac, session 1b55de05; D4: chrome 158.0.8127.107 on mac, session 0a64b0cd; D5: chrome 158.0.8127.107 on mac, session 1d9a6c76",
+      "evidence" : "D1: chrome 158.0.8127.107 on mac, session 22143cc3; D2: chrome 158.0.8127.107 on mac, session 4dd0f07f; D3: chrome 158.0.8127.107 on mac, session f1214e9e; D4: chrome 158.0.8127.107 on mac, session 3fafd73d; D5: chrome 158.0.8127.107 on mac, session 4118ce39",
       "status" : "PASS"
     },
     {
@@ -2739,7 +2739,7 @@
     {
       "area" : "Five genuine environments",
       "check" : "Claude opens one page in all five genuine browsers",
-      "evidence" : "Opened 127.0.0.1 in 5\/5 genuine environment(s) · D1 0.6s, D2 0.7s, D3 0.7s, D4 0.6s, D5 0.8s",
+      "evidence" : "Opened 127.0.0.1 in 5\/5 genuine environment(s) · D1 0.9s, D2 0.9s, D3 0.9s, D4 0.8s, D5 0.9s",
       "status" : "PASS"
     },
     {
@@ -2787,7 +2787,7 @@
     {
       "area" : "Five genuine environments",
       "check" : "Claude reads load timing measured by the real browser",
-      "evidence" : "first byte 11 ms, load 32 ms, 3 resources, viewport (\n    384,\n    832\n)",
+      "evidence" : "first byte 10 ms, load 22 ms, 3 resources, viewport (\n    384,\n    832\n)",
       "status" : "PASS"
     },
     {
@@ -2857,5 +2857,5 @@
       "status" : "BLOCKED"
     }
   ],
-  "generated" : "2026-12-11T17:25:05Z"
+  "generated" : "2026-12-11T17:37:19Z"
 }

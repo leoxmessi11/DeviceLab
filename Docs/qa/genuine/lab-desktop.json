@@ -45,7 +45,7 @@
     {
       "area" : "Desktop Chrome, device profile D2",
       "check" : "Network log shows the page itself with status and time",
-      "evidence" : "status 200, 1 ms, 1085 bytes",
+      "evidence" : "status 200, 2 ms, 1085 bytes",
       "status" : "PASS"
     },
     {
@@ -69,19 +69,19 @@
     {
       "area" : "Desktop Chrome, device profile D2",
       "check" : "The browser's log and the website's own record agree",
-      "evidence" : "website received \/img.png, \/missing.png, \/net-test, \/redirect; not in the browser's log: none. Log: 302 document \/redirect?d=desktopprofile2ctl&to=%2Fnet-test%3Fd%3Ddesktopprofile2ctl · 200 image \/img.png?d=desktopprofile2ctl&n=1 · 404 image \/missing.png?d=desktopprofile2ctl · net::ERR_UNSAFE_PORT image http:\/\/127.0.0.1:9\/refused.png · 200 document \/net-test?d=desktopprofile2ctl · 200 fetch \/img.png?d=desktopprofile2ctl&via=fetch",
+      "evidence" : "website received \/img.png, \/missing.png, \/net-test, \/redirect; not in the browser's log: none. Log: 302 document \/redirect?d=desktopprofile2ctl&to=%2Fnet-test%3Fd%3Ddesktopprofile2ctl · 200 document \/net-test?d=desktopprofile2ctl · net::ERR_UNSAFE_PORT image http:\/\/127.0.0.1:9\/refused.png · 200 image \/img.png?d=desktopprofile2ctl&n=1 · 404 image \/missing.png?d=desktopprofile2ctl · 200 fetch \/img.png?d=desktopprofile2ctl&via=fetch",
       "status" : "PASS"
     },
     {
       "area" : "Desktop Chrome, device profile D2",
       "check" : "Console messages and page errors are read from the browser",
-      "evidence" : "[severe] http:\/\/localhost:8765\/net-test?d=desktopprofile2ctl 0:772 \"net-test console error\" · [severe] http:\/\/localhost:8765\/missing.png?d=desktopprofile2ctl - Failed to load resource: the serv · [severe] http:\/\/127.0.0.1:9\/refused.png - Failed to load resource: net::ERR_UNSAFE_PORT",
+      "evidence" : "[severe] http:\/\/localhost:8765\/net-test?d=desktopprofile2ctl 0:772 \"net-test console error\" · [severe] http:\/\/127.0.0.1:9\/refused.png - Failed to load resource: net::ERR_UNSAFE_PORT · [severe] http:\/\/localhost:8765\/missing.png?d=desktopprofile2ctl - Failed to load resource: the serv",
       "status" : "PASS"
     },
     {
       "area" : "Desktop Chrome, device profile D2",
       "check" : "Loading times are measured by the browser",
-      "evidence" : "first byte 38 ms, DOM ready 87 ms, load 88 ms, first paint 96 ms, 3 resources, viewport [384, 832]",
+      "evidence" : "first byte 21 ms, DOM ready 41 ms, load 56 ms, first paint 64 ms, 3 resources, viewport [384, 832]",
       "status" : "PASS"
     },
     {
@@ -106,6 +106,18 @@
       "area" : "Desktop Chrome, device profile D2",
       "check" : "Back and forward",
       "evidence" : "back: http:\/\/localhost:8765\/net-test?d=desktopprofile2ctl; forward: http:\/\/localhost:8765\/page2?d=desktopprofile2ctl",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Desktop Chrome, device profile D2",
+      "check" : "Refresh loads the page again from the website",
+      "evidence" : "the website received \/page2 2 time(s) before and 3 after the refresh",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Desktop Chrome, device profile D2",
+      "check" : "Scrolling moves the real page",
+      "evidence" : "the page is scrolled down by 600 points",
       "status" : "PASS"
     },
     {
@@ -225,7 +237,7 @@
     {
       "area" : "Desktop Chrome, own identity D4",
       "check" : "Network log shows the page itself with status and time",
-      "evidence" : "status 200, 1 ms, 1043 bytes",
+      "evidence" : "status 200, 2 ms, 1043 bytes",
       "status" : "PASS"
     },
     {
@@ -261,7 +273,7 @@
     {
       "area" : "Desktop Chrome, own identity D4",
       "check" : "Loading times are measured by the browser",
-      "evidence" : "first byte 3 ms, DOM ready 14 ms, load 18 ms, first paint 24 ms, 3 resources, viewport [1200, 757]",
+      "evidence" : "first byte 4 ms, DOM ready 14 ms, load 18 ms, first paint 28 ms, 3 resources, viewport [1200, 757]",
       "status" : "PASS"
     },
     {
@@ -286,6 +298,18 @@
       "area" : "Desktop Chrome, own identity D4",
       "check" : "Back and forward",
       "evidence" : "back: http:\/\/localhost:8765\/net-test?d=desktop4ctl; forward: http:\/\/localhost:8765\/page2?d=desktop4ctl",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Desktop Chrome, own identity D4",
+      "check" : "Refresh loads the page again from the website",
+      "evidence" : "the website received \/page2 2 time(s) before and 3 after the refresh",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Desktop Chrome, own identity D4",
+      "check" : "Scrolling moves the real page",
+      "evidence" : "the page is scrolled down by 600 points",
       "status" : "PASS"
     },
     {
@@ -321,7 +345,7 @@
     {
       "area" : "Five genuine browsers at the same time",
       "check" : "Five separate browsers are open together",
-      "evidence" : "D1: chrome 158.0.8127.88 on linux, session 612e2a45; D2: chrome 158.0.8127.88 on linux, session 89fdeb61; D3: chrome 158.0.8127.88 on linux, session 9a9cf8da; D4: chrome 158.0.8127.88 on linux, session b35466f1; D5: chrome 158.0.8127.88 on linux, session 62661d7f",
+      "evidence" : "D1: chrome 158.0.8127.88 on linux, session 0d19dd44; D2: chrome 158.0.8127.88 on linux, session 5d54a143; D3: chrome 158.0.8127.88 on linux, session e51d52fa; D4: chrome 158.0.8127.88 on linux, session 99c85604; D5: chrome 158.0.8127.88 on linux, session d567754c",
       "status" : "PASS"
     },
     {
@@ -344,7 +368,7 @@
     }
   ],
   "counts" : {
-    "PASS" : 57
+    "PASS" : 61
   },
   "hub" : "http:\/\/127.0.0.1:9515",
   "mode" : "desktop",

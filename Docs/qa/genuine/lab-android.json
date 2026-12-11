@@ -99,7 +99,7 @@
     {
       "area" : "Android Chrome D2",
       "check" : "Network log shows the page itself with status and time",
-      "evidence" : "status 200, 291 ms, 1043 bytes",
+      "evidence" : "status 200, 28 ms, 1043 bytes",
       "status" : "PASS"
     },
     {
@@ -135,7 +135,7 @@
     {
       "area" : "Android Chrome D2",
       "check" : "Loading times are measured by the browser",
-      "evidence" : "first byte 593 ms, DOM ready 14552 ms, load 14552 ms, first paint 15156 ms, 3 resources, viewport [412, 786]",
+      "evidence" : "first byte 320 ms, DOM ready 9603 ms, load 9615 ms, first paint 9614 ms, 3 resources, viewport [412, 786]",
       "status" : "PASS"
     },
     {
@@ -160,6 +160,18 @@
       "area" : "Android Chrome D2",
       "check" : "Back and forward",
       "evidence" : "back: http:\/\/localhost:8765\/net-test?d=android2ctl; forward: http:\/\/localhost:8765\/page2?d=android2ctl",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Android Chrome D2",
+      "check" : "Refresh loads the page again from the website",
+      "evidence" : "the website received \/page2 2 time(s) before and 3 after the refresh",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Android Chrome D2",
+      "check" : "Scrolling moves the real page",
+      "evidence" : "the page is scrolled down by 600 points",
       "status" : "PASS"
     },
     {
@@ -393,7 +405,7 @@
   ],
   "counts" : {
     "BLOCKED" : 4,
-    "PASS" : 61
+    "PASS" : 63
   },
   "hub" : "http:\/\/127.0.0.1:9515",
   "mode" : "android",

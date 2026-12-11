@@ -143,6 +143,8 @@ Docs/                                     architecture, App Store compliance rep
 ## Documentation
 
 - [Docs/AUTOMATED_TRAFFIC.md](Docs/AUTOMATED_TRAFFIC.md): what automated traffic is legitimate, what needs the owner's permission, what is left out, and why
+- [Docs/GENUINE_TRAFFIC.md](Docs/GENUINE_TRAFFIC.md): emulated browser, genuine browser, physical phone: what each is, what was measured, what needs hardware
+- [Docs/DEVICE_HOST.md](Docs/DEVICE_HOST.md): setting up real Android phones, real Chrome and real Safari on your computer
 - [Docs/ARCHITECTURE.md](Docs/ARCHITECTURE.md): design, why native iOS, data flow, limits and scaling
 - [Docs/APP_STORE_COMPLIANCE.md](Docs/APP_STORE_COMPLIANCE.md): optional, only needed for an App Store release
 - [Docs/QA_REPORT.md](Docs/QA_REPORT.md): full QA results, bugs fixed, performance, and the 15 QA answers
