@@ -85,6 +85,7 @@ struct PrivacyView: View {
             Toggle("Change device configuration", isOn: $app.data.settings.permissions.allowConfiguration)
             Toggle("Run tests", isOn: $app.data.settings.permissions.allowTests)
             Toggle("Take screenshots", isOn: $app.data.settings.permissions.allowScreenshots)
+            Toggle("Use linked Android phones (tap, type, open apps)", isOn: $app.data.settings.permissions.phoneControlAllowed)
         } header: {
             Text("What Claude may do")
         } footer: {

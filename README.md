@@ -41,6 +41,13 @@ emulated phones at once, from one dashboard, with Claude as an optional natural-
   Free way: on your laptop, download ChromeDriver from Google's "Chrome for Testing" page, run
   `chromedriver --port=9515 --allowed-ips=<iphone-ip>` (your iPhone's Wi-Fi address) and enter `http://<laptop-ip>:9515` in the device's settings
   (phone and laptop on the same Wi-Fi). This laptop setup was tested on a cloud Mac with the iPhone simulator, not yet on a real phone and Windows laptop. Android phones (Appium) and device services work with the custom kind.
+- **Android phone with apps** (optional, per device): a genuine Android phone or Android emulator on your
+  computer, remote-controlled through Appium over your Wi-Fi. Real apps run on it (Play Store, sign-ups, logins).
+  On the iPhone you see its live screen and tap, swipe and type on it, use Back / Home / Recent apps, open apps,
+  read the screen's text, and see what the phone reports about itself. The device's language and GPS position are
+  applied on the phone (switch in settings); its model, Android version, network and sensors are the phone's own.
+  Each device can have its own phone (by its `adb` serial). Setup for a beginner: [Docs/DEVICE_HOST.md](Docs/DEVICE_HOST.md).
+  Tested with Appium 4.1.0 and Google's Android 14 emulator in the Android lab job.
 - **What websites see**: for each device, the configured value next to the value measured in the page, and whether
   it is sent with requests, read by scripts or seen by style sheets. iOS limits are labelled, not hidden.
 - **Tests** (authorized domains only): page load and HTTP status, responsiveness (horizontal overflow, viewport tag),
@@ -49,12 +56,12 @@ emulated phones at once, from one dashboard, with Claude as an optional natural-
   comparison against the previous run, cross-device comparison, and a **session isolation test**. Markdown reports
   you can share.
 - **Claude control panel**: type commands such as "Run the homepage test on all 5 devices and compare them". Claude
-  uses 17 real app tools (list devices, status, open device, start, stop or restart sessions, navigate, browser
-  actions, configure, screenshots, compatibility test, isolation test, results, report, real browser, "what websites
-  see" report, authorized domains). Each tool call and its real result is shown in the chat and the audit log. Errors
+  uses 18 real app tools (list devices, status, open device, start, stop or restart sessions, navigate, browser
+  actions, configure, screenshots, compatibility test, isolation test, results, report, real browser, Android phone
+  with apps, "what websites see" report, authorized domains). Each tool call and its real result is shown in the chat and the audit log. Errors
   are reported, and temporary failures are retried. The Stop button really stops a running command.
   Safety rules: text that comes from a web page is treated as data, never as instructions. Claude can only set a
-  proxy or a real-browser address that **you typed yourself** in your command, and it can never add authorized
+  proxy, a real-browser or an Appium phone address that **you typed yourself** in your command, and it can never add authorized
   domains, delete data or read cookies.
 - **Privacy & Settings**: explicit consent before anything is sent to Anthropic, API key in the Keychain, model and
   effort choice, on/off switches for what Claude may do, authorized domains, a live list of everything the app stores

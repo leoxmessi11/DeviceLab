@@ -140,13 +140,6 @@ final class PhoneSession {
 
     func end() async { await client.deleteSession() }
 
-    /// Closes a session that an earlier run of the app left open.
-    static func close(hubURL: String, sessionID: String, link: PhoneLink?) async {
-        guard let hub = RealEngine(hubURL: hubURL).url else { return }
-        let client = WebDriverClient(base: hub, username: link?.username ?? "", accessKey: link?.accessKey ?? "")
-        await client.deleteSession(id: sessionID)
-    }
-
     // MARK: What the phone reports
 
     /// Readable lines of what the phone reports about itself.
@@ -235,7 +228,15 @@ final class PhoneSession {
 
     enum Key: String, CaseIterable {
         case back, home, recents, enter
-        var code: Int { switch self { case .back: return 4; case .home: return 3; case .recents: return 187; case .enter: return 66 } }
+        /// Android key codes.
+        var code: Int {
+            switch self {
+            case .back: return 4
+            case .home: return 3
+            case .recents: return 187
+            case .enter: return 66
+            }
+        }
     }
 
     /// The phone's own navigation keys.
@@ -299,20 +300,21 @@ final class PhoneSession {
                 .replacingOccurrences(of: "&quot;", with: "\"").replacingOccurrences(of: "&apos;", with: "'")
                 .replacingOccurrences(of: "&#10;", with: "\n").replacingOccurrences(of: "&amp;", with: "&")
         }
-        let ns = source as NSString
+        let ns = NSString(string: source)
         var found: [PhoneElement] = []
         for match in tag.matches(in: source, range: NSRange(location: 0, length: ns.length)) {
             let className = ns.substring(with: match.range(at: 1))
-            let body = ns.substring(with: match.range(at: 2)) as NSString
+            let bodyText = ns.substring(with: match.range(at: 2))
+            let body = NSString(string: bodyText)
             var values: [String: String] = [:]
-            for a in attribute.matches(in: body as String, range: NSRange(location: 0, length: body.length)) {
+            for a in attribute.matches(in: bodyText, range: NSRange(location: 0, length: body.length)) {
                 values[body.substring(with: a.range(at: 1))] = unescape(body.substring(with: a.range(at: 2)))
             }
             let text = values["text"] ?? "", label = values["content-desc"] ?? ""
             let clickable = values["clickable"] == "true"
             guard !text.isEmpty || !label.isEmpty || clickable, values["displayed"] != "false",
-                  let b = values["bounds"], let m = bounds.firstMatch(in: b, range: NSRange(location: 0, length: (b as NSString).length)) else { continue }
-            let n = (1...4).map { Double((b as NSString).substring(with: m.range(at: $0))) ?? 0 }
+                  let b = values["bounds"], let m = bounds.firstMatch(in: b, range: NSRange(location: 0, length: NSString(string: b).length)) else { continue }
+            let n = (1...4).map { Double(NSString(string: b).substring(with: m.range(at: $0))) ?? 0 }
             guard n[2] > n[0], n[3] > n[1] else { continue }
             found.append(PhoneElement(text: text, label: label, resourceID: values["resource-id"] ?? "", className: className,
                                       clickable: clickable, x: min(1, max(0, (n[0] + n[2]) / 2 / width)), y: min(1, max(0, (n[1] + n[3]) / 2 / height))))

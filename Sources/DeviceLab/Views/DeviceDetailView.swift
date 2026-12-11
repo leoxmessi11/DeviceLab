@@ -9,6 +9,7 @@ struct DeviceDetailView: View {
     @State private var showInspector = false
     @State private var showSignals = false
     @State private var showRealBrowser = false
+    @State private var showPhone = false
     @State private var screenshotURL: IdentifiedURL?
     @State private var errorText: String?
 
@@ -35,8 +36,9 @@ struct DeviceDetailView: View {
                 Menu {
                     Button { showSignals = true } label: { Label("What websites see", systemImage: "eye") }
                     Button { showRealBrowser = true } label: { Label("Real browser engine", systemImage: "globe") }
+                    Button { showPhone = true } label: { Label("Android phone with apps", systemImage: "candybarphone") }
                 } label: { Image(systemName: "ellipsis.circle") }
-                    .accessibilityLabel("More: what websites see, real browser")
+                    .accessibilityLabel("More: what websites see, real browser, Android phone")
             }
             ToolbarItem(placement: .topBarTrailing) {
                 Button { showSettings = true } label: { Image(systemName: "slider.horizontal.3") }
@@ -55,6 +57,7 @@ struct DeviceDetailView: View {
         .sheet(isPresented: $showInspector) { InspectorView(runtime: runtime) }
         .sheet(isPresented: $showSignals) { SignalReportView(runtime: runtime) }
         .sheet(isPresented: $showRealBrowser) { RealEngineView(runtime: runtime).environmentObject(app) }
+        .sheet(isPresented: $showPhone) { PhoneView(runtime: runtime).environmentObject(app) }
         .sheet(item: $screenshotURL) { item in ScreenshotPreview(url: item.url) }
         .alert("Problem", isPresented: Binding(get: { errorText != nil }, set: { if !$0 { errorText = nil } })) {
             Button("OK", role: .cancel) {}

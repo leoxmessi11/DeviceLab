@@ -72,6 +72,74 @@ def page(title, body, viewport=True):
            f"</head><body>{body}</body></html>"
 
 
+# ---------- stand-in Appium (only for the iPhone-simulator QA run) ----------
+# Answers like Appium does, so the iPhone app's phone screen, audit log and Claude tool can be checked
+# on the Mac. It is NOT Android: the real Appium with a genuine Android emulator is checked by the
+# Android lab job (.github/workflows/android.yml). Everything it was asked is listed at /fake-appium/log.
+FAKE = {"sessions": {}, "log": [], "app": "com.google.android.apps.nexuslauncher", "loc": None, "typed": "",
+        "installed": {"com.android.chrome", "com.android.settings", "com.android.vending", "com.google.android.apps.nexuslauncher"}}
+
+def fake_source():
+    t = html.escape(FAKE["typed"], quote=True)
+    if FAKE["app"] == "com.android.settings":
+        rows = ["Network &amp; internet", "Connected devices", "Apps", "Display"]
+        items = "".join(f'<android.widget.TextView text="{r}" content-desc="" resource-id="android:id/title" clickable="true" displayed="true" bounds="[0,{400 + i * 200}][1080,{560 + i * 200}]" />' for i, r in enumerate(rows))
+        return f'<hierarchy><android.widget.FrameLayout text="" clickable="false" bounds="[0,0][1080,2400]">{items}<android.widget.EditText text="{t}" content-desc="Search settings" clickable="true" bounds="[40,200][1040,320]" /></android.widget.FrameLayout></hierarchy>'
+    return '<hierarchy><android.widget.TextView text="Chrome" content-desc="Chrome" clickable="true" bounds="[100,1800][300,2000]" /><android.widget.TextView text="Settings" content-desc="Settings" clickable="true" bounds="[400,1800][600,2000]" /></hierarchy>'
+
+def fake_appium(h, method, path, body):
+    rest = path[len("/fake-appium"):] or "/"
+    with LOCK: FAKE["log"].append({"method": method, "path": rest, "body": body, "auth": h.headers.get("Authorization", "")})
+    ok = lambda v: h._json({"value": v})
+    if rest == "/log": return h._json(FAKE["log"])
+    if rest == "/status": return ok({"ready": True, "message": "stand-in Appium for the iPhone QA run", "build": {"version": "stand-in"}})
+    if rest == "/session" and method == "POST":
+        sid = secrets.token_hex(8); FAKE["sessions"][sid] = body.get("capabilities", {}).get("alwaysMatch", {})
+        return ok({"sessionId": sid, "capabilities": {"platformName": "Android", "automationName": "UiAutomator2"}})
+    parts = rest.split("/")  # ['', 'session', id, ...]
+    if len(parts) < 3 or parts[1] != "session" or parts[2] not in FAKE["sessions"]:
+        return h._json({"value": {"error": "invalid session id", "message": "No such session"}}, 404)
+    sid, cmd = parts[2], "/" + "/".join(parts[3:])
+    caps = FAKE["sessions"][sid]
+    if method == "DELETE" and cmd == "/":
+        FAKE["sessions"].pop(sid, None); return ok(None)
+    if cmd == "/window/rect": return ok({"x": 0, "y": 0, "width": 1080, "height": 2400})
+    if cmd == "/screenshot": return ok(base64.b64encode(PNG).decode())
+    if cmd == "/source": return ok(fake_source())
+    if cmd == "/location": return ok(FAKE["loc"] or {"latitude": 0, "longitude": 0, "altitude": 0})
+    if cmd == "/url" and method == "POST":
+        FAKE["app"] = "com.android.chrome"; return ok(None)
+    if cmd == "/actions":
+        if method == "POST":
+            for a in body.get("actions", []):
+                if a.get("type") == "key":
+                    FAKE["typed"] += "".join(x.get("value", "") for x in a.get("actions", []) if x.get("type") == "keyDown")
+        return ok(None)
+    if cmd == "/execute/sync":
+        script, args = body.get("script", ""), (body.get("args") or [{}])
+        a = args[0] if args and isinstance(args[0], dict) else {}
+        if script == "mobile: deviceInfo":
+            loc = (caps.get("appium:language", "en") + "_" + caps.get("appium:locale", "US"))
+            return ok({"manufacturer": "Google", "model": "sdk_gphone64_x86_64 (stand-in)", "brand": "google", "platformVersion": "14", "apiVersion": "34",
+                       "realDisplaySize": "1080x2400", "displayDensity": 420, "locale": loc, "timeZone": "UTC", "carrierName": "",
+                       "networks": [{"typeName": "WIFI"}], "batteryInfo": {"level": 1.0, "state": 2}})
+        if script == "mobile: setGeolocation":
+            FAKE["loc"] = {"latitude": a.get("latitude"), "longitude": a.get("longitude"), "altitude": 0}; return ok(None)
+        if script == "mobile: getCurrentPackage": return ok(FAKE["app"])
+        if script == "mobile: isAppInstalled": return ok(a.get("appId") in FAKE["installed"])
+        if script == "mobile: activateApp":
+            FAKE["app"] = a.get("appId"); FAKE["typed"] = ""; return ok(None)
+        if script == "mobile: terminateApp":
+            if FAKE["app"] == a.get("appId"): FAKE["app"] = "com.google.android.apps.nexuslauncher"
+            return ok(True)
+        if script == "mobile: pressKey":
+            code = a.get("keycode")
+            if code == 3: FAKE["app"] = "com.google.android.apps.nexuslauncher"
+            return ok(None)
+        return h._json({"value": {"error": "unknown method", "message": "stand-in Appium does not know " + script}}, 404)
+    return h._json({"value": {"error": "unknown command", "message": cmd}}, 404)
+
+
 class Handler(BaseHTTPRequestHandler):
     server_version = "DeviceLabFixture/1.0"
 
@@ -120,6 +188,8 @@ class Handler(BaseHTTPRequestHandler):
 
     # ---------- GET ----------
     def do_GET(self):
+        if self.path.startswith("/fake-appium"):
+            return fake_appium(self, "GET", urllib.parse.urlparse(self.path).path, {})
         parsed, q = self._record()
         p = parsed.path
         d = q.get("d", "?")
@@ -273,9 +343,18 @@ class Handler(BaseHTTPRequestHandler):
         return self._send(404, page("Not found", "<h1>404</h1>"))
 
     # ---------- POST ----------
+    def do_DELETE(self):
+        if self.path.startswith("/fake-appium"):
+            return fake_appium(self, "DELETE", urllib.parse.urlparse(self.path).path, {})
+        return self._send(404, "not found", "text/plain")
+
     def do_POST(self):
         length = int(self.headers.get("Content-Length") or 0)
         body = self.rfile.read(length) if length else b""
+        if self.path.startswith("/fake-appium"):
+            try: data = json.loads(body or b"{}")
+            except Exception: data = {}
+            return fake_appium(self, "POST", urllib.parse.urlparse(self.path).path, data)
         parsed, q = self._record(body)
         p = parsed.path
         if p == "/collect":

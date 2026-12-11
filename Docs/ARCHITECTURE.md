@@ -27,7 +27,7 @@ SwiftUI views ──▶ AppState (single source of truth, @MainActor)
                     │     └─ BrowserTab ×N (WKWebView, delegates, error capture, load-and-wait)
                     ├─ TestRunner (compatibility + isolation tests, screenshots, image diff, link checks)
                     └─ ClaudeController ─▶ api.anthropic.com/v1/messages
-                          └─ ClaudeTools (17 tools → the same AppState operations the UI uses)
+                          └─ ClaudeTools (18 tools → the same AppState operations the UI uses)
 ```
 
 - **AppState** (`Services/AppState.swift`): all operations (start/stop session, navigate, configure, screenshot,
@@ -105,6 +105,44 @@ SwiftUI views ──▶ AppState (single source of truth, @MainActor)
 `Services/SignalAudit.swift` measures in the page what a website can see, for either browser, and labels each
 value: matches, differs, or platform limitation. It is the "What websites see" screen and Claude's `signal_report`.
 
+## 3c. Android phones with apps (the device host)
+
+```
+iPhone (DeviceLab: dashboard, Claude)  ──Wi-Fi, W3C WebDriver──►  your computer: Appium 4.1.0 + UiAutomator2 driver
+                                                                     ├─ emulator-5554  (device 2)  real Android, real apps
+                                                                     ├─ emulator-5556  (device 3)
+                                                                     └─ USB phone R5C… (device 4)  real hardware
+```
+
+- `Services/PhoneControl.swift` (`PhoneSession`, no UI code, also compiled on Linux by the Android lab job): starts an
+  Appium session for one phone (`appium:udid` = its serial, `noReset` so apps and accounts stay), reads
+  `mobile: deviceInfo`, applies the profile's language and region (`appium:language`/`appium:locale`, then checked
+  against what the phone reports) and GPS position (`mobile: setGeolocation`), takes screenshots, taps and swipes with
+  W3C touch actions, types with key actions, presses Back/Home/Recents/Enter, opens, closes and checks apps
+  (`mobile: activateApp`/`terminateApp`/`isAppInstalled`/`getCurrentPackage`), opens links, and reads the screen from
+  Android's accessibility tree (`GET /source`, parsed into texts with their positions) so text can be tapped by name.
+- `Services/PhoneController.swift` keeps the picture and state for `Views/PhoneView.swift`; `AppState.phoneAction`
+  writes every action to the audit log and reconnects once if the session ended; Claude's `phone` tool uses the same
+  path. Changing a device's settings disconnects its phone, because it was set up with the old profile.
+- Safety: an Appium address set by Claude must be one the user typed; Claude opens only authorized domains in the
+  phone; a "Use linked Android phones" switch stops Claude's taps and typing; screen text is returned as untrusted data;
+  the access key stays on the iPhone. Appium itself runs on the user's computer and only while they start it.
+
+## 3d. Requirement by requirement: what is possible, and how
+
+| Wanted | Built-in WebKit device | Real browser (ChromeDriver) | Android phone with apps (Appium) | What it needs | Hard limit |
+|---|---|---|---|---|---|
+| Five independent devices | Yes, five isolated WebKit data stores | One Chrome profile per device | One emulator or phone per device | Phones: a computer with ~3-4 GB of memory per emulator, or real phones on USB | iOS can't run Android inside an app (no virtualization API for apps) |
+| Real apps, accounts | Websites only | Websites only | Yes, any app from its Play Store | Google sign-in on each phone | iPhone apps can't be remote-controlled the same way without a Mac (XCUITest) |
+| Real engine / hardware | WebKit with the profile | Real Chrome (Blink) | Real Android, real Chrome, real hardware if a phone | Computer or phones | Apple requires WebKit for in-app browsing |
+| Location | Simulated in the page | Chrome's geolocation override | Phone's test GPS position (mock location) | — | Never a verified physical location; it is labelled as a test position |
+| Language, region | Page + most headers | All headers | Phone's system language | — | WebKit sends the iPhone's language on images/style sheets/forms |
+| Time zone | Page scripts | Chrome override | Phone's own setting | Set by hand in phone settings | Appium can't change Android's zone without shell access, which is not enabled |
+| IP address | Per-device proxy | Proxy of the computer | The phone's own network | A proxy/VPN on each phone for separate IPs | DeviceLab supplies no proxies |
+| What sites see | "What websites see" report | Same, measured in Chrome | The phone's genuine values; "What this phone reports" | — | Automation is never hidden: WebKit pages carry the test tag, Chrome keeps `navigator.webdriver` |
+| Claude control | 18 tools | `real_browser` tool | `phone` tool (read screen, tap, type, apps, keys) | Anthropic API key | Claude can't use sites that are not authorized, or addresses the user didn't type |
+| Device clouds | — | Any WebDriver service | Any Appium service | An account with that service | Their terms apply |
+
 ## 4. Honest limits
 
 | Area | Limit | Why |
@@ -118,7 +156,7 @@ value: matches, differs, or platform limitation. It is the "What websites see" s
 | Background | Sessions pause when the app is in the background | iOS suspends apps; tests should run with the app open. |
 | Language header | Page loads, links, redirects, `fetch` and XHR send the simulated `Accept-Language`. Images, style sheets and form posts still send the iPhone's own language | WebKit sets those headers itself; apps can't change them per web view. (Measured in QA.) |
 | Engine checks | Android profiles have no `window.chrome` or `userAgentData`, and WebGL reports "Apple GPU" | They really run on WebKit. Faking these is not done, because that would be bot-detection evasion. |
-| Native apps | Devices can't install or run Android or iOS apps | Each device is a browser environment, not a phone operating system. |
+| Native apps | The built-in devices can't install or run apps. A device can link a genuine Android phone or emulator (section 3c) where apps run; iPhone apps are not supported | Each built-in device is a browser environment. iOS gives apps no way to run Android, and remote-controlling iPhone apps needs a Mac with Xcode. |
 
 ## 5. Scaling and hardware
 

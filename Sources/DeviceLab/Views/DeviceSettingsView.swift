@@ -163,6 +163,31 @@ struct DeviceSettingsView: View {
                 }
 
                 Section {
+                    Toggle("Link an Android phone with apps", isOn: Binding(
+                        get: { config.phone != nil },
+                        set: { config.phone = $0 ? (config.phone ?? PhoneLink()) : nil }))
+                    if config.phone != nil {
+                        TextField("Appium address (http://192.168.1.20:4723)", text: Binding(get: { config.phone?.appiumURL ?? "" }, set: { config.phone?.appiumURL = $0 }))
+                            .textInputAutocapitalization(.never).autocorrectionDisabled().keyboardType(.URL)
+                        TextField("Phone serial (optional, e.g. emulator-5554)", text: Binding(get: { config.phone?.deviceSerial ?? "" }, set: { config.phone?.deviceSerial = $0 }))
+                            .textInputAutocapitalization(.never).autocorrectionDisabled()
+                        TextField("User name (optional)", text: Binding(get: { config.phone?.username ?? "" }, set: { config.phone?.username = $0 }))
+                            .textInputAutocapitalization(.never).autocorrectionDisabled()
+                        SecureField("Access key (optional)", text: Binding(get: { config.phone?.accessKey ?? "" }, set: { config.phone?.accessKey = $0 }))
+                        Toggle("Give the phone this device's language and GPS position", isOn: Binding(get: { config.phone?.applyProfile ?? true }, set: { config.phone?.applyProfile = $0 }))
+                        if config.phone?.isValid == false {
+                            Text(config.phone?.url == nil ? "Enter an address that starts with http:// or https://, without a user name in it."
+                                 : (config.phone?.transportProblem ?? "The serial may only contain letters, numbers and - _ . :"))
+                                .font(.caption).foregroundStyle(.red)
+                        }
+                    }
+                } header: {
+                    Text("Android phone with apps")
+                } footer: {
+                    Text("A genuine Android phone or Android emulator on your computer, remote-controlled through Appium: any app on it works as on a normal phone (Play Store, sign-ups, logins). Give each device its own phone or emulator by its serial (see `adb devices` on the computer). The phone keeps its own hardware, model and network; this device's language and GPS position are applied on it when the switch is on. Use an emulator or a test phone: Appium installs two helper apps with wide permissions. Its screen pictures pass through your computer. The access key is stored encrypted on this iPhone and is never sent to Claude. Setup steps: Docs/DEVICE_HOST.md.")
+                }
+
+                Section {
                     Button("Delete this device's website data", role: .destructive) { confirmClear = true }
                 } footer: {
                     Text("Deletes this device's cookies, local storage, IndexedDB and cache. Other devices are not affected.")
@@ -187,6 +212,7 @@ struct DeviceSettingsView: View {
             && !config.osVersion.trimmingCharacters(in: .whitespaces).isEmpty
             && (config.proxy?.isValid ?? true)
             && (config.realEngine?.isValid ?? true)
+            && (config.phone?.isValid ?? true)
     }
 
     private func save() {
@@ -196,7 +222,7 @@ struct DeviceSettingsView: View {
         Task {
             try? await Task.sleep(nanoseconds: 150_000_000)
             guard isValid else { saving = false; return }
-            await app.updateConfig(config, actor: .user, summary: "Settings saved (\(config.osText), \(config.browser.rawValue), \(config.network.rawValue), location \(config.locationEnabled ? config.location.city : "off"), route \(config.proxy?.displayText ?? "direct"), real browser \(config.realEngine?.displayText ?? "none"))")
+            await app.updateConfig(config, actor: .user, summary: "Settings saved (\(config.osText), \(config.browser.rawValue), \(config.network.rawValue), location \(config.locationEnabled ? config.location.city : "off"), route \(config.proxy?.displayText ?? "direct"), real browser \(config.realEngine?.displayText ?? "none"), phone \(config.phone?.displayText ?? "none"))")
             saving = false
             dismiss()
         }

@@ -181,6 +181,13 @@ struct ClaudePermissions: Codable, Hashable {
     var allowTests = true
     var allowSessionControl = true
     var allowScreenshots = true
+    /// Tap, type, open and close apps on linked Android phones. Optional so settings saved by an earlier
+    /// version still load; nil means on.
+    var allowPhoneControl: Bool? = nil
+    var phoneControlAllowed: Bool {
+        get { allowPhoneControl ?? true }
+        set { allowPhoneControl = newValue }
+    }
 }
 
 struct AppSettings: Codable, Hashable {

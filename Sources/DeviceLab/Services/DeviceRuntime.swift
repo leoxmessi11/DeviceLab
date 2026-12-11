@@ -37,6 +37,8 @@ final class DeviceRuntime: ObservableObject, Identifiable {
 
     /// This device's genuine remote browser (off until the user or Claude connects it).
     let real = RealBrowser()
+    /// This device's linked Android phone with its apps (off until the user or Claude connects it).
+    let phone = PhoneController()
 
     /// True while this device's own screen is showing, so a page alert can be answered by the user.
     var screenVisible = false
@@ -183,6 +185,8 @@ final class DeviceRuntime: ObservableObject, Identifiable {
         let urls = tabs.compactMap { $0.webView.url }
         // The real browser was started with the old profile: close it so it can't show stale settings.
         if newConfig != config, real.state != .off { await real.disconnect(); touch("Real browser disconnected (settings changed)") }
+        // The phone got the old profile's language and position: connect again to apply the new ones.
+        if newConfig != config, phone.state != .off { await phone.disconnect(); touch("Phone disconnected (settings changed)") }
         config = newConfig
         guard wasActive else { return }
         stop()

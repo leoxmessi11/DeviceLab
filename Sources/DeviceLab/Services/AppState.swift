@@ -62,7 +62,7 @@ final class AppState: ObservableObject {
         // The saved data could not be unlocked at start: leave the file on disk exactly as it is.
         guard !SecureStore.savingPaused else { return }
         // Remember which remote browsers are open, so they can be closed if the app is killed.
-        let open = runtimes.compactMap { $0.real.sessionRecord } + leftoverRealSessions
+        let open = runtimes.compactMap { $0.real.sessionRecord } + runtimes.compactMap { $0.phone.sessionRecord } + leftoverRealSessions
         if (data.openRealSessions ?? []) != open { data.openRealSessions = open.isEmpty ? nil : open }
         do { try SecureStore.save(data) } catch { banner = "Could not save: \(error.localizedDescription)" }
     }
@@ -74,6 +74,8 @@ final class AppState: ObservableObject {
         guard !leftovers.isEmpty else { return }
         for leftover in leftovers {
             let credentials = data.configs.compactMap(\.realEngine).first { $0.hubURL == leftover.hubURL }
+                ?? data.configs.compactMap(\.phone).first { $0.appiumURL == leftover.hubURL }
+                    .map { RealEngine(hubURL: $0.appiumURL, username: $0.username, accessKey: $0.accessKey) }
             await RealSession.close(leftover, credentials: credentials)
         }
         leftoverRealSessions.removeAll { leftovers.contains($0) }
@@ -173,6 +175,7 @@ final class AppState: ObservableObject {
         r.stop()
         log(actor, "Stop session", device: id, "Session stopped")
         if r.real.state != .off { Task { await self.disconnectReal(id, actor: actor) } }
+        if r.phone.state != .off { Task { await self.disconnectPhone(id, actor: actor) } }
     }
 
     /// Tests and Claude may only load pages on authorized domains. For a while after one of their
@@ -269,6 +272,71 @@ final class AppState: ObservableObject {
         let url = SecureStore.screenshotDirectory.appendingPathComponent("D\(id)-real-\(Self.fileStamp()).png")
         try SecureStore.writeProtected(png, to: url)
         log(actor, "Real browser screenshot", device: id, url.lastPathComponent)
+        return url
+    }
+
+    // MARK: Android phone with apps (remote, over Appium)
+
+    func connectPhone(_ id: Int, actor: Actor) async throws {
+        let r = try requireRuntime(id)
+        do {
+            try await r.phone.connect(config: r.config)
+            r.touch("Phone connected: \(r.phone.summary)")
+            log(actor, "Phone", device: id, "Connected \(r.config.phone?.displayText ?? ""): \(r.phone.summary)")
+            saveNow()
+        } catch {
+            r.touch("Phone could not connect: \(error.localizedDescription)", isError: true)
+            log(actor, "Phone", device: id, error.localizedDescription, success: false)
+            throw error
+        }
+    }
+
+    func disconnectPhone(_ id: Int, actor: Actor) async {
+        guard let r = runtime(id), r.phone.state != .off else { return }
+        await r.phone.disconnect()
+        r.touch("Phone disconnected")
+        log(actor, "Phone", device: id, "Disconnected")
+        saveNow()
+    }
+
+    /// Runs one action on the device's phone, connecting it first if needed (and once more if the
+    /// session had ended meanwhile), and writes it to the audit log.
+    @discardableResult
+    func phoneAction<T>(_ id: Int, actor: Actor, _ name: String, _ detail: String, _ body: (PhoneController) async throws -> T) async throws -> T {
+        let r = try requireRuntime(id)
+        if !r.phone.isConnected { try await connectPhone(id, actor: actor) }
+        do {
+            let value: T
+            do {
+                value = try await body(r.phone)
+            } catch {
+                guard r.phone.sessionEnded else { throw error }
+                try await connectPhone(id, actor: actor)
+                value = try await body(r.phone)
+            }
+            log(actor, "Phone: \(name)", device: id, detail)
+            return value
+        } catch {
+            log(actor, "Phone: \(name)", device: id, "\(detail.isEmpty ? "" : detail + ": ")\(error.localizedDescription)", success: false)
+            throw error
+        }
+    }
+
+    /// Opens a web address on the phone. Tests and Claude may only open authorized domains.
+    func openLinkOnPhone(_ id: Int, url: URL, actor: Actor) async throws {
+        if actor != .user, !isAuthorized(url) {
+            let message = "\(url.host ?? url.absoluteString) is not on your authorized-domains list."
+            log(actor, "Phone: open link", device: id, message, success: false)
+            throw LabError(message)
+        }
+        try await phoneAction(id, actor: actor, "open link", url.absoluteString.withoutLogin) { try await $0.openLink(url) }
+    }
+
+    func screenshotPhone(_ id: Int, actor: Actor) async throws -> URL {
+        let png = try await phoneAction(id, actor: actor, "screenshot", "") { try await $0.screenshotPNG() }
+        let url = SecureStore.screenshotDirectory.appendingPathComponent("D\(id)-phone-\(Self.fileStamp()).png")
+        try SecureStore.writeProtected(png, to: url)
+        log(actor, "Phone screenshot", device: id, url.lastPathComponent)
         return url
     }
 
@@ -370,7 +438,7 @@ final class AppState: ObservableObject {
 
     func factoryReset() async {
         for r in runtimes {
-            await r.clearWebsiteData(); r.stop(); await r.real.disconnect()
+            await r.clearWebsiteData(); r.stop(); await r.real.disconnect(); await r.phone.disconnect()
             r.downloads.removeAll(); r.activity.removeAll(); r.consoleLog.removeAll()
         }
         leftoverRealSessions.removeAll()
