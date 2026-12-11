@@ -312,36 +312,65 @@ struct RealNetworkSheet: View {
         JSONValue.double(content.timing[key]).map { "\(Int($0)) ms" }
     }
 
+    private static func isBad(_ request: RealRequest) -> Bool {
+        if request.failure != nil { return true }
+        return (request.status ?? 0) >= 400
+    }
+
+    private static func detail(_ request: RealRequest) -> String {
+        var parts: [String] = [request.method]
+        if let status = request.status { parts.append("HTTP \(status)") } else { parts.append(request.failure ?? "no answer yet") }
+        if !request.kind.isEmpty { parts.append(request.kind) }
+        if let next = request.redirectedTo { parts.append("→ \(next)") }
+        if let time = request.milliseconds { parts.append("\(Int(time)) ms") }
+        if let bytes = request.bytes { parts.append("\(bytes) bytes") }
+        return parts.joined(separator: " · ")
+    }
+
+    private var failedCount: Int { content.requests.filter { Self.isBad($0) }.count }
+
+    @ViewBuilder private var timingSection: some View {
+        Section {
+            if let v = timing("first_byte_ms") { LabeledContent("First byte", value: v) }
+            if let v = timing("dom_ready_ms") { LabeledContent("Page ready", value: v) }
+            if let v = timing("load_ms") { LabeledContent("Fully loaded", value: v) }
+            LabeledContent("Requests", value: "\(content.requests.count)")
+            LabeledContent("Failed or error status", value: "\(failedCount)")
+        } header: { Text("Load timing") } footer: { Text("From \(content.source).") }
+    }
+
+    private func row(_ request: RealRequest) -> some View {
+        let bad = Self.isBad(request)
+        return VStack(alignment: .leading, spacing: 2) {
+            Text(request.url).font(.caption.monospaced()).lineLimit(2)
+            Text(Self.detail(request)).font(.caption2).foregroundStyle(bad ? Theme.bad : Color.secondary)
+        }
+    }
+
+    private var requestSection: some View {
+        Section("Requests") {
+            ForEach(content.requests.indices, id: \.self) { index in
+                row(content.requests[index])
+            }
+        }
+    }
+
+    @ViewBuilder private var consoleSection: some View {
+        if !content.console.isEmpty {
+            Section("Console") {
+                ForEach(content.console.indices, id: \.self) { index in
+                    Text(content.console[index]).font(.caption2.monospaced())
+                }
+            }
+        }
+    }
+
     var body: some View {
         NavigationStack {
             List {
-                Section {
-                    if let v = timing("first_byte_ms") { LabeledContent("First byte", value: v) }
-                    if let v = timing("dom_ready_ms") { LabeledContent("Page ready", value: v) }
-                    if let v = timing("load_ms") { LabeledContent("Fully loaded", value: v) }
-                    LabeledContent("Requests", value: "\(content.requests.count)")
-                    LabeledContent("Failed or error status", value: "\(content.requests.filter { $0.failure != nil || ($0.status ?? 0) >= 400 }.count)")
-                } header: { Text("Load timing") } footer: { Text("From \(content.source).") }
-                Section("Requests") {
-                    ForEach(Array(content.requests.enumerated()), id: \.offset) { entry in
-                        let request = entry.element
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(request.url).font(.caption.monospaced()).lineLimit(2)
-                            Text([request.method, request.status.map { "HTTP \($0)" } ?? (request.failure ?? "no answer yet"), request.kind,
-                                  request.redirectedTo.map { "→ \($0)" } ?? "", request.milliseconds.map { "\(Int($0)) ms" } ?? "",
-                                  request.bytes.map { "\($0) bytes" } ?? ""].filter { !$0.isEmpty }.joined(separator: " · "))
-                                .font(.caption2)
-                                .foregroundStyle(request.failure != nil || (request.status ?? 0) >= 400 ? Theme.bad : .secondary)
-                        }
-                    }
-                }
-                if !content.console.isEmpty {
-                    Section("Console") {
-                        ForEach(Array(content.console.enumerated()), id: \.offset) { entry in
-                            Text(entry.element).font(.caption2.monospaced())
-                        }
-                    }
-                }
+                timingSection
+                requestSection
+                consoleSection
             }
             .navigationTitle("Network")
             .navigationBarTitleDisplayMode(.inline)

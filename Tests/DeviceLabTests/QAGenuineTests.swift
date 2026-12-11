@@ -130,7 +130,8 @@ extension DeviceLabQATests {
 
         r = await tools.execute(name: "real_browser", input: ["device_id": id, "action": "click", "text": "Press me"])
         let state = (try? await app.runtime(id)!.real.evaluate("return document.getElementById('state').textContent;") as? String) ?? ""
-        QA.expect(area, "Claude clicks a button by its text in the real browser", r.success && state == "clicked", "\(r.summary); the page's state text is '\(state)'")
+        QA.expect(area, "Claude clicks a button by its text in the real browser, as real input from the driver", r.success && state == "clicked" && r.json.contains("real input events"),
+                  "\(r.summary); the page's state text is '\(state)'; done by \(app.runtime(id)!.real.lastInput)")
         r = await tools.execute(name: "real_browser", input: ["device_id": id, "action": "click", "selector": "#go"])
         _ = await Env.wait(6) { await self.received(tag: "gen-net").contains { ($0["path"] as? String) == "/page2" } }
         let arrived = await received(tag: "gen-net").contains { ($0["path"] as? String) == "/page2" }

@@ -182,6 +182,8 @@ final class RealBrowser: ObservableObject {
 
     /// What kind of machine the connected browser really is.
     var executionKind: ExecutionKind? { session?.executionKind }
+    /// How the last click or typing reached the page (driver input, or a script fallback).
+    var lastInput: String { session?.lastInput ?? "" }
     @Published private(set) var tabCount = 1
     @Published private(set) var currentTab = 0
 

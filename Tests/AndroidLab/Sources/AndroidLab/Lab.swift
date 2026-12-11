@@ -325,7 +325,13 @@ final class Lab {
         do {
             try await session.click(text: "Press me")
             let state = try await session.evaluate("return document.getElementById('state').textContent;") as? String ?? ""
-            expect(area, "A click on a button, found by its text", state == "clicked", "the page's state text is '\(state)'")
+            expect(area, "A click on a button, found by its text", state == "clicked", "the page's state text is '\(state)'; done by \(session.lastInput)")
+            if session.lastInput == RealSession.scriptInput {
+                record(area, "The driver's own tap reaches the page", "PLATFORM LIMITATION",
+                       "In this browser the driver's tap produced no click on the page, so DeviceLab clicked by a script instead. The click works, but the page can tell it was not a finger (the event is not marked as trusted).")
+            } else {
+                expect(area, "The click is real input from the driver, not a script", session.lastInput == RealSession.driverInput, session.lastInput)
+            }
             try await session.click(selector: "#go")
             var address = ""
             for _ in 0..<14 {
@@ -358,7 +364,7 @@ final class Lab {
             }
             let post = await siteRequests().last { ($0["method"] as? String) == "POST" && ($0["path"] as? String) == "/form" && ($0["body"] as? String ?? "").contains(tag) }
             expect(area, "A form is filled in and sent, and the website receives it", message.contains(name) && post != nil,
-                   "page answered: \(message.prefix(120)); website received: \(post?["body"] as? String ?? "nothing")")
+                   "page answered: \(message.prefix(120)); website received: \(post?["body"] as? String ?? "nothing"); typed by \(session.lastInput)")
         } catch { expect(area, "A form is filled in and sent", false, error.localizedDescription) }
 
         // Tabs.

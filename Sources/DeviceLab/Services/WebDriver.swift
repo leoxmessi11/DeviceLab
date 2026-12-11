@@ -301,6 +301,8 @@ final class RealSession {
     var consoleEvents: [[String: Any]] = []
     /// False once the browser said it has no DevTools log (then page timing is used instead).
     var devToolsLogAvailable = true
+    /// How the last click or typing reached the page: by the driver's real input, or by a script as a fallback.
+    var lastInput = ""
     /// What the service says it started (browser name, version, platform).
     private(set) var reported: [String: Any] = [:]
     /// Settings of the device profile that were applied in the real browser.

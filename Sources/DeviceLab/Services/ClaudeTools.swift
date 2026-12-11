@@ -783,7 +783,9 @@ final class ClaudeTools {
                 }
                 try await keepRealBrowserAuthorized(r)
                 app.log(.claude, "Real browser \(detail)", device: r.id, r.real.urlText.withoutLogin)
-                return ("Real browser of device \(r.id): \(action.replacingOccurrences(of: "_", with: " "))", state())
+                var out = state()
+                if ["click", "fill"].contains(action), !r.real.lastInput.isEmpty { out["input_done_by"] = r.real.lastInput }
+                return ("Real browser of device \(r.id): \(action.replacingOccurrences(of: "_", with: " "))", out)
             case "new_tab", "close_tab", "switch_tab", "tabs":
                 if action != "tabs" { try require(perms.allowNavigation, "navigate") }
                 if action == "new_tab" {

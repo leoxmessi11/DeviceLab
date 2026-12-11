@@ -173,6 +173,9 @@ extension RealSession {
 
     // MARK: Elements and forms
 
+    static let driverInput = "the browser driver's own click and keys (real input events)"
+    static let scriptInput = "a script in the page (the driver's own input did not reach the page in this browser, so the event is not marked as trusted)"
+
     private static func xpathText(_ text: String) -> String {
         if !text.contains("\"") { return "\"\(text)\"" }
         if !text.contains("'") { return "'\(text)'" }
@@ -204,8 +207,28 @@ extension RealSession {
     /// Clicks an element the way WebDriver does it: scrolled into view, at its centre, as a real input event.
     func click(selector: String? = nil, text: String? = nil) async throws {
         let id = try await element(selector: selector, text: text)
+        let reference: [String: Any] = [WebDriverClient.elementKey: id]
+        // A marker tells afterwards whether the driver's click really arrived at the element.
+        let token = "c\(Int(Date().timeIntervalSince1970 * 1000))"
+        _ = try? await client.execute("""
+        window.__deviceLabClick = {doc: arguments[1], hit: false};
+        arguments[0].addEventListener('click', function () { if (window.__deviceLabClick) window.__deviceLabClick.hit = true; }, {capture: true, once: true});
+        return true;
+        """, args: [reference, token])
         try await client.click(element: id)
         try? await Task.sleep(nanoseconds: 400_000_000)
+        lastInput = Self.driverInput
+        // "missed": same page, and no click event reached the element (seen with Safari on the iOS Simulator).
+        let outcome = try? await client.execute("""
+        const m = window.__deviceLabClick;
+        if (!m || m.doc !== arguments[0]) return 'moved';
+        return m.hit ? 'hit' : 'missed';
+        """, args: [token]) as? String
+        if outcome == "missed" {
+            _ = try await client.execute("arguments[0].click(); return true;", args: [reference])
+            lastInput = Self.scriptInput
+            try? await Task.sleep(nanoseconds: 400_000_000)
+        }
         await adoptNewWindow()
     }
 
@@ -222,6 +245,19 @@ extension RealSession {
         }
         _ = try? await client.clear(element: id)
         try await client.sendKeys(element: id, text: value)
+        lastInput = Self.driverInput
+        // When the driver's keys did not arrive in a text field, the text is set by a script instead (and said so).
+        let arrived = try? await client.execute("""
+        const e = arguments[0], v = arguments[1];
+        if (!e.matches('input, textarea') || ['file', 'checkbox', 'radio', 'date', 'time', 'color', 'range'].indexOf(e.type) >= 0) return true;
+        if (e.value === v) return true;
+        const proto = e.matches('textarea') ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
+        Object.getOwnPropertyDescriptor(proto, 'value').set.call(e, v);
+        e.dispatchEvent(new Event('input', {bubbles: true}));
+        e.dispatchEvent(new Event('change', {bubbles: true}));
+        return false;
+        """, args: [[WebDriverClient.elementKey: id], value])
+        if let arrived, !JSONValue.bool(arrived) { lastInput = Self.scriptInput }
         if submit { try await submitForm(element: id) }
     }
 

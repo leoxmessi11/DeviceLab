@@ -33,7 +33,7 @@ PROBE_JS = r"""
   const q = new URLSearchParams(location.search);
   const d = q.get('d') || '?';
   let geo = null;
-  try { geo = await new Promise((ok, no) => { navigator.geolocation.getCurrentPosition(p => ok({lat: p.coords.latitude, lon: p.coords.longitude, acc: p.coords.accuracy}), e => ok({error: String(e && e.message)}), {timeout: 3000}); }); } catch (e) { geo = {error: String(e)}; }
+  try { geo = await new Promise((ok, no) => { navigator.geolocation.getCurrentPosition(p => ok({lat: p.coords.latitude, lon: p.coords.longitude, acc: p.coords.accuracy}), e => ok({error: String(e && e.message)}), {timeout: 3000}); setTimeout(() => ok({error: 'no answer within 6 seconds (a permission question may be open)'}), 6000); }); } catch (e) { geo = {error: String(e)}; }
   let webgl = null;
   try { const c = document.createElement('canvas').getContext('webgl'); const i = c.getExtension('WEBGL_debug_renderer_info'); webgl = i ? c.getParameter(i.UNMASKED_RENDERER_WEBGL) : c.getParameter(c.RENDERER); } catch (e) {}
   let trusted = null;
