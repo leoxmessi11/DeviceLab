@@ -8,11 +8,14 @@ import WebKit
 @MainActor
 final class WeakMessageProxy: NSObject, WKScriptMessageHandler {
     weak var target: BrowserTab?
-    init(_ target: BrowserTab) { self.target = target }
+    /// The device the tab belongs to. A window the page opened itself shares this handler and can
+    /// outlive the tab that opened it, so the device is remembered too.
+    weak var runtime: DeviceRuntime?
+    init(_ target: BrowserTab, runtime: DeviceRuntime? = nil) { self.target = target; self.runtime = runtime }
     func userContentController(_ controller: WKUserContentController, didReceive message: WKScriptMessage) {
-        // A window the page opened itself shares this handler: hand the message to the tab it came from.
+        // Hand the message to the tab it came from.
         let source = message.webView
-        let tab = target?.owner?.tabs.first { $0.webView === source } ?? target
+        let tab = (runtime ?? target?.owner)?.tabs.first { $0.webView === source } ?? target
         tab?.receive(message)
     }
 }
@@ -263,6 +266,8 @@ final class BrowserTab: NSObject, ObservableObject, Identifiable, WKNavigationDe
         guardUntil = guardSetAt.addingTimeInterval(seconds)
     }
 
+    /// Called when the user moves the page with the app's own buttons (address bar, Back, Forward, Reload):
+    /// the user may browse anywhere by hand.
     func clearNavigationGuard() { navigationGuard = nil }
 
     private var activeGuard: ((URL) -> Bool)? {
@@ -479,9 +484,13 @@ final class BrowserTab: NSObject, ObservableObject, Identifiable, WKNavigationDe
                  for navigationAction: WKNavigationAction, windowFeatures: WKWindowFeatures) -> WKWebView? {
         guard let owner else { return nil }
         let tab = owner.newPopupTab(configuration: configuration)
-        tab.navigationGuard = navigationGuard
-        tab.guardSetAt = guardSetAt
-        tab.guardUntil = guardUntil
+        // The new window stays on authorized domains only while that rule is still in force here.
+        // (A link the user tapped themselves has already ended it.)
+        if activeGuard != nil {
+            tab.navigationGuard = navigationGuard
+            tab.guardSetAt = guardSetAt
+            tab.guardUntil = guardUntil
+        }
         return tab.webView
     }
 

@@ -313,7 +313,7 @@ final class DeviceRuntime: ObservableObject, Identifiable {
         if dataStore == nil { dataStore = makeDataStore() }
         let configuration = makeConfiguration()
         let tab = BrowserTab(configuration: configuration, viewport: config.viewportSize, userAgent: config.effectiveUserAgent)
-        configuration.userContentController.add(WeakMessageProxy(tab), name: WebScripts.messageHandlerName)
+        configuration.userContentController.add(WeakMessageProxy(tab, runtime: self), name: WebScripts.messageHandlerName)
         return add(tab)
     }
 
@@ -339,9 +339,11 @@ final class DeviceRuntime: ObservableObject, Identifiable {
         guard let index = tabs.firstIndex(where: { $0.id == id }) else { return }
         let tab = tabs.remove(at: index)
         if pendingDialog?.tabID == id { dismissDialog(accept: false) }
-        // A window opened by a page shares its opener's message handler, which must stay in place.
-        if !tab.isPopup {
-            tab.webView.configuration.userContentController.removeScriptMessageHandler(forName: WebScripts.messageHandlerName)
+        // A window opened by a page shares its opener's message handler. The handler stays in place
+        // until the last tab that uses it is closed, whichever of them is closed first.
+        let scripts = tab.webView.configuration.userContentController
+        if !tabs.contains(where: { $0.webView.configuration.userContentController === scripts }) {
+            scripts.removeScriptMessageHandler(forName: WebScripts.messageHandlerName)
         }
         tab.teardown()
         if activeTabID == id { activeTabID = tabs.last?.id }

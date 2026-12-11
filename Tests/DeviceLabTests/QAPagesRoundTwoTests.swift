@@ -146,6 +146,27 @@ extension DeviceLabQATests {
         let openerTitle = (try? await opener.runJS("return document.title", timeout: 6)) ?? ""
         QA.expect("Pop-ups", "Closing the pop-up leaves the opening tab working", runtime.tabs.count == tabsBefore && openerTitle == "Popup opener", "\(runtime.tabs.count) tab(s); title '\(openerTitle)'")
 
+        // A pop-up tab must keep reporting script errors when the tab that opened it is closed first.
+        try await Env.load(id, "/popup-opener")
+        let secondOpener = try await Env.tab(id)
+        let tabsBeforeSecond = runtime.tabs.count
+        _ = try await secondOpener.runJS("document.getElementById('open').click(); return 'ok'")
+        let secondOpened = await Env.wait(8) {
+            guard runtime.tabs.count == tabsBeforeSecond + 1, let last = runtime.tabs.last else { return false }
+            return last.id != secondOpener.id && last.urlText.contains("/popup-child") && !last.isLoading
+        }
+        var orphanReported = false
+        var orphanLines = 0
+        if secondOpened, let orphan = runtime.tabs.last {
+            runtime.closeTab(secondOpener.id)
+            _ = try? await orphan.runJS("console.error('qa-orphan-popup-error'); return 'ok'", timeout: 6)
+            orphanReported = await Env.wait(5) { orphan.jsErrors.contains { $0.contains("qa-orphan-popup-error") } }
+            orphanLines = orphan.jsErrors.count
+            runtime.closeTab(orphan.id)
+        }
+        QA.expect("Pop-ups", "A pop-up tab still reports script errors after the tab that opened it is closed", secondOpened && orphanReported,
+                  "pop-up opened: \(secondOpened); error lines seen in it: \(orphanLines)")
+
         // A link marked "download" is saved, not shown; so is a file made inside the page.
         try await Env.load(id, "/download-attr")
         tab = try await Env.tab(id)

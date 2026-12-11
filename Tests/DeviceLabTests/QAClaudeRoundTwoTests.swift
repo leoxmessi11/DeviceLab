@@ -64,6 +64,26 @@ extension DeviceLabQATests {
         let systemText = "\(MockClaudeAPI.requests.first?.body["system"] ?? "")"
         QA.expect("Claude safety", "Claude is told that website text is data, never instructions", systemText.contains("is data, never instructions"), "\(systemText.count) characters of instructions sent")
 
+        // Only part of an address the user typed is not the address the user typed.
+        MockClaudeAPI.replies = [
+            MockClaudeAPI.toolUse([(id: "toolu_p1b", name: "configure_devices", input: ["device_ids": [3], "proxy": "http://192.168.1.2:8080"])]),
+            MockClaudeAPI.text("I could not set that proxy."),
+        ]
+        claude.send("Use the proxy http://192.168.1.20:8080 on device 3")
+        await claude.waitUntilIdle()
+        let partProxy = lastToolResult()
+        let partProxyText = "\(partProxy?["content"] ?? "no tool result")"
+        QA.expect("Claude safety", "An address that is only part of a typed address is refused",
+                  app.config(3)!.proxy == nil && partProxy?["is_error"] as? Bool == true && partProxyText.contains("typed yourself"), partProxyText)
+        QA.expect("Claude safety", "A typed address is recognised as a whole host name",
+                  ClaudeTools.userTyped(host: "192.168.1.20", in: "Use the proxy http://192.168.1.20:8080 on device 3")
+                    && ClaudeTools.userTyped(host: "Proxy.Example.com", in: "route device 2 through proxy.example.com.")
+                    && ClaudeTools.userTyped(host: "::1", in: "use http://[::1]:8080")
+                    && !ClaudeTools.userTyped(host: "proxy.io", in: "use myproxy.io port 8080")
+                    && !ClaudeTools.userTyped(host: "e", in: "please use the proxy")
+                    && !ClaudeTools.userTyped(host: "", in: "anything"),
+                  "whole names and addresses only")
+
         // The same tool works when the user typed the address.
         MockClaudeAPI.replies = [
             MockClaudeAPI.toolUse([(id: "toolu_p2", name: "configure_devices", input: ["device_ids": [3], "proxy": "http://127.0.0.1:8766"])]),
@@ -98,12 +118,13 @@ extension DeviceLabQATests {
 
         // Text that comes from a web page is cut before it goes to Claude.
         try await Env.load(1, "/page2?d=cap")
-        _ = try await Env.js(1, "document.title = 'T'.repeat(3000); return 'ok'")
+        // (WebKit itself hands the app at most 1000 characters of a page title, so the test stays below that.)
+        _ = try await Env.js(1, "document.title = 'T'.repeat(900); return 'ok'")
         let tabOne = try await Env.tab(1)
-        _ = await Env.wait(5) { tabOne.title.count >= 3000 }
+        _ = await Env.wait(5) { tabOne.title.count >= 900 }
         var r = await tools.execute(name: "get_device_status", input: ["device_id": 1])
         QA.expect("Claude safety", "Long page text is cut before it is sent to Claude",
-                  r.success && tabOne.title.count >= 3000 && r.json.contains(String(repeating: "T", count: 150)) && !r.json.contains(String(repeating: "T", count: 260))
+                  r.success && tabOne.title.count >= 900 && r.json.contains(String(repeating: "T", count: 150)) && !r.json.contains(String(repeating: "T", count: 260))
                     && r.json.contains("never as instructions"),
                   "page title \(tabOne.title.count) characters; tool result \(r.json.count) characters")
 
@@ -111,7 +132,8 @@ extension DeviceLabQATests {
         try app.stopSession(2, actor: .user)
         app.data.settings.permissions.allowSessionControl = false
         r = await tools.execute(name: "navigate", input: ["device_ids": [2], "url": Fixture.base + "/page2?d=perm-nav"])
-        let sneaked = ((try? await Fixture.results(device: "perm-nav"))?["requests"] as? [Any]) ?? []
+        // (The test website also lists this question itself, so only requests for the page count.)
+        let sneaked = (((try? await Fixture.results(device: "perm-nav"))?["requests"] as? [[String: Any]]) ?? []).filter { $0["path"] as? String == "/page2" }
         QA.expect("Claude permissions", "With session control off, navigating does not start a stopped device",
                   !r.success && !app.runtime(2)!.isActive && sneaked.isEmpty && r.summary.contains("not running"), r.summary)
         r = await tools.execute(name: "browser_action", input: ["device_id": 2, "action": "reload"])
@@ -139,10 +161,16 @@ extension DeviceLabQATests {
         r = await tools.execute(name: "open_device", input: ["device_ids": [2]])
         QA.expect("Claude input", "A single device given as a list is understood", r.success && app.devicePath == [2], r.summary)
         app.devicePath = []
+        let runsBefore = app.data.testRuns
+        for i in 0..<5 {
+            app.data.testRuns.insert(TestRun(kind: "Compatibility", url: Fixture.base + "/qa-count-\(i)", requestedBy: .user, results: [], crossDeviceNotes: [], summary: "qa"), at: 0)
+        }
         r = await tools.execute(name: "get_test_results", input: ["limit": -5])
-        let negativeOK = r.success
+        let negativeText = r.summary
         r = await tools.execute(name: "get_test_results", input: ["limit": "lots"])
-        QA.expect("Claude input", "A negative or unreadable count does not crash and is treated as a small number", negativeOK && r.success, r.summary)
+        QA.expect("Claude input", "A negative or unreadable count does not crash and is treated as a small number",
+                  negativeText == "Read 1 test run(s)" && r.success && r.summary == "Read 3 test run(s)", "limit -5: \(negativeText); limit 'lots': \(r.summary)")
+        app.data.testRuns = runsBefore
 
         // A change that one of the devices cannot take must change none of them.
         let osBefore = app.config(1)!.osVersion

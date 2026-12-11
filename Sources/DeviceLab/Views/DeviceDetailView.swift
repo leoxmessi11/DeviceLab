@@ -105,10 +105,10 @@ struct DeviceDetailView: View {
 
     private func bottomBar(tab: BrowserTab) -> some View {
         HStack {
-            Button { tab.goBack() } label: { Image(systemName: "chevron.backward") }
+            Button { tab.clearNavigationGuard(); tab.goBack() } label: { Image(systemName: "chevron.backward") }
                 .disabled(!tab.canGoBack).accessibilityLabel("Back")
             Spacer()
-            Button { tab.goForward() } label: { Image(systemName: "chevron.forward") }
+            Button { tab.clearNavigationGuard(); tab.goForward() } label: { Image(systemName: "chevron.forward") }
                 .disabled(!tab.canGoForward).accessibilityLabel("Forward")
             Spacer()
             Button {
@@ -187,7 +187,7 @@ struct BrowserChrome: View {
                 if tab.isLoading {
                     Button { tab.stop() } label: { Image(systemName: "xmark") }.accessibilityLabel("Stop loading")
                 } else {
-                    Button { tab.reload() } label: { Image(systemName: "arrow.clockwise") }.accessibilityLabel("Reload")
+                    Button { tab.clearNavigationGuard(); tab.reload() } label: { Image(systemName: "arrow.clockwise") }.accessibilityLabel("Reload")
                 }
             }
             .padding(.horizontal, 12).padding(.vertical, 9)
@@ -214,6 +214,8 @@ struct BrowserChrome: View {
         let url = BrowserTab.normalize(text)
             ?? URL(string: "https://duckduckgo.com/?q=" + (text.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? ""))
         guard let url else { return }
+        // The user may browse anywhere by hand, also right after a test or a Claude action.
+        tab.clearNavigationGuard()
         tab.open(url)
         app.log(.user, "Navigate", device: runtime.id, url.absoluteString.withoutLogin)
     }

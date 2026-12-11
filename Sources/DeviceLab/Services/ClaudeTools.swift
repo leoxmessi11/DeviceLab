@@ -188,10 +188,22 @@ final class ClaudeTools {
     /// web page must never be able to choose one, so inside a chat Claude may only set a host the user typed.
     private func requireTypedByUser(host: String, what: String) throws {
         guard let typed = typedByUser else { return }
-        let wanted = host.lowercased()
-        guard !wanted.isEmpty, typed.lowercased().contains(wanted) else {
+        guard Self.userTyped(host: host, in: typed) else {
             throw LabError("For safety I can only set a \(what) address that you typed yourself in your command. If you want to use this address, type it in the chat or enter it in the device settings.")
         }
+    }
+
+    /// True when the host stands in the user's text as a whole name or address. A part of a longer
+    /// one does not count: "192.168.1.2" is not in "192.168.1.20", and "proxy.io" is not in "myproxy.io".
+    static func userTyped(host: String, in typed: String) -> Bool {
+        let wanted = host.lowercased().trimmingCharacters(in: CharacterSet(charactersIn: "[]"))
+        guard !wanted.isEmpty else { return false }
+        // The characters a host name or an address is made of. Only an IPv6 address also has colons.
+        var hostCharacters = CharacterSet.alphanumerics.union(CharacterSet(charactersIn: ".-"))
+        if wanted.contains(":") { hostCharacters.insert(charactersIn: ":") }
+        return typed.lowercased().components(separatedBy: hostCharacters.inverted)
+            .map { $0.trimmingCharacters(in: CharacterSet(charactersIn: ".-")) }   // a full stop that ends a sentence
+            .contains(wanted)
     }
 
     private func notRunning(_ deviceID: Int) -> String {
