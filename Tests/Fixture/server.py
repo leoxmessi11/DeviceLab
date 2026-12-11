@@ -365,6 +365,31 @@ class Handler(BaseHTTPRequestHandler):
                     "<button id=btn type=button onclick=\"document.getElementById('state').textContent='clicked'\">Press me</button><p id=state>idle</p>"
                     f"<script>console.error('net-test console error'); fetch('/img.png?d={d}&via=fetch').catch(function () {{}});</script>")
             return self._send(200, page("Net test " + d, body))
+        if p == "/touch-test":
+            # For native-touch checks: every event the page sees is reported to this website, so the website
+            # (not the tool that did the tapping) is the witness of what arrived and whether it was trusted.
+            tag = json.dumps(d)
+            body = (f"<h1>Touch test {html.escape(d)}</h1>"
+                    "<button id=tbtn type=button style='font-size:20px;padding:14px 22px'>Tap me</button><p id=tstate>idle</p>"
+                    "<form id=tform method=post action=/form><label>Name <input id=tname name=name autocapitalize=off autocorrect=off spellcheck=false></label>"
+                    "<button id=tsend type=submit style='font-size:18px;padding:10px 18px'>Send touch form</button></form>"
+                    "<div style='height:2600px'>tall content</div><p id=tbottom>bottom of the touch page</p>"
+                    "<script>(function () {"
+                    f" var d = {tag}; var last = 0;"
+                    " function tell(o) { try { o.kind = 'touch-event'; o.at = Date.now(); o.scrollY = Math.round(window.scrollY);"
+                    "   navigator.sendBeacon('/collect?d=' + encodeURIComponent(d), JSON.stringify(o)); } catch (e) {} }"
+                    " ['pointerdown', 'pointerup', 'pointercancel', 'touchstart', 'touchend', 'touchcancel', 'click', 'submit'].forEach(function (t) {"
+                    "   document.addEventListener(t, function (e) { var p = (e.changedTouches && e.changedTouches[0]) || e;"
+                    "     tell({type: t, trusted: e.isTrusted, pointerType: e.pointerType || null, target: e.target.id || e.target.tagName,"
+                    "           x: Math.round(p.clientX || 0), y: Math.round(p.clientY || 0), screenX: Math.round(p.screenX || 0), screenY: Math.round(p.screenY || 0)}); }, true); });"
+                    " document.getElementById('tbtn').addEventListener('click', function () { document.getElementById('tstate').textContent = 'tapped'; });"
+                    " document.getElementById('tname').addEventListener('input', function (e) { tell({type: 'input', trusted: e.isTrusted, inputType: e.inputType || null, target: 'tname', value: e.target.value}); });"
+                    " document.getElementById('tname').addEventListener('focus', function (e) { tell({type: 'focus', trusted: e.isTrusted, target: 'tname'}); });"
+                    " window.addEventListener('scroll', function () { var now = Date.now(); if (now - last > 250) { last = now; tell({type: 'scroll', trusted: true, target: 'window'}); } });"
+                    " tell({type: 'ready', trusted: true, target: 'page', innerWidth: window.innerWidth, innerHeight: window.innerHeight, dpr: window.devicePixelRatio,"
+                    "       webdriver: navigator.webdriver === true, ua: navigator.userAgent});"
+                    "})();</script>")
+            return self._send(200, page("Touch test " + d, body))
         if p == "/owner-page":
             body = (f"<h1>Owner page {html.escape(d)}</h1><p id=out>waiting</p>"
                     f"<img id=tp src='http://localhost:8765/img.png?tp=1&d={d}' width=10 height=10>"

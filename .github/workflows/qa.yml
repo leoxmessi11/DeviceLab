@@ -104,15 +104,6 @@ jobs:
           DRIVER_PID=$!
           for i in $(seq 1 15); do curl -sf http://127.0.0.1:9516/status && break; sleep 1; done
           curl -s http://127.0.0.1:9516/status >> "$OUT/safaridriver.txt" 2>&1
-          # What Safari's driver really offers (event stream, logs, taps): asked from the driver itself and kept as evidence.
-          SIM_CAPS="{\"browserName\":\"safari\",\"platformName\":\"iOS\",\"safari:useSimulator\":true,\"safari:deviceUDID\":\"$UDID\"}"
-          { /usr/bin/safaridriver --help; echo; ls /Applications | grep -i -E "safari|simulator|xcode"; } > "$OUT/safaridriver-help.txt" 2>&1
-          perl -e 'alarm shift; exec @ARGV' 240 python3 ../Probe/safari_probe.py http://127.0.0.1:9516 http://127.0.0.1:8765 "$OUT/safari-capabilities-mac.json" > "$OUT/safari-probe-mac.log" 2>&1
-          perl -e 'alarm shift; exec @ARGV' 300 python3 ../Probe/safari_probe.py http://127.0.0.1:9516 http://127.0.0.1:8765 "$OUT/safari-capabilities-simulator.json" "$SIM_CAPS" > "$OUT/safari-probe-simulator.log" 2>&1
-          # The same on the simulator with Apple's Simulator window open (taps may need its window).
-          open -a Simulator; sleep 12
-          perl -e 'alarm shift; exec @ARGV' 300 python3 ../Probe/safari_probe.py http://127.0.0.1:9516 http://127.0.0.1:8765 "$OUT/safari-capabilities-simulator-window.json" "$SIM_CAPS" > "$OUT/safari-probe-simulator-window.log" 2>&1
-          { find /private/tmp /private/var/tmp -name "*webinspector*" 2>/dev/null | head; xcrun simctl getenv "$UDID" RWI_LISTEN_SOCKET; xcrun simctl spawn "$UDID" launchctl print system 2>/dev/null | grep -i webinspector | head -5; } > "$OUT/simulator-webinspector.txt" 2>&1
           run_lab() { # name, label, capabilities
             LAB_MODE=safari LAB_REPORT="$1" LAB_LABEL="$2" LAB_CAPS="$3" LAB_HUB=http://127.0.0.1:9516 LAB_OUT="$OUT" \
               LAB_SITE=http://127.0.0.1:8765 LAB_SYSTEM="$(sw_vers -productName) $(sw_vers -productVersion)" \

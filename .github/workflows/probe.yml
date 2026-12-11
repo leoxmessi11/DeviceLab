@@ -1,0 +1,93 @@
+name: Probe (what Apple's tools really offer)
+
+# A short, separate check that asks Apple's own tools what they can do, and keeps the answers as
+# evidence (branch ci-results-probe). It runs only when the `probe` branch is pushed, or by hand.
+# Only Apple's tools, Python's standard library and plain git: nothing is downloaded.
+
+on:
+  push:
+    branches: [probe]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  probe:
+    runs-on: macos-15
+    timeout-minutes: 40
+    steps:
+      - name: Get the code
+        run: |
+          git clone --depth 1 --branch "${GITHUB_REF_NAME}" "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" app
+          cd app && git log -1 --format='%H %s' > ../commit.txt
+
+      - name: Test website and simulator
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/out"
+          cd app && RESULTS_DIR="$GITHUB_WORKSPACE/out" nohup python3 Tests/Fixture/server.py > "$GITHUB_WORKSPACE/out/fixture.log" 2>&1 &
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:8765/health && break; sleep 1; done
+          UDID=$(xcrun simctl list devices available -j | python3 -c '
+          import json,sys
+          d=json.load(sys.stdin)["devices"]
+          best=None
+          for rt,devs in d.items():
+              if "iOS" not in rt: continue
+              ver=tuple(int(x) for x in rt.split("iOS-")[-1].split("-") if x.isdigit())
+              for dev in devs:
+                  if dev["name"].startswith("iPhone") and (best is None or ver>best[0]):
+                      best=(ver,dev["udid"],dev["name"],rt)
+          print(best[1]); print(best[2], best[3], file=sys.stderr)')
+          echo "UDID=$UDID" >> "$GITHUB_ENV"
+          # The on-screen keyboard is used for typing, as on a phone.
+          defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false || true
+          xcrun simctl boot "$UDID" || true
+          xcrun simctl bootstatus "$UDID" -b
+
+      - name: Safari's driver with its event stream switched on
+        run: |
+          set +e
+          OUT="$GITHUB_WORKSPACE/out"
+          cd app
+          { sw_vers; /usr/bin/safaridriver --version; sudo /usr/bin/safaridriver --enable; echo "enable exit: $?"; /usr/bin/safaridriver --help; } > "$OUT/safaridriver.txt" 2>&1
+          nohup /usr/bin/safaridriver -p 9516 --bidi 9517 --diagnose > "$OUT/safaridriver.log" 2>&1 &
+          echo $! > "$OUT/driver.pid"
+          for i in $(seq 1 15); do curl -sf http://127.0.0.1:9516/status && break; sleep 1; done
+          SIM_CAPS="{\"browserName\":\"safari\",\"platformName\":\"iOS\",\"safari:useSimulator\":true,\"safari:deviceUDID\":\"$UDID\"}"
+          perl -e 'alarm shift; exec @ARGV' 300 python3 Tests/Probe/safari_probe.py http://127.0.0.1:9516 http://127.0.0.1:8765 "$OUT/safari-capabilities-mac.json" > "$OUT/safari-probe-mac.log" 2>&1
+          perl -e 'alarm shift; exec @ARGV' 420 python3 Tests/Probe/safari_probe.py http://127.0.0.1:9516 http://127.0.0.1:8765 "$OUT/safari-capabilities-simulator.json" "$SIM_CAPS" > "$OUT/safari-probe-simulator.log" 2>&1
+          tail -3 "$OUT/safari-probe-mac.log" "$OUT/safari-probe-simulator.log"
+          true
+
+      - name: Native touch agent (Apple XCUITest)
+        run: |
+          set +e
+          OUT="$GITHUB_WORKSPACE/out"
+          cd app/Host/TouchAgent
+          python3 make_project.py
+          xcodebuild build-for-testing -project TouchAgent.xcodeproj -scheme TouchAgent -destination "id=$UDID" -derivedDataPath "$GITHUB_WORKSPACE/agent-build" > "$OUT/agent-build.log" 2>&1
+          echo "build exit: $?" | tee "$OUT/agent-build-exit.txt"
+          grep -E "error:|warning: unre|BUILD|TEST" "$OUT/agent-build.log" | tail -20
+          TEST_RUNNER_DEVICELAB_AGENT_PORT=8799 TEST_RUNNER_DEVICELAB_AGENT_MINUTES=12 nohup xcodebuild test-without-building -project TouchAgent.xcodeproj -scheme TouchAgent \
+            -destination "id=$UDID" -derivedDataPath "$GITHUB_WORKSPACE/agent-build" -only-testing:TouchAgentUITests/DeviceLabTouchAgent/testServe > "$OUT/agent-run.log" 2>&1 &
+          cd ../..
+          perl -e 'alarm shift; exec @ARGV' 600 python3 Tests/Probe/agent_probe.py http://127.0.0.1:8799 http://127.0.0.1:8765 "$UDID" "$OUT/agent-probe.json" http://127.0.0.1:9516 > "$OUT/agent-probe.log" 2>&1
+          tail -5 "$OUT/agent-probe.log"
+          curl -s -X POST http://127.0.0.1:8799/stop -d '{}' > /dev/null 2>&1
+          sleep 5
+          grep -E "error|Test Case|Executed|\*\* TEST" "$OUT/agent-run.log" | tail -12
+          kill "$(cat "$OUT/driver.pid")" 2>/dev/null
+          true
+
+      - name: Publish the answers
+        if: always()
+        run: |
+          cd "$GITHUB_WORKSPACE/out"
+          cp ../commit.txt . || true
+          sleep 3
+          rm -f driver.pid
+          git init -q -b ci-results-probe
+          git config user.name "qa-bot"; git config user.email "qa-bot@users.noreply.github.com"
+          echo "run ${{ github.run_id }} attempt ${{ github.run_attempt }}" > RUN.txt
+          git add -A && git commit -qm "Probe answers for $(cut -c1-12 commit.txt)"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" ci-results-probe

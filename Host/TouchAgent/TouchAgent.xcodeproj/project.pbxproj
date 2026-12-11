@@ -1,0 +1,38 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+		06643AD68A7492DC850AF9DE = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = ( ); runOnlyForDeploymentPostprocessing = 0; };
+		0A5D749F902FE37F17BE213F = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TouchAgentHost.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		1145D1423D6576739A5101AB = {isa = PBXBuildFile; fileRef = 1B5106C0D2CFF71134E687A5; };
+		11BEEC96DCDC0B08463B3791 = {isa = XCConfigurationList; buildConfigurations = (6576A2D60BE72B5E70160139, 5E41045C6B495AB58E9F7E54, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Debug; };
+		1B5106C0D2CFF71134E687A5 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HostApp.swift; sourceTree = "<group>"; };
+		22CDC689CE4975415DD9C2FA = {isa = XCBuildConfiguration; buildSettings = { PRODUCT_NAME = TouchAgentHost; PRODUCT_BUNDLE_IDENTIFIER = com.leoxmessi11.DeviceLab.touchagent; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_KEY_UILaunchScreen_Generation = YES; INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES; MARKETING_VERSION = 1.0; CURRENT_PROJECT_VERSION = 1; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks"; }; name = Release; };
+		246E900D8A59BE46F4E6C9A4 = {isa = XCConfigurationList; buildConfigurations = (8FD0FD73E95D596F872D7A47, E8C1851BF62A19EAA66BB9F2, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Debug; };
+		2655A1D81DA20103581A3550 = {isa = PBXNativeTarget; buildConfigurationList = CB788B0BB656B567F2D0308A; buildPhases = (BE7C73246744DAA925B9DC68, 06643AD68A7492DC850AF9DE, 5BB1CA91B34CE717F43A6A46, ); buildRules = ( ); dependencies = ( ); name = TouchAgentHost; productName = TouchAgentHost; productReference = 0A5D749F902FE37F17BE213F; productType = "com.apple.product-type.application"; };
+		2A6EF8931F8AC69FAF4E978E = {isa = XCBuildConfiguration; buildSettings = { PRODUCT_NAME = TouchAgentHost; PRODUCT_BUNDLE_IDENTIFIER = com.leoxmessi11.DeviceLab.touchagent; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_KEY_UILaunchScreen_Generation = YES; INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES; MARKETING_VERSION = 1.0; CURRENT_PROJECT_VERSION = 1; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks"; }; name = Debug; };
+		325B84F3DF456BC9E1C7BB63 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (7FB44E37A1514549E4FE6393, ); runOnlyForDeploymentPostprocessing = 0; };
+		4DF30179FF533F1359BFC91A = {isa = PBXGroup; children = (0A5D749F902FE37F17BE213F, 9558ABA409D62611C531A2E4, ); name = Products; sourceTree = "<group>"; };
+		59C6E41569FA6E03BD6C0C61 = {isa = PBXGroup; children = (7C065844C0D13F672A1FBD98, 4DF30179FF533F1359BFC91A, ); sourceTree = "<group>"; };
+		5BB1CA91B34CE717F43A6A46 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = ( ); runOnlyForDeploymentPostprocessing = 0; };
+		5E41045C6B495AB58E9F7E54 = {isa = XCBuildConfiguration; buildSettings = { PRODUCT_NAME = TouchAgentUITests; PRODUCT_BUNDLE_IDENTIFIER = com.leoxmessi11.DeviceLab.touchagent.uitests; GENERATE_INFOPLIST_FILE = YES; TEST_TARGET_NAME = TouchAgentHost; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks"; }; name = Release; };
+		6576A2D60BE72B5E70160139 = {isa = XCBuildConfiguration; buildSettings = { PRODUCT_NAME = TouchAgentUITests; PRODUCT_BUNDLE_IDENTIFIER = com.leoxmessi11.DeviceLab.touchagent.uitests; GENERATE_INFOPLIST_FILE = YES; TEST_TARGET_NAME = TouchAgentHost; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks"; }; name = Debug; };
+		6F8F9DAF3971AA5CEF53860D = {isa = PBXProject; attributes = {BuildIndependentTargetsInParallel = 1; LastSwiftUpdateCheck = 1600; LastUpgradeCheck = 1600; TargetAttributes = {EF07344819177EB19B7A3542 = {TestTargetID = 2655A1D81DA20103581A3550; }; }; }; buildConfigurationList = 246E900D8A59BE46F4E6C9A4; compatibilityVersion = "Xcode 15.0"; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en, Base, ); mainGroup = 59C6E41569FA6E03BD6C0C61; productRefGroup = 4DF30179FF533F1359BFC91A; projectDirPath = ""; projectRoot = ""; targets = (2655A1D81DA20103581A3550, EF07344819177EB19B7A3542, ); };
+		79D9ED6440991E0708914A68 = {isa = PBXTargetDependency; target = 2655A1D81DA20103581A3550; targetProxy = EBFBCC6C1F870B7D871C66C1; };
+		7C065844C0D13F672A1FBD98 = {isa = PBXGroup; children = (1B5106C0D2CFF71134E687A5, C8276BB0002D81C64A3A433C, ); path = Agent; sourceTree = "<group>"; };
+		7FB44E37A1514549E4FE6393 = {isa = PBXBuildFile; fileRef = C8276BB0002D81C64A3A433C; };
+		8FD0FD73E95D596F872D7A47 = {isa = XCBuildConfiguration; buildSettings = { ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; IPHONEOS_DEPLOYMENT_TARGET = 16.0; SDKROOT = iphoneos; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = "1,2"; ENABLE_TESTABILITY = YES; SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG; ONLY_ACTIVE_ARCH = YES; DEBUG_INFORMATION_FORMAT = dwarf; CODE_SIGN_STYLE = Manual; CODE_SIGN_IDENTITY = "-"; }; name = Debug; };
+		9558ABA409D62611C531A2E4 = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TouchAgentUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		B81480F431BD8794073272CB = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = ( ); runOnlyForDeploymentPostprocessing = 0; };
+		BE7C73246744DAA925B9DC68 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (1145D1423D6576739A5101AB, ); runOnlyForDeploymentPostprocessing = 0; };
+		C8276BB0002D81C64A3A433C = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TouchAgent.swift; sourceTree = "<group>"; };
+		CB788B0BB656B567F2D0308A = {isa = XCConfigurationList; buildConfigurations = (2A6EF8931F8AC69FAF4E978E, 22CDC689CE4975415DD9C2FA, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Debug; };
+		E8C1851BF62A19EAA66BB9F2 = {isa = XCBuildConfiguration; buildSettings = { ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; IPHONEOS_DEPLOYMENT_TARGET = 16.0; SDKROOT = iphoneos; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = "1,2"; ENABLE_TESTABILITY = YES; SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG; ONLY_ACTIVE_ARCH = YES; DEBUG_INFORMATION_FORMAT = dwarf; CODE_SIGN_STYLE = Manual; CODE_SIGN_IDENTITY = "-"; }; name = Release; };
+		EBFBCC6C1F870B7D871C66C1 = {isa = PBXContainerItemProxy; containerPortal = 6F8F9DAF3971AA5CEF53860D; proxyType = 1; remoteGlobalIDString = 2655A1D81DA20103581A3550; remoteInfo = TouchAgentHost; };
+		EF07344819177EB19B7A3542 = {isa = PBXNativeTarget; buildConfigurationList = 11BEEC96DCDC0B08463B3791; buildPhases = (325B84F3DF456BC9E1C7BB63, B81480F431BD8794073272CB, ); buildRules = ( ); dependencies = (79D9ED6440991E0708914A68, ); name = TouchAgentUITests; productName = TouchAgentUITests; productReference = 9558ABA409D62611C531A2E4; productType = "com.apple.product-type.bundle.ui-testing"; };
+	};
+	rootObject = 6F8F9DAF3971AA5CEF53860D;
+}
