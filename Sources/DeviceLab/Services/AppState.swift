@@ -26,6 +26,8 @@ final class AppState: ObservableObject {
     /// True when the saved settings could not be read at start: the retention time in memory is then only
     /// the default, and files must not be deleted by age on that basis.
     private var retentionIsDefaultOnly = false
+    /// When tests and Claude loaded pages, per authorized domain (for the polite rate limit).
+    var automatedLoads: [String: [Date]] = [:]
 
     init() {
         SecureStore.cleanUpAfterReinstall()
@@ -45,6 +47,7 @@ final class AppState: ObservableObject {
         retentionIsDefaultOnly = SecureStore.loadProblem != nil
         purgeExpired()
         if !leftoverRealSessions.isEmpty { Task { await self.closeLeftoverRealSessions() } }
+        Task { await self.refreshOwnerMode() }
     }
 
     // MARK: Persistence
@@ -132,7 +135,11 @@ final class AppState: ObservableObject {
 
     func removeAuthorizedDomain(_ domain: String) {
         data.authorizedDomains.removeAll { $0 == domain }
+        let hadOwnerMode = data.domainPolicies?[domain]?.ownerModeOn == true
+        data.domainPolicies?.removeValue(forKey: domain)
+        automatedLoads.removeValue(forKey: domain)
         log(.user, "Remove domain", domain)
+        if hadOwnerMode { Task { await self.refreshOwnerMode() } }
     }
 
     func isAuthorized(_ url: URL) -> Bool {
@@ -195,6 +202,10 @@ final class AppState: ObservableObject {
             log(actor, "Navigate", device: id, "\(url.absoluteString.withoutLogin): \(message)", success: false)
             throw LabError(message)
         }
+        do { try checkAutomatedRate(url, actor: actor) } catch {
+            log(actor, "Navigate", device: id, "\(url.absoluteString.withoutLogin): \(error.localizedDescription)", success: false)
+            throw error
+        }
         if !wait {
             tab.open(url)
             log(actor, "Navigate", device: id, url.absoluteString.withoutLogin)
@@ -244,6 +255,7 @@ final class AppState: ObservableObject {
         let r = try requireRuntime(id)
         if !r.real.isConnected { try await connectReal(id, actor: actor) }
         do {
+            try checkAutomatedRate(url, actor: actor)
             let load: RealLoad
             do {
                 load = try await r.real.open(url, timeout: r.config.testingProfile.loadTimeout)
@@ -328,6 +340,10 @@ final class AppState: ObservableObject {
             let message = "\(url.host ?? url.absoluteString) is not on your authorized-domains list."
             log(actor, "Phone: open link", device: id, message, success: false)
             throw LabError(message)
+        }
+        do { try checkAutomatedRate(url, actor: actor) } catch {
+            log(actor, "Phone: open link", device: id, error.localizedDescription, success: false)
+            throw error
         }
         try await phoneAction(id, actor: actor, "open link", url.absoluteString.withoutLogin) { try await $0.openLink(url) }
     }
@@ -448,6 +464,8 @@ final class AppState: ObservableObject {
         data = AppData()
         startupProblem = nil
         retentionIsDefaultOnly = false
+        automatedLoads.removeAll()
+        await refreshOwnerMode()
         for r in runtimes { if let c = config(r.id) { await r.apply(c) } }
         saveNow()
         banner = "All DeviceLab data was deleted."

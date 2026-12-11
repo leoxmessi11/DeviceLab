@@ -46,6 +46,12 @@ final class DeviceRuntime: ObservableObject, Identifiable {
     private var dataStore: WKWebsiteDataStore?
     private var ruleList: WKContentRuleList?
     private var blockAllList: WKContentRuleList?
+    /// Owner-approved test mode (set by AppState): what to send to a verified site, the header names
+    /// that must not follow a redirect elsewhere, and the third-party block with its page script.
+    var ownerAccess: ((URL) -> OwnerAccess?)?
+    var ownerHeaderNames: (() -> [String])?
+    private var ownerRules: WKContentRuleList?
+    private var ownerScript: String?
     private var routeMonitor: Task<Void, Never>?
     private var dialogTimer: Task<Void, Never>?
     /// The start that is under way, if any, so a second caller waits for it instead of racing it.
@@ -304,12 +310,39 @@ final class DeviceRuntime: ObservableObject, Identifiable {
         c.defaultWebpagePreferences.allowsContentJavaScript = config.javaScriptEnabled
         c.defaultWebpagePreferences.preferredContentMode = .mobile
         let ucc = WKUserContentController()
-        ucc.addUserScript(WKUserScript(source: WebScripts.emulationShim(config: config), injectionTime: .atDocumentStart, forMainFrameOnly: false))
-        ucc.addUserScript(WKUserScript(source: WebScripts.errorCapture, injectionTime: .atDocumentStart, forMainFrameOnly: true))
+        addScripts(to: ucc)
         if let ruleList { ucc.add(ruleList) }
+        if let ownerRules { ucc.add(ownerRules) }
         if routeBlocked, let blockAllList { ucc.add(blockAllList) }
         c.userContentController = ucc
         return c
+    }
+
+    private func addScripts(to ucc: WKUserContentController) {
+        ucc.addUserScript(WKUserScript(source: WebScripts.emulationShim(config: config), injectionTime: .atDocumentStart, forMainFrameOnly: false))
+        ucc.addUserScript(WKUserScript(source: WebScripts.errorCapture, injectionTime: .atDocumentStart, forMainFrameOnly: true))
+        if let ownerScript {
+            ucc.addUserScript(WKUserScript(source: ownerScript, injectionTime: .atDocumentStart, forMainFrameOnly: false))
+        }
+    }
+
+    /// Switches owner-approved test mode rules for every open tab (and for tabs opened later).
+    func setOwnerMode(rules: WKContentRuleList?, script: String?) {
+        let oldRules = ownerRules
+        let scriptChanged = script != ownerScript
+        ownerRules = rules
+        ownerScript = script
+        var seen: Set<ObjectIdentifier> = []
+        for tab in tabs {
+            let ucc = tab.webView.configuration.userContentController
+            guard seen.insert(ObjectIdentifier(ucc)).inserted else { continue }
+            if let oldRules, oldRules !== rules { ucc.remove(oldRules) }
+            if let rules, oldRules !== rules { ucc.add(rules) }
+            if scriptChanged {
+                ucc.removeAllUserScripts()
+                addScripts(to: ucc)
+            }
+        }
     }
 
     @discardableResult

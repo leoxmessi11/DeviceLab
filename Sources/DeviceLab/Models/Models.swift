@@ -28,6 +28,10 @@ struct EnvironmentConfig: Codable, Identifiable, Hashable {
     /// Optional genuine Android phone or emulator for this device, where real apps run. It is
     /// remote-controlled through Appium (on the user's computer or a device service). nil = none.
     var phone: PhoneLink? = nil
+    /// Global Privacy Control: tells websites "do not sell or share my data" (Sec-GPC: 1 and
+    /// navigator.globalPrivacyControl). A privacy request, not a disguise. nil = off (older settings).
+    var globalPrivacyControl: Bool? = nil
+    var sendsGPC: Bool { globalPrivacyControl ?? false }
 
     /// Accept-Language value matching the simulated language, or nil to leave the system value.
     var acceptLanguage: String? {
@@ -40,12 +44,17 @@ struct EnvironmentConfig: Codable, Identifiable, Hashable {
 
     var title: String { "Device \(id) · \(spec.manufacturer) \(spec.model)" }
 
-    /// The UA sent to websites, always ending with the DeviceLab test tag.
-    var effectiveUserAgent: String {
-        let base = browser == .custom && !customUserAgent.trimmingCharacters(in: .whitespaces).isEmpty
+    /// The device profile's own UA, without the DeviceLab tag. Sent only to a site whose owner has
+    /// verified it and allowed it in their test policy (see DomainPolicy); everywhere else the tag is added.
+    var profileUserAgent: String {
+        browser == .custom && !customUserAgent.trimmingCharacters(in: .whitespaces).isEmpty
             ? customUserAgent
             : DeviceCatalog.userAgent(spec: spec, osVersion: osVersion, browser: browser)
-        return base + " " + DeviceCatalog.trafficTag(deviceID: id, model: "\(spec.manufacturer) \(spec.model)")
+    }
+
+    /// The UA sent to websites, always ending with the DeviceLab test tag.
+    var effectiveUserAgent: String {
+        profileUserAgent + " " + DeviceCatalog.trafficTag(deviceID: id, model: "\(spec.manufacturer) \(spec.model)")
     }
 
     var osText: String { "\(spec.platform.rawValue) \(osVersion)" }
@@ -212,6 +221,58 @@ struct AppData: Codable {
     /// Remote browsers that are open right now. Kept so that a browser left running when the app was
     /// closed can be shut down the next time the app starts.
     var openRealSessions: [OpenRealSession]? = nil
+    /// What site owners have proven and allowed, by authorized domain. Optional so older data still loads.
+    var domainPolicies: [String: DomainPolicy]? = nil
+    /// Android apps (package names) the user lets Claude tap and type in, besides Android's own screens.
+    var phoneAppsForClaude: [String]? = nil
+}
+
+/// Proof that the user controls an authorized domain, and what its owner allows.
+/// "Declared" = the user ticked "I own this or have permission". "Verified" = the site itself serves the
+/// app's random token at /.well-known/devicelab-verification.txt, which only someone who controls the
+/// site can do. Verification lasts 30 days, then must be repeated.
+struct DomainPolicy: Codable, Hashable {
+    var token: String = DomainPolicy.newToken()
+    var verifiedAt: Date?
+    /// Where the token was read (https://domain, or http://host:port for a computer on the local network).
+    var verifiedVia: String?
+    /// The owner's test policy, read from /.well-known/devicelab-policy.json (nil = none published).
+    var policy: OwnerTestPolicy?
+    /// The user's switch for owner-approved test mode on this domain.
+    var ownerModeOn = false
+    /// Optional header the owner's firewall uses to recognise test traffic (for example a skip rule).
+    /// Stored encrypted with the rest of the app data, sent only to this domain, never shown to Claude.
+    var ownerHeaderName: String?
+    var ownerHeaderValue: String?
+
+    static let validity: TimeInterval = 30 * 24 * 3600
+
+    var isVerified: Bool {
+        guard let verifiedAt else { return false }
+        return Date().timeIntervalSince(verifiedAt) < Self.validity
+    }
+    var verificationLine: String { "devicelab-verification=\(token)" }
+    var hasOwnerHeader: Bool { !(ownerHeaderName ?? "").isEmpty && !(ownerHeaderValue ?? "").isEmpty }
+    /// Owner-approved test mode is on and still valid.
+    var ownerModeActive: Bool { ownerModeOn && isVerified }
+    /// The device's own user agent may be sent without the DeviceLab tag.
+    var realisticUserAgentActive: Bool { ownerModeActive && policy?.allowRealisticUserAgent == true }
+
+    static func newToken() -> String {
+        (0..<24).map { _ in String("0123456789abcdef".randomElement()!) }.joined()
+    }
+}
+
+/// A site owner's test policy, published by the owner on their own site.
+struct OwnerTestPolicy: Codable, Hashable {
+    /// The owner allows DeviceLab to send the device's own user agent without the test tag.
+    var allowRealisticUserAgent = false
+    /// Most automated page loads per minute the owner allows (nil = the app's default).
+    var maxRequestsPerMinute: Int?
+    /// Other hosts the owner's pages need (their own CDN, for example). Everything else from other
+    /// sites is blocked in owner-approved test mode.
+    var allowedThirdPartyHosts: [String] = []
+    var contact: String?
 }
 
 /// One open remote browser: where it runs and its WebDriver session id. No user name or key.

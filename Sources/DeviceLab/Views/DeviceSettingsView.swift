@@ -36,6 +36,8 @@ struct DeviceSettingsView: View {
                             .autocorrectionDisabled()
                     }
                     Toggle("JavaScript", isOn: $config.javaScriptEnabled)
+                    Toggle("Send Global Privacy Control (do not sell or share)", isOn: Binding(
+                        get: { config.sendsGPC }, set: { config.globalPrivacyControl = $0 }))
                     TextField("Start page", text: $config.homeURL)
                         .keyboardType(.URL).textInputAutocapitalization(.never).autocorrectionDisabled()
                     VStack(alignment: .leading, spacing: 4) {
@@ -45,7 +47,7 @@ struct DeviceSettingsView: View {
                 } header: {
                     Text("Operating system & browser")
                 } footer: {
-                    Text("The DeviceLab test tag is always added to the user agent so site owners can identify test traffic. The built-in browser renders with Apple WebKit on every profile; for a genuine Chrome engine see \"Real browser engine\" below.")
+                    Text("The DeviceLab test tag is added to the user agent so site owners can identify test traffic. The only exception is a site whose owner verified it and allows the device's own user agent (Privacy → Authorized domains → owner-approved test mode); test traffic there carries the X-DeviceLab-Test header instead. Global Privacy Control is a privacy request that sites in California, Colorado and other places must honour; it does not hide anything. The built-in browser renders with Apple WebKit on every profile; for a genuine Chrome engine see \"Real browser engine\" below.")
                 }
 
                 Section {

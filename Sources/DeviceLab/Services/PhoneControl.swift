@@ -286,7 +286,7 @@ final class PhoneSession {
         try await client.navigate(url, timeout: 60)
     }
 
-    private static func checkPackage(_ package: String) throws {
+    static func checkPackage(_ package: String) throws {
         let ok = !package.isEmpty && package.count < 200 && package.contains(".")
             && package.allSatisfy { $0.isLetter || $0.isNumber || $0 == "." || $0 == "_" }
         guard ok else { throw LabError("\"\(package.prefix(80))\" is not an Android app name. App names look like com.android.chrome.") }

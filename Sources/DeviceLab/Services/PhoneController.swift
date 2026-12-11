@@ -165,6 +165,12 @@ final class PhoneController: ObservableObject {
     func setLocation(latitude: Double, longitude: Double) async throws {
         try await work(refresh: false) { try await $0.setLocation(latitude: latitude, longitude: longitude) }
     }
+    /// The app in front right now, asked fresh from the phone.
+    func appInFront() async throws -> String {
+        let app = try await work(refresh: false) { try await $0.currentApp() }
+        currentApp = app
+        return app
+    }
     func isInstalled(_ package: String) async throws -> Bool {
         try await work(refresh: false) { try await $0.isInstalled(package) }
     }

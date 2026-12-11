@@ -196,10 +196,27 @@ final class BrowserTab: NSObject, ObservableObject, Identifiable, WKNavigationDe
         webView.load(request(for: url))
     }
 
-    /// A page request carrying this device's language.
+    /// What a page load to this address should carry: the device's language, its Global Privacy Control
+    /// signal, and, only on a site whose owner verified it and turned on owner-approved test mode, the test
+    /// header (and the owner's own header). The user agent keeps the DeviceLab tag everywhere else.
+    func pageProfile(for url: URL) -> (userAgent: String?, headers: [String: String]) {
+        var headers: [String: String] = [:]
+        if let acceptLanguage { headers["Accept-Language"] = acceptLanguage }
+        if owner?.config.sendsGPC == true { headers["Sec-GPC"] = "1" }
+        var userAgent = owner?.config.effectiveUserAgent
+        if let access = owner?.ownerAccess?(url) {
+            headers.merge(access.headers) { current, _ in current }
+            if access.realisticUserAgent { userAgent = owner?.config.profileUserAgent }
+        }
+        return (userAgent, headers)
+    }
+
+    /// A page request carrying this device's language (and the other page-load headers above).
     private func request(for url: URL) -> URLRequest {
         var r = URLRequest(url: url)
-        if let acceptLanguage { r.setValue(acceptLanguage, forHTTPHeaderField: "Accept-Language") }
+        let profile = pageProfile(for: url)
+        if let ua = profile.userAgent, webView.customUserAgent != ua { webView.customUserAgent = ua }
+        for (name, value) in profile.headers { r.setValue(value, forHTTPHeaderField: name) }
         return r
     }
 
@@ -351,11 +368,27 @@ final class BrowserTab: NSObject, ObservableObject, Identifiable, WKNavigationDe
             decisionHandler(.download)
             return
         }
-        if let acceptLanguage, isMainFrame,
+        // Headers and user agent this page load should have (language, privacy signal, owner test mode).
+        // Owner headers never travel on to another site, for example through a redirect.
+        var needsReissue = false
+        var wanted: [String: String] = [:]
+        var unwanted: [String] = []
+        if isMainFrame, let url = req.url, let scheme = url.scheme?.lowercased(), scheme == "http" || scheme == "https" {
+            let profile = pageProfile(for: url)
+            wanted = profile.headers
+            unwanted = (owner?.ownerHeaderNames?() ?? []).filter { name in
+                !wanted.keys.contains { $0.caseInsensitiveCompare(name) == .orderedSame } && req.value(forHTTPHeaderField: name) != nil
+            }
+            if let ua = profile.userAgent, webView.customUserAgent != ua {
+                webView.customUserAgent = ua
+                needsReissue = true
+            }
+            if wanted.contains(where: { req.value(forHTTPHeaderField: $0.key) != $0.value }) || !unwanted.isEmpty { needsReissue = true }
+        }
+        if needsReissue, isMainFrame,
            (req.httpMethod ?? "GET").uppercased() == "GET",
-           let url = req.url, let scheme = url.scheme?.lowercased(), scheme == "http" || scheme == "https",
+           let url = req.url,
            navigationAction.navigationType != .backForward, navigationAction.navigationType != .reload,
-           req.value(forHTTPHeaderField: "Accept-Language") != acceptLanguage,
            languageReloadURL != url {
             // A page that sends the visitor on by script right after it opened, with nobody touching it,
             // is a redirect: remember it, so Back does not land on it and bounce forward again.
@@ -366,7 +399,8 @@ final class BrowserTab: NSObject, ObservableObject, Identifiable, WKNavigationDe
             decisionHandler(.cancel)
             languageReloadURL = url
             var reissued = req
-            reissued.setValue(acceptLanguage, forHTTPHeaderField: "Accept-Language")
+            for name in unwanted { reissued.setValue(nil, forHTTPHeaderField: name) }
+            for (name, value) in wanted { reissued.setValue(value, forHTTPHeaderField: name) }
             webView.load(reissued)
             return
         }

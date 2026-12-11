@@ -48,6 +48,13 @@ emulated phones at once, from one dashboard, with Claude as an optional natural-
   applied on the phone (switch in settings); its model, Android version, network and sensors are the phone's own.
   Each device can have its own phone (by its `adb` serial). Setup for a beginner: [Docs/DEVICE_HOST.md](Docs/DEVICE_HOST.md).
   Tested with Appium 4.1.0 and Google's Android 14 emulator in the Android lab job.
+- **Site-owner authorization**: authorized domains are either *declared* by you or *verified* by the site itself
+  (a token file at `/.well-known/devicelab-verification.txt`). On a verified site you can switch on
+  **owner-approved test mode**: the device's own user agent (if the owner's policy file allows it), the
+  `X-DeviceLab-Test` header plus an optional firewall header, requests to other sites blocked, and the owner's
+  rate limit. Tests and Claude keep a polite pace everywhere (120 page loads a minute per domain by default).
+  Each device can send **Global Privacy Control**. On a linked phone, Claude taps and types only in Android's own
+  screens, apps you list, or Chrome on an authorized site. Why, with sources: [Docs/AUTOMATED_TRAFFIC.md](Docs/AUTOMATED_TRAFFIC.md).
 - **What websites see**: for each device, the configured value next to the value measured in the page, and whether
   it is sent with requests, read by scripts or seen by style sheets. iOS limits are labelled, not hidden.
 - **Tests** (authorized domains only): page load and HTTP status, responsiveness (horizontal overflow, viewport tag),
@@ -128,6 +135,7 @@ Docs/                                     architecture, App Store compliance rep
 
 ## Documentation
 
+- [Docs/AUTOMATED_TRAFFIC.md](Docs/AUTOMATED_TRAFFIC.md): what automated traffic is legitimate, what needs the owner's permission, what is left out, and why
 - [Docs/ARCHITECTURE.md](Docs/ARCHITECTURE.md): design, why native iOS, data flow, limits and scaling
 - [Docs/APP_STORE_COMPLIANCE.md](Docs/APP_STORE_COMPLIANCE.md): optional, only needed for an App Store release
 - [Docs/QA_REPORT.md](Docs/QA_REPORT.md): full QA results, bugs fixed, performance, and the 15 QA answers

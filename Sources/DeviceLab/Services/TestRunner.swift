@@ -119,6 +119,8 @@ final class TestRunner: ObservableObject {
             result.attempts = attempt
             progress[id] = attempt == 1 ? "Loading page" : "Retrying load"
             do {
+                // Automated loads keep a polite pace, also when the user started the test.
+                try app.checkAutomatedRate(url, actor: .system)
                 outcome = try await tab.load(url, timeout: config.testingProfile.loadTimeout)
                 break
             } catch {

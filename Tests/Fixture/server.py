@@ -76,8 +76,10 @@ def page(title, body, viewport=True):
 # Answers like Appium does, so the iPhone app's phone screen, audit log and Claude tool can be checked
 # on the Mac. It is NOT Android: the real Appium with a genuine Android emulator is checked by the
 # Android lab job (.github/workflows/android.yml). Everything it was asked is listed at /fake-appium/log.
-FAKE = {"sessions": {}, "log": [], "app": "com.google.android.apps.nexuslauncher", "loc": None, "typed": "",
-        "installed": {"com.android.chrome", "com.android.settings", "com.android.vending", "com.google.android.apps.nexuslauncher"}}
+FAKE = {"sessions": {}, "log": [], "app": "com.google.android.apps.nexuslauncher", "loc": None, "typed": "", "url": "",
+        "installed": {"com.android.chrome", "com.android.settings", "com.android.vending", "com.google.android.apps.nexuslauncher", "com.example.shop"}}
+# What the site owner publishes under /.well-known (set by the QA run through POST /qa/owner).
+OWNER = {"token": None, "policy": None}
 
 def fake_source():
     t = html.escape(FAKE["typed"], quote=True)
@@ -85,6 +87,11 @@ def fake_source():
         rows = ["Network &amp; internet", "Connected devices", "Apps", "Display"]
         items = "".join(f'<android.widget.TextView text="{r}" content-desc="" resource-id="android:id/title" clickable="true" displayed="true" bounds="[0,{400 + i * 200}][1080,{560 + i * 200}]" />' for i, r in enumerate(rows))
         return f'<hierarchy><android.widget.FrameLayout text="" clickable="false" bounds="[0,0][1080,2400]">{items}<android.widget.EditText text="{t}" content-desc="Search settings" clickable="true" bounds="[40,200][1040,320]" /></android.widget.FrameLayout></hierarchy>'
+    if FAKE["app"] == "com.android.chrome":
+        u = html.escape(FAKE["url"], quote=True)
+        return f'<hierarchy><android.widget.EditText text="{u}" content-desc="" resource-id="com.android.chrome:id/url_bar" clickable="true" bounds="[100,100][900,200]" /><android.widget.Button text="Send" content-desc="" resource-id="send" clickable="true" bounds="[100,900][500,1000]" /></hierarchy>'
+    if FAKE["app"] == "com.example.shop":
+        return '<hierarchy><android.widget.Button text="Buy now" content-desc="" resource-id="buy" clickable="true" bounds="[100,900][980,1040]" /></hierarchy>'
     return '<hierarchy><android.widget.TextView text="Chrome" content-desc="Chrome" clickable="true" bounds="[100,1800][300,2000]" /><android.widget.TextView text="Settings" content-desc="Settings" clickable="true" bounds="[400,1800][600,2000]" /></hierarchy>'
 
 def fake_appium(h, method, path, body):
@@ -108,7 +115,7 @@ def fake_appium(h, method, path, body):
     if cmd == "/source": return ok(fake_source())
     if cmd == "/location": return ok(FAKE["loc"] or {"latitude": 0, "longitude": 0, "altitude": 0})
     if cmd == "/url" and method == "POST":
-        FAKE["app"] = "com.android.chrome"; return ok(None)
+        FAKE["app"] = "com.android.chrome"; FAKE["url"] = body.get("url", ""); return ok(None)
     if cmd == "/actions":
         if method == "POST":
             for a in body.get("actions", []):
@@ -343,6 +350,22 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, page(kind, f"<h1 id=h>{kind}</h1>"))
         if p == "/health":
             return self._json({"ok": True})
+        # ---------- site-owner files and the owner-approved test mode page ----------
+        if p == "/.well-known/devicelab-verification.txt":
+            if not OWNER["token"]: return self._send(404, "not found", "text/plain")
+            return self._send(200, f"# DeviceLab owner verification\ndevicelab-verification={OWNER['token']}\n", "text/plain")
+        if p == "/.well-known/devicelab-policy.json":
+            if OWNER["policy"] is None: return self._send(404, "not found", "text/plain")
+            return self._json(OWNER["policy"])
+        if p == "/owner-page":
+            body = (f"<h1>Owner page {html.escape(d)}</h1><p id=out>waiting</p>"
+                    f"<img id=tp src='http://localhost:8765/img.png?tp=1&d={d}' width=10 height=10>"
+                    "<script>(async function () {"
+                    f" try {{ await fetch('/img.png?d={d}&via=fetch'); }} catch (e) {{}}"
+                    f" try {{ const x = new XMLHttpRequest(); x.open('GET', '/img.png?d={d}&via=xhr'); x.send(); }} catch (e) {{}}"
+                    " document.getElementById('out').textContent = JSON.stringify({gpc: navigator.globalPrivacyControl === true, ua: navigator.userAgent});"
+                    "})();</script>")
+            return self._send(200, page("Owner page " + d, body))
         return self._send(404, page("Not found", "<h1>404</h1>"))
 
     # ---------- POST ----------
@@ -360,6 +383,11 @@ class Handler(BaseHTTPRequestHandler):
             return fake_appium(self, "POST", urllib.parse.urlparse(self.path).path, data)
         parsed, q = self._record(body)
         p = parsed.path
+        if p == "/qa/owner":
+            try: data = json.loads(body or b"{}")
+            except Exception: data = {}
+            OWNER["token"] = data.get("token"); OWNER["policy"] = data.get("policy")
+            return self._json({"ok": True})
         if p == "/collect":
             d = q.get("d", "?")
             try: data = json.loads(body)

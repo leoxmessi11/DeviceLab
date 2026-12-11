@@ -26,6 +26,7 @@ struct PrivacyView: View {
                 claudeSection
                 permissionsSection
                 domainsSection
+                phoneAppsSection
                 storedSection
                 transmittedSection
                 retentionSection
@@ -98,7 +99,15 @@ struct PrivacyView: View {
     private var domainsSection: some View {
         Section {
             ForEach(app.data.authorizedDomains, id: \.self) { d in
-                Label(d, systemImage: "checkmark.shield")
+                NavigationLink { DomainOwnerView(domain: d) } label: {
+                    let p = app.domainPolicy(d)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Label(d, systemImage: p?.isVerified == true ? "checkmark.seal.fill" : "checkmark.shield")
+                        Text(p?.isVerified == true ? (p?.ownerModeActive == true ? "Verified · owner-approved test mode on" : "Verified by the site")
+                                                   : "Declared by you (not verified)")
+                            .font(.caption).foregroundStyle(p?.isVerified == true ? Theme.good : .secondary)
+                    }
+                }
             }
             .onDelete { offsets in offsets.map { app.data.authorizedDomains[$0] }.forEach(app.removeAuthorizedDomain) }
             TextField("example.com", text: $newDomain)
@@ -113,7 +122,28 @@ struct PrivacyView: View {
         } header: {
             Text("Authorized domains")
         } footer: {
-            Text("Automated tests and Claude navigation only run on these domains and their subdomains. You can still browse any site by hand.")
+            Text("Automated tests and Claude navigation only run on these domains and their subdomains, at most 120 page loads a minute per domain (or the owner's own limit). You can still browse any site by hand. Tap a domain to verify it and set up owner-approved test mode.")
+        }
+    }
+
+    @State private var newPhoneApp = ""
+
+    private var phoneAppsSection: some View {
+        Section {
+            ForEach(app.data.phoneAppsForClaude ?? [], id: \.self) { package in
+                Label(package, systemImage: "app.badge.checkmark")
+            }
+            .onDelete { offsets in offsets.map { (app.data.phoneAppsForClaude ?? [])[$0] }.forEach(app.removePhoneAppForClaude) }
+            TextField("App name, e.g. com.example.shop", text: $newPhoneApp)
+                .textInputAutocapitalization(.never).autocorrectionDisabled()
+            Button("Allow this app") {
+                if app.addPhoneAppForClaude(newPhoneApp) { newPhoneApp = "" } else { app.banner = "App names look like com.example.app" }
+            }
+            .disabled(newPhoneApp.isEmpty)
+        } header: {
+            Text("Phone apps Claude may use")
+        } footer: {
+            Text("On a linked Android phone, Claude taps and types only in Android's own screens (home, settings), in Chrome while it shows an authorized domain, and in the apps listed here: your own apps, or apps whose owner lets you test. You can use every app yourself.")
         }
     }
 
@@ -149,6 +179,10 @@ struct PrivacyView: View {
             VStack(alignment: .leading, spacing: 4) {
                 Text("Websites you open or test").font(.subheadline.weight(.semibold))
                 Text("Normal web requests from the emulated browser, including the device's user agent with the DeviceLab test tag and any simulated location values a page reads.").font(.caption)
+            }
+            VStack(alignment: .leading, spacing: 4) {
+                Text("Sites you verify").font(.subheadline.weight(.semibold))
+                Text("When you tap Verify, the app reads two files on that site (\(DomainVerification.tokenPath) and \(DomainVerification.policyPath)) with no cookies. In owner-approved test mode, that site also gets the X-DeviceLab-Test header and, if its policy allows, the device's user agent without the tag. Devices with Global Privacy Control on send Sec-GPC: 1.").font(.caption)
             }
             VStack(alignment: .leading, spacing: 4) {
                 Text("api.anthropic.com (only when you use Claude)").font(.subheadline.weight(.semibold))

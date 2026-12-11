@@ -279,8 +279,46 @@ enum WebScripts {
             def(Navigator.prototype, 'platform', () => \(jsString(config.spec.platform == .iOS ? "iPhone" : "Linux armv81")));
             def(Navigator.prototype, 'vendor', () => \(jsString(config.spec.platform == .iOS ? "Apple Computer, Inc." : "Google Inc.")));
             \(locationPart)
+            \(config.sendsGPC ? "def(Navigator.prototype, 'globalPrivacyControl', () => true);" : "")
             window.__deviceLab = Object.freeze({ emulated: true, device: \(jsString(config.spec.manufacturer + " " + config.spec.model)),
               simulatedLocation: \(config.locationEnabled), note: 'DeviceLab emulated test environment, not a physical device' });
+          } catch (e) {}
+        })();
+        """
+    }
+
+    /// Owner-approved test mode: on the verified sites listed, requests the page's own scripts make to its
+    /// own site (fetch and XMLHttpRequest) carry the test header too, so the owner can see them in their logs.
+    /// Requests to other sites get nothing extra (they are blocked in this mode anyway).
+    static func ownerModeScript(domains: [String], header: String, value: String) -> String {
+        let list = "[" + domains.map(jsString).joined(separator: ",") + "]"
+        return """
+        (function () {
+          try {
+            const domains = \(list), host = location.hostname.toLowerCase();
+            if (!domains.some(function (d) { return host === d || host.endsWith('.' + d); })) return;
+            const name = \(jsString(header)), value = \(jsString(value));
+            const same = function (u) { try { return new URL(u, location.href).origin === location.origin; } catch (e) { return false; } };
+            if (window.fetch) {
+              const realFetch = window.fetch;
+              window.fetch = function (input, init) {
+                try {
+                  const u = (typeof Request !== 'undefined' && input instanceof Request) ? input.url : String(input);
+                  if (same(u)) {
+                    const base = (init && init.headers) || (typeof Request !== 'undefined' && input instanceof Request ? input.headers : undefined);
+                    const h = new Headers(base || {});
+                    h.set(name, value);
+                    init = Object.assign({}, init || {}, { headers: h });
+                  }
+                } catch (e) {}
+                return realFetch.call(this, input, init);
+              };
+            }
+            if (window.XMLHttpRequest) {
+              const XP = XMLHttpRequest.prototype, realOpen = XP.open, realSend = XP.send, realSet = XP.setRequestHeader;
+              XP.open = function (m, u) { this.__dlSame = same(u); return realOpen.apply(this, arguments); };
+              XP.send = function () { try { if (this.__dlSame) realSet.call(this, name, value); } catch (e) {} return realSend.apply(this, arguments); };
+            }
           } catch (e) {}
         })();
         """
