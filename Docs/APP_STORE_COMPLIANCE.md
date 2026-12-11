@@ -76,8 +76,9 @@ Apple updates it several times a year.
   Collected". The conservative answer above is recommended.
 
 ### Security
-AES-256-GCM encryption of app data (key in Keychain, this device only), iOS Data Protection on all files, HTTPS only
-for the API, and no secrets in code or logs. `NSAllowsArbitraryLoadsInWebContent` is on so users can test their own
+AES-256-GCM encryption of the app's data file (settings, results, audit log, commands; key in Keychain, this device
+only), iOS Data Protection on all files (screenshots, reports, recordings and downloads are ordinary protected files),
+no iCloud or computer backups of the app's folder, HTTPS only for the API, and no secrets in code or logs. `NSAllowsArbitraryLoadsInWebContent` is on so users can test their own
 `http://` sites. It applies to web content only; the app's own API calls stay HTTPS-only. Explain this in the notes if asked.
 
 ## 4. App Review notes (paste into App Store Connect)

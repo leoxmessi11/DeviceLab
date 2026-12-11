@@ -35,6 +35,8 @@ Tick each item. Each one maps to a requirement in the brief.
 - [ ] Record → iOS asks for permission → Stop → "Share recording" appears
 - [ ] Inspector shows JS errors, network resources and activity
 - [ ] Stop session → status Inactive, counts update
+- [ ] A page that shows a message (`alert`) → you see it and can close it; a page that opens a new window → it
+      appears as a new tab; a download link → the file appears in the device's Downloads list
 
 **Settings and location**
 - [ ] Change Device 2 to Tokyo, Save → running session restarts; a page showing `navigator.language`,
@@ -51,6 +53,7 @@ Tick each item. Each one maps to a requirement in the brief.
 - [ ] Delete Device 1 website data → Device 1 logged out, Device 2 unchanged
 - [ ] Privacy screen counts change after tests; data retention setting saves
 - [ ] "Delete everything and reset" clears tests, logs, key and website data
+- [ ] Swipe a test run away in Tests → its screenshots are deleted too (Privacy screen file count goes down)
 
 **Tests**
 - [ ] Testing a domain that isn't authorized is refused with a clear message
@@ -69,6 +72,8 @@ Tick each item. Each one maps to a requirement in the brief.
 - [ ] "Generate a report" → report file appears in Tests
 - [ ] Turn off "Run tests" permission → Claude reports it is not allowed
 - [ ] Wrong API key → clear 401 message; Stop button cancels a running command
+- [ ] "Use the proxy 10.0.0.5 port 8080 on device 2" → accepted, because you typed the address yourself
+- [ ] While a long test or Claude command runs, the iPhone screen stays on
 - [ ] Audit log shows each action marked You or Claude; Export CSV works
 
 **Look and feel**
