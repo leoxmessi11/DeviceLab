@@ -401,6 +401,7 @@ class Drivers:
     """Starts chromedriver / safaridriver when first needed. They listen on this computer only."""
 
     def __init__(self, tools, chromedrivers, appium_url, log_dir, runner=run):
+        self.popen = subprocess.Popen
         self.tools, self.appium_url, self.log_dir, self.run = tools, appium_url, log_dir, runner
         self.lock = threading.Lock()
         self.processes = {}
@@ -434,10 +435,12 @@ class Drivers:
         with self.lock:
             running = self.processes.get(name)
             if running and running[0].poll() is None:
-                return running[1]
-            log = open(os.path.join(self.log_dir, name + ".log"), "ab")
-            process = subprocess.Popen(command, stdout=log, stderr=subprocess.STDOUT)
-            self.processes[name] = (process, port)
+                # Another request started it a moment ago: wait until it listens, like the first caller does.
+                port = running[1]
+            else:
+                log = open(os.path.join(self.log_dir, name + ".log"), "ab")
+                process = self.popen(command, stdout=log, stderr=subprocess.STDOUT)
+                self.processes[name] = (process, port)
         if not wait_for_port(port, 20):
             raise RuntimeError("%s did not start (see %s.log in %s)" % (name, name, self.log_dir))
         return port

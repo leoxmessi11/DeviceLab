@@ -292,6 +292,49 @@ class ChoosingTheDriver(unittest.TestCase):
         self.assertIsNone(entry)
         self.assertIn("--chromedriver", warning)
 
+    def test_second_request_waits_for_a_driver_that_is_still_starting(self):
+        """Two phones asked for Chrome at the same moment: the second got the port before the driver listened."""
+        runner = lambda command, seconds=10: (0, b"ChromeDriver 113.0.1 (x)")
+        drivers = B.Drivers({}, ["/opt/cd113"], None, tempfile.gettempdir(), runner=runner)
+        listener = socket.socket()
+        listener.bind(("127.0.0.1", 0))
+        port = listener.getsockname()[1]
+
+        class Slow:
+            def poll(self):
+                return None
+
+            def terminate(self):
+                pass
+
+        started = []
+
+        def popen(command, **kw):
+            started.append(command)
+            threading.Timer(1.0, listener.listen).start()  # the driver needs a second before it listens
+            return Slow()
+
+        drivers.popen = popen
+        results = []
+
+        def ask():
+            port_given = drivers._start("chromedriver-113", ["/opt/cd113"], port)
+            try:
+                socket.create_connection(("127.0.0.1", port_given), timeout=1).close()
+                results.append("answers")
+            except OSError as error:
+                results.append("refused: %s" % error)
+
+        threads = [threading.Thread(target=ask) for _ in range(2)]
+        for thread in threads:
+            thread.start()
+            time.sleep(0.1)
+        for thread in threads:
+            thread.join()
+        listener.close()
+        self.assertEqual(len(started), 1, "one driver for both")
+        self.assertEqual(results, ["answers", "answers"])
+
 
 class TheBridge(unittest.TestCase):
     def setUp(self):

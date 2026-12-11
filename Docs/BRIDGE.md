@@ -22,7 +22,7 @@ What it does:
 
 ## Honest status
 
-* Tested automatically: the bridge's own 45 tests, four Android emulators at once on a test machine, the iOS
+* Tested automatically: the bridge's own 49 tests, four Android emulators at once on a test machine, the iOS
   Simulator on a test Mac.
 * **Not tested: any physical phone.** No handset was ever connected to the test machines. The code paths are
   the same ones Google's `adb` and Apple's tools use for emulators, but until you plug in each phone and see it
