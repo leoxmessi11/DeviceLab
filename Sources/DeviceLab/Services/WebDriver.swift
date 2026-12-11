@@ -289,15 +289,37 @@ final class RealSession {
         guard let engine = config.realEngine, engine.isValid, let hub = engine.url else {
             throw LabError("Device \(config.id) has no real browser set up. Add one in the device settings.")
         }
-        let session = RealSession(engine: engine, client: WebDriverClient(base: hub, username: engine.username, accessKey: engine.accessKey))
-        try await session.client.checkReachable()
-        do {
-            try await session.begin(config)
-        } catch {
-            await session.client.deleteSession()
-            throw error
+        func fresh() -> RealSession {
+            RealSession(engine: engine, client: WebDriverClient(base: hub, username: engine.username, accessKey: engine.accessKey))
         }
-        return session
+        var session = fresh()
+        try await session.client.checkReachable()
+        // A browser can drop its connection while it starts (seen with Chrome on Android). Such a browser
+        // would answer nothing afterwards, so it is closed and a new one is started: three tries in all.
+        for attempt in 1...3 {
+            do {
+                try await session.begin(config)
+            } catch {
+                await session.client.deleteSession()
+                throw error
+            }
+            if !(await session.lostConnection()) { return session }
+            await session.client.deleteSession()
+            if attempt < 3 { session = fresh() }
+        }
+        throw LabError("The real browser started, but lost its connection straight away (three tries). Check the browser on the other machine, then try again.", recoverable: true)
+    }
+
+    /// True when the browser no longer answers because its connection is gone.
+    /// Other errors (for example a service that forbids scripts) do not count: the session itself is alive.
+    private func lostConnection() async -> Bool {
+        do {
+            _ = try await client.execute("return 1")
+            return false
+        } catch {
+            let text = error.localizedDescription.lowercased()
+            return ["disconnected", "not connected", "invalid session id", "no such window", "not reachable", "session deleted"].contains { text.contains($0) }
+        }
     }
 
     private func begin(_ config: EnvironmentConfig) async throws {

@@ -27,7 +27,7 @@ SwiftUI views ──▶ AppState (single source of truth, @MainActor)
                     │     └─ BrowserTab ×N (WKWebView, delegates, error capture, load-and-wait)
                     ├─ TestRunner (compatibility + isolation tests, screenshots, image diff, link checks)
                     └─ ClaudeController ─▶ api.anthropic.com/v1/messages
-                          └─ ClaudeTools (14 tools → the same AppState operations the UI uses)
+                          └─ ClaudeTools (17 tools → the same AppState operations the UI uses)
 ```
 
 - **AppState** (`Services/AppState.swift`): all operations (start/stop session, navigate, configure, screenshot,
@@ -39,11 +39,17 @@ SwiftUI views ──▶ AppState (single source of truth, @MainActor)
   it with the new user agent, scripts and rules, and reopens its pages.
 - **BrowserTab** (`Services/BrowserTab.swift`): a real `WKWebView` sized to the device's CSS viewport. `load(_:timeout:)`
   waits for `didFinish`, a failure or a timeout, and marks network failures as *recoverable* so callers can retry.
-  Pop-ups open as new tabs. Page `alert`/`confirm` dialogs are shown natively.
+  Pop-ups open as new tabs (the page that opened them keeps its link to the new window). Page `alert`, `confirm` and
+  `prompt` dialogs are shown natively; if nobody answers (60 s while the device is on screen, 3 s when it is not, as
+  in automatic tests) the app closes them itself (a message is confirmed, a question is cancelled) and logs that.
+  Script calls made by the app have a time limit, so a page that hangs cannot freeze a test or Claude.
+  Automatic redirects (HTTP or script) to a domain that is not authorized are stopped during tests and Claude actions.
 - **Injected scripts** (`Services/WebScripts.swift`):
   - *Emulation shim*: `devicePixelRatio`, `screen.width/height`, and, when enabled, the **simulated** location:
-    `navigator.geolocation`, `navigator.language(s)`, default `Intl.DateTimeFormat` time zone, `Date.getTimezoneOffset`,
-    `toLocaleString`. It also sets `window.__deviceLab = {emulated: true, simulatedLocation: …}` so the page can tell.
+    `navigator.geolocation`, `navigator.language(s)`, default `Intl.DateTimeFormat` time zone, and the whole `Date`
+    object in that time zone (creating dates from parts or text, `getHours`, `setMonth`, `toString`, `toLocaleString`,
+    `getTimezoneOffset`, daylight-saving changes). `Tests/JS/dates` compares it with the real time zone.
+    It also sets `window.__deviceLab = {emulated: true, simulatedLocation: …}` so the page can tell.
   - *Error capture*: JavaScript errors, unhandled promise rejections, `console.error` and failed sub-resources.
   - *Metrics*: Navigation and Resource Timing, layout width versus viewport, viewport meta, small tap targets
     (<24 CSS px, WCAG 2.2), small text (<12 px), forms and unlabeled fields, same-site links.
@@ -60,16 +66,26 @@ SwiftUI views ──▶ AppState (single source of truth, @MainActor)
   (`anthropic-version: 2026-10-21`, adaptive thinking, effort from settings, server-side refusal fallback).
   Each assistant turn is kept exactly as returned; all tool results go back in one message; up to 16 rounds; HTTP 408,
   429, 5xx and 529 are retried with backoff (honouring `retry-after`); clear messages for 400/401/403/404; a stop button;
-  and the history is rolled back to a valid state after an error. The default model is `claude-opus-5-5`
+  and the history is rolled back to a valid state after an error. Replies that were cut off (`max_tokens`), paused
+  (`pause_turn`), refused or empty are handled without running half-written tool calls; a request the API rejects
+  (400) clears the conversation memory so the next command starts clean. The default model is `claude-opus-5-5`
   (Sonnet 5.5 and Haiku 5.5 can be chosen). The API has no official Swift SDK, so the app uses HTTPS directly.
+- **ClaudeTools** (`Services/ClaudeTools.swift`): every tool checks its permission switch and the authorized-domain
+  list. Titles, page text and other website content are length-capped and marked as data. A proxy or real-browser
+  address is accepted only if the user typed it in the current command; turning a proxy off is always allowed.
 - **SecureStore** (`Services/SecureStore.swift`): `AppData` as JSON, sealed with AES-GCM (CryptoKit). The 256-bit key and
   the API key live in the Keychain with `AfterFirstUnlockThisDeviceOnly`. Files are written with `completeFileProtection`.
+  The app's folder is excluded from iCloud and computer backups. If the saved file cannot be read (for example the
+  key is missing), it is put aside as `state-unreadable-…` instead of being overwritten, and the app says so at start.
+  Keychain items survive deleting the app, so the first start after a reinstall removes the old key and API key.
 
 ## 3. Privacy and security design
 
 - Five separate, persistent `WKWebsiteDataStore`s: cookies, localStorage, IndexedDB, cache and service workers do not
   leak between devices (checked by the isolation test). Deleting one device's data does not touch the others.
-- Encrypted app data, Keychain-only secrets, file protection on screenshots, reports and recordings.
+- Encrypted app data (settings, results, audit log, commands), Keychain-only secrets, iOS file protection on
+  screenshots, reports, recordings and downloads (these are ordinary files, not separately encrypted), no backups.
+- Login details inside web addresses (`https://user:password@…`) are removed before anything is logged or saved.
 - Claude: off until the user reads the disclosure and taps Allow (App Review Guideline 5.1.2(i)); per-capability
   permission switches; Claude cannot add authorized domains, delete data or read cookies.
 - Automated actions are limited to user-authorized domains. Traffic is labelled. No bot-detection evasion.

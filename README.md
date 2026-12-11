@@ -26,8 +26,12 @@ emulated phones at once, from one dashboard, with Claude as an optional natural-
 - **Interactive device screen**: phone-shaped frame at the device's real aspect ratio; address bar, tabs, back, forward,
   reload, stop, scrolling, tapping, typing and forms (it is a real browser); screenshots; screen recording (ReplayKit,
   with the iOS consent prompt); an inspector for JavaScript errors, network resources and activity; device settings.
+  Page messages (`alert`, `confirm`, `prompt`) are shown to you. If nobody answers (for example during an automatic
+  test), the app closes them by itself: a message is confirmed, a question is cancelled, and this is written in the
+  device's activity list. Pop-up windows open as new tabs, and downloads are saved in the device's Downloads list.
 - **Per-device settings**: OS version, browser profile or custom user agent, JavaScript on or off, start page,
-  orientation, simulated location (country, region, city, time zone, language, locale, coordinates, 10 city presets),
+  orientation, simulated location (country, region, city, time zone, language, locale, coordinates, 10 city presets;
+  page scripts see dates and times in the simulated time zone),
   network profile (Standard, Block images, Block third-party, Offline; enforced by WebKit content rules), testing
   profile (Quick, Standard, Thorough) and an optional **network route**: your own HTTP or SOCKS5 proxy for that device,
   so websites see that proxy's IP address. If the proxy goes down, the device's traffic is blocked instead of using
@@ -45,13 +49,19 @@ emulated phones at once, from one dashboard, with Claude as an optional natural-
   comparison against the previous run, cross-device comparison, and a **session isolation test**. Markdown reports
   you can share.
 - **Claude control panel**: type commands such as "Run the homepage test on all 5 devices and compare them". Claude
-  uses 14 real app tools (list devices, status, open device, start or stop sessions, navigate, browser actions,
-  configure, screenshots, compatibility test, isolation test, results, report, authorized domains). Each tool call
-  and its real result is shown in the chat and the audit log. Errors are reported, and temporary failures are retried.
+  uses 17 real app tools (list devices, status, open device, start, stop or restart sessions, navigate, browser
+  actions, configure, screenshots, compatibility test, isolation test, results, report, real browser, "what websites
+  see" report, authorized domains). Each tool call and its real result is shown in the chat and the audit log. Errors
+  are reported, and temporary failures are retried. The Stop button really stops a running command.
+  Safety rules: text that comes from a web page is treated as data, never as instructions. Claude can only set a
+  proxy or a real-browser address that **you typed yourself** in your command, and it can never add authorized
+  domains, delete data or read cookies.
 - **Privacy & Settings**: explicit consent before anything is sent to Anthropic, API key in the Keychain, model and
   effort choice, on/off switches for what Claude may do, authorized domains, a live list of everything the app stores
   and sends, data retention (7 days to forever), per-device and full deletion, audit log with CSV export, in-app
-  privacy policy.
+  privacy policy. Settings, results, the audit log and commands are kept in one encrypted file (AES-256-GCM).
+  Screenshots, reports, recordings and downloads are ordinary files protected by the iPhone's own file lock. None of
+  it is included in iCloud or computer backups. Passwords inside web addresses are never written to logs or results.
 
 Test traffic is always labelled: every request carries the user-agent tag
 `DeviceLab-Test/1.0 (+automated-testing; emulated-device)`, and link checks also send `X-DeviceLab-Test: link-check`.
@@ -102,7 +112,10 @@ Sources/DeviceLab/Resources               PrivacyInfo.xcprivacy (privacy manifes
 Tests/WebScripts                          browser tests for the injected JavaScript
 Tests/DeviceLabTests, Tests/HostApp       full-app QA suite, run inside the app on an iPhone simulator
 Tests/Fixture                             the test website the QA suite visits
-.github/workflows/qa.yml                  runs the QA suite on a GitHub cloud Mac on every push
+Tests/JS/dates                            checks the simulated time zone against the real one (Node)
+Tests/AndroidLab                          real-browser checks against desktop Chrome and an Android emulator
+.github/workflows/qa.yml                  runs the QA suite on a GitHub cloud Mac (pushes to main)
+.github/workflows/android.yml             Linux job: Swift syntax check + the real-browser checks
 Docs/                                     architecture, App Store compliance report, test record
 ```
 
