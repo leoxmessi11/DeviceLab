@@ -314,6 +314,9 @@ struct AuditLogView: View {
             csv += [ISO8601DateFormatter().string(from: e.date), e.actor.rawValue, e.action, e.deviceID.map(String.init) ?? "", e.detail, e.success ? "yes" : "no"]
                 .map(esc).joined(separator: ",") + "\n"
         }
+        // Only the newest export is kept on the iPhone.
+        let earlier = (try? FileManager.default.contentsOfDirectory(at: SecureStore.reportDirectory, includingPropertiesForKeys: nil)) ?? []
+        for file in earlier where file.lastPathComponent.hasPrefix("DeviceLab-Audit-") { try? FileManager.default.removeItem(at: file) }
         let url = SecureStore.reportDirectory.appendingPathComponent("DeviceLab-Audit-\(AppState.fileStamp()).csv")
         return (try? SecureStore.writeProtected(Data(csv.utf8), to: url)) != nil ? url : nil
     }

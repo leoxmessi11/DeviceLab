@@ -88,7 +88,8 @@ final class DeviceLabQATests: XCTestCase {
             let linkLang = (linkReq?["headers"] as? [String: String])?["Accept-Language"] ?? "(no request)"
             QA.expect(area, "Accept-Language after tapping a link = simulated language", linkLang == expectedLang, "'\(linkLang)'")
             let imgLang = langHeader("/img.png", tag)
-            QA.record(area, "Accept-Language of images and style sheets", imgLang == expectedLang ? "PASS" : "PLATFORM LIMITATION",
+            // No image request at all would be a real failure, not a limit of the platform.
+            QA.record(area, "Accept-Language of images and style sheets", imgLang == expectedLang ? "PASS" : (imgLang == "(no request)" ? "FAIL" : "PLATFORM LIMITATION"),
                       "Built-in browser sent '\(imgLang)', configured '\(expectedLang)'. Verified not working in the built-in browser: WebKit requests sub-resources with the iPhone's own language and iOS gives apps no per-device setting. The real-browser check for this device is in the Real engine section.")
             let dppx3 = ((js["cssResolution"] as? [String: Any])?["dppx3"] as? Bool) ?? false
             QA.expect(area, "matchMedia() resolution follows profile", dppx3 == (config.spec.devicePixelRatio >= 3),
@@ -631,12 +632,16 @@ final class DeviceLabQATests: XCTestCase {
         let plain = String(decoding: raw, as: UTF8.self)
         QA.expect("Security", "App data file is encrypted (no readable content)", !raw.isEmpty && !plain.contains("Galaxy") && !plain.contains("127.0.0.1"), "\(raw.count) bytes, no plaintext found")
         let keychainWorks = SecureStore.keyOverrideForTesting == nil && Keychain.get("state-encryption-key") != nil
-        QA.record("Security", "Encryption key stored in Keychain", keychainWorks ? "PASS" : "BLOCKED", keychainWorks ? "key present in the Keychain" : "Keychain not available to this test host; a test key was used for the encryption checks")
+        // BLOCKED only when this test host has no Keychain at all (then setUp switched to a test key).
+        QA.record("Security", "Encryption key stored in Keychain", keychainWorks ? "PASS" : (SecureStore.keyOverrideForTesting != nil ? "BLOCKED" : "FAIL"),
+                  keychainWorks ? "key present in the Keychain" : (SecureStore.keyOverrideForTesting != nil ? "Keychain not available to this test host; a test key was used for the encryption checks" : "the Keychain works here, but the key is not in it"))
         let reloaded = SecureStore.load()
         QA.expect("Security", "Encrypted data reloads correctly", reloaded.authorizedDomains == app.data.authorizedDomains && !reloaded.authorizedDomains.isEmpty, "\(reloaded.authorizedDomains)")
         let attrs = try? FileManager.default.attributesOfItem(atPath: SecureStore.stateFile.path)
-        QA.record("Security", "File protection set on app data", (attrs?[.protectionKey] as? FileProtectionType) == .complete ? "PASS" : "BLOCKED",
-                  "\(attrs?[.protectionKey] ?? "not reported") (the simulator does not always report Data Protection)")
+        // A wrong protection class is a failure; BLOCKED only when the system reports no class at all (the simulator often does not).
+        let protection = attrs?[.protectionKey] as? FileProtectionType
+        QA.record("Security", "File protection set on app data", protection == .complete ? "PASS" : (protection == nil ? "BLOCKED" : "FAIL"),
+                  "\(protection?.rawValue ?? "not reported") (the simulator does not always report Data Protection)")
 
         // Retention purge.
         var old = TestRun(kind: "Compatibility", url: "http://127.0.0.1:8765/old", requestedBy: .user, results: [], crossDeviceNotes: [], summary: "old")
