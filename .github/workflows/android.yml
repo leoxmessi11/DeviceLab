@@ -228,7 +228,7 @@ jobs:
           adb shell am set-debug-app --persistent com.android.chrome
           adb shell am force-stop com.android.chrome
           # Appium listens only on this machine.
-          nohup "$APPIUM_HOME/node_modules/.bin/appium" --address 127.0.0.1 --port 4723 --log-no-colors > out/appium-server.log 2>&1 &
+          nohup "$APPIUM_HOME/node_modules/.bin/appium" --address 127.0.0.1 --port 4723 --log-no-colors --log-level debug > out/appium-server.log 2>&1 &
           echo $! > appium.pid
           for i in $(seq 1 40); do curl -sf http://127.0.0.1:4723/status > /dev/null && break; sleep 1; done
           curl -s http://127.0.0.1:4723/status >> out/appium-install.txt
@@ -236,6 +236,8 @@ jobs:
             LAB_SYSTEM="$(cat out/android-system.txt)" timeout 900 "$LAB" > out/lab-phone.log 2>&1
           echo "$?" > out/lab-phone-exit.txt
           adb exec-out screencap -p > out/phone-screen-end.png
+          { echo "== location service"; adb shell dumpsys location | head -120
+            echo "== log lines about location and Appium Settings"; adb logcat -d | grep -i -E "appium|LocationTracker|LocationInfo|gps" | tail -150; } > out/phone-location.txt 2>&1
           # Nothing downloaded keeps running while the results are published.
           kill "$(cat appium.pid)" 2>/dev/null
           adb emu kill > /dev/null 2>&1
