@@ -1,5 +1,7 @@
 # Your computer as the "device host" (real Android phones with apps)
 
+> **Easier way:** the DeviceLab Bridge (`Docs/BRIDGE.md`) finds your phones by itself, keeps them apart and protects the link with a key. The steps below still work and are what the bridge uses underneath.
+
 DeviceLab on your iPhone is the control center. iOS can't run Android apps, and no app can make
 real phones inside an iPhone. So the real phones live on your computer (or are real phones plugged
 into it). A free program, **Appium**, lets DeviceLab remote-control them over your Wi-Fi.
