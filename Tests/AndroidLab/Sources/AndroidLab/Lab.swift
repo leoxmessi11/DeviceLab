@@ -494,6 +494,7 @@ final class Lab {
         var busyUntil = Date.distantPast
         var cookieSeen = ""
         var storageSeen = ""
+        var restarts: [String] = []
         init(number: Int, avd: String, device: BridgeDevice, config: EnvironmentConfig) {
             self.number = number; self.avd = avd; self.device = device; self.config = config
         }
@@ -614,6 +615,9 @@ final class Lab {
                members.map { "\($0.device.id): \($0.device.title), id fingerprint \($0.device.systemFingerprint.isEmpty ? "not readable" : $0.device.systemFingerprint)" }.joined(separator: "; "),
                verified: "no: read by adb on each system")
 
+        // Give the freshly started systems a moment to finish their own start-up work (a setting).
+        let settle = Double(ProcessInfo.processInfo.environment["LAB_FLEET_SETTLE_SECONDS"] ?? "") ?? 45
+        if members.count > 1 { try? await Task.sleep(nanoseconds: UInt64(settle * 1_000_000_000)) }
         // Open all browsers at the same moment, then keep all of them busy at the same moment.
         let site = self.site
         await withTaskGroup(of: Void.self) { group in
@@ -632,9 +636,22 @@ final class Lab {
         await withTaskGroup(of: Void.self) { group in
             for member in live {
                 group.addTask {
-                    guard let session = member.session else { return }
+                    guard var session = member.session else { return }
                     member.busyFrom = Date()
                     let tag = "fleet\(member.number)"
+                    // A loaded machine can make Android close Chrome's page right after the start. That is
+                    // recoverable: end the session, start a new one, once, and say so in the report.
+                    if let first = URL(string: site + "/health") {
+                        do { _ = try await session.open(first, timeout: 60) } catch {
+                            member.restarts.append(String(error.localizedDescription.prefix(120)))
+                            await session.end()
+                            try? await Task.sleep(nanoseconds: 20_000_000_000)
+                            guard let fresh = try? await RealSession.start(config: member.config) else { return }
+                            member.session = fresh
+                            session = fresh
+                            member.busyFrom = Date()
+                        }
+                    }
                     for path in ["/state/set?v=\(tag)&d=\(tag)", "/net-test?d=\(tag)", "/page2?d=\(tag)", "/state/get?d=\(tag)"] {
                         if let url = URL(string: site + path) { _ = try? await session.open(url, timeout: 60) }
                     }
@@ -644,6 +661,11 @@ final class Lab {
                 }
             }
         }
+        let restarted = live.filter { !$0.restarts.isEmpty }
+        record(area, "Every browser kept working from its first start", restarted.isEmpty ? "PASS" : "PARTLY",
+               restarted.isEmpty ? "No browser session had to be started again."
+               : restarted.map { "D\($0.number) (\($0.device.id)): its first page did not load (\($0.restarts.joined(separator: "; "))), so its session was ended and a new one started, once." }.joined(separator: " ")
+                 + " \(live.count) Android systems on \(machineText) leave little room; the results below are from the session that worked.")
         let latestStart = live.map(\.busyFrom).max() ?? Date()
         let earliestEnd = live.map(\.busyUntil).min() ?? Date.distantPast
         expect(area, "All of them worked at the same moment (their busy times overlap)", live.count > 1 && latestStart < earliestEnd,
