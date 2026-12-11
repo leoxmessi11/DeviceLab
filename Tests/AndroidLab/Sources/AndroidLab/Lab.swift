@@ -517,7 +517,7 @@ final class Lab {
         let bridge = DeviceBridgeClient(link: link)
         describe(area, on: "Google's Android Emulator (virtual phones, not handsets) with Chrome for Android, on a GitHub Linux machine (\(system))",
                  how: "The app's own bridge client and real-browser code, through Host/devicelab_bridge.py with real adb, emulator and ChromeDriver",
-                 files: "ci-results-android: lab-fleet.json, lab-fleet.log, fleet-*-browser.png, fleet-*-screen.png, fleet-*-logcat.txt, bridge.log",
+                 files: "ci-results-fleet: lab-fleet.json, lab-fleet.log, fleet-*-browser.png, fleet-*-screen.png, fleet-*-logcat.txt, bridge.log",
                  verified: "yes: the test website's own record of what each system sent")
 
         // The key.

@@ -3,7 +3,7 @@ name: Android lab (real Android + Chrome)
 # Runs DeviceLab's real-browser code (the same Swift files the app uses) on Linux against
 #   1. Chrome on the test machine, and
 #   2. Chrome for Android inside Google's Android Emulator: a genuine Android system.
-# Results are pushed to the `ci-results-android` branch so they can be read without the Actions API.
+# Results are pushed to the `ci-results-android` branch (and `ci-results-fleet` for the several-systems job) so they can be read without the Actions API.
 # Uses only software that GitHub preinstalls, plus Google's official Android Emulator and system
 # image (downloaded with Google's own sdkmanager), Ubuntu's own sound library package and Google's
 # official ChromeDriver 113 (the driver that matches the Chrome inside the Android image). Each of
@@ -272,5 +272,130 @@ jobs:
           [ "$(cat lab-android-exit.txt 2>/dev/null)" = 0 ] || { echo "FAILED: the Android Chrome check failed or did not run"; BAD=1; }
           [ "$(cat lab-phone-exit.txt 2>/dev/null)" = 0 ] || { echo "FAILED: the Android phone (Appium) check failed or did not run"; BAD=1; }
           grep -q '"BLOCKED"' lab-phone.json 2>/dev/null && { echo "FAILED: the Android phone check was blocked: $(grep -A2 BLOCKED lab-phone.json | head -3)"; BAD=1; }
+          [ "$BAD" = 0 ] && echo "All checks passed."
+          exit "$BAD"
+
+  # Several Android systems at the same time, started and reached through DeviceLab's own bridge
+  # (Host/devicelab_bridge.py). It reports the number that really ran together on this machine.
+  fleet:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - name: Get the code
+        run: |
+          git clone --depth 1 --branch "${GITHUB_REF_NAME}" "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" app
+          cd app && git log -1 --format='%H %s' > ../commit.txt
+          git remote set-url origin "https://github.com/${{ github.repository }}"
+          mkdir -p "$GITHUB_WORKSPACE/out"
+
+      - name: The bridge's own tests (no phone needed)
+        run: |
+          set +e
+          cd app
+          python3 Tests/Bridge/test_bridge.py > "$GITHUB_WORKSPACE/out/bridge-tests.txt" 2>&1
+          echo "$?" > "$GITHUB_WORKSPACE/out/bridge-tests-exit.txt"
+          tail -4 "$GITHUB_WORKSPACE/out/bridge-tests.txt"
+          true
+
+      - name: Build the lab program
+        run: |
+          set +e
+          cd app/Tests/AndroidLab
+          mkdir -p Sources/AndroidLab/Shared
+          cp ../../Sources/DeviceLab/Models/Models.swift ../../Sources/DeviceLab/Models/DeviceCatalog.swift \
+             ../../Sources/DeviceLab/Services/WebDriver.swift ../../Sources/DeviceLab/Services/SignalRows.swift \
+             ../../Sources/DeviceLab/Services/PhoneControl.swift ../../Sources/DeviceLab/Services/RealBrowserControl.swift ../../Sources/DeviceLab/Services/DeviceBridge.swift Sources/AndroidLab/Shared/
+          swift build > "$GITHUB_WORKSPACE/out/fleet-build.txt" 2>&1
+          echo "$?" > "$GITHUB_WORKSPACE/out/fleet-build-exit.txt"
+          tail -5 "$GITHUB_WORKSPACE/out/fleet-build.txt"
+          true
+
+      - name: Create four Android systems (devices 2 to 5)
+        run: |
+          set +e
+          exec > out/fleet-setup.txt 2>&1
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          ls -l /dev/kvm
+          nproc; free -m | head -2
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android/sdk/ndk /opt/hostedtoolcache/CodeQL /usr/local/.ghcup /usr/local/share/powershell
+          df -h / /mnt | tail -2
+          # The four systems keep their data on the machine's larger second disk.
+          sudo mkdir -p /mnt/avd && sudo chown "$USER" /mnt/avd
+          echo "ANDROID_AVD_HOME=/mnt/avd" >> "$GITHUB_ENV"
+          export ANDROID_AVD_HOME=/mnt/avd
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1
+          sudo apt-get update 2>&1 | tail -1
+          sudo apt-get install -y --no-install-recommends libpulse0 2>&1 | grep -E "newly installed|Setting up" | head
+          python3 app/Host/devicelab_bridge.py setup-emulators --count 4 --data-gb 2
+          "$ANDROID_HOME/emulator/emulator" -list-avds
+          df -h / /mnt | tail -2
+          true
+
+      - name: Start the fixture website, Google's ChromeDriver 113 and the bridge
+        run: |
+          set +e
+          cd app && RESULTS_DIR="$GITHUB_WORKSPACE/out" nohup python3 Tests/Fixture/server.py > "$GITHUB_WORKSPACE/out/fleet-fixture.log" 2>&1 &
+          cd "$GITHUB_WORKSPACE"
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:8765/health && break; sleep 1; done
+          mkdir -p cd113
+          curl -sS --fail --retry 3 -o cd113/chromedriver.zip https://chromedriver.storage.googleapis.com/113.0.5672.63/chromedriver_linux64.zip
+          {
+            echo "126151e17b5e42a39d6945f1df2b675d08ad2c79b469a84ecca3aa32f9b9a127  cd113/chromedriver.zip" | sha256sum -c - \
+              && unzip -q -o cd113/chromedriver.zip chromedriver -d cd113 \
+              && echo "36968f7960085ef957f91bbae507ca257dff042f5f933cac1a327907c35a46df  cd113/chromedriver" | sha256sum -c - \
+              && chmod +x cd113/chromedriver && cd113/chromedriver --version
+          } > out/fleet-chromedriver-113.txt 2>&1 || { echo "ChromeDriver 113 did not match its recorded fingerprint"; exit 0; }
+          # A key made for this run only; it is never printed.
+          KEY=$(python3 -c "import secrets; print(secrets.token_urlsafe(32))")
+          echo "::add-mask::$KEY"
+          echo "LAB_BRIDGE_KEY=$KEY" >> "$GITHUB_ENV"
+          mkdir -p out/bridge-logs
+          nohup python3 app/Host/devicelab_bridge.py serve --port 7070 --bind 127.0.0.1 --key "$KEY" --chromedriver "$GITHUB_WORKSPACE/cd113/chromedriver" \
+            --reverse 8765 --headless-emulators --max-emulators 5 --stop-emulators-on-exit --log-dir "$GITHUB_WORKSPACE/out/bridge-logs" > out/bridge.log 2>&1 &
+          echo $! > bridge.pid
+          for i in $(seq 1 20); do curl -sf http://127.0.0.1:7070/status && break; sleep 1; done
+          true
+
+      - name: Check 4 - several Android systems at once, through the bridge
+        run: |
+          set +e
+          LAB=app/Tests/AndroidLab/.build/debug/AndroidLab
+          if [ ! -x "$LAB" ]; then echo "not run: the lab program was not built" > out/lab-fleet.log; exit 0; fi
+          export PATH="$ANDROID_HOME/platform-tools:$PATH"
+          LAB_MODE=fleet LAB_BRIDGE=http://127.0.0.1:7070 LAB_FLEET_WANT=4 LAB_FLEET_MEMORY=1536 LAB_OUT="$GITHUB_WORKSPACE/out" LAB_SITE=http://localhost:8765 \
+            timeout 3000 "$LAB" > out/lab-fleet.log 2>&1
+          echo "$?" > out/lab-fleet-exit.txt
+          { free -m | head -2; uptime; adb devices -l; } > out/fleet-machine-after.txt 2>&1
+          kill "$(cat bridge.pid)" 2>/dev/null
+          sleep 8
+          sed -i "s/$LAB_BRIDGE_KEY/<key>/g" out/*.log out/*.txt out/*.json out/bridge-logs/* 2>/dev/null
+          tail -60 out/lab-fleet.log
+          true
+
+      - name: Publish results to the ci-results-fleet branch
+        if: always()
+        run: |
+          set +e
+          cd "$GITHUB_WORKSPACE/out"
+          cp ../commit.txt . || true
+          for f in bridge-logs/*.log; do
+            if [ -f "$f" ]; then tail -c 200000 "$f" > "$f.txt"; rm "$f"; fi
+          done
+          git init -q -b ci-results-fleet
+          git config user.name "qa-bot"; git config user.email "qa-bot@users.noreply.github.com"
+          echo "run ${{ github.run_id }} attempt ${{ github.run_attempt }}" > RUN.txt
+          git add -A && git commit -qm "Fleet results for $(cut -c1-12 commit.txt)"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" ci-results-fleet
+
+      - name: Verdict (red when a check failed or could not run)
+        if: always()
+        run: |
+          cd "$GITHUB_WORKSPACE/out"
+          BAD=0
+          [ "$(cat bridge-tests-exit.txt 2>/dev/null)" = 0 ] || { echo "FAILED: the bridge's own tests"; BAD=1; }
+          [ "$(cat fleet-build-exit.txt 2>/dev/null)" = 0 ] || { echo "FAILED: the lab program did not build"; BAD=1; }
+          [ "$(cat lab-fleet-exit.txt 2>/dev/null)" = 0 ] || { echo "FAILED: the several-systems check failed or did not run"; BAD=1; }
           [ "$BAD" = 0 ] && echo "All checks passed."
           exit "$BAD"
