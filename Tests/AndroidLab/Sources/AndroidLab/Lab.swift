@@ -32,13 +32,27 @@ final class Lab {
 
     // MARK: Recording
 
-    private func record(_ area: String, _ check: String, _ status: String, _ evidence: String) {
-        records.append(["area": area, "check": check, "status": status, "evidence": evidence])
+    /// What every result of an area has in common: the browser or device, how it was tested, where the
+    /// evidence files are, and whether something other than the tested program confirmed the result.
+    private var areaFacts: [String: [String: String]] = [:]
+
+    private func describe(_ area: String, on environment: String, how: String, files: String, verified: String) {
+        areaFacts[area] = ["environment": environment, "method": how, "evidence_location": files, "independently_verified": verified]
+    }
+
+    /// Status is one of PASS, PARTLY, BLOCKED, FAIL, NOT TESTED.
+    private func record(_ area: String, _ check: String, _ status: String, _ evidence: String, verified: String? = nil) {
+        var entry = ["area": area, "check": check, "status": status, "evidence": evidence]
+        for (key, value) in areaFacts[area] ?? [:] { entry[key] = value }
+        if let verified { entry["independently_verified"] = verified }
+        // For anything short of PASS, the evidence text says what the limitation is.
+        entry["limitations"] = status == "PASS" ? "" : evidence
+        records.append(entry)
         print("LAB [\(status)] \(area) | \(check) | \(evidence)")
     }
 
-    private func expect(_ area: String, _ check: String, _ ok: Bool, _ evidence: String) {
-        record(area, check, ok ? "PASS" : "FAIL", evidence)
+    private func expect(_ area: String, _ check: String, _ ok: Bool, _ evidence: String, verified: String? = nil) {
+        record(area, check, ok ? "PASS" : "FAIL", evidence, verified: verified)
     }
 
     private func writeReport() {
@@ -453,6 +467,236 @@ final class Lab {
         for (_, session) in sessions { await session.end() }
     }
 
+    // MARK: Several Android systems at the same time, through the DeviceLab Bridge
+
+    /// A session and the times it was busy.
+    private final class FleetMember: @unchecked Sendable {
+        let number: Int
+        let avd: String
+        var device: BridgeDevice
+        var config: EnvironmentConfig
+        var session: RealSession?
+        var problem = ""
+        var busyFrom = Date.distantPast
+        var busyUntil = Date.distantPast
+        var cookieSeen = ""
+        var storageSeen = ""
+        init(number: Int, avd: String, device: BridgeDevice, config: EnvironmentConfig) {
+            self.number = number; self.avd = avd; self.device = device; self.config = config
+        }
+    }
+
+    private func clock(_ date: Date) -> String {
+        let formatter = DateFormatter()
+        formatter.dateFormat = "HH:mm:ss.SSS"
+        formatter.timeZone = TimeZone(identifier: "UTC")
+        return formatter.string(from: date)
+    }
+
+    /// Waits until the bridge lists these serials as online. Returns the ones that are.
+    private func waitOnline(_ bridge: DeviceBridgeClient, _ serials: [String], seconds: Double) async -> [BridgeDevice] {
+        let deadline = Date().addingTimeInterval(seconds)
+        var online: [BridgeDevice] = []
+        while Date() < deadline {
+            online = ((try? await bridge.devices())?.devices ?? []).filter { serials.contains($0.id) && $0.isOnline }
+            if online.count == serials.count { break }
+            try? await Task.sleep(nanoseconds: 8_000_000_000)
+        }
+        return online
+    }
+
+    /// As many separate Android systems as the machine can run, started by the bridge, used at the same
+    /// moment, each through its own bridge address. Reports the capacity that was really reached.
+    private func checkFleet() async {
+        let env = ProcessInfo.processInfo.environment
+        let area = "Several Android systems at the same time"
+        let want = Int(env["LAB_FLEET_WANT"] ?? "") ?? 4
+        let memory = Int(env["LAB_FLEET_MEMORY"] ?? "") ?? 1536
+        let bootSeconds = Double(env["LAB_FLEET_BOOT_SECONDS"] ?? "") ?? 900
+        let link = BridgeLink(address: env["LAB_BRIDGE"] ?? "http://127.0.0.1:7070", key: env["LAB_BRIDGE_KEY"] ?? "", certificatePin: "")
+        let bridge = DeviceBridgeClient(link: link)
+        describe(area, on: "Google's Android Emulator (virtual phones, not handsets) with Chrome for Android, on a GitHub Linux machine (\(system))",
+                 how: "The app's own bridge client and real-browser code, through Host/devicelab_bridge.py with real adb, emulator and ChromeDriver",
+                 files: "ci-results-android: lab-fleet.json, lab-fleet.log, fleet-*-browser.png, fleet-*-screen.png, fleet-*-logcat.txt, bridge.log",
+                 verified: "yes: the test website's own record of what each system sent")
+
+        // The key.
+        var refusal = "accepted"
+        do { _ = try await DeviceBridgeClient(link: BridgeLink(address: link.address, key: "wrong-key-000000000000", certificatePin: "")).devices() }
+        catch { refusal = error.localizedDescription }
+        expect(area, "The bridge refuses a wrong key", refusal.contains("refused the key"), refusal, verified: "no: the bridge's own answer")
+
+        // Start the emulators.
+        let known: (available: [String], limit: Int, running: [String: String])
+        do { known = try await bridge.emulators() } catch {
+            record(area, "The bridge answers", "BLOCKED", "The bridge did not answer, so nothing could be started: \(error.localizedDescription)")
+            return
+        }
+        let names = Array(known.available.filter { $0.hasPrefix("devicelab-") }.sorted().prefix(want))
+        guard !names.isEmpty else {
+            record(area, "Emulators exist on the machine", "BLOCKED", "The bridge found no emulator named devicelab-… (it found: \(known.available)).")
+            return
+        }
+        let startedAt = Date()
+        var serialOf: [String: String] = [:]
+        for name in names {
+            do { serialOf[name] = try await bridge.startEmulator(name, memoryMB: memory) } catch {
+                record(area, "Emulator \(name) starts", "FAIL", error.localizedDescription, verified: "no")
+            }
+        }
+        let online = await waitOnline(bridge, Array(serialOf.values), seconds: bootSeconds)
+        let bootTook = Int(Date().timeIntervalSince(startedAt))
+        let capacity = "asked for \(want); \(names.count) exist; \(online.count) finished starting within \(bootTook) s (limit \(Int(bootSeconds)) s), each with \(memory) MB"
+        if online.isEmpty {
+            record(area, "Tested capacity: how many Android systems ran at once", "BLOCKED", "No emulator finished starting on this machine: \(capacity).")
+            return
+        }
+        record(area, "Tested capacity: how many Android systems ran at once", online.count >= want ? "PASS" : "PARTLY",
+               "\(online.count) at once: \(capacity). Serials: \(online.map(\.id).sorted().joined(separator: ", "))", verified: "no: counted from the bridge's device list")
+        record(area, "Five Android systems at once on one machine", online.count >= 5 ? "PASS" : "NOT TESTED",
+               online.count >= 5 ? "five ran together" : "Only \(online.count) were asked for or could run here: the machine has 4 processor cores and 16 GB of memory. Devices 2 to 5 are the Android ones; device 1 is the iPhone, whose Safari runs on a Mac at the same time in the Mac check.")
+        record(area, "These are physical handsets", "BLOCKED",
+               "No. Each one is Google's Android Emulator (a genuine Android system on a virtual phone). The bridge reports them as: \(Set(online.map(\.kindText)).joined(separator: ", ")).")
+        // Give Android a moment after starting (first-run work in the background).
+        try? await Task.sleep(nanoseconds: 25_000_000_000)
+
+        // One DeviceLab device per system, each through its own bridge address.
+        var members: [FleetMember] = []
+        for (index, device) in online.sorted(by: { $0.id < $1.id }).enumerated() {
+            var config = EnvironmentConfig.makeDefaults()[min(index + 1, 4)]
+            config.realEngine = DeviceBridgeClient.browserLink(link, device)
+            members.append(FleetMember(number: index + 2, avd: serialOf.first { $0.value == device.id }?.key ?? "", device: device, config: config))
+        }
+        let prints = Set(members.map(\.device.systemFingerprint).filter { !$0.isEmpty })
+        expect(area, "Every system is a separate Android installation (its own system id)", prints.count == members.count,
+               members.map { "\($0.device.id): \($0.device.title), id fingerprint \($0.device.systemFingerprint.isEmpty ? "not readable" : $0.device.systemFingerprint)" }.joined(separator: "; "),
+               verified: "no: read by adb on each system")
+
+        // Open all browsers at the same moment, then keep all of them busy at the same moment.
+        let site = self.site
+        await withTaskGroup(of: Void.self) { group in
+            for member in members {
+                group.addTask {
+                    do { member.session = try await RealSession.start(config: member.config) } catch { member.problem = error.localizedDescription }
+                }
+            }
+        }
+        let live = members.filter { $0.session != nil }
+        expect(area, "A genuine Chrome opens on every system, all started together", live.count == members.count && Set(live.compactMap { $0.session?.sessionID }).count == live.count,
+               members.map { "D\($0.number) \($0.device.id): \($0.session.map { "\($0.summary), session \(($0.sessionID ?? "?").prefix(8))" } ?? "did not start: \($0.problem)")" }.joined(separator: "; "),
+               verified: "no: the browsers' own answers")
+        expect(area, "Each one reports itself as a virtual phone, not as a handset", !live.isEmpty && live.allSatisfy { $0.session?.executionKind == .virtualPhone },
+               live.map { "D\($0.number): \($0.session?.executionKind.rawValue ?? "?")" }.joined(separator: "; "), verified: "no: the browser's own client hints")
+        await withTaskGroup(of: Void.self) { group in
+            for member in live {
+                group.addTask {
+                    guard let session = member.session else { return }
+                    member.busyFrom = Date()
+                    let tag = "fleet\(member.number)"
+                    for path in ["/state/set?v=\(tag)&d=\(tag)", "/net-test?d=\(tag)", "/page2?d=\(tag)", "/state/get?d=\(tag)"] {
+                        if let url = URL(string: site + path) { _ = try? await session.open(url, timeout: 60) }
+                    }
+                    member.cookieSeen = (try? await session.evaluate("return document.body.innerText;") as? String) ?? ""
+                    member.storageSeen = (try? await session.evaluate("return localStorage.getItem('st');") as? String) ?? ""
+                    member.busyUntil = Date()
+                }
+            }
+        }
+        let latestStart = live.map(\.busyFrom).max() ?? Date()
+        let earliestEnd = live.map(\.busyUntil).min() ?? Date.distantPast
+        expect(area, "All of them worked at the same moment (their busy times overlap)", live.count > 1 && latestStart < earliestEnd,
+               live.map { "D\($0.number): \(clock($0.busyFrom)) to \(clock($0.busyUntil))" }.joined(separator: "; ") + " (UTC); all busy together from \(clock(latestStart)) to \(clock(earliestEnd))",
+               verified: "partly: the times are this program's; the website's record below shows the requests")
+
+        // What the website received from each, and that nobody sees another's data.
+        var separate = !live.isEmpty, websiteAgrees = !live.isEmpty
+        var seen: [String] = []
+        for member in live {
+            let tag = "fleet\(member.number)"
+            let requests = (await siteResults(tag, wait: 1)).requests
+            let last = requests.last { ($0["path"] as? String) == "/state/get" }
+            let cookie = header(last, "Cookie")
+            let ownOnly = member.cookieSeen.contains("st=\(tag)") && member.storageSeen == tag
+            let othersAbsent = live.filter { $0.number != member.number }.allSatisfy { !cookie.contains("fleet\($0.number)") && !member.cookieSeen.contains("fleet\($0.number)") }
+            if !(ownOnly && othersAbsent) { separate = false }
+            if !(cookie.contains("st=\(tag)") && requests.count >= 4) { websiteAgrees = false }
+            seen.append("D\(member.number): page shows \(member.cookieSeen.components(separatedBy: "st=").last?.prefix(10) ?? "?"), storage \(member.storageSeen), website got cookie \"\(cookie)\" and \(requests.count) requests")
+        }
+        expect(area, "Cookies and storage are separate on every system", separate, seen.joined(separator: " | "))
+        expect(area, "The website received each system's own requests with its own cookie", websiteAgrees, seen.joined(separator: " | "))
+
+        // A session belongs to its own system's address only.
+        if live.count >= 2, let first = live.first, let second = live.dropFirst().first, let id = first.session?.sessionID {
+            let through = (try? await bridge.status("GET", "/d/\(second.device.id)/chrome/session/\(id)/url")) ?? 0
+            let own = (try? await bridge.status("GET", "/d/\(first.device.id)/chrome/session/\(id)/url")) ?? 0
+            expect(area, "One system's browser cannot be reached through another system's address", through == 404 && own == 200,
+                   "D\(first.number)'s session asked through \(second.device.id): HTTP \(through); through its own \(first.device.id): HTTP \(own)", verified: "no: the bridge's own answers")
+        }
+
+        // Pictures and logs, one set per system.
+        var files: [String] = []
+        var allFiles = !live.isEmpty
+        for member in live {
+            let browser = (try? await member.session?.screenshotPNG()) ?? Data()
+            let screen = (try? await bridge.screenshot(of: member.device.id)) ?? Data()
+            let log = (try? await bridge.systemLog(of: member.device.id)) ?? ""
+            try? browser.write(to: URL(fileURLWithPath: "\(outDir)/fleet-D\(member.number)-browser.png"))
+            try? screen.write(to: URL(fileURLWithPath: "\(outDir)/fleet-D\(member.number)-screen.png"))
+            try? Data(log.utf8).write(to: URL(fileURLWithPath: "\(outDir)/fleet-D\(member.number)-logcat.txt"))
+            let png: [UInt8] = [0x89, 0x50, 0x4E, 0x47]
+            if !(browser.starts(with: png) && screen.starts(with: png) && log.count > 200) { allFiles = false }
+            files.append("D\(member.number): browser picture \(browser.count) bytes, screen picture \(screen.count) bytes, system log \(log.split(separator: "\n").count) lines")
+        }
+        expect(area, "Every system has its own browser picture, screen picture and system log", allFiles, files.joined(separator: "; "), verified: "no: files written by this check")
+
+        // Unplugging: one system goes away while the others keep working, then it comes back.
+        let recovery = "A system disappears and comes back"
+        if live.count >= 2, let lost = live.last, let other = live.first, !lost.avd.isEmpty {
+            do { try await bridge.stopEmulator(lost.avd) } catch { record(area, recovery, "FAIL", "could not stop \(lost.avd): \(error.localizedDescription)") }
+            var goneState = "still listed as online"
+            for _ in 0..<12 {
+                try? await Task.sleep(nanoseconds: 4_000_000_000)
+                let listing = try? await bridge.devices()
+                if let device = listing?.devices.first(where: { $0.id == lost.device.id }) { if !device.isOnline { goneState = device.state; break } }
+                else if listing != nil { goneState = "gone"; break }
+            }
+            var lostError = "the lost system's browser still answered"
+            do { _ = try await lost.session?.evaluate("return 1;") } catch { lostError = error.localizedDescription }
+            var otherOK = false
+            if let url = URL(string: site + "/page3?d=fleet\(other.number)") { otherOK = (try? await other.session?.open(url, timeout: 60))?.finalURL.contains("/page3") == true }
+            expect(area, "A system that disappears is noticed, its browser session ends with a clear message, and the others keep working",
+                   goneState != "still listed as online" && lostError != "the lost system's browser still answered" && otherOK,
+                   "\(lost.device.id) after stopping: \(goneState); its session now says: \(lostError.prefix(160)); D\(other.number) meanwhile loaded another page: \(otherOK)",
+                   verified: "partly: the website recorded the other system's page load")
+            // Back again.
+            let again = Date()
+            var back: [BridgeDevice] = []
+            if let serial = try? await bridge.startEmulator(lost.avd, memoryMB: memory) { back = await waitOnline(bridge, [serial], seconds: min(bootSeconds, 600)) }
+            if let device = back.first {
+                try? await Task.sleep(nanoseconds: 20_000_000_000)
+                var config = lost.config
+                config.realEngine = DeviceBridgeClient.browserLink(link, device)
+                var reopened = "did not open"
+                do {
+                    let session = try await RealSession.start(config: config)
+                    if let url = URL(string: site + "/page2?d=fleetback") { reopened = (try? await session.open(url, timeout: 60))?.finalURL ?? "opened, but the page did not load" }
+                    await session.end()
+                } catch { reopened = error.localizedDescription }
+                let told = ((try? await bridge.events()) ?? []).filter { ($0["device"] as? String) == device.id }.compactMap { $0["event"] as? String }
+                let received = !(await siteResults("fleetback", wait: 3)).requests.isEmpty
+                expect(area, "After it comes back, a new browser session works on it", reopened.contains("/page2") && received && device.disconnects >= 1,
+                       "back online after \(Int(Date().timeIntervalSince(again))) s as \(device.id); new session loaded \(reopened); website received it: \(received); the bridge counted \(device.disconnects) disconnection(s); its log: \(told.suffix(6).joined(separator: " > "))")
+            } else {
+                record(area, "After it comes back, a new browser session works on it", "PARTLY",
+                       "The system was stopped and noticed, but it did not finish starting again within \(Int(min(bootSeconds, 600))) s on this machine, so the new session could not be tried.")
+            }
+        } else {
+            record(area, recovery, "NOT TESTED", "Fewer than two systems were running, so there was nothing to compare against.")
+        }
+        for member in live { await member.session?.end() }
+        for name in names { try? await bridge.stopEmulator(name) }
+    }
+
     // MARK: Genuine Safari through Apple's safaridriver (Mac, iOS Simulator or iPhone)
 
     private func checkSafari() async {
@@ -660,6 +904,16 @@ final class Lab {
 
     func run() async -> Int {
         try? FileManager.default.createDirectory(atPath: outDir, withIntermediateDirectories: true)
+        if mode == "fleet" {
+            guard await getJSON(fixture + "/health") != nil else {
+                record("Setup", "Test website answers", "BLOCKED", "The test website did not answer at \(fixture).")
+                writeReport()
+                return 0
+            }
+            await checkFleet()
+            writeReport()
+            return records.filter { $0["status"] == "FAIL" }.count
+        }
         let status = (await getJSON(hub + "/status") as? [String: Any])?["value"] as? [String: Any]
         if mode == "phone" {
             guard status != nil else {

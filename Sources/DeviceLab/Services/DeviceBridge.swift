@@ -60,6 +60,8 @@ struct BridgeDevice: Identifiable, Hashable {
     var matchesDevice: Int?
     var disconnects: Int
     var openSessions: Int
+    /// A short fingerprint of the system's own id (Android): two separate systems never share it.
+    var systemFingerprint: String
 
     init?(json: [String: Any]) {
         guard let id = json["id"] as? String, !id.isEmpty else { return nil }
@@ -73,6 +75,7 @@ struct BridgeDevice: Identifiable, Hashable {
         matchesDevice = (json["matches_devicelab_device"] as? NSNumber)?.intValue
         disconnects = (json["disconnects"] as? NSNumber)?.intValue ?? 0
         openSessions = (json["open_sessions"] as? NSNumber)?.intValue ?? 0
+        systemFingerprint = text("system_fingerprint")
     }
 
     var isOnline: Bool { state == "online" }
@@ -112,7 +115,7 @@ final class DeviceBridgeClient {
         session = WebDriverClient.transport(certificatePin: link.certificatePin, timeout: 60)
     }
 
-    private func call(_ method: String, _ path: String) async throws -> (status: Int, data: Data) {
+    private func call(_ method: String, _ path: String, body: [String: Any] = [:]) async throws -> (status: Int, data: Data) {
         guard link.url != nil, let url = URL(string: link.root + path) else { throw LabError("The bridge address is not valid.") }
         if let problem = link.transportProblem ?? link.pinProblem { throw LabError(problem) }
         var request = URLRequest(url: url)
@@ -120,7 +123,7 @@ final class DeviceBridgeClient {
         request.setValue("Basic " + Data("devicelab:\(link.key)".utf8).base64EncodedString(), forHTTPHeaderField: "Authorization")
         if method == "POST" {
             request.setValue("application/json", forHTTPHeaderField: "Content-Type")
-            request.httpBody = Data("{}".utf8)
+            request.httpBody = (try? JSONSerialization.data(withJSONObject: body)) ?? Data("{}".utf8)
         }
         do {
             let (data, response) = try await WebDriverClient.exchange(session, request)
@@ -134,8 +137,11 @@ final class DeviceBridgeClient {
         }
     }
 
-    private func object(_ method: String, _ path: String) async throws -> [String: Any] {
-        let (status, data) = try await call(method, path)
+    /// Only the HTTP status of a request (used to check that the bridge refuses what it must refuse).
+    func status(_ method: String, _ path: String) async throws -> Int { try await call(method, path).status }
+
+    private func object(_ method: String, _ path: String, body: [String: Any] = [:]) async throws -> [String: Any] {
+        let (status, data) = try await call(method, path, body: body)
         let json = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any] ?? [:]
         switch status {
         case 200: return json
@@ -170,6 +176,35 @@ final class DeviceBridgeClient {
     /// Asks the computer to look for the phone again (after it was unplugged, or shows as offline).
     func reconnect(_ id: String) async throws -> BridgeDevice? {
         BridgeDevice(json: try await object("POST", "/bridge/devices/\(id)/reconnect"))
+    }
+
+    /// The newest lines of the phone's own system log (Android).
+    func systemLog(of id: String) async throws -> String {
+        let (status, data) = try await call("GET", "/bridge/devices/\(id)/log")
+        guard status == 200 else { throw LabError("The phone's log could not be read (HTTP \(status)).") }
+        return String(decoding: data, as: UTF8.self)
+    }
+
+    // MARK: Android emulators on that computer
+
+    /// Emulators that exist on the computer, and which of them the bridge started.
+    func emulators() async throws -> (available: [String], limit: Int, running: [String: String]) {
+        let json = try await object("GET", "/bridge/emulators")
+        var running: [String: String] = [:]
+        for entry in json["started_by_bridge"] as? [[String: Any]] ?? [] {
+            if let name = entry["avd"] as? String, let serial = entry["serial"] as? String { running[name] = serial }
+        }
+        return (json["available"] as? [String] ?? [], (json["limit"] as? NSNumber)?.intValue ?? 0, running)
+    }
+
+    /// Starts one emulator; returns its serial (it then needs a few minutes until it shows as online).
+    func startEmulator(_ name: String, memoryMB: Int? = nil) async throws -> String {
+        let json = try await object("POST", "/bridge/emulators/\(name)/start", body: memoryMB.map { ["memory_mb": $0] } ?? [:])
+        return json["serial"] as? String ?? ""
+    }
+
+    func stopEmulator(_ name: String) async throws {
+        _ = try await object("POST", "/bridge/emulators/\(name)/stop")
     }
 
     func events() async throws -> [[String: Any]] {

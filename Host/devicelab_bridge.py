@@ -120,6 +120,7 @@ ADVICE = {
     "offline": "The phone is connected but not answering. Unplug it and plug it in again, or restart the phone.",
     "no permissions": "This computer may not use the phone yet. On Linux, add the Android udev rules; then plug the phone in again.",
     "authorizing": "Waiting for the phone: unlock it and tap Allow.",
+    "starting": "Android is still starting on this phone. Wait a moment.",
 }
 
 
@@ -128,15 +129,19 @@ def describe_android(entry, props, chrome_version):
     kind = android_kind(serial, props) if entry["state"] == "device" else ("emulator" if serial.startswith("emulator-") else "unknown")
     model = props.get("ro.product.model", "") or entry.get("transport_model", "").replace("_", " ")
     maker = props.get("ro.product.manufacturer", "")
+    state = entry["state"]
+    if state == "device":
+        # adb answers before Android has finished starting; a browser cannot be opened until it has.
+        state = "online" if props.get("sys.boot_completed") == "1" else "starting"
     device = {
         "id": serial, "platform": "android", "kind": kind,
-        "state": "online" if entry["state"] == "device" else entry["state"],
+        "state": state,
         "manufacturer": maker, "model": model, "product": props.get("ro.product.device", ""),
         "os_version": props.get("ro.build.version.release", ""), "api_level": props.get("ro.build.version.sdk", ""),
-        "chrome_version": chrome_version,
+        "chrome_version": chrome_version, "system_fingerprint": props.get("devicelab.system_fingerprint", ""),
         "connection": "emulator" if serial.startswith("emulator-") else ("network" if ":" in serial else "usb"),
-        "advice": ADVICE.get(entry["state"], ""),
-        "routes": ["chrome", "appium"] if entry["state"] == "device" else [],
+        "advice": ADVICE.get(state, ""),
+        "routes": ["chrome", "appium"] if state == "online" else [],
     }
     target = match_target("android", maker, model) if kind == "physical" else None
     device["matches_devicelab_device"] = target
@@ -193,8 +198,11 @@ def describe_ios(entry):
 class Inventory:
     """Keeps an up-to-date list of what is connected, and remembers when things came and went."""
 
-    def __init__(self, tools, runner=run, clock=time.time):
+    def __init__(self, tools, runner=run, clock=time.time, reverse_ports=()):
         self.tools, self.run, self.clock = tools, runner, clock
+        # Ports of this computer that every Android phone should see as its own "localhost" (adb reverse),
+        # so a website running on this computer can be tested on the phone as http://localhost:<port>.
+        self.reverse_ports = [int(p) for p in reverse_ports]
         self.lock = threading.Lock()
         self.devices = {}
         self.history = {}
@@ -227,7 +235,11 @@ class Inventory:
                     code, got = self.run([adb, "-s", entry["serial"], "shell", "dumpsys", "package", "com.android.chrome"], 12)
                     found = re.search(r"versionName=([0-9.]+)", text_of(got)) if code == 0 else None
                     chrome = found.group(1) if found else ""
-                    if props:
+                    if props.get("sys.boot_completed") == "1":
+                        # A short fingerprint of Android's own system id: two systems never share it. The id itself stays here.
+                        code, got = self.run([adb, "-s", entry["serial"], "shell", "settings", "get", "secure", "android_id"], 12)
+                        own = text_of(got).strip() if code == 0 else ""
+                        props["devicelab.system_fingerprint"] = hashlib.sha256(own.encode()).hexdigest()[:12] if re.match(r"^[0-9a-f]{8,}$", own) else ""
                         self._props_cache[entry["serial"]] = (self.clock(), props, chrome)
             else:
                 self._props_cache.pop(entry["serial"], None)
@@ -281,6 +293,11 @@ class Inventory:
             self.last_scan = now
         for device_id, message in changes:
             self.note(device_id, message)
+            device = found.get(device_id)
+            if device and device["platform"] == "android" and device["state"] == "online" and self.reverse_ports and self.tools.get("adb"):
+                for port in self.reverse_ports:
+                    code, _ = self.run([self.tools["adb"], "-s", device_id, "reverse", "tcp:%d" % port, "tcp:%d" % port], 15)
+                    self.note(device_id, "this computer's port %d is %s on the phone as localhost:%d" % (port, "now reachable" if code == 0 else "NOT reachable", port))
         return found
 
     def listing(self):
@@ -917,7 +934,7 @@ def build(args, key):
     chromedrivers = list(args.chromedriver or [])
     if not chromedrivers and shutil.which("chromedriver"):
         chromedrivers = [shutil.which("chromedriver")]
-    inventory = Inventory(tools)
+    inventory = Inventory(tools, reverse_ports=args.reverse or [])
     drivers = Drivers(tools, chromedrivers, args.appium, log_dir)
     emulators = Emulators(tools, args.max_emulators, args.headless_emulators, log_dir)
     return Bridge(key, inventory, drivers, emulators, tls=args.tls, allow_any_address=args.allow_any_address), tools
@@ -1041,6 +1058,7 @@ def main(argv=None):
     parser.add_argument("--emulator")
     parser.add_argument("--chromedriver", action="append", help="path of a chromedriver; give it once per Chrome version")
     parser.add_argument("--appium", help="address of Appium on this computer, e.g. http://127.0.0.1:4723")
+    parser.add_argument("--reverse", type=int, action="append", help="a port of this computer the phones should reach as localhost:<port> (repeatable)")
     parser.add_argument("--max-emulators", type=int, default=5)
     parser.add_argument("--headless-emulators", action="store_true", help="start emulators without a window")
     parser.add_argument("--stop-emulators-on-exit", action="store_true")

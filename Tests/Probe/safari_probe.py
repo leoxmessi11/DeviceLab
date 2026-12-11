@@ -106,9 +106,21 @@ def brief(answer):
     return (str(answer.get("error", answer.get("type", "?"))) + ": " + str(answer.get("message", ""))[:160]).strip()
 
 
-status, made = call("POST", "/session", {"capabilities": {"alwaysMatch": dict(CAPS, webSocketUrl=True)}}, 240)
+# Round 4: Safari's answer named a switch of its own, "safari:experimentalWebSocketUrl". Ask for it first.
+status, made = call("POST", "/session", {"capabilities": {"alwaysMatch": dict(CAPS, **{"webSocketUrl": True, "safari:experimentalWebSocketUrl": True})}}, 240)
 value = made.get("value", {})
 asked_bidi = True
+result["asked_experimental_switch"] = True
+if "sessionId" not in value:
+    result["session_with_experimental_switch"] = {"http": status, "answer": value}
+    result["asked_experimental_switch"] = False
+    status, made = call("POST", "/session", {"capabilities": {"alwaysMatch": dict(CAPS, webSocketUrl=True)}}, 240)
+    value = made.get("value", {})
+try:
+    import subprocess
+    result["listening_during_session"] = subprocess.run("lsof -nP -iTCP -sTCP:LISTEN | grep -i -E 'safari|com.apple|951'", shell=True, capture_output=True, text=True, timeout=20).stdout[-1500:]
+except Exception as e:
+    result["listening_during_session"] = repr(e)
 if "sessionId" not in value:
     result["session_with_webSocketUrl"] = {"http": status, "answer": value}
     asked_bidi = False

@@ -59,7 +59,7 @@ jobs:
           perl -e 'alarm shift; exec @ARGV' 420 python3 Tests/Probe/safari_probe.py http://127.0.0.1:9516 http://127.0.0.1:8765 "$OUT/safari-capabilities-simulator.json" "$SIM_CAPS" > "$OUT/safari-probe-simulator.log" 2>&1
           tail -3 "$OUT/safari-probe-mac.log" "$OUT/safari-probe-simulator.log"
           { lsof -nP -iTCP -sTCP:LISTEN | grep -i -E "safari|9516|9517"; echo; ls -la ~/Library/Logs/com.apple.WebDriver/ 2>&1; } > "$OUT/safaridriver-listening.txt" 2>&1
-          for f in ~/Library/Logs/com.apple.WebDriver/*; do [ -f "$f" ] && { echo "==== $f"; grep -i -E "bidi|websocket|ws://|error" "$f" | head -60; echo "---- start"; head -60 "$f"; } ; done > "$OUT/safaridriver-diagnose.txt" 2>&1
+          for f in ~/Library/Logs/com.apple.WebDriver/*; do [ -f "$f" ] && { echo "==== $f"; grep -a -i -E "bidi|websocket|ws://|error" "$f" | cut -c1-1500 | head -400; echo "---- start"; head -60 "$f"; } ; done > "$OUT/safaridriver-diagnose.txt" 2>&1
           man safaridriver 2>/dev/null | col -b > "$OUT/safaridriver-man.txt"
           true
 
@@ -67,6 +67,8 @@ jobs:
         run: |
           set +e
           OUT="$GITHUB_WORKSPACE/out"
+          # A round that only asks Safari questions leaves this file in place to save Mac time.
+          if [ -f app/Tests/Probe/skip-agent ]; then kill "$(cat "$OUT/driver.pid")" 2>/dev/null; echo "skipped in this round" > "$OUT/agent-probe.log"; exit 0; fi
           cd app/Host/TouchAgent
           python3 make_project.py
           xcodebuild build-for-testing -project TouchAgent.xcodeproj -scheme TouchAgent -destination "id=$UDID" -derivedDataPath "$GITHUB_WORKSPACE/agent-build" > "$OUT/agent-build.log" 2>&1

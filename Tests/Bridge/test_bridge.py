@@ -26,11 +26,11 @@ KEY = "test-key-0123456789abcdef"
 PNG = b"\x89PNG\r\n\x1a\n" + b"\x00" * 32
 
 SAMSUNG = {"ro.product.manufacturer": "samsung", "ro.product.model": "SM-S938B", "ro.product.device": "pa3q",
-           "ro.build.version.release": "15", "ro.build.version.sdk": "35", "ro.hardware": "qcom"}
+           "ro.build.version.release": "15", "ro.build.version.sdk": "35", "ro.hardware": "qcom", "sys.boot_completed": "1"}
 PIXEL = {"ro.product.manufacturer": "Google", "ro.product.model": "Pixel 9 Pro", "ro.product.device": "caiman",
-         "ro.build.version.release": "15", "ro.build.version.sdk": "35", "ro.hardware": "caiman"}
+         "ro.build.version.release": "15", "ro.build.version.sdk": "35", "ro.hardware": "caiman", "sys.boot_completed": "1"}
 EMU = {"ro.product.manufacturer": "Google", "ro.product.model": "sdk_gphone64_x86_64", "ro.product.device": "emu64xa",
-       "ro.build.version.release": "14", "ro.build.version.sdk": "34", "ro.kernel.qemu": "1", "ro.hardware": "ranchu"}
+       "ro.build.version.release": "14", "ro.build.version.sdk": "34", "ro.kernel.qemu": "1", "ro.hardware": "ranchu", "sys.boot_completed": "1"}
 
 
 class FakeAdb:
@@ -61,7 +61,7 @@ class FakeAdb:
                 return 0, PNG
             if rest[:1] == ["logcat"]:
                 return 0, b"log line of " + serial.encode()
-            if rest == ["wait-for-device"]:
+            if rest == ["wait-for-device"] or rest[:1] == ["reverse"]:
                 return 0, b""
         if args[:1] == ["reconnect"]:
             return 0, b""
@@ -126,7 +126,7 @@ class Rig:
         FakeDriver.seen = []
         self.driver = ThreadingHTTPServer(("127.0.0.1", 0), FakeDriver)
         threading.Thread(target=self.driver.serve_forever, daemon=True).start()
-        self.inventory = B.Inventory({"adb": "adb"}, runner=self.adb, clock=lambda: self.now[0])
+        self.inventory = B.Inventory({"adb": "adb"}, runner=self.adb, clock=lambda: self.now[0], reverse_ports=[8765])
         self.bridge = B.Bridge(KEY, self.inventory, StubDrivers(self.driver.server_address[1]), None, tls=tls, clock=lambda: self.now[0])
         self.server = ThreadingHTTPServer(("127.0.0.1", 0), B.make_handler(self.bridge))
         self.fingerprint = ""
@@ -442,6 +442,27 @@ class TheBridge(unittest.TestCase):
         told = [e["event"] for e in events["events"] if e["device"] == "R5CX123ABC"]
         self.assertIn("disconnected", told)
         self.assertIn("offline -> online", told)
+
+    def test_a_phone_that_is_still_starting_is_not_offered_yet(self):
+        booting = dict(EMU)
+        booting.pop("sys.boot_completed")
+        self.rig.adb.phones["emulator-5556"] = ("device", booting, "113.0.5672.136")
+        self.rig.inventory.scan()
+        status, answer = self.rig.call("GET", "/bridge/devices/emulator-5556")
+        self.assertEqual((answer["state"], answer["routes"]), ("starting", []))
+        self.assertEqual(self.rig.call("POST", "/d/emulator-5556/chrome/session", {})[0], 503)
+        self.rig.adb.phones["emulator-5556"] = ("device", EMU, "113.0.5672.136")
+        self.rig.tick()
+        self.rig.inventory.scan()
+        self.assertEqual(self.rig.call("GET", "/bridge/devices/emulator-5556")[1]["state"], "online")
+        self.new_session("emulator-5556")
+
+    def test_this_computers_website_port_is_passed_to_each_phone_when_it_comes_online(self):
+        reversed_for = [c[2] for c in self.rig.adb.calls if c[3:] == ["reverse", "tcp:8765", "tcp:8765"]]
+        self.assertEqual(sorted(reversed_for), ["PIX9PRO001", "R5CX123ABC", "emulator-5554"])
+        self.rig.tick()
+        self.rig.inventory.scan()
+        self.assertEqual(len([c for c in self.rig.adb.calls if c[3:4] == ["reverse"]]), 3, "not repeated while the phone stays connected")
 
     def test_an_unauthorized_phone_gets_advice_not_a_session(self):
         self.rig.adb.phones["NEWPHONE01"] = ("unauthorized", {}, "")
