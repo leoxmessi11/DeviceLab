@@ -457,9 +457,7 @@ class Drivers:
             name = "chromedriver-%d" % major
             with self.lock:
                 running = self.processes.get(name)
-            if running and running[0].poll() is None:
-                return "127.0.0.1", running[1], "", warning
-            port = free_port()
+            port = running[1] if running and running[0].poll() is None else free_port()
             return "127.0.0.1", self._start(name, [path, "--port=%d" % port], port), "", warning
         if route == "appium":
             if not self.appium_url:
@@ -472,9 +470,7 @@ class Drivers:
                 raise RuntimeError("Safari can only be controlled on a Mac (Apple's safaridriver).")
             with self.lock:
                 running = self.processes.get("safaridriver")
-            if running and running[0].poll() is None:
-                return "127.0.0.1", running[1], "", ""
-            port = free_port()
+            port = running[1] if running and running[0].poll() is None else free_port()
             return "127.0.0.1", self._start("safaridriver", [driver, "-p", str(port)], port), "", ""
         raise RuntimeError("unknown route")
 

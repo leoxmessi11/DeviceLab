@@ -318,14 +318,17 @@ class ChoosingTheDriver(unittest.TestCase):
         results = []
 
         def ask():
-            port_given = drivers._start("chromedriver-113", ["/opt/cd113"], port)
+            if results or started:  # later callers come in through the normal way, like real requests
+                port_given = drivers.upstream("chrome", {"chrome_version": "113.0.1"})[1]
+            else:
+                port_given = drivers._start("chromedriver-113", ["/opt/cd113"], port)
             try:
                 socket.create_connection(("127.0.0.1", port_given), timeout=1).close()
                 results.append("answers")
             except OSError as error:
                 results.append("refused: %s" % error)
 
-        threads = [threading.Thread(target=ask) for _ in range(2)]
+        threads = [threading.Thread(target=ask) for _ in range(4)]
         for thread in threads:
             thread.start()
             time.sleep(0.1)
@@ -333,7 +336,7 @@ class ChoosingTheDriver(unittest.TestCase):
             thread.join()
         listener.close()
         self.assertEqual(len(started), 1, "one driver for both")
-        self.assertEqual(results, ["answers", "answers"])
+        self.assertEqual(results, ["answers"] * 4)
 
 
 class TheBridge(unittest.TestCase):
