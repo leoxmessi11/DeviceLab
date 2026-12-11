@@ -347,16 +347,19 @@ final class Lab {
             if let url = URL(string: "\(site)/form?d=\(tag)") { try await phone.openLink(url) }
             try? await Task.sleep(nanoseconds: 4_000_000_000)
             let items = try await phone.elements()
-            if let field = items.first(where: { $0.className.contains("EditText") }) {
+            // The page's own Name field (id "name"), not Chrome's address bar.
+            if let field = items.first(where: { $0.className.contains("EditText") && ($0.resourceID == "name" || $0.resourceID.hasSuffix(":id/name")) })
+                ?? items.first(where: { $0.className.contains("EditText") && !$0.resourceID.contains("url_bar") && $0.y > 0.15 }) {
                 try await phone.tap(xFraction: field.x, yFraction: field.y)
                 try? await Task.sleep(nanoseconds: 1_000_000_000)
                 try await phone.type("Hallo42")
                 try? await Task.sleep(nanoseconds: 1_000_000_000)
                 let after = try await phone.elements()
-                expect(area, "Types with the phone's keyboard into a field", after.contains { $0.className.contains("EditText") && $0.text.contains("Hallo42") },
-                       "fields now: \(after.filter { $0.className.contains("EditText") }.map { "\"\($0.text)\"" }.joined(separator: ", "))")
+                expect(area, "Types with the phone's keyboard into the web page's form field",
+                       after.contains { $0.className.contains("EditText") && !$0.resourceID.contains("url_bar") && $0.text.contains("Hallo42") },
+                       "typed into \(field.resourceID.isEmpty ? "a field" : field.resourceID); fields now: \(after.filter { $0.className.contains("EditText") }.map { "\($0.resourceID.isEmpty ? "?" : $0.resourceID)=\"\($0.text)\"" }.joined(separator: ", "))")
             } else {
-                expect(area, "Types with the phone's keyboard into a field", false,
+                expect(area, "Types with the phone's keyboard into the web page's form field", false,
                        "no text field on screen: \(items.map(\.shownText).filter { !$0.isEmpty }.prefix(10).joined(separator: " · "))")
             }
             if let png = try? await phone.screenshotPNG() { try? png.write(to: URL(fileURLWithPath: "\(outDir)/phone-screen-form.png")) }

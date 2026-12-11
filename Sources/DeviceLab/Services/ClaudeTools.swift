@@ -541,7 +541,7 @@ final class ClaudeTools {
                     if v.trimmingCharacters(in: .whitespaces).isEmpty { c.phone = nil; notes.append("phone link removed") }
                     else {
                         let address = try RealEngine.parseURL(v)
-                        try requireTypedByUser(host: URLComponents(string: address)?.host ?? "", what: "Appium phone")
+                        try requireTypedByUser(host: URLComponents(string: address)?.host ?? "", what: "phone (Appium)")
                         var link = c.phone ?? PhoneLink()
                         // A different machine must never receive the user name or access key saved for the old one.
                         let moved = link.url != nil && link.origin != PhoneLink(appiumURL: address).origin

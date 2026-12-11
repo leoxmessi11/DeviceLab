@@ -52,6 +52,16 @@ Tick each item. Each one maps to a requirement in the brief.
 - [ ] JavaScript off → page scripts don't run
 - [ ] Bulk: select 3 devices → set location → all three change; bulk start and stop work
 
+**Android phones with apps** (needs your computer set up as in [DEVICE_HOST.md](DEVICE_HOST.md))
+- [ ] Device 4 settings → "Android phone with apps" → Appium address and serial → Save → ⋯ → Android phone with apps → Connect
+      → iOS asks for local network access → Allow → the phone's screen appears, "What this phone reports" is filled in
+- [ ] Tap an app icon on the picture → the app opens on the phone; drag up → the phone scrolls; Back / Home / Recents work
+- [ ] Apps → Play Store → install an app, open it, make an account → it stays after Disconnect and Connect
+- [ ] Type in the "Type with the phone's keyboard" field → text appears in the phone's focused field
+- [ ] Text button (lines icon) → the phone's screen text is listed; tapping a line taps it on the phone
+- [ ] Ask Claude: "On device 4 open Settings and read me the first five items" → it uses the phone tool and answers
+- [ ] Link devices 2, 3 and 5 to other emulators (other serials) → each shows its own phone
+
 **Isolation and privacy**
 - [ ] Log in to a test site on Device 1 → Device 2 is not logged in
 - [ ] Run session isolation test → "All 5 environments are isolated"
