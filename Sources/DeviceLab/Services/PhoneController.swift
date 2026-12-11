@@ -165,6 +165,8 @@ final class PhoneController: ObservableObject {
     func setLocation(latitude: Double, longitude: Double) async throws {
         try await work(refresh: false) { try await $0.setLocation(latitude: latitude, longitude: longitude) }
     }
+    /// Physical phone or emulator (nil while not connected).
+    var executionKind: ExecutionKind? { isConnected ? session?.executionKind : nil }
     /// The app in front right now, asked fresh from the phone.
     func appInFront() async throws -> String {
         let app = try await work(refresh: false) { try await $0.currentApp() }

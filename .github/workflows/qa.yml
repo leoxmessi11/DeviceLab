@@ -64,6 +64,9 @@ jobs:
           xcrun simctl bootstatus "$UDID" -b
 
       - name: Build and test (inside the real app on the simulator)
+        env:
+          # Optional: a real Anthropic API key (repository secret). Without it the real-API check is recorded as BLOCKED.
+          TEST_RUNNER_DEVICELAB_ANTHROPIC_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
           cd app
           set +e
@@ -79,6 +82,38 @@ jobs:
               -skipMacroValidation CODE_SIGNING_ALLOWED=NO 2>&1 | tee "$GITHUB_WORKSPACE/xcodebuild.log"
             echo "${PIPESTATUS[0]}" > "$GITHUB_WORKSPACE/qa-out/xcodebuild-exit.txt"
           fi
+          true
+
+      - name: Genuine Safari (Apple's safaridriver, on this Mac and on the iOS Simulator)
+        run: |
+          # Only Apple's own driver, which ships with macOS. The lab program is DeviceLab's real-browser code, built for the Mac.
+          set +e
+          OUT="$GITHUB_WORKSPACE/qa-out"
+          cd app/Tests/AndroidLab
+          mkdir -p Sources/AndroidLab/Shared
+          cp ../../Sources/DeviceLab/Models/Models.swift ../../Sources/DeviceLab/Models/DeviceCatalog.swift \
+             ../../Sources/DeviceLab/Services/WebDriver.swift ../../Sources/DeviceLab/Services/SignalRows.swift \
+             ../../Sources/DeviceLab/Services/PhoneControl.swift ../../Sources/DeviceLab/Services/RealBrowserControl.swift Sources/AndroidLab/Shared/
+          swift build > "$OUT/safari-lab-build.txt" 2>&1
+          echo "$?" > "$OUT/safari-lab-build-exit.txt"
+          tail -5 "$OUT/safari-lab-build.txt"
+          LAB="$PWD/.build/debug/AndroidLab"
+          if [ ! -x "$LAB" ]; then echo "the lab program was not built for the Mac" > "$OUT/lab-safari-mac.log"; exit 0; fi
+          { sw_vers; /usr/bin/safaridriver --version; sudo /usr/bin/safaridriver --enable; echo "enable exit: $?"; } > "$OUT/safaridriver.txt" 2>&1
+          nohup /usr/bin/safaridriver -p 9516 > "$OUT/safaridriver.log" 2>&1 &
+          DRIVER_PID=$!
+          for i in $(seq 1 15); do curl -sf http://127.0.0.1:9516/status && break; sleep 1; done
+          curl -s http://127.0.0.1:9516/status >> "$OUT/safaridriver.txt" 2>&1
+          run_lab() { # name, label, capabilities
+            LAB_MODE=safari LAB_REPORT="$1" LAB_LABEL="$2" LAB_CAPS="$3" LAB_HUB=http://127.0.0.1:9516 LAB_OUT="$OUT" \
+              LAB_SITE=http://127.0.0.1:8765 LAB_SYSTEM="$(sw_vers -productName) $(sw_vers -productVersion)" \
+              perl -e 'alarm shift; exec @ARGV' 480 "$LAB" > "$OUT/lab-$1.log" 2>&1
+            echo "$?" > "$OUT/lab-$1-exit.txt"
+            tail -40 "$OUT/lab-$1.log"
+          }
+          run_lab safari-mac "Safari on a Mac" '{"browserName":"safari"}'
+          run_lab safari-simulator "Safari on the iOS Simulator" "{\"browserName\":\"safari\",\"platformName\":\"iOS\",\"safari:useSimulator\":true,\"safari:deviceUDID\":\"$UDID\"}"
+          kill "$DRIVER_PID" 2>/dev/null
           true
 
       - name: Collect results
@@ -109,4 +144,10 @@ jobs:
           CODE="$(cat "$GITHUB_WORKSPACE/qa-out/xcodebuild-exit.txt" 2>/dev/null)"
           echo "xcodebuild exit code: ${CODE:-missing}"
           grep -E "Executed [0-9]+ tests" "$GITHUB_WORKSPACE/qa-out/xcodebuild-summary.txt" | tail -2 || true
-          [ "$CODE" = 0 ]
+          BAD=0
+          [ "$CODE" = 0 ] || BAD=1
+          for NAME in safari-mac safari-simulator; do
+            grep -h "LAB SUMMARY" "$GITHUB_WORKSPACE/qa-out/lab-$NAME.log" 2>/dev/null || echo "no summary for $NAME"
+            [ "$(cat "$GITHUB_WORKSPACE/qa-out/lab-$NAME-exit.txt" 2>/dev/null)" = 0 ] || { echo "FAILED: the genuine Safari check ($NAME) failed or did not run"; BAD=1; }
+          done
+          [ "$BAD" = 0 ]

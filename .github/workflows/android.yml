@@ -65,7 +65,7 @@ jobs:
           mkdir -p Sources/AndroidLab/Shared
           cp ../../Sources/DeviceLab/Models/Models.swift ../../Sources/DeviceLab/Models/DeviceCatalog.swift \
              ../../Sources/DeviceLab/Services/WebDriver.swift ../../Sources/DeviceLab/Services/SignalRows.swift \
-             ../../Sources/DeviceLab/Services/PhoneControl.swift Sources/AndroidLab/Shared/
+             ../../Sources/DeviceLab/Services/PhoneControl.swift ../../Sources/DeviceLab/Services/RealBrowserControl.swift Sources/AndroidLab/Shared/
           swift build > "$GITHUB_WORKSPACE/out/build.txt" 2>&1
           echo "$?" > "$GITHUB_WORKSPACE/out/build-exit.txt"
           tail -5 "$GITHUB_WORKSPACE/out/build.txt"

@@ -151,6 +151,14 @@ struct DeviceSettingsView: View {
                             Button("Fill in an Android phone example (ChromeDriver and a USB cable)") {
                                 config.realEngine?.customCapabilities = "{\"browserName\": \"chrome\", \"goog:chromeOptions\": {\"androidPackage\": \"com.android.chrome\"}}"
                             }
+                            Button("Fill in an iPhone example (Safari, with safaridriver on a Mac)") {
+                                config.realEngine?.customCapabilities = "{\"browserName\": \"safari\", \"platformName\": \"iOS\", \"safari:useSimulator\": false}"
+                            }
+                            Button("Fill in an iOS Simulator example (Safari, with safaridriver on a Mac)") {
+                                config.realEngine?.customCapabilities = "{\"browserName\": \"safari\", \"platformName\": \"iOS\", \"safari:useSimulator\": true}"
+                            }
+                            Text("Several Android phones on one computer: add \"androidDeviceSerial\": \"<serial from adb devices>\" inside goog:chromeOptions, a different serial for each device. Genuine Safari needs a Mac (Apple's safaridriver only runs there).")
+                                .font(.caption).foregroundStyle(.secondary)
                         }
                         if config.realEngine?.isValid == false {
                             Text(config.realEngine?.url == nil ? "Enter an address that starts with http:// or https://, without a user name in it."

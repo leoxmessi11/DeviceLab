@@ -153,6 +153,11 @@ final class PhoneSession {
 
     // MARK: What the phone reports
 
+    /// Physical phone or emulator, from its adb serial and the model it reports.
+    var executionKind: ExecutionKind {
+        ExecutionKind.phone(serial: link.deviceSerial, model: [info["model"] as? String, info["brand"] as? String].compactMap { $0 }.joined(separator: " "))
+    }
+
     /// Readable lines of what the phone reports about itself.
     var infoLines: [(String, String)] {
         func text(_ key: String) -> String? {
@@ -164,6 +169,7 @@ final class PhoneSession {
         var lines: [(String, String)] = []
         let maker = [text("manufacturer"), text("model")].compactMap { $0 }.joined(separator: " ")
         if !maker.isEmpty { lines.append(("Phone", maker)) }
+        lines.append(("Kind", executionKind.rawValue))
         if let version = text("platformVersion") { lines.append(("Android", version + (text("apiVersion").map { " (API \($0))" } ?? ""))) }
         if let brand = text("brand") { lines.append(("Brand", brand)) }
         if let size = text("realDisplaySize") { lines.append(("Screen", size + (text("displayDensity").map { " at \($0) dpi" } ?? ""))) }

@@ -287,6 +287,36 @@ final class AppState: ObservableObject {
         return url
     }
 
+    /// Connects every real browser and phone that is set up, all at once. Returns what could not connect.
+    @discardableResult
+    func connectAllGenuine(actor: Actor) async -> [String] {
+        var problems: [String] = []
+        await withTaskGroup(of: String?.self) { group in
+            for r in runtimes {
+                if r.config.realEngine?.isValid == true, !r.real.isConnected {
+                    group.addTask { @MainActor in
+                        do { try await self.connectReal(r.id, actor: actor); return nil } catch { return "Device \(r.id) real browser: \(error.localizedDescription)" }
+                    }
+                }
+                if r.config.phone?.isValid == true, !r.phone.isConnected {
+                    group.addTask { @MainActor in
+                        do { try await self.connectPhone(r.id, actor: actor); return nil } catch { return "Device \(r.id) phone: \(error.localizedDescription)" }
+                    }
+                }
+            }
+            for await problem in group { if let problem { problems.append(problem) } }
+        }
+        if !problems.isEmpty { banner = problems.sorted().joined(separator: "\n") }
+        return problems.sorted()
+    }
+
+    func disconnectAllGenuine(actor: Actor) async {
+        for r in runtimes {
+            await disconnectReal(r.id, actor: actor)
+            await disconnectPhone(r.id, actor: actor)
+        }
+    }
+
     // MARK: Android phone with apps (remote, over Appium)
 
     func connectPhone(_ id: Int, actor: Actor) async throws {

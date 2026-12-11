@@ -357,6 +357,14 @@ class Handler(BaseHTTPRequestHandler):
         if p == "/.well-known/devicelab-policy.json":
             if OWNER["policy"] is None: return self._send(404, "not found", "text/plain")
             return self._json(OWNER["policy"])
+        if p == "/net-test":
+            # One good image, one missing file, one address nobody listens on, a console error and things to click.
+            body = (f"<h1>Net test {html.escape(d)}</h1><img src='/img.png?d={d}&n=1' width=10 height=10>"
+                    f"<img src='/missing.png?d={d}' width=10 height=10><img src='http://127.0.0.1:9/refused.png' width=10 height=10>"
+                    f"<p><a id=go href='/page2?d={d}'>Continue to page two</a></p>"
+                    "<button id=btn type=button onclick=\"document.getElementById('state').textContent='clicked'\">Press me</button><p id=state>idle</p>"
+                    f"<script>console.error('net-test console error'); fetch('/img.png?d={d}&via=fetch').catch(function () {{}});</script>")
+            return self._send(200, page("Net test " + d, body))
         if p == "/owner-page":
             body = (f"<h1>Owner page {html.escape(d)}</h1><p id=out>waiting</p>"
                     f"<img id=tp src='http://localhost:8765/img.png?tp=1&d={d}' width=10 height=10>"

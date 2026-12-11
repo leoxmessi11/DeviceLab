@@ -192,6 +192,34 @@ final class WebDriverClient {
         try await call("POST", try sessionPath("/execute/async"), body: ["script": script, "args": args])
     }
 
+    // Elements, tabs and the browser's own logs.
+
+    static let elementKey = "element-6066-11e4-a52e-4f735466cecf"
+
+    /// Finds one element; `using` is "css selector", "xpath", "link text" or "partial link text".
+    func findElement(using: String, value: String) async throws -> String {
+        let found = try await call("POST", try sessionPath("/element"), body: ["using": using, "value": value]) as? [String: Any]
+        guard let id = found?[Self.elementKey] as? String ?? found?.values.first as? String else {
+            throw LabError("Real browser: no such element.")
+        }
+        return id
+    }
+    func click(element id: String) async throws { try await call("POST", try sessionPath("/element/\(id)/click"), body: [:]) }
+    func clear(element id: String) async throws { try await call("POST", try sessionPath("/element/\(id)/clear"), body: [:]) }
+    func sendKeys(element id: String, text: String) async throws {
+        try await call("POST", try sessionPath("/element/\(id)/value"), body: ["text": text, "value": text.map { String($0) }])
+    }
+    /// Opens a new, empty tab and returns its handle (the session stays on the old tab until switched).
+    func newTab() async throws -> String {
+        let made = try await call("POST", try sessionPath("/window/new"), body: ["type": "tab"]) as? [String: Any]
+        guard let handle = made?["handle"] as? String else { throw LabError("The real browser did not open a new tab.") }
+        return handle
+    }
+    /// The browser's own log ("performance" = DevTools network events, "browser" = console). Chrome only.
+    func log(_ type: String) async throws -> [[String: Any]] {
+        ((try await call("POST", try sessionPath("/se/log"), body: ["type": type])) as? [Any] ?? []).compactMap { $0 as? [String: Any] }
+    }
+
     func performActions(_ actions: [[String: Any]]) async throws {
         try await call("POST", try sessionPath("/actions"), body: ["actions": actions])
         _ = try? await call("DELETE", try sessionPath("/actions"))
@@ -237,7 +265,7 @@ extension RealEngine {
         }
         if headless { args.append("--headless=new") }
         options["args"] = args
-        return ["browserName": "chrome", "goog:chromeOptions": options]
+        return ["browserName": "chrome", "goog:chromeOptions": options, "goog:loggingPrefs": ["performance": "ALL", "browser": "ALL"]]
     }
 }
 
@@ -261,7 +289,18 @@ struct RealLoad {
 /// actions on it. Everything it returns comes from the remote browser itself.
 final class RealSession {
     let engine: RealEngine
-    private let client: WebDriverClient
+    let client: WebDriverClient
+    /// The device profile this browser was started for (re-applied in every new tab).
+    var profile: EnvironmentConfig?
+    /// The test tag and language override of a real device, to repeat in a new tab.
+    var tagParameters: [String: Any]?
+    /// Tabs the user or Claude opened on purpose (a tab a page opens by itself is folded into the current one).
+    var knownTabs: [String] = []
+    /// Network and console events read from the browser's own DevTools log since the last page load.
+    var networkEvents: [[String: Any]] = []
+    var consoleEvents: [[String: Any]] = []
+    /// False once the browser said it has no DevTools log (then page timing is used instead).
+    var devToolsLogAvailable = true
     /// What the service says it started (browser name, version, platform).
     private(set) var reported: [String: Any] = [:]
     /// Settings of the device profile that were applied in the real browser.
@@ -272,7 +311,7 @@ final class RealSession {
     private(set) var ownUserAgent = ""
     private(set) var ownClientHints: [String: Any]?
     private var pageLoadTimeout: TimeInterval = 0
-    private var mainWindow = ""
+    var mainWindow = ""
 
     /// The WebDriver session id, to close the browser later even after the app was restarted.
     var sessionID: String? { client.sessionID }
@@ -280,6 +319,12 @@ final class RealSession {
     var browserName: String { (reported["browserName"] as? String ?? "").lowercased() }
     var platformName: String { (reported["platformName"] as? String ?? "").lowercased() }
     var browserVersion: String { reported["browserVersion"] as? String ?? "" }
+    /// What kind of machine this browser really is (never more than it reports itself).
+    var executionKind: ExecutionKind {
+        ExecutionKind.realBrowser(kind: engine.kind, platformName: platformName, ownUserAgent: ownUserAgent,
+                                  model: ownClientHints?["model"] as? String ?? "",
+                                  simulator: JSONValue.bool(engine.customCapabilitiesObject?["safari:useSimulator"]))
+    }
     /// For example "chrome 131.0 on android".
     var summary: String {
         "\(reported["browserName"] as? String ?? "browser") \(browserVersion) on \(reported["platformName"] as? String ?? "unknown platform")"
@@ -337,6 +382,7 @@ final class RealSession {
     }
 
     private func begin(_ config: EnvironmentConfig) async throws {
+        profile = config
         switch engine.kind {
         case .chromeProfile:
             do {
@@ -350,12 +396,18 @@ final class RealSession {
                         "User agent with the DeviceLab test tag"]
             if let language = config.acceptLanguage { applied.append("Language \(language) on every request") }
         case .custom:
-            reported = try await client.newSession(capabilities: engine.customCapabilitiesObject ?? [:])
+            var capabilities = engine.customCapabilitiesObject ?? [:]
+            // Chrome can keep its own DevTools log of every request; ask for it unless the user set their own.
+            if (capabilities["browserName"] as? String ?? "").lowercased().contains("chrome"), capabilities["goog:loggingPrefs"] == nil {
+                capabilities["goog:loggingPrefs"] = ["performance": "ALL", "browser": "ALL"]
+            }
+            reported = try await client.newSession(capabilities: capabilities)
             notApplied.append("Screen and user agent are the real device's or browser's own, not this profile's")
             await tagRealDevice(config)
         }
         await applyLocation(config)
         mainWindow = (try? await client.currentWindow()) ?? ""
+        knownTabs = mainWindow.isEmpty ? [] : [mainWindow]
         if config.proxy != nil { notApplied.append("Network route: the real browser uses the network of the machine it runs on, not this device's proxy") }
         if config.network != .standard { notApplied.append("Network profile \(config.network.rawValue): only applies to the built-in browser") }
         if !config.javaScriptEnabled { notApplied.append("JavaScript off: only applies to the built-in browser") }
@@ -383,6 +435,7 @@ final class RealSession {
             ownClientHints = hints
             if let hints { params["userAgentMetadata"] = Self.clientHintMetadata(hints) }
             try await client.chromeCommand("Emulation.setUserAgentOverride", params)
+            tagParameters = params
             applied.append("DeviceLab test tag added to the device's own user agent")
             if let language = config.acceptLanguage { applied.append("Language \(language) on every request") }
             if hints == nil {
@@ -448,6 +501,7 @@ final class RealSession {
     }
 
     func open(_ url: URL, timeout: TimeInterval = 60) async throws -> RealLoad {
+        await startNetworkCapture()
         let started = Date()
         // Tell the browser itself how long to wait, so a page that never finishes does not block it for minutes.
         if pageLoadTimeout != timeout, (try? await client.setPageLoadTimeout(timeout)) != nil { pageLoadTimeout = timeout }
@@ -464,7 +518,7 @@ final class RealSession {
     @discardableResult
     func adoptNewWindow() async -> Bool {
         guard !mainWindow.isEmpty, let handles = try? await client.windowHandles(), handles.count > 1, handles.contains(mainWindow),
-              let newest = handles.last(where: { $0 != mainWindow }) else { return false }
+              let newest = handles.last(where: { $0 != mainWindow && !knownTabs.contains($0) }) else { return false }
         var address = ""
         if (try? await client.switchWindow(newest)) != nil {
             for _ in 0..<8 {
@@ -476,7 +530,7 @@ final class RealSession {
         }
         _ = try? await client.switchWindow(mainWindow)
         // Close any other extra tabs too.
-        for handle in handles where handle != mainWindow && handle != newest {
+        for handle in handles where handle != mainWindow && handle != newest && !knownTabs.contains(handle) {
             if (try? await client.switchWindow(handle)) != nil { _ = try? await client.closeWindow() }
             _ = try? await client.switchWindow(mainWindow)
         }

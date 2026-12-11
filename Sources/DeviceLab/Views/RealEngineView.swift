@@ -120,6 +120,7 @@ struct RealEngineView: View {
     @State private var typed = ""
     @State private var errorText: String?
     @State private var showSignals = false
+    @State private var network: RealNetworkSheet.Content?
 
     init(runtime: DeviceRuntime) {
         self.runtime = runtime
@@ -152,6 +153,7 @@ struct RealEngineView: View {
                 }
             }
             .sheet(isPresented: $showSignals) { SignalReportView(runtime: runtime, startWithReal: true) }
+            .sheet(item: $network) { RealNetworkSheet(content: $0) }
             .onChange(of: real.urlText) { _, new in address = new }
             .onAppear { address = real.urlText }
         }
@@ -188,6 +190,7 @@ struct RealEngineView: View {
                 Text(runtime.config.realEngine?.displayText ?? "").font(.caption).foregroundStyle(.secondary)
                 if real.isConnected {
                     Text("Running: \(real.engineSummary)").font(.caption)
+                    if let kind = real.executionKind { Label(kind.rawValue, systemImage: "cpu").font(.caption2) }
                     ForEach(real.applied, id: \.self) { Label($0, systemImage: "checkmark.circle").font(.caption2).foregroundStyle(Theme.good) }
                     ForEach(real.notApplied, id: \.self) { Label($0, systemImage: "info.circle").font(.caption2).foregroundStyle(.secondary) }
                 } else if let error = real.lastError {
@@ -243,6 +246,26 @@ struct RealEngineView: View {
             }
             .font(.title3).padding(.horizontal, 8)
 
+            HStack {
+                Button { run { try await real.newTab() } } label: { Label("New tab", systemImage: "plus.square.on.square") }
+                Spacer()
+                Button { run { try await real.switchTab(to: (real.currentTab + 1) % max(real.tabCount, 1)) } } label: { Text("Tab \(real.currentTab + 1) of \(real.tabCount)") }
+                    .disabled(real.tabCount < 2).accessibilityLabel("Next tab")
+                Spacer()
+                Button { run { try await real.closeTab() } } label: { Image(systemName: "xmark.square") }.disabled(real.tabCount < 2).accessibilityLabel("Close tab")
+                Spacer()
+                Button {
+                    run {
+                        let log = try await real.network()
+                        let timing = try? await real.pageMetrics()
+                        let console = (try? await real.console()) ?? []
+                        network = RealNetworkSheet.Content(requests: log.requests, source: log.source.rawValue, timing: timing ?? [:],
+                                                           console: console.map { "\($0.level): \($0.text)" })
+                    }
+                } label: { Label("Network", systemImage: "network") }
+            }
+            .font(.callout).padding(.horizontal, 8)
+
             HStack(spacing: 8) {
                 TextField("Type into the focused field", text: $typed)
                     .textInputAutocapitalization(.never).autocorrectionDisabled()
@@ -268,6 +291,61 @@ struct RealEngineView: View {
         Task {
             errorText = nil
             do { try await work() } catch { errorText = error.localizedDescription }
+        }
+    }
+}
+
+
+/// What the real browser itself recorded for the current page: every request, load timing and console messages.
+struct RealNetworkSheet: View {
+    struct Content: Identifiable {
+        let id = UUID()
+        var requests: [RealRequest]
+        var source: String
+        var timing: [String: Any]
+        var console: [String]
+    }
+    let content: Content
+    @Environment(\.dismiss) private var dismiss
+
+    private func timing(_ key: String) -> String? {
+        JSONValue.double(content.timing[key]).map { "\(Int($0)) ms" }
+    }
+
+    var body: some View {
+        NavigationStack {
+            List {
+                Section {
+                    if let v = timing("first_byte_ms") { LabeledContent("First byte", value: v) }
+                    if let v = timing("dom_ready_ms") { LabeledContent("Page ready", value: v) }
+                    if let v = timing("load_ms") { LabeledContent("Fully loaded", value: v) }
+                    LabeledContent("Requests", value: "\(content.requests.count)")
+                    LabeledContent("Failed or error status", value: "\(content.requests.filter { $0.failure != nil || ($0.status ?? 0) >= 400 }.count)")
+                } header: { Text("Load timing") } footer: { Text("From \(content.source).") }
+                Section("Requests") {
+                    ForEach(Array(content.requests.enumerated()), id: \.offset) { entry in
+                        let request = entry.element
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(request.url).font(.caption.monospaced()).lineLimit(2)
+                            Text([request.method, request.status.map { "HTTP \($0)" } ?? (request.failure ?? "no answer yet"), request.kind,
+                                  request.redirectedTo.map { "→ \($0)" } ?? "", request.milliseconds.map { "\(Int($0)) ms" } ?? "",
+                                  request.bytes.map { "\($0) bytes" } ?? ""].filter { !$0.isEmpty }.joined(separator: " · "))
+                                .font(.caption2)
+                                .foregroundStyle(request.failure != nil || (request.status ?? 0) >= 400 ? Theme.bad : .secondary)
+                        }
+                    }
+                }
+                if !content.console.isEmpty {
+                    Section("Console") {
+                        ForEach(Array(content.console.enumerated()), id: \.offset) { entry in
+                            Text(entry.element).font(.caption2.monospaced())
+                        }
+                    }
+                }
+            }
+            .navigationTitle("Network")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Done") { dismiss() } } }
         }
     }
 }

@@ -24,6 +24,7 @@ struct DashboardView: View {
                         StatCard(title: "Failed device tests", value: "\(app.failedTests)", symbol: "xmark.octagon", tint: Theme.bad)
                     }
                     deviceStrip
+                    environmentsCard
                     distributionChart
                     activityChart
                     recentCommands
@@ -75,6 +76,24 @@ struct DashboardView: View {
                     .onTapGesture { app.openDevice(runtime.id) }
                 if runtime.id != app.runtimes.last?.id { Divider() }
             }
+        }
+    }
+
+    /// Where each device's pages can really run, and what kind of machine each place is.
+    private var environmentsCard: some View {
+        Card(title: "Execution environments", systemImage: "cpu") {
+            ForEach(app.runtimes) { runtime in
+                EnvironmentRow(runtime: runtime, real: runtime.real, phone: runtime.phone)
+                if runtime.id != app.runtimes.last?.id { Divider() }
+            }
+            HStack {
+                Button("Connect all genuine") { Task { await app.connectAllGenuine(actor: .user) } }
+                Spacer()
+                Button("Disconnect all") { Task { await app.disconnectAllGenuine(actor: .user) } }
+            }
+            .font(.callout).padding(.top, 4)
+            Text("Emulated = Apple WebKit on this iPhone with the device's profile. Genuine environments run on other machines you link in each device's settings.")
+                .font(.caption2).foregroundStyle(.secondary)
         }
     }
 
@@ -194,5 +213,34 @@ struct DeviceRowCompact: View {
             Image(systemName: "chevron.right").font(.caption).foregroundStyle(.tertiary)
         }
         .padding(.vertical, 2)
+    }
+}
+
+
+/// One device's execution environments on the dashboard.
+struct EnvironmentRow: View {
+    @ObservedObject var runtime: DeviceRuntime
+    @ObservedObject var real: RealBrowser
+    @ObservedObject var phone: PhoneController
+
+    private func line(_ symbol: String, _ text: String, on: Bool) -> some View {
+        Label(text, systemImage: symbol).font(.caption2).foregroundStyle(on ? Theme.good : .secondary)
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 3) {
+            Text(runtime.config.title).font(.caption.weight(.semibold))
+            line("iphone", "Emulated (built-in): \(runtime.status.rawValue)", on: runtime.isActive)
+            if runtime.config.realEngine != nil {
+                line("globe", "Real browser, \(real.state.rawValue.lowercased())" + (real.executionKind.map { ": \($0.rawValue)" } ?? ""), on: real.isConnected)
+            }
+            if runtime.config.phone != nil {
+                line("candybarphone", "Phone, \(phone.state.rawValue.lowercased())" + (phone.executionKind.map { ": \($0.rawValue)" } ?? ""), on: phone.isConnected)
+            }
+            if runtime.config.realEngine == nil && runtime.config.phone == nil {
+                line("minus.circle", "No genuine environment linked", on: false)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 }

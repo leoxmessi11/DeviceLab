@@ -83,6 +83,7 @@ final class RealBrowser: ObservableObject {
         screenshot = nil
         urlText = ""; title = ""; engineSummary = ""
         applied = []; notApplied = []
+        tabCount = 1; currentTab = 0
         state = .off
         if let old { await old.end() }
     }
@@ -176,4 +177,50 @@ final class RealBrowser: ObservableObject {
     func signals() async throws -> [String: Any] {
         try await work { try await $0.signals() }
     }
+
+    // MARK: Page-level control (RealBrowserControl.swift)
+
+    /// What kind of machine the connected browser really is.
+    var executionKind: ExecutionKind? { session?.executionKind }
+    @Published private(set) var tabCount = 1
+    @Published private(set) var currentTab = 0
+
+    func click(selector: String? = nil, text: String? = nil) async throws {
+        try await work { try await $0.click(selector: selector, text: text) }
+        try? await Task.sleep(nanoseconds: 500_000_000)
+        await refreshView()
+    }
+
+    func fill(selector: String? = nil, text: String? = nil, value: String, submit: Bool = false) async throws {
+        try await work { try await $0.fill(selector: selector, text: text, value: value, submit: submit) }
+        await refreshView()
+    }
+
+    func submit(selector: String? = nil) async throws {
+        try await work { try await $0.submit(selector: selector) }
+        await refreshView()
+    }
+
+    func network() async throws -> (requests: [RealRequest], source: RealNetworkSource) {
+        try await work { try await $0.network() }
+    }
+
+    func console() async throws -> [(level: String, text: String)] {
+        try await work { try await $0.console() }
+    }
+
+    func pageMetrics() async throws -> [String: Any] {
+        try await work { try await $0.pageMetrics() }
+    }
+
+    private func readTabs(_ session: RealSession) async throws {
+        let tabs = try await session.tabList()
+        tabCount = max(1, tabs.handles.count)
+        currentTab = tabs.current
+    }
+
+    func refreshTabs() async throws { try await work { try await self.readTabs($0) } }
+    func newTab() async throws { try await work { try await $0.openTab(); try await self.readTabs($0) }; await refreshView() }
+    func closeTab() async throws { try await work { try await $0.closeTab(); try await self.readTabs($0) }; await refreshView() }
+    func switchTab(to index: Int) async throws { try await work { try await $0.switchTab(to: index); try await self.readTabs($0) }; await refreshView() }
 }

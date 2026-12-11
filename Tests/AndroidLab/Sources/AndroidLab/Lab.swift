@@ -46,7 +46,7 @@ final class Lab {
         for entry in records { counts[entry["status"] ?? "?", default: 0] += 1 }
         let report: [String: Any] = ["mode": mode, "hub": hub, "site": site, "system": system, "counts": counts, "checks": records]
         if let data = try? JSONSerialization.data(withJSONObject: report, options: [.prettyPrinted, .sortedKeys]) {
-            try? data.write(to: URL(fileURLWithPath: "\(outDir)/lab-\(mode).json"))
+            try? data.write(to: URL(fileURLWithPath: "\(outDir)/lab-\(ProcessInfo.processInfo.environment["LAB_REPORT"] ?? mode).json"))
         }
         print("LAB SUMMARY \(mode): \(counts)")
     }
@@ -214,6 +214,7 @@ final class Lab {
         } catch {
             expect(area, "Tapping, typing and screenshot", false, error.localizedDescription)
         }
+        await pageControlChecks(area, session, tag: "\(tag)ctl", chrome: true)
     }
 
     // MARK: Chrome made to behave like the device profile (the app's "Chrome with this device's profile" kind)
@@ -248,7 +249,257 @@ final class Lab {
         } else {
             expect(area, "The test page loads and reports", false, "the page sent no report; \(results.requests.count) requests were seen")
         }
+        await pageControlChecks(area, session, tag: "\(tag)ctl", chrome: true)
         await session.end()
+    }
+
+    // MARK: Page-level control of the genuine browser (network log, console, clicks, forms, tabs)
+
+    /// Every request the test website received lately (newest last).
+    private func siteRequests(last: Int = 200) async -> [[String: Any]] {
+        (await getJSON(fixture + "/requests?last=\(last)") as? [Any] ?? []).compactMap { $0 as? [String: Any] }
+    }
+
+    /// Drives one page like a person would, through the browser's own WebDriver commands, and compares what
+    /// the browser says it requested with what the test website really received.
+    private func pageControlChecks(_ area: String, _ session: RealSession, tag: String, chrome: Bool) async {
+        guard let start = URL(string: "\(site)/redirect?d=\(tag)&to=%2Fnet-test%3Fd%3D\(tag)") else { return }
+        do { _ = try await session.open(start, timeout: 40) } catch {
+            expect(area, "Network log: the page with a redirect loads", false, error.localizedDescription)
+            return
+        }
+        try? await Task.sleep(nanoseconds: 2_500_000_000)
+        var firstAgent = ""
+        do {
+            let net = try await session.network()
+            let list = net.requests
+            func find(_ part: String) -> RealRequest? { list.first { $0.url.contains(part) } }
+            let lines = list.prefix(14).map { "\($0.status.map(String.init) ?? ($0.failure ?? "?")) \($0.kind) \($0.url.replacingOccurrences(of: site, with: ""))" }.joined(separator: " · ")
+            let received = (await siteResults(tag, wait: 1)).requests
+            firstAgent = header(received.first { ($0["path"] as? String) == "/net-test" }, "User-Agent")
+            let paths = Set(received.compactMap { $0["path"] as? String })
+            if chrome {
+                expect(area, "Network log comes from the browser's own DevTools record", net.source == .devTools, "\(list.count) requests; source: \(net.source.rawValue)")
+                let hop = find("/redirect")
+                expect(area, "Network log shows the redirect and where it led", hop?.status == 302 && (hop?.redirectedTo ?? "").contains("/net-test"),
+                       "redirect line: status \(hop?.status.map(String.init) ?? "none") → \(hop?.redirectedTo ?? "nothing")")
+                let document = list.first { $0.url.contains("/net-test") && $0.kind == "document" }
+                expect(area, "Network log shows the page itself with status and time", document?.status == 200 && (document?.milliseconds ?? 0) > 0,
+                       "status \(document?.status.map(String.init) ?? "none"), \(document?.milliseconds.map { String(format: "%.0f ms", $0) } ?? "no time"), \(document?.bytes.map(String.init) ?? "?") bytes")
+                expect(area, "Network log shows a missing file as 404", find("/missing.png")?.status == 404, "missing.png: \(find("/missing.png")?.status.map(String.init) ?? "not listed")")
+                let refused = find("refused.png")
+                expect(area, "Network log shows a failed request with the browser's error", refused != nil && refused?.status == nil && !(refused?.failure ?? "").isEmpty,
+                       "refused.png: \(refused?.failure ?? "not listed")")
+                expect(area, "Network log shows a request made by the page's script", find("via=fetch")?.status == 200, "fetch line: \(find("via=fetch")?.status.map(String.init) ?? "not listed") \(find("via=fetch")?.kind ?? "")")
+                let missingFromLog = paths.filter { path in !list.contains { $0.url.contains(path) } }
+                expect(area, "The browser's log and the website's own record agree", paths.count >= 4 && missingFromLog.isEmpty,
+                       "website received \(paths.sorted().joined(separator: ", ")); not in the browser's log: \(missingFromLog.isEmpty ? "none" : missingFromLog.sorted().joined(separator: ", ")). Log: \(lines)")
+            } else {
+                expect(area, "Network information comes from the browser (page timing)", list.contains { $0.url.contains("/net-test") } && list.contains { $0.url.contains("/img.png") },
+                       "\(list.count) entries; source: \(net.source.rawValue). \(lines)")
+                expect(area, "The website's own record shows the same requests", paths.contains("/net-test") && paths.contains("/img.png") && paths.contains("/redirect"),
+                       "website received \(paths.sorted().joined(separator: ", "))")
+                record(area, "Failed requests and redirect hops in the network list", "PLATFORM LIMITATION",
+                       "This browser's driver has no DevTools log. The list holds what the page's timing records hold: \(list.contains { $0.url.contains("refused.png") } ? "the failed request is listed" : "the failed request is not listed"), \(list.contains { $0.url.contains("/redirect") } ? "the redirect hop is listed" : "the redirect hop is not listed").")
+            }
+        } catch {
+            expect(area, "Network log", false, error.localizedDescription)
+        }
+        do {
+            let messages = try await session.console()
+            expect(area, "Console messages and page errors are read from the browser", messages.contains { $0.text.contains("net-test console error") },
+                   messages.prefix(6).map { "[\($0.level)] \($0.text.prefix(90))" }.joined(separator: " · "))
+        } catch {
+            if chrome { expect(area, "Console messages and page errors are read from the browser", false, error.localizedDescription) }
+            else { record(area, "Console messages and page errors are read from the browser", "PLATFORM LIMITATION", error.localizedDescription) }
+        }
+        do {
+            let m = try await session.pageMetrics()
+            let load = JSONValue.double(m["load_ms"]) ?? 0, resources = Int(JSONValue.double(m["resources"]) ?? 0)
+            expect(area, "Loading times are measured by the browser", load > 0 && resources >= 2 && (m["url"] as? String ?? "").contains("/net-test"),
+                   "first byte \(m["first_byte_ms"] ?? "?") ms, DOM ready \(m["dom_ready_ms"] ?? "?") ms, load \(m["load_ms"] ?? "?") ms, first paint \(m["first_contentful_paint_ms"] ?? "?") ms, \(resources) resources, viewport \(m["viewport"] ?? "?")")
+        } catch { expect(area, "Loading times are measured by the browser", false, error.localizedDescription) }
+
+        // Clicking by visible text and by selector.
+        do {
+            try await session.click(text: "Press me")
+            let state = try await session.evaluate("return document.getElementById('state').textContent;") as? String ?? ""
+            expect(area, "A click on a button, found by its text", state == "clicked", "the page's state text is '\(state)'")
+            try await session.click(selector: "#go")
+            var address = ""
+            for _ in 0..<14 {
+                address = (try? await session.currentURL()) ?? ""
+                if address.contains("/page2") { break }
+                try? await Task.sleep(nanoseconds: 500_000_000)
+            }
+            let arrived = (await siteResults(tag, wait: 1)).requests.contains { ($0["path"] as? String) == "/page2" }
+            expect(area, "A click on a link, found by its selector, loads the next page", address.contains("/page2") && arrived, "browser is at \(address); website received /page2: \(arrived)")
+            try await session.back()
+            try? await Task.sleep(nanoseconds: 800_000_000)
+            let back = try await session.currentURL()
+            try await session.forward()
+            try? await Task.sleep(nanoseconds: 800_000_000)
+            let forward = try await session.currentURL()
+            expect(area, "Back and forward", back.contains("/net-test") && forward.contains("/page2"), "back: \(back); forward: \(forward)")
+        } catch { expect(area, "Clicks on the page", false, error.localizedDescription) }
+
+        // A form: typed into, sent, and received by the website.
+        do {
+            if let form = URL(string: "\(site)/form?d=\(tag)") { _ = try await session.open(form, timeout: 40) }
+            let name = "Grace \(tag)"
+            try await session.fill(selector: "#name", value: name)
+            try await session.fill(selector: "#email", value: "grace@example.com", submit: true)
+            var message = ""
+            for _ in 0..<14 {
+                message = (try? await session.evaluate("const m = document.getElementById('msg'); return m ? m.textContent : '';") as? String) ?? ""
+                if !message.isEmpty { break }
+                try? await Task.sleep(nanoseconds: 500_000_000)
+            }
+            let post = await siteRequests().last { ($0["method"] as? String) == "POST" && ($0["path"] as? String) == "/form" && ($0["body"] as? String ?? "").contains(tag) }
+            expect(area, "A form is filled in and sent, and the website receives it", message.contains(name) && post != nil,
+                   "page answered: \(message.prefix(120)); website received: \(post?["body"] as? String ?? "nothing")")
+        } catch { expect(area, "A form is filled in and sent", false, error.localizedDescription) }
+
+        // Tabs.
+        do {
+            try await session.openTab()
+            let two = try await session.tabList()
+            if let page = URL(string: "\(site)/page3?d=\(tag)tab") { _ = try await session.open(page, timeout: 40) }
+            let tabRequest = (await siteResults("\(tag)tab", wait: 1)).requests.first
+            let tabAgent = header(tabRequest, "User-Agent")
+            expect(area, "A new tab opens and loads a page", two.handles.count == 2 && two.current == 1 && tabRequest != nil, "\(two.handles.count) tabs, tab \(two.current + 1) in front; website received /page3: \(tabRequest != nil)")
+            if chrome {
+                expect(area, "The new tab carries the same identity and test tag", !tabAgent.isEmpty && tabAgent == firstAgent && tabAgent.contains("DeviceLab-Test"),
+                       "first tab: …\(firstAgent.suffix(70)) | new tab: …\(tabAgent.suffix(70))")
+            }
+            try await session.switchTab(to: 0)
+            let first = try await session.currentURL()
+            try await session.switchTab(to: 1)
+            let second = try await session.currentURL()
+            expect(area, "Switching between tabs", !first.contains("/page3") && second.contains("/page3"), "tab 1: \(first); tab 2: \(second)")
+            try await session.closeTab()
+            let one = try await session.tabList()
+            let left = try await session.currentURL()
+            expect(area, "Closing a tab", one.handles.count == 1 && !left.contains("/page3"), "\(one.handles.count) tab left, showing \(left)")
+        } catch { expect(area, "Tabs", false, error.localizedDescription) }
+    }
+
+    // MARK: Five browsers at the same time
+
+    /// All five devices get their own genuine Chrome, open together: five processes, five profiles,
+    /// five sets of cookies and storage.
+    private func checkFiveAtOnce() async {
+        let area = "Five genuine browsers at the same time"
+        var sessions: [(config: EnvironmentConfig, session: RealSession)] = []
+        for id in 1...5 {
+            var config = EnvironmentConfig.makeDefaults()[id - 1]
+            config.realEngine = RealEngine(kind: .chromeProfile, hubURL: hub)
+            do { sessions.append((config, try await RealSession.start(config: config))) } catch {
+                expect(area, "Browser for device \(id) starts", false, error.localizedDescription)
+            }
+        }
+        let ids = Set(sessions.compactMap { $0.session.sessionID })
+        expect(area, "Five separate browsers are open together", sessions.count == 5 && ids.count == 5,
+               sessions.map { "D\($0.config.id): \($0.session.summary), session \(($0.session.sessionID ?? "?").prefix(8))" }.joined(separator: "; "))
+        expect(area, "Each one is reported as genuine Chrome showing a profile, not as a phone", sessions.allSatisfy { $0.session.executionKind == .browserWithProfile },
+               sessions.map { "D\($0.config.id): \($0.session.executionKind.rawValue)" }.joined(separator: "; "))
+        // Every browser stores its own value on the same website ...
+        for (config, session) in sessions {
+            if let url = URL(string: "\(site)/state/set?v=five\(config.id)&d=five\(config.id)") { _ = try? await session.open(url, timeout: 40) }
+        }
+        try? await Task.sleep(nanoseconds: 1_000_000_000)
+        // ... and afterwards each must still see only its own.
+        var seen: [String] = [], agents: [String] = [], widths: [String] = []
+        var isolated = true, profiles = true
+        for (config, session) in sessions {
+            if let url = URL(string: "\(site)/state/get?d=five\(config.id)") { _ = try? await session.open(url, timeout: 40) }
+            let text = (try? await session.evaluate("return document.body.innerText;") as? String) ?? ""
+            let local = (try? await session.evaluate("return localStorage.getItem('st');") as? String) ?? ""
+            let cookieOK = text.contains("st=five\(config.id)") && local == "five\(config.id)"
+            if !cookieOK { isolated = false }
+            seen.append("D\(config.id): cookie \(text.components(separatedBy: "st=").last?.prefix(8) ?? "?"), storage \(local)")
+            let request = (await siteResults("five\(config.id)", wait: 1)).requests.last
+            let agent = header(request, "User-Agent")
+            agents.append(agent)
+            let width = Int(JSONValue.double(try? await session.evaluate("return window.innerWidth;")) ?? 0)
+            widths.append("D\(config.id): \(width) wide")
+            if agent != config.effectiveUserAgent || width != Int(config.viewportSize.width) { profiles = false }
+            if let png = try? await session.screenshotPNG() {
+                try? png.write(to: URL(fileURLWithPath: "\(outDir)/five-at-once-device\(config.id).png"))
+            }
+        }
+        expect(area, "Cookies and storage stay separate between the five", sessions.count == 5 && isolated, seen.joined(separator: "; "))
+        expect(area, "The website receives five different tagged identities, one per device", sessions.count == 5 && profiles && Set(agents).count == 5,
+               agents.map { "…\($0.suffix(60))" }.joined(separator: " | ") + " | " + widths.joined(separator: ", "))
+        for (_, session) in sessions { await session.end() }
+    }
+
+    // MARK: Genuine Safari through Apple's safaridriver (Mac, iOS Simulator or iPhone)
+
+    private func checkSafari() async {
+        let env = ProcessInfo.processInfo.environment
+        let label = env["LAB_LABEL"] ?? "Safari"
+        let capabilityText = env["LAB_CAPS"] ?? #"{"browserName":"safari"}"#
+        let simulator = capabilityText.contains("useSimulator")
+        let area = "Genuine \(label) D1"
+        var config = EnvironmentConfig.makeDefaults()[0]
+        config.realEngine = RealEngine(kind: .custom, hubURL: hub, customCapabilities: capabilityText)
+        let session: RealSession
+        do { session = try await RealSession.start(config: config) } catch {
+            record(area, "Safari starts under Apple's safaridriver", "BLOCKED", "safaridriver did not start a session with \(capabilityText): \(error.localizedDescription)")
+            return
+        }
+        let own = session.ownUserAgent
+        expect(area, "Safari starts under Apple's safaridriver", session.browserName.contains("safari"),
+               "\(session.summary). Applied: \(session.applied.joined(separator: "; ")). Not applied: \(session.notApplied.joined(separator: "; "))")
+        let vendor = (try? await session.evaluate("return navigator.vendor + ' | safari object: ' + (typeof window.safari) + ' | chrome object: ' + (typeof window.chrome) + ' | touch points: ' + navigator.maxTouchPoints + ' | screen: ' + screen.width + 'x' + screen.height + ' at ' + window.devicePixelRatio + 'x';") as? String) ?? ""
+        expect(area, "The engine is Apple's own WebKit Safari, not Chrome", own.contains("AppleWebKit") && own.contains("Safari") && !own.contains("Chrome") && vendor.contains("Apple") && vendor.contains("chrome object: undefined"),
+               "\(own) | \(vendor)")
+        let kind = session.executionKind
+        expect(area, "The app names this environment correctly", kind == (simulator ? .simulatorSafari : .browserOwn) && (!simulator || own.contains("iPhone")), kind.rawValue)
+        if simulator {
+            record(area, "Genuine iPhone 8 hardware", "BLOCKED",
+                   "Safari and iOS were genuine, but they ran on Apple's iOS Simulator on a Mac (a virtual iPhone), not on a physical iPhone 8. That needs the phone itself, connected to a Mac.")
+        }
+        let tag = "safari\(simulator ? "sim" : "mac")"
+        if let probe = URL(string: "\(site)/probe?d=\(tag)") { _ = try? await session.open(probe, timeout: 60) }
+        let results = await siteResults(tag, wait: 30)
+        if let page = results.page {
+            let agent = header(request(results.requests, "/probe"), "User-Agent")
+            expect(area, "The website receives Safari's own request", agent.contains("AppleWebKit") && agent.hasPrefix(own),
+                   "User-Agent: \(agent); Accept-Language: \(header(request(results.requests, "/probe"), "Accept-Language"))")
+            let webdriver = JSONValue.bool(page["webdriver"])
+            expect(area, "Automation is declared to the website", webdriver, "navigator.webdriver=\(webdriver)")
+            if agent.contains("DeviceLab-Test") {
+                record(area, "The DeviceLab test tag is on the requests", "PASS", agent)
+            } else {
+                record(area, "The DeviceLab test tag is on the requests", "PLATFORM LIMITATION",
+                       "Safari does not let its driver change the user agent, so the tag cannot be added. Safari itself declares automation (navigator.webdriver is \(webdriver)). \(session.notApplied.joined(separator: "; "))")
+            }
+        } else {
+            expect(area, "The test page loads and reports", false, "the page sent no report; \(results.requests.count) requests were seen")
+        }
+        await pageControlChecks(area, session, tag: "\(tag)ctl", chrome: false)
+        do {
+            let png = try await session.screenshotPNG()
+            let name = "safari-\(simulator ? "simulator" : "mac")-device1.png"
+            try png.write(to: URL(fileURLWithPath: "\(outDir)/\(name)"))
+            expect(area, "A screenshot comes back from Safari", png.count > 2000, "\(png.count) bytes, saved as \(name)")
+        } catch { expect(area, "A screenshot comes back from Safari", false, error.localizedDescription) }
+        // A new session must not see the old one's cookie.
+        if let url = URL(string: "\(site)/state/set?v=\(tag)keep&d=\(tag)") { _ = try? await session.open(url, timeout: 40) }
+        let before = (try? await session.evaluate("return document.cookie;") as? String) ?? ""
+        await session.end()
+        try? await Task.sleep(nanoseconds: 2_000_000_000)
+        do {
+            let second = try await RealSession.start(config: config)
+            if let url = URL(string: "\(site)/state/get?d=\(tag)") { _ = try? await second.open(url, timeout: 40) }
+            let text = (try? await second.evaluate("return document.body.innerText;") as? String) ?? ""
+            expect(area, "A new Safari session starts without the earlier session's cookie", before.contains("st=") && text.contains("st=(none)"), "first session had '\(before)'; second session: \(text.suffix(40))")
+            await second.end()
+        } catch {
+            record(area, "A new Safari session starts without the earlier session's cookie", "BLOCKED", "the second session did not start: \(error.localizedDescription)")
+        }
     }
 
     // MARK: Android phone with apps (Appium)
@@ -390,7 +641,7 @@ final class Lab {
                 return 0
             }
         } else if !JSONValue.bool(status?["ready"]) {
-            record("Setup", "ChromeDriver answers", "BLOCKED", "No ChromeDriver answered at \(hub), so no real-browser check could run.")
+            record("Setup", "\(mode == "safari" ? "safaridriver" : "ChromeDriver") answers", "BLOCKED", "No browser driver answered at \(hub), so no real-browser check could run.")
             writeReport()
             return 0
         }
@@ -401,6 +652,8 @@ final class Lab {
         }
         if mode == "phone" {
             await checkPhone(deviceID: 4)
+        } else if mode == "safari" {
+            await checkSafari()
         } else if android {
             for id in 2...5 {
                 await checkOwnBrowser(deviceID: id, capabilities: ["browserName": "chrome", "goog:chromeOptions": ["androidPackage": "com.android.chrome"]], interact: id == 2)
@@ -408,6 +661,7 @@ final class Lab {
         } else {
             await checkChromeProfile(deviceID: 2)
             await checkOwnBrowser(deviceID: 4, capabilities: ["browserName": "chrome", "goog:chromeOptions": ["args": ["--headless=new", "--window-size=1200,900"]]], interact: true)
+            await checkFiveAtOnce()
         }
         writeReport()
         return records.filter { $0["status"] == "FAIL" }.count
