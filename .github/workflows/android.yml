@@ -214,7 +214,7 @@ jobs:
           [ -n "$NODE_BIN" ] && export PATH="$NODE_BIN:$PATH"
           {
             echo "node $(node --version), npm $(npm --version)"
-            cd app/Tests/AndroidLab/appium && npm ci --ignore-scripts --no-audit --no-fund 2>&1 | tail -5
+            (cd app/Tests/AndroidLab/appium && npm ci --ignore-scripts --no-audit --no-fund 2>&1 | tail -5)
           } > out/appium-install.txt 2>&1
           APPIUM_HOME="$GITHUB_WORKSPACE/app/Tests/AndroidLab/appium"
           export APPIUM_HOME
