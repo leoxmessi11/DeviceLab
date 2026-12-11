@@ -251,12 +251,133 @@ final class Lab {
         await session.end()
     }
 
+    // MARK: Android phone with apps (Appium)
+
+    /// Drives the whole Android system (not only Chrome) through Appium, with the app's own PhoneSession code.
+    private func checkPhone(deviceID: Int) async {
+        let area = "Android phone with apps (Appium), D\(deviceID)"
+        var config = EnvironmentConfig.makeDefaults()[deviceID - 1]
+        config.phone = PhoneLink(appiumURL: hub, deviceSerial: ProcessInfo.processInfo.environment["LAB_SERIAL"] ?? "", applyProfile: true)
+        let sample = #"<hierarchy><android.widget.TextView text="Wi-Fi &amp; network" content-desc="" resource-id="android:id/title" clickable="true" displayed="true" bounds="[0,100][1080,300]" /><android.view.View text="" content-desc="" clickable="false" bounds="[0,0][10,10]"/></hierarchy>"#
+        let parsed = PhoneSession.parse(source: sample, width: 1080, height: 2400)
+        expect(area, "The screen reader turns Android's screen tree into tappable items", parsed.count == 1 && parsed[0].text == "Wi-Fi & network" && abs(parsed[0].y - 200.0 / 2400) < 0.001 && parsed[0].clickable,
+               parsed.map { "\($0.shownText) at \(String(format: "%.3f", $0.x)),\(String(format: "%.3f", $0.y))" }.joined(separator: "; "))
+        let phone: PhoneSession
+        do { phone = try await PhoneSession.start(config: config) } catch {
+            expect(area, "Appium connects to the Android system", false, error.localizedDescription)
+            return
+        }
+        let lines = phone.infoLines.map { "\($0.0): \($0.1)" }.joined(separator: "; ")
+        expect(area, "Appium connects and the phone reports itself", phone.sessionID != nil && !(phone.info["model"] as? String ?? "").isEmpty, lines)
+        record(area, "Profile settings applied on the phone", phone.applied.isEmpty ? "FAIL" : "PASS",
+               "applied: \(phone.applied.joined(separator: "; ")) | not applied: \(phone.notApplied.joined(separator: "; "))")
+        let wantedLocale = config.location.locale
+        let reportedLocale = (phone.info["locale"] as? String ?? "").replacingOccurrences(of: "-", with: "_")
+        expect(area, "The phone's own language and region follow the profile", reportedLocale.lowercased().hasPrefix(wantedLocale.lowercased()),
+               "profile \(wantedLocale), phone reports \(reportedLocale)")
+        do {
+            let place = try await phone.location()
+            let ok = place.map { abs($0.latitude - config.location.latitude) < 0.01 && abs($0.longitude - config.location.longitude) < 0.01 } ?? false
+            expect(area, "The phone's GPS reports the profile's position", ok,
+                   "profile \(config.location.latitude), \(config.location.longitude); phone \(place.map { "\($0.latitude), \($0.longitude)" } ?? "none")")
+        } catch { expect(area, "The phone's GPS reports the profile's position", false, error.localizedDescription) }
+        do {
+            let png = try await phone.screenshotPNG()
+            try? png.write(to: URL(fileURLWithPath: "\(outDir)/phone-screen-start.png"))
+            expect(area, "A screenshot of the whole phone screen", png.count > 1000 && png.prefix(4) == Data([0x89, 0x50, 0x4E, 0x47]), "\(png.count) bytes of PNG")
+        } catch { expect(area, "A screenshot of the whole phone screen", false, error.localizedDescription) }
+
+        // A real app: Android's Settings.
+        do {
+            try await phone.openApp("com.android.settings")
+            try? await Task.sleep(nanoseconds: 2_000_000_000)
+            let current = try await phone.currentApp()
+            expect(area, "Opens an installed app (Settings)", current == "com.android.settings", "app in front: \(current)")
+            let before = try await phone.elements()
+            expect(area, "Reads the app's screen (texts and buttons)", before.filter { !$0.shownText.isEmpty }.count >= 3,
+                   before.map(\.shownText).filter { !$0.isEmpty }.prefix(12).joined(separator: " · "))
+            if let target = before.first(where: { $0.clickable && !$0.shownText.isEmpty && $0.y > 0.25 && $0.y < 0.9 }) ?? before.first(where: { !$0.shownText.isEmpty && $0.y > 0.25 && $0.y < 0.9 }) {
+                let hit = try await phone.tap(text: target.shownText)
+                try? await Task.sleep(nanoseconds: 2_000_000_000)
+                let after = try await phone.elements().map(\.shownText)
+                expect(area, "Taps an item by its text and the app reacts", after != before.map(\.shownText),
+                       "tapped \"\(hit.shownText)\"; screen now: \(after.filter { !$0.isEmpty }.prefix(10).joined(separator: " · "))")
+                try await phone.press(.back)
+                try? await Task.sleep(nanoseconds: 1_000_000_000)
+                let back = try await phone.elements().map(\.shownText)
+                expect(area, "The Back key goes back", back.contains(target.shownText), "after Back: \(back.filter { !$0.isEmpty }.prefix(8).joined(separator: " · "))")
+            } else {
+                expect(area, "Taps an item by its text and the app reacts", false, "no tappable text on the Settings screen")
+            }
+            try await phone.swipe(.up)
+            expect(area, "A finger swipe on the screen", true, "swiped up in Settings")
+            try await phone.press(.home)
+            try? await Task.sleep(nanoseconds: 1_500_000_000)
+            let home = try await phone.currentApp()
+            expect(area, "The Home key leaves the app", home != "com.android.settings" && !home.isEmpty, "app in front after Home: \(home)")
+        } catch { expect(area, "Settings app steps", false, error.localizedDescription) }
+
+        // A real app opening a website: Chrome on the phone, reached the way Android opens any link.
+        let tag = "phone\(deviceID)"
+        do {
+            if let url = URL(string: "\(site)/probe?d=\(tag)") { try await phone.openLink(url) }
+            let results = await siteResults(tag, wait: 40)
+            let first = request(results.requests, "/probe")
+            let agent = header(first, "User-Agent")
+            let shown = (try? await phone.elements())?.map(\.shownText).filter { !$0.isEmpty }.prefix(10).joined(separator: " · ") ?? ""
+            expect(area, "Opens a link in the phone's own browser and the website gets the phone's real request",
+                   first != nil && agent.contains("Android") && !agent.contains("DeviceLab"),
+                   first == nil ? "the website got no request; phone screen: \(shown)" :
+                    "User-Agent: \(agent); Accept-Language: \(header(first, "Accept-Language")); page report: \(results.page == nil ? "none" : "received")")
+            let app = try await phone.currentApp()
+            record(area, "The link opened in an app", app.isEmpty ? "FAIL" : "PASS", "app in front: \(app)")
+        } catch { expect(area, "Opens a link in the phone's own browser", false, error.localizedDescription) }
+
+        // Typing with the phone's keyboard into a web form.
+        do {
+            if let url = URL(string: "\(site)/form?d=\(tag)") { try await phone.openLink(url) }
+            try? await Task.sleep(nanoseconds: 4_000_000_000)
+            let items = try await phone.elements()
+            if let field = items.first(where: { $0.className.contains("EditText") }) {
+                try await phone.tap(xFraction: field.x, yFraction: field.y)
+                try? await Task.sleep(nanoseconds: 1_000_000_000)
+                try await phone.type("Hallo42")
+                try? await Task.sleep(nanoseconds: 1_000_000_000)
+                let after = try await phone.elements()
+                expect(area, "Types with the phone's keyboard into a field", after.contains { $0.className.contains("EditText") && $0.text.contains("Hallo42") },
+                       "fields now: \(after.filter { $0.className.contains("EditText") }.map { "\"\($0.text)\"" }.joined(separator: ", "))")
+            } else {
+                expect(area, "Types with the phone's keyboard into a field", false,
+                       "no text field on screen: \(items.map(\.shownText).filter { !$0.isEmpty }.prefix(10).joined(separator: " · "))")
+            }
+            if let png = try? await phone.screenshotPNG() { try? png.write(to: URL(fileURLWithPath: "\(outDir)/phone-screen-form.png")) }
+            let browser = try await phone.currentApp()
+            try await phone.closeApp(browser)
+            try? await Task.sleep(nanoseconds: 1_000_000_000)
+            let now = try await phone.currentApp()
+            expect(area, "Closes an app", now != browser, "closed \(browser); in front now: \(now)")
+        } catch { expect(area, "Types with the phone's keyboard into a field", false, error.localizedDescription) }
+
+        do {
+            let installed = try await phone.isInstalled("com.android.chrome")
+            let missing = try await phone.isInstalled("com.example.not.installed.devicelab")
+            expect(area, "Knows which apps are installed", installed && !missing, "Chrome installed: \(installed); made-up app installed: \(missing)")
+        } catch { expect(area, "Knows which apps are installed", false, error.localizedDescription) }
+        await phone.end()
+    }
+
     // MARK: Run
 
     func run() async -> Int {
         try? FileManager.default.createDirectory(atPath: outDir, withIntermediateDirectories: true)
         let status = (await getJSON(hub + "/status") as? [String: Any])?["value"] as? [String: Any]
-        guard JSONValue.bool(status?["ready"]) else {
+        if mode == "phone" {
+            guard status != nil else {
+                record("Setup", "Appium answers", "BLOCKED", "No Appium server answered at \(hub), so no phone check could run.")
+                writeReport()
+                return 0
+            }
+        } else if !JSONValue.bool(status?["ready"]) {
             record("Setup", "ChromeDriver answers", "BLOCKED", "No ChromeDriver answered at \(hub), so no real-browser check could run.")
             writeReport()
             return 0
@@ -266,7 +387,9 @@ final class Lab {
             writeReport()
             return 0
         }
-        if android {
+        if mode == "phone" {
+            await checkPhone(deviceID: 4)
+        } else if android {
             for id in 2...5 {
                 await checkOwnBrowser(deviceID: id, capabilities: ["browserName": "chrome", "goog:chromeOptions": ["androidPackage": "com.android.chrome"]], interact: id == 2)
             }

@@ -197,6 +197,12 @@ final class WebDriverClient {
         _ = try? await call("DELETE", try sessionPath("/actions"))
     }
 
+    /// Any command of the current session, for example GET /window/rect or GET /source.
+    @discardableResult
+    func sessionCall(_ method: String, _ suffix: String, body: [String: Any]? = nil, timeout: TimeInterval = 90) async throws -> Any {
+        try await call(method, try sessionPath(suffix), body: body, timeout: timeout)
+    }
+
     /// Chrome DevTools command (ChromeDriver only). Other services answer with an error.
     @discardableResult
     func chromeCommand(_ command: String, _ params: [String: Any]) async throws -> Any {

@@ -25,6 +25,9 @@ struct EnvironmentConfig: Codable, Identifiable, Hashable {
     /// Optional genuine remote browser for this device (real Chrome, or a real phone in a device cloud),
     /// driven over the standard WebDriver protocol. nil = only the built-in WebKit emulation.
     var realEngine: RealEngine? = nil
+    /// Optional genuine Android phone or emulator for this device, where real apps run. It is
+    /// remote-controlled through Appium (on the user's computer or a device service). nil = none.
+    var phone: PhoneLink? = nil
 
     /// Accept-Language value matching the simulated language, or nil to leave the system value.
     var acceptLanguage: String? {
@@ -268,6 +271,35 @@ struct DeviceProxy: Codable, Hashable {
         let p = DeviceProxy(kind: kind, host: host, port: port)
         guard p.isValid else { throw LabError("Proxy port must be 1-65535.") }
         return p
+    }
+}
+
+/// A genuine Android phone or emulator that runs real apps, remote-controlled through an Appium
+/// server with its UiAutomator2 driver (on the user's computer, or a real-device service).
+/// Each DeviceLab device can be linked to its own phone, so five devices can be five real phones.
+struct PhoneLink: Codable, Hashable {
+    /// Appium address, e.g. http://192.168.1.20:4723
+    var appiumURL = ""
+    /// Which phone, when the computer has several: its serial as `adb devices` lists it
+    /// (for example emulator-5554 or R5CT20ABCDE). Empty = the only phone that is connected.
+    var deviceSerial = ""
+    var username = ""
+    var accessKey = ""
+    /// Set the phone's language and GPS position to this device's profile when connecting.
+    var applyProfile = true
+
+    private var asEngine: RealEngine { RealEngine(hubURL: appiumURL) }
+    var url: URL? { asEngine.url }
+    /// Scheme, host and port: a different value means a different machine.
+    var origin: String? { asEngine.origin }
+    var transportProblem: String? { asEngine.transportProblem }
+    var isValid: Bool { url != nil && transportProblem == nil && deviceSerial.allSatisfy { $0.isLetter || $0.isNumber || "-_.:".contains($0) } }
+
+    /// Shown in lists, logs and to Claude: never contains the user name or access key.
+    var displayText: String {
+        guard let u = url else { return "not set up" }
+        let which = deviceSerial.isEmpty ? "" : " (\(deviceSerial))"
+        return "Android phone via Appium at \(u.host ?? "")\(u.port.map { ":\($0)" } ?? "")\(which)"
     }
 }
 

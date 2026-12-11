@@ -1,0 +1,10 @@
+{
+  "name": "devicelab-device-host",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Appium and its Android driver, pinned to the exact versions that passed DeviceLab's two safety checks. Install with: npm ci --ignore-scripts",
+  "dependencies": {
+    "appium": "4.1.0",
+    "appium-uiautomator2-driver": "10.8.1"
+  }
+}

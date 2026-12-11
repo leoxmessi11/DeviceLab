@@ -25,7 +25,7 @@ permissions:
 jobs:
   android:
     runs-on: ubuntu-24.04
-    timeout-minutes: 50
+    timeout-minutes: 70
     steps:
       - name: Get the code
         run: |
@@ -64,7 +64,8 @@ jobs:
           cd app/Tests/AndroidLab
           mkdir -p Sources/AndroidLab/Shared
           cp ../../Sources/DeviceLab/Models/Models.swift ../../Sources/DeviceLab/Models/DeviceCatalog.swift \
-             ../../Sources/DeviceLab/Services/WebDriver.swift ../../Sources/DeviceLab/Services/SignalRows.swift Sources/AndroidLab/Shared/
+             ../../Sources/DeviceLab/Services/WebDriver.swift ../../Sources/DeviceLab/Services/SignalRows.swift \
+             ../../Sources/DeviceLab/Services/PhoneControl.swift Sources/AndroidLab/Shared/
           swift build > "$GITHUB_WORKSPACE/out/build.txt" 2>&1
           echo "$?" > "$GITHUB_WORKSPACE/out/build-exit.txt"
           tail -5 "$GITHUB_WORKSPACE/out/build.txt"
@@ -194,10 +195,51 @@ jobs:
           echo "$?" > out/lab-android-exit.txt
           adb exec-out screencap -p > out/android-screen.png
           adb logcat -d -t 300 > out/logcat-tail.txt 2>&1
-          # Nothing downloaded keeps running while the results are published.
           kill "$(cat chromedriver-android.pid)" 2>/dev/null
-          adb emu kill > /dev/null 2>&1
           tail -40 out/lab-android.log
+          true
+
+      - name: Check 3 - the whole Android phone with its apps, through Appium
+        run: |
+          set +e
+          LAB=app/Tests/AndroidLab/.build/debug/AndroidLab
+          if [ "$(cat out/emulator-booted.txt 2>/dev/null)" != yes ] || [ ! -x "$LAB" ]; then
+            echo "not run: emulator booted = $(cat out/emulator-booted.txt 2>/dev/null), lab program built = $([ -x "$LAB" ] && echo yes || echo no)" > out/lab-phone.log
+            exit 0
+          fi
+          export PATH="$ANDROID_HOME/platform-tools:$PATH"
+          # Appium 4.1.0 and its Android driver 10.8.1, exactly as pinned in Tests/AndroidLab/appium/package-lock.json
+          # (both passed two separate safety checks). Installed from npm with install scripts turned off.
+          NODE_BIN=$(ls -d /opt/hostedtoolcache/node/2[2-9].*/x64/bin 2>/dev/null | sort -V | tail -1)
+          [ -n "$NODE_BIN" ] && export PATH="$NODE_BIN:$PATH"
+          {
+            echo "node $(node --version), npm $(npm --version)"
+            cd app/Tests/AndroidLab/appium && npm ci --ignore-scripts --no-audit --no-fund 2>&1 | tail -5
+          } > out/appium-install.txt 2>&1
+          APPIUM_HOME="$GITHUB_WORKSPACE/app/Tests/AndroidLab/appium"
+          export APPIUM_HOME
+          if [ ! -x "$APPIUM_HOME/node_modules/.bin/appium" ]; then
+            echo "not run: Appium could not be installed (see appium-install.txt)" > out/lab-phone.log
+            exit 0
+          fi
+          "$APPIUM_HOME/node_modules/.bin/appium" driver list --installed >> out/appium-install.txt 2>&1
+          # Let Chrome on the phone open links straight away, without its first-run screens.
+          adb shell 'echo "_ --disable-fre --no-default-browser-check --no-first-run" > /data/local/tmp/chrome-command-line'
+          adb shell am set-debug-app --persistent com.android.chrome
+          adb shell am force-stop com.android.chrome
+          # Appium listens only on this machine.
+          nohup "$APPIUM_HOME/node_modules/.bin/appium" --address 127.0.0.1 --port 4723 --log-no-colors > out/appium-server.log 2>&1 &
+          echo $! > appium.pid
+          for i in $(seq 1 40); do curl -sf http://127.0.0.1:4723/status > /dev/null && break; sleep 1; done
+          curl -s http://127.0.0.1:4723/status >> out/appium-install.txt
+          LAB_MODE=phone LAB_HUB=http://127.0.0.1:4723 LAB_SERIAL=emulator-5554 LAB_OUT="$GITHUB_WORKSPACE/out" LAB_SITE=http://localhost:8765 \
+            LAB_SYSTEM="$(cat out/android-system.txt)" timeout 900 "$LAB" > out/lab-phone.log 2>&1
+          echo "$?" > out/lab-phone-exit.txt
+          adb exec-out screencap -p > out/phone-screen-end.png
+          # Nothing downloaded keeps running while the results are published.
+          kill "$(cat appium.pid)" 2>/dev/null
+          adb emu kill > /dev/null 2>&1
+          tail -40 out/lab-phone.log
           true
 
       - name: Publish results to the ci-results-android branch
@@ -207,7 +249,7 @@ jobs:
           cd "$GITHUB_WORKSPACE/out"
           sleep 6
           cp ../commit.txt . || true
-          for f in chromedriver-*.log emulator-*.log; do
+          for f in chromedriver-*.log emulator-*.log appium-server.log; do
             if [ -f "$f" ]; then tail -c 300000 "$f" > "$f.txt"; rm "$f"; fi
           done
           git init -q -b ci-results-android
@@ -226,5 +268,7 @@ jobs:
           [ "$(cat build-exit.txt 2>/dev/null)" = 0 ] || { echo "FAILED: the lab program did not build"; BAD=1; }
           [ "$(cat lab-desktop-exit.txt 2>/dev/null)" = 0 ] || { echo "FAILED: the desktop Chrome check failed or did not run"; BAD=1; }
           [ "$(cat lab-android-exit.txt 2>/dev/null)" = 0 ] || { echo "FAILED: the Android Chrome check failed or did not run"; BAD=1; }
+          [ "$(cat lab-phone-exit.txt 2>/dev/null)" = 0 ] || { echo "FAILED: the Android phone (Appium) check failed or did not run"; BAD=1; }
+          grep -q '"BLOCKED"' lab-phone.json 2>/dev/null && { echo "FAILED: the Android phone check was blocked: $(grep -A2 BLOCKED lab-phone.json | head -3)"; BAD=1; }
           [ "$BAD" = 0 ] && echo "All checks passed."
           exit "$BAD"

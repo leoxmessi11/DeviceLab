@@ -1,2 +1,3 @@
 Sources/AndroidLab/Shared/
 .build/
+appium/node_modules/
