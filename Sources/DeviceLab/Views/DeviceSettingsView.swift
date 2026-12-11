@@ -146,16 +146,20 @@ struct DeviceSettingsView: View {
                             Button("Fill in an Android phone example (Appium)") {
                                 config.realEngine?.customCapabilities = "{\"platformName\": \"Android\", \"browserName\": \"Chrome\", \"appium:automationName\": \"UiAutomator2\", \"appium:deviceName\": \"\(config.spec.manufacturer) \(config.spec.model)\"}"
                             }
+                            Button("Fill in an Android phone example (ChromeDriver and a USB cable)") {
+                                config.realEngine?.customCapabilities = "{\"browserName\": \"chrome\", \"goog:chromeOptions\": {\"androidPackage\": \"com.android.chrome\"}}"
+                            }
                         }
                         if config.realEngine?.isValid == false {
-                            Text(config.realEngine?.url == nil ? "Enter an address that starts with http:// or https://, without a user name in it." : "The capabilities must be a JSON object, for example {\"browserName\": \"chrome\"}.")
+                            Text(config.realEngine?.url == nil ? "Enter an address that starts with http:// or https://, without a user name in it."
+                                 : (config.realEngine?.transportProblem ?? "The capabilities must be a JSON object, for example {\"browserName\": \"chrome\"}."))
                                 .font(.caption).foregroundStyle(.red)
                         }
                     }
                 } header: {
                     Text("Real browser engine")
                 } footer: {
-                    Text("iOS only allows Apple's WebKit inside apps, so the built-in browser can't be real Chrome or real Android. A real browser runs somewhere else and is remote-controlled with the standard WebDriver protocol: Chrome with ChromeDriver on your computer (free), an Android phone or emulator with Appium, or a real-device service. Pages you open in it, and its screenshots, pass through that service. The access key is stored encrypted on this iPhone and is never sent to Claude.")
+                    Text("iOS only allows Apple's WebKit inside apps, so the built-in browser can't be real Chrome or real Android. A real browser runs somewhere else and is remote-controlled with the standard WebDriver protocol: Chrome with ChromeDriver on your computer (free), an Android phone or emulator with ChromeDriver or Appium, or a real-device service. For a computer on your Wi-Fi, type its IP address (numbers like 192.168.1.20, not its name), start ChromeDriver with --allowed-ips, and allow DeviceLab to use the local network when iOS asks. Pages you open in it, and its screenshots, pass through that service. The access key is stored encrypted on this iPhone and is never sent to Claude.")
                 }
 
                 Section {
@@ -187,7 +191,11 @@ struct DeviceSettingsView: View {
 
     private func save() {
         saving = true
+        // A number field only hands over what was typed when it loses focus, so end editing first.
+        UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
         Task {
+            try? await Task.sleep(nanoseconds: 150_000_000)
+            guard isValid else { saving = false; return }
             await app.updateConfig(config, actor: .user, summary: "Settings saved (\(config.osText), \(config.browser.rawValue), \(config.network.rawValue), location \(config.locationEnabled ? config.location.city : "off"), route \(config.proxy?.displayText ?? "direct"), real browser \(config.realEngine?.displayText ?? "none"))")
             saving = false
             dismiss()

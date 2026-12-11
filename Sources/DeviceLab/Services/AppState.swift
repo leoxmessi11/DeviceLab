@@ -14,6 +14,8 @@ final class AppState: ObservableObject {
     @Published var selectedTab: AppTab = .dashboard
     @Published var devicePath: [Int] = []
     @Published var banner: String?
+    /// Set at start when the saved data could not be read; shown once so nothing is lost silently.
+    @Published var startupProblem: String?
 
     lazy var tests = TestRunner(app: self)
     lazy var claude = ClaudeController(app: self)
@@ -23,7 +25,9 @@ final class AppState: ObservableObject {
     private var leftoverRealSessions: [OpenRealSession] = []
 
     init() {
+        SecureStore.cleanUpAfterReinstall()
         let loaded = SecureStore.load()
+        SecureStore.excludeFromBackup()
         data = loaded
         runtimes = loaded.configs.map { DeviceRuntime(config: $0) }
         // Re-publish runtime changes so dashboard numbers stay live.
@@ -34,6 +38,7 @@ final class AppState: ObservableObject {
                 .store(in: &cancellables)
         }
         leftoverRealSessions = loaded.openRealSessions ?? []
+        startupProblem = SecureStore.loadProblem
         purgeExpired()
         if !leftoverRealSessions.isEmpty { Task { await self.closeLeftoverRealSessions() } }
     }
@@ -50,6 +55,8 @@ final class AppState: ObservableObject {
     }
 
     func saveNow() {
+        // The saved data could not be unlocked at start: leave the file on disk exactly as it is.
+        guard !SecureStore.savingPaused else { return }
         // Remember which remote browsers are open, so they can be closed if the app is killed.
         let open = runtimes.compactMap { $0.real.sessionRecord } + leftoverRealSessions
         if (data.openRealSessions ?? []) != open { data.openRealSessions = open.isEmpty ? nil : open }
@@ -94,12 +101,15 @@ final class AppState: ObservableObject {
 
     // MARK: Authorized domains
 
+    /// Brings what the user typed down to a host name: "https://shop.example.com/cart", "*.example.com",
+    /// "example.com:8443" and "192.168.1.20:3000" all work. Ports are not part of the rule.
     static func cleanDomain(_ input: String) -> String? {
         var text = input.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
-        if let url = URL(string: text), let host = url.host { text = host }
+        if text.hasPrefix("*.") { text.removeFirst(2) }
+        if let url = URL(string: text.contains("://") ? text : "http://" + text), let host = url.host, !host.isEmpty { text = host }
         if text.hasPrefix("*.") { text.removeFirst(2) }
         text = text.trimmingCharacters(in: CharacterSet(charactersIn: "/"))
-        guard !text.isEmpty, !text.contains(" "), !text.contains("/") else { return nil }
+        guard !text.isEmpty, !text.contains(" "), !text.contains("/"), !text.contains(":") else { return nil }
         guard text.contains(".") || text == "localhost" else { return nil }
         return text
     }
@@ -161,26 +171,39 @@ final class AppState: ObservableObject {
         if r.real.state != .off { Task { await self.disconnectReal(id, actor: actor) } }
     }
 
+    /// Tests and Claude may only load pages on authorized domains. For a while after one of their
+    /// actions the tab refuses to leave those domains, for example through a redirect.
+    func guardAutomation(_ tab: BrowserTab, seconds: TimeInterval = 30) {
+        tab.guardNavigations(for: seconds) { [weak self] url in self?.isAuthorized(url) ?? false }
+    }
+
     func navigate(_ id: Int, to url: URL, actor: Actor, wait: Bool) async throws -> LoadOutcome? {
         let r = try requireRuntime(id)
         let config = r.config
         let tab = try await r.ensureTab()
+        // The user may browse anywhere by hand; Claude stays on the authorized domains.
+        if actor == .user { tab.clearNavigationGuard() } else { guardAutomation(tab, seconds: config.testingProfile.loadTimeout + 30) }
         if r.routeBlocked, let proxy = config.proxy {
             let message = "Device \(id)'s proxy \(proxy.displayText) can't be reached, so its traffic is blocked to keep your real IP address hidden. Start the proxy, or change or remove the route in device settings."
-            log(actor, "Navigate", device: id, "\(url.absoluteString): \(message)", success: false)
+            log(actor, "Navigate", device: id, "\(url.absoluteString.withoutLogin): \(message)", success: false)
             throw LabError(message)
         }
         if !wait {
             tab.open(url)
-            log(actor, "Navigate", device: id, url.absoluteString)
+            log(actor, "Navigate", device: id, url.absoluteString.withoutLogin)
             return nil
         }
         do {
             let outcome = try await tab.load(url, timeout: config.testingProfile.loadTimeout)
-            log(actor, "Navigate", device: id, "\(url.absoluteString) → HTTP \(outcome.httpStatus.map(String.init) ?? "n/a")")
+            if actor != .user, let landed = outcome.finalURL.flatMap({ URL(string: $0) }), landed.scheme?.hasPrefix("http") == true, !isAuthorized(landed) {
+                // Safety net: the page ended up on a site that is not authorized. Leave it.
+                tab.open(URL(string: "about:blank")!)
+                throw LabError("The page moved on to \(landed.host ?? landed.absoluteString), which is not on your authorized-domains list, so it was closed.")
+            }
+            log(actor, "Navigate", device: id, "\(url.absoluteString.withoutLogin) → HTTP \(outcome.httpStatus.map(String.init) ?? "n/a")")
             return outcome
         } catch {
-            log(actor, "Navigate", device: id, "\(url.absoluteString): \(error.localizedDescription)", success: false)
+            log(actor, "Navigate", device: id, "\(url.absoluteString.withoutLogin): \(error.localizedDescription)", success: false)
             throw error
         }
     }
@@ -222,10 +245,15 @@ final class AppState: ObservableObject {
                 try await connectReal(id, actor: actor)
                 load = try await r.real.open(url, timeout: r.config.testingProfile.loadTimeout)
             }
-            log(actor, "Real browser navigate", device: id, "\(url.absoluteString) → \(load.title)")
+            if actor != .user, let landed = URL(string: load.finalURL), landed.scheme?.hasPrefix("http") == true, !isAuthorized(landed) {
+                // Safety net, as for the built-in browser: tests and Claude do not stay on a site that is not authorized.
+                _ = try? await r.real.open(URL(string: "about:blank")!, timeout: 15)
+                throw LabError("The real browser moved on to \(landed.host ?? "another site"), which is not on your authorized-domains list, so that page was closed.")
+            }
+            log(actor, "Real browser navigate", device: id, "\(url.absoluteString.withoutLogin) → \(load.title)")
             return load
         } catch {
-            log(actor, "Real browser navigate", device: id, "\(url.absoluteString): \(error.localizedDescription)", success: false)
+            log(actor, "Real browser navigate", device: id, "\(url.absoluteString.withoutLogin): \(error.localizedDescription)", success: false)
             throw error
         }
     }
@@ -317,17 +345,33 @@ final class AppState: ObservableObject {
         log(.user, "Delete data", "All test results, screenshots, reports, recordings and downloads deleted")
     }
 
+    /// Removes test runs chosen in the list, together with their screenshot files.
+    func deleteTestRuns(at offsets: IndexSet) {
+        for index in offsets where data.testRuns.indices.contains(index) { deleteFiles(of: data.testRuns[index]) }
+        data.testRuns.remove(atOffsets: offsets)
+        log(.user, "Delete data", "Deleted test run(s) and their screenshots")
+    }
+
     func deleteAuditLog() {
         data.audit.removeAll()
         data.commands.removeAll()
+        // Copies of the log that were exported as CSV files go too.
+        let exports = (try? FileManager.default.contentsOfDirectory(at: SecureStore.reportDirectory, includingPropertiesForKeys: nil)) ?? []
+        for file in exports where file.lastPathComponent.hasPrefix("DeviceLab-Audit-") { try? FileManager.default.removeItem(at: file) }
         log(.user, "Delete data", "Audit log and command history cleared")
     }
 
     func factoryReset() async {
-        for r in runtimes { await r.clearWebsiteData(); r.stop(); await r.real.disconnect() }
+        for r in runtimes {
+            await r.clearWebsiteData(); r.stop(); await r.real.disconnect()
+            r.downloads.removeAll(); r.activity.removeAll(); r.consoleLog.removeAll()
+        }
+        leftoverRealSessions.removeAll()
         claude.clearConversation()
         SecureStore.wipeEverything()
+        claude.refreshKeyState()
         data = AppData()
+        startupProblem = nil
         for r in runtimes { if let c = config(r.id) { await r.apply(c) } }
         saveNow()
         banner = "All DeviceLab data was deleted."

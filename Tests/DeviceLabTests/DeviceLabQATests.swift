@@ -58,7 +58,7 @@ final class DeviceLabQATests: XCTestCase {
             let vp = config.viewportSize
             let expectedOffset = -(TimeZone(identifier: config.location.timeZoneID)?.secondsFromGMT() ?? 0) / 60
             let area = "Detection D\(id)"
-            QA.record(area, "Page load", "PASS", String(format: "HTTP %@ in %.2f s", String(describing: outcome?.httpStatus ?? 0), loadSeconds))
+            QA.expect(area, "Page load", outcome?.httpStatus == 200, String(format: "HTTP %d in %.2f s", outcome?.httpStatus ?? 0, loadSeconds))
             QA.expect(area, "User-Agent header matches configuration", ua == config.effectiveUserAgent, ua)
             QA.expect(area, "navigator.userAgent matches header", (js["userAgent"] as? String) == ua, js["userAgent"] as? String ?? "")
             QA.expect(area, "screen.width/height = emulated viewport", (screen["w"] as? Int) == Int(vp.width) && (screen["h"] as? Int) == Int(vp.height), "\(screen["w"] ?? "?")x\(screen["h"] ?? "?")")
@@ -100,7 +100,8 @@ final class DeviceLabQATests: XCTestCase {
                 QA.record(area, "Engine signals consistent with Chrome/Samsung UA", (js["hasChromeObject"] as? Bool == true) ? "PASS" : "PLATFORM LIMITATION",
                           "window.chrome=\(js["hasChromeObject"] ?? "?"), userAgentData=\(js["userAgentData"] ?? "null"), WebGL '\(js["webglRenderer"] ?? "?")'. Verified not working in the built-in browser: iOS requires WebKit, and DeviceLab does not fake Chrome's signals. The real-browser check for this device is in the Real engine section.")
             }
-            QA.record(area, "Automation detectable by the website", "PASS",
+            let declared = ua.contains("DeviceLab-Test/1.0 (+automated-testing; emulated-device") && ((js["deviceLabFlag"] as? [String: Any])?["emulated"] as? Bool == true)
+            QA.expect(area, "Automation detectable by the website", declared,
                       "Declared: UA tag '\(DeviceCatalog.testTrafficTag)' and window.__deviceLab. webdriver=\(js["webdriver"] ?? "?"); script-made click isTrusted=\(js["syntheticClickIsTrusted"] ?? "?").")
             report.append(["device": id, "configured": ["ua": config.effectiveUserAgent, "viewport": "\(Int(vp.width))x\(Int(vp.height))", "dpr": config.spec.devicePixelRatio,
                                                          "language": config.location.language, "timeZone": config.location.timeZoneID,
@@ -253,9 +254,19 @@ final class DeviceLabQATests: XCTestCase {
         _ = await Env.wait(5) { !tab.canGoForward && !tab.isLoading }
         QA.expect("Interactivity", "Forward button", !tab.canGoForward, tab.urlText)
         try await Env.load(id, "/links")
+        // Proof of a real reload: a mark left in the page is gone afterwards and the site got a second request.
+        func linksRequests() async -> Int {
+            ((try? await Fixture.get("/requests?last=6000")) as? [[String: Any]] ?? []).filter { $0["path"] as? String == "/links" }.count
+        }
+        _ = try await Env.js(id, "window.__qaReloadMark = 'set'; return 'ok'")
+        let requestsBefore = await linksRequests()
         tab.reload()
-        let reloaded = await Env.wait(6) { !tab.isLoading && tab.urlText.contains("/links") }
-        QA.expect("Interactivity", "Reload", reloaded, tab.urlText)
+        let reloaded = await Env.wait(8) {
+            guard !tab.isLoading, tab.urlText.contains("/links") else { return false }
+            return ((try? await Env.js(id, "return typeof window.__qaReloadMark")) ?? "") == "undefined"
+        }
+        let requestsAfter = await linksRequests()
+        QA.expect("Interactivity", "Reload", reloaded && requestsAfter > requestsBefore, "\(tab.urlText); page mark gone: \(reloaded); requests to the site \(requestsBefore) → \(requestsAfter)")
         _ = try await Env.js(id, "document.querySelector('a[href=\"/page2\"]').click(); return 'ok'")
         let clicked = await Env.waitForPage(id, containing: "/page2")
         QA.expect("Interactivity", "Tap a link", clicked, tab.urlText)
@@ -406,8 +417,9 @@ final class DeviceLabQATests: XCTestCase {
 
         r = await run("take_screenshots", ["device_ids": [1, 2, 3, 4, 5]])
         let shots = (try? FileManager.default.contentsOfDirectory(atPath: SecureStore.screenshotDirectory.path)) ?? []
-        QA.record("Claude tools", "Take screenshots of all devices", r.success && r.summary.hasPrefix("Saved 5/5") ? "PASS" : (r.success ? "FAIL" : "BLOCKED"),
-                  "\(r.summary); \(shots.count) files. \(r.success ? "" : "WebKit snapshots need an on-screen window; the test host may not provide one.")")
+        // Inside a real app window screenshots must work; only a window-less test host counts as BLOCKED.
+        QA.record("Claude tools", "Take screenshots of all devices", r.success && r.summary.hasPrefix("Saved 5/5") ? "PASS" : (r.success || Env.hasRealWindow ? "FAIL" : "BLOCKED"),
+                  "\(r.summary); \(shots.count) files. \(r.success ? "" : "WebKit snapshots need an on-screen window; real app window present: \(Env.hasRealWindow).")")
         var blankShots = 0
         for (i, name) in shots.sorted().enumerated() {
             guard let data = FileManager.default.contents(atPath: SecureStore.screenshotDirectory.appendingPathComponent(name).path) else { continue }
@@ -495,8 +507,10 @@ final class DeviceLabQATests: XCTestCase {
             let h = reqs[0].headers
             QA.expect("Claude loop", "Headers: key, API version, fallback beta", h["x-api-key"] == "sk-ant-test-key" && h["anthropic-version"] == ClaudeController.apiVersion && (h["anthropic-beta"] ?? "").contains("server-side-fallback"), "\(h.filter { $0.key != "x-api-key" })")
             let body = reqs[0].body
-            QA.expect("Claude loop", "Request has model, adaptive thinking, effort, all tools", body["model"] as? String == app.data.settings.claudeModel && (body["thinking"] as? [String: Any])?["type"] as? String == "adaptive" && (body["tools"] as? [Any])?.count == ClaudeTools.definitions.count,
-                      "model \(body["model"] ?? "?"), \((body["tools"] as? [Any])?.count ?? 0) tools")
+            let effort = (body["output_config"] as? [String: Any])?["effort"] as? String
+            QA.expect("Claude loop", "Request has model, adaptive thinking, effort, all tools", body["model"] as? String == app.data.settings.claudeModel && (body["thinking"] as? [String: Any])?["type"] as? String == "adaptive"
+                        && effort == app.data.settings.claudeEffort && effort?.isEmpty == false && (body["tools"] as? [Any])?.count == ClaudeTools.definitions.count,
+                      "model \(body["model"] ?? "?"), effort \(effort ?? "missing"), \((body["tools"] as? [Any])?.count ?? 0) tools")
             let msgs = reqs[1].body["messages"] as? [[String: Any]] ?? []
             let results = (msgs.last?["content"] as? [[String: Any]]) ?? []
             QA.expect("Claude loop", "Both tool results returned together, ids matched", results.count == 2 && results.map { $0["tool_use_id"] as? String ?? "" } == ["toolu_1", "toolu_2"] && msgs.last?["role"] as? String == "user",
@@ -568,19 +582,27 @@ final class DeviceLabQATests: XCTestCase {
         let blankCount = shotFiles.filter { ImageCheck.isBlank(FileManager.default.contents(atPath: SecureStore.screenshotDirectory.appendingPathComponent($0).path) ?? Data()) }.count
         QA.expect("Tests", "Test screenshots are not blank", !shotFiles.isEmpty && blankCount == 0, "\(blankCount) of \(shotFiles.count) blank")
         let withShots = shotFiles.count
-        QA.record("Tests", "Screenshots captured during test", withShots == 5 ? "PASS" : "BLOCKED", "\(withShots)/5 (snapshots need an on-screen window)")
+        QA.record("Tests", "Screenshots captured during test", withShots == 5 ? "PASS" : (Env.hasRealWindow ? "FAIL" : "BLOCKED"), "\(withShots)/5 (snapshots need an on-screen window; real app window present: \(Env.hasRealWindow))")
         let run2 = try await app.tests.runCompatibility(url: Fixture.base + "/links", deviceIDs: [], actor: .user)
         let diffs = run2.results.compactMap(\.baselineDiffPercent)
-        QA.record("Tests", "Screenshot comparison with previous run", diffs.count == 5 ? "PASS" : (withShots == 0 ? "BLOCKED" : "FAIL"), diffs.map { String(format: "%.1f%%", $0) }.joined(separator: " "))
-        QA.expect("Tests", "Cross-device comparison notes produced", !run.crossDeviceNotes.isEmpty, run.crossDeviceNotes.joined(separator: " | "))
+        QA.record("Tests", "Screenshot comparison with previous run", diffs.count == 5 ? "PASS" : (withShots == 0 && !Env.hasRealWindow ? "BLOCKED" : "FAIL"), diffs.map { String(format: "%.1f%%", $0) }.joined(separator: " "))
+        // The comparison must notice a real difference: this page gives Android and iPhone visitors different titles.
+        let split = try await app.tests.runCompatibility(url: Fixture.base + "/ua-title", deviceIDs: [1, 2], actor: .user)
+        let titleNote = split.crossDeviceNotes.first { $0.contains("different page titles") } ?? ""
+        QA.expect("Tests", "Cross-device comparison reports a real difference between devices",
+                  titleNote.contains("Android visitor") && titleNote.contains("iPhone visitor") && !run.crossDeviceNotes.contains { $0.contains("different page titles") },
+                  "different-title page: \(split.crossDeviceNotes.joined(separator: " | ")) || same-title page: \(run.crossDeviceNotes.joined(separator: " | "))")
 
         // Three tabs per device = 15 web views.
         for r in app.runtimes { for p in ["/page2", "/page3"] { r.newTab().open(Fixture.url(p)) } }
         try await Task.sleep(nanoseconds: 3_000_000_000)
         let mem1 = ProcessStats.footprintMB()
-        QA.record("Performance", "App memory with 5 devices × 3 tabs", "PASS", String(format: "app process %.0f MB (was %.0f MB). Web pages run in separate WebKit processes not counted here.", mem1, mem0))
+        // Limits: the app process itself must stay under 600 MB (iOS ends apps that use far more),
+        // and must not keep more than one processor core busy on average over the whole sequence.
+        QA.expect("Performance", "App memory with 5 devices × 3 tabs", mem1 > 0 && mem1 < 600, String(format: "app process %.0f MB (was %.0f MB), limit 600 MB. Web pages run in separate WebKit processes not counted here.", mem1, mem0))
         let cpu = ProcessStats.cpuSeconds() - cpu0
-        QA.record("Performance", "App CPU time for the whole sequence", "PASS", String(format: "%.1f s CPU over %.1f s", cpu, Date().timeIntervalSince(t0)))
+        let elapsed = Date().timeIntervalSince(t0)
+        QA.expect("Performance", "App CPU time for the whole sequence", cpu > 0 && cpu < elapsed, String(format: "%.1f s CPU over %.1f s (limit: less CPU time than elapsed time)", cpu, elapsed))
         QA.expect("Stability", "All devices still active after load", app.runtimes.allSatisfy { $0.isActive }, app.runtimes.map { "\($0.id):\($0.status.rawValue)" }.joined(separator: " "))
         for r in app.runtimes { while r.tabs.count > 1, let t = r.tabs.last { r.closeTab(t.id) } }
 

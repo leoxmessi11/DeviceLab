@@ -18,7 +18,7 @@
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Only used when a website you are testing asks for microphone access (for example a video recording upload). iOS asks you each time.</string>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>DeviceLab connects to your local network only when you test a website running on your own computer or server on the same Wi-Fi.</string>
+	<string>DeviceLab connects to your local network only when you test a website running on your own computer or server on the same Wi-Fi, or when you connect a real browser that runs on your own computer.</string>
 	<key>UISupportedInterfaceOrientations</key>
 	<array>
 		<string>UIInterfaceOrientationPortrait</string>

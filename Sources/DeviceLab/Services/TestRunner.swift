@@ -1,4 +1,5 @@
 import Foundation
+import Network
 import UIKit
 import WebKit
 
@@ -30,6 +31,8 @@ final class TestRunner: ObservableObject {
     unowned let app: AppState
     @Published var isRunning = false
     @Published var progress: [Int: String] = [:]
+    /// False while a test runs for Claude with the user's "Take screenshots" permission switched off.
+    private var savesScreenshots = true
 
     init(app: AppState) { self.app = app }
 
@@ -45,17 +48,18 @@ final class TestRunner: ObservableObject {
 
     // MARK: Compatibility test
 
-    func runCompatibility(url text: String, deviceIDs: [Int], actor: Actor) async throws -> TestRun {
+    func runCompatibility(url text: String, deviceIDs: [Int], actor: Actor, screenshots: Bool = true) async throws -> TestRun {
         guard !isRunning else { throw LabError("A test is already running. Wait for it to finish.", recoverable: true) }
         let url = try authorizedURL(text)
         let ids = deviceIDs.isEmpty ? app.runtimes.map(\.id) : Array(Set(deviceIDs)).sorted()
         for id in ids { _ = try app.requireRuntime(id) }
         isRunning = true
         progress = [:]
-        defer { isRunning = false; progress = [:] }
-        app.log(actor, "Compatibility test", "Started on devices \(ids.map(String.init).joined(separator: ", ")) for \(url.absoluteString)")
+        savesScreenshots = screenshots
+        defer { isRunning = false; progress = [:]; savesScreenshots = true }
+        app.log(actor, "Compatibility test", "Started on devices \(ids.map(String.init).joined(separator: ", ")) for \(url.absoluteString.withoutLogin)")
 
-        let baselines = latestBaselines(for: url.absoluteString)
+        let baselines = latestBaselines(for: url.absoluteString.withoutLogin)
         var results: [DeviceTestResult] = []
         await withTaskGroup(of: DeviceTestResult.self) { group in
             for id in ids {
@@ -63,12 +67,17 @@ final class TestRunner: ObservableObject {
             }
             for await result in group { results.append(result) }
         }
+        // Stopped (for example with Claude's Stop button): nothing half-finished is saved.
+        if Task.isCancelled {
+            app.log(actor, "Compatibility test", "Stopped before it finished", success: false)
+            throw LabError("The test was stopped before it finished.")
+        }
         results.sort { $0.deviceID < $1.deviceID }
         let notes = crossDeviceNotes(results)
         let failed = results.filter { $0.verdict == .failed }.count
         let warned = results.filter { $0.verdict == .warning }.count
         let summary = "\(results.count) device(s): \(results.count - failed - warned) passed, \(warned) with warnings, \(failed) failed."
-        let run = TestRun(kind: "Compatibility", url: url.absoluteString, requestedBy: actor, results: results,
+        let run = TestRun(kind: "Compatibility", url: url.absoluteString.withoutLogin, requestedBy: actor, results: results,
                           crossDeviceNotes: notes, summary: summary)
         app.data.testRuns.insert(run, at: 0)
         app.log(actor, "Compatibility test", summary, success: failed == 0)
@@ -91,7 +100,7 @@ final class TestRunner: ObservableObject {
             return failure(id, name: "Device \(id)", url: url, message: "Device not found", started: started, attempts: 0)
         }
         let config = runtime.config
-        var result = DeviceTestResult(deviceID: id, deviceName: config.title, url: url.absoluteString, verdict: .passed,
+        var result = DeviceTestResult(deviceID: id, deviceName: config.title, url: url.absoluteString.withoutLogin, verdict: .passed,
                                       issues: [], brokenLinks: [], jsErrors: [], slowestResources: [], durationSeconds: 0, attempts: 0)
         progress[id] = "Starting session"
         let tab: BrowserTab
@@ -100,6 +109,8 @@ final class TestRunner: ObservableObject {
         }
         runtime.status = .testing
         defer { if runtime.status == .testing { runtime.status = .active } }
+        // The test stays on authorized domains, also when the page redirects somewhere else.
+        app.guardAutomation(tab, seconds: config.testingProfile.loadTimeout * 2 + 90)
 
         // Load, retrying once when the failure looks temporary.
         var outcome: LoadOutcome?
@@ -112,8 +123,11 @@ final class TestRunner: ObservableObject {
                 break
             } catch {
                 lastError = error
-                if (error as? LabError)?.recoverable != true { break }
+                if Task.isCancelled || (error as? LabError)?.recoverable != true { break }
             }
+        }
+        if Task.isCancelled {
+            return failure(id, name: config.title, url: url, message: "The test was stopped.", started: started, attempts: result.attempts)
         }
         guard let outcome else {
             var r = failure(id, name: config.title, url: url, message: "Page did not load: \(lastError?.localizedDescription ?? "unknown error")",
@@ -121,9 +135,16 @@ final class TestRunner: ObservableObject {
             r.jsErrors = tab.jsErrors
             return r
         }
-        result.finalURL = outcome.finalURL
+        result.finalURL = outcome.finalURL?.withoutLogin
         result.pageTitle = outcome.title
         result.httpStatus = outcome.httpStatus
+        // Safety net: a page that ended up on a site that is not authorized is not measured.
+        if let landed = outcome.finalURL.flatMap({ URL(string: $0) }), landed.scheme?.hasPrefix("http") == true, !app.isAuthorized(landed) {
+            tab.open(URL(string: "about:blank")!)
+            return failure(id, name: config.title, url: url,
+                           message: "The page moved on to \(landed.host ?? landed.absoluteString), which is not on your authorized-domains list. The test was stopped there.",
+                           started: started, attempts: result.attempts)
+        }
 
         // Let late scripts and resources settle, then measure inside the page.
         progress[id] = "Measuring"
@@ -131,6 +152,7 @@ final class TestRunner: ObservableObject {
         // WebKit can report "finished" before the title is set; read it again once settled.
         if let settled = tab.webView.title, !settled.isEmpty { result.pageTitle = settled }
         var metrics: PageMetrics?
+        var linkCheckNote: String?
         if config.javaScriptEnabled {
             if let json = try? await tab.runJS(WebScripts.collectMetrics), let data = json.data(using: .utf8) {
                 metrics = try? JSONDecoder().decode(PageMetrics.self, from: data)
@@ -147,8 +169,8 @@ final class TestRunner: ObservableObject {
         result.jsErrors = tab.jsErrors
 
         // Screenshot and comparison with this device's previous run of the same URL.
-        progress[id] = "Screenshot"
-        if let image = await tab.snapshot(), let png = image.pngData() {
+        if savesScreenshots { progress[id] = "Screenshot" }
+        if savesScreenshots, let image = await tab.snapshot(), let png = image.pngData() {
             let name = "D\(id)-\(AppState.fileStamp()).png"
             if (try? SecureStore.writeProtected(png, to: SecureStore.screenshotDirectory.appendingPathComponent(name))) != nil {
                 result.screenshotFile = name
@@ -158,12 +180,35 @@ final class TestRunner: ObservableObject {
             }
         }
 
-        // Navigation test: check same-site links with clearly labelled requests.
-        let links = Array((metrics?.links ?? []).prefix(config.testingProfile.linksToCheck))
-        if !links.isEmpty {
-            progress[id] = "Checking \(links.count) links"
-            result.linksChecked = links.count
-            result.brokenLinks = await checkLinks(links, userAgent: config.effectiveUserAgent)
+        // Navigation test: check same-site links with clearly labelled requests. They take the same
+        // network route as the device's pages (its proxy, if it has one) and only go to authorized domains.
+        let links = Array((metrics?.links ?? []).filter { link in URL(string: link).map { app.isAuthorized($0) } ?? false }
+            .prefix(config.testingProfile.linksToCheck))
+        if !links.isEmpty, !Task.isCancelled {
+            if runtime.routeBlocked {
+                linkCheckNote = "Links were not checked: this device's proxy can't be reached, and its traffic never uses the iPhone's own connection."
+            } else if let proxy = config.proxy, proxy.configuration == nil {
+                linkCheckNote = "Links were not checked: this device's proxy settings are incomplete."
+            } else {
+                progress[id] = "Checking \(links.count) links"
+                result.linksChecked = links.count
+                // First from inside the page: those requests take exactly the page's own route (proxy,
+                // cookies, language). Links the page could not ask about are checked by the app itself.
+                var broken: [String] = []
+                var unanswered = links
+                if let statuses = await checkLinksInPage(links, tab: tab) {
+                    unanswered = []
+                    for link in links {
+                        let status = statuses[link] ?? 0
+                        if status == 0 { unanswered.append(link) } else if status >= 400 { broken.append("\(link) → HTTP \(status)") }
+                    }
+                }
+                if !unanswered.isEmpty, !Task.isCancelled { broken += await checkLinks(unanswered, config: config) }
+                result.brokenLinks = broken
+            }
+        }
+        if Task.isCancelled {
+            return failure(id, name: config.title, url: url, message: "The test was stopped.", started: started, attempts: result.attempts)
         }
 
         // The same page in this device's genuine remote browser, when one is set up.
@@ -173,6 +218,7 @@ final class TestRunner: ObservableObject {
         }
 
         result.issues = evaluate(result, config: config, jsDisabled: !config.javaScriptEnabled)
+        if let linkCheckNote { result.issues.append(TestIssue(severity: .info, category: "Navigation", message: linkCheckNote)) }
         result.verdict = result.issues.contains { $0.severity == .error } ? .failed
             : (result.issues.contains { $0.severity == .warning } ? .warning : .passed)
         result.durationSeconds = Date().timeIntervalSince(started)
@@ -194,7 +240,7 @@ final class TestRunner: ObservableObject {
                 let numbers = sizes.map { ($0 as? NSNumber)?.intValue }
                 if numbers.count == 3 { real.viewportWidth = numbers[0]; real.documentWidth = numbers[1]; real.documentHeight = numbers[2] }
             }
-            if let png = try? await runtime.real.screenshotPNG() {
+            if savesScreenshots, let png = try? await runtime.real.screenshotPNG() {
                 let name = "D\(id)-real-\(AppState.fileStamp()).png"
                 if (try? SecureStore.writeProtected(png, to: SecureStore.screenshotDirectory.appendingPathComponent(name))) != nil {
                     real.screenshotFile = name
@@ -223,20 +269,57 @@ final class TestRunner: ObservableObject {
     }
 
     private func failure(_ id: Int, name: String, url: URL, message: String, started: Date, attempts: Int) -> DeviceTestResult {
-        DeviceTestResult(deviceID: id, deviceName: name, url: url.absoluteString, verdict: .failed,
+        DeviceTestResult(deviceID: id, deviceName: name, url: url.absoluteString.withoutLogin, verdict: .failed,
                          issues: [TestIssue(severity: .error, category: "Loading", message: message)],
                          brokenLinks: [], jsErrors: [], slowestResources: [],
                          durationSeconds: Date().timeIntervalSince(started), attempts: attempts)
     }
 
-    private func checkLinks(_ links: [String], userAgent: String) async -> [String] {
+    /// Asks for each link once (HEAD, or GET when HEAD is not allowed). The requests are labelled as
+    /// link checks and go through the device's own proxy when it has one, never around it.
+    /// Asks for each link from inside the page (clearly labelled HEAD requests, redirects not followed).
+    /// Gives the HTTP status per link, 300 for a redirect and 0 when there was no answer; nil when the
+    /// page could not run the check at all (for example JavaScript is off).
+    private func checkLinksInPage(_ links: [String], tab: BrowserTab) async -> [String: Int]? {
+        guard let data = try? JSONSerialization.data(withJSONObject: links), let list = String(data: data, encoding: .utf8) else { return nil }
+        let script = """
+        const urls = \(list);
+        const out = {};
+        const ask = async (u, method) => {
+          const stop = new AbortController();
+          const timer = setTimeout(() => stop.abort(), 15000);
+          try {
+            const r = await fetch(u, { method: method, redirect: 'manual', credentials: 'include', cache: 'no-store',
+                                       headers: { 'X-DeviceLab-Test': 'link-check' }, signal: stop.signal });
+            return r.type === 'opaqueredirect' ? 300 : r.status;
+          } catch (e) { return 0; } finally { clearTimeout(timer); }
+        };
+        await Promise.all(urls.map(async (u) => {
+          let s = await ask(u, 'HEAD');
+          if (s === 405 || s === 501) s = await ask(u, 'GET');
+          out[u] = s;
+        }));
+        return JSON.stringify(out);
+        """
+        guard let text = try? await tab.runJS(script, timeout: 40),
+              let json = (try? JSONSerialization.jsonObject(with: Data(text.utf8))) as? [String: Any] else { return nil }
+        var statuses: [String: Int] = [:]
+        for (link, value) in json { statuses[link] = (value as? NSNumber)?.intValue ?? 0 }
+        return statuses
+    }
+
+    private func checkLinks(_ links: [String], config: EnvironmentConfig) async -> [String] {
         let configuration = URLSessionConfiguration.ephemeral
         configuration.timeoutIntervalForRequest = 15
-        configuration.httpAdditionalHeaders = ["User-Agent": userAgent, "X-DeviceLab-Test": "link-check"]
+        var headers = ["User-Agent": config.effectiveUserAgent, "X-DeviceLab-Test": "link-check"]
+        if let language = config.acceptLanguage { headers["Accept-Language"] = language }
+        configuration.httpAdditionalHeaders = headers
+        if let route = config.proxy?.configuration { configuration.proxyConfigurations = [route] }
         let session = URLSession(configuration: configuration)
         defer { session.finishTasksAndInvalidate() }
         var broken: [String] = []
         for link in links {
+            if Task.isCancelled { break }
             guard let url = URL(string: link) else { continue }
             var request = URLRequest(url: url)
             request.httpMethod = "HEAD"
@@ -260,7 +343,20 @@ final class TestRunner: ObservableObject {
         if r.hasViewportMeta == false { issues.append(.init(severity: .warning, category: "Responsive", message: "No <meta name=\"viewport\"> tag; mobile browsers will zoom out.")) }
         if let n = r.smallTapTargets, n > 0 { issues.append(.init(severity: .warning, category: "Usability", message: "\(n) tap target(s) smaller than 24×24 CSS px (WCAG 2.2 minimum).")) }
         if let n = r.smallTextElements, n > 5 { issues.append(.init(severity: .warning, category: "Usability", message: "\(n) text element(s) use a font smaller than 12 px.")) }
-        if !r.jsErrors.isEmpty { issues.append(.init(severity: .error, category: "JavaScript", message: "\(r.jsErrors.count) JavaScript error(s) or failed resource(s) reported.")) }
+        // What the page reported: real script errors fail the test; console.error messages and files that
+        // did not load are warnings; files this device's own network profile blocks are only a note.
+        let consoleMessages = r.jsErrors.filter { $0.hasPrefix("[console]") }.count
+        let failedFiles = r.jsErrors.filter { $0.hasPrefix("[resource]") }.count
+        let scriptErrors = r.jsErrors.count - consoleMessages - failedFiles
+        if scriptErrors > 0 { issues.append(.init(severity: .error, category: "JavaScript", message: "\(scriptErrors) JavaScript error(s) (uncaught errors or rejected promises).")) }
+        if consoleMessages > 0 { issues.append(.init(severity: .warning, category: "JavaScript", message: "\(consoleMessages) message(s) written by the page with console.error.")) }
+        if failedFiles > 0 {
+            if config.network == .standard {
+                issues.append(.init(severity: .warning, category: "Network", message: "\(failedFiles) file(s) of the page (images, scripts or styles) did not load."))
+            } else {
+                issues.append(.init(severity: .info, category: "Network", message: "\(failedFiles) file(s) did not load. This device's network profile (\(config.network.rawValue)) blocks some files on purpose, so this is expected."))
+            }
+        }
         if let n = r.failedResources, n > 0 { issues.append(.init(severity: .warning, category: "Network", message: "\(n) sub-resource(s) returned HTTP 400 or higher.")) }
         if let n = r.unlabeledInputs, n > 0 { issues.append(.init(severity: .warning, category: "Forms", message: "\(n) form field(s) have no label.")) }
         if let ms = r.loadMs, ms > 5000 { issues.append(.init(severity: .warning, category: "Performance", message: String(format: "Full load took %.1f s.", ms / 1000))) }
@@ -291,7 +387,8 @@ final class TestRunner: ObservableObject {
            let short = loaded.min(by: { ($0.documentHeight ?? 0) < ($1.documentHeight ?? 0) }), tall.deviceID != short.deviceID {
             notes.append("Page height ranges from \(short.documentHeight ?? 0) px (Device \(short.deviceID)) to \(tall.documentHeight ?? 0) px (Device \(tall.deviceID)).")
         }
-        let withErrors = results.filter { !$0.jsErrors.isEmpty }
+        // Only real script errors count here (not console messages or files a device blocks on purpose).
+        let withErrors = results.filter { result in result.jsErrors.contains { !$0.hasPrefix("[console]") && !$0.hasPrefix("[resource]") } }
         if !withErrors.isEmpty && withErrors.count < results.count {
             notes.append("JavaScript errors only on: " + withErrors.map { "Device \($0.deviceID)" }.joined(separator: ", ") + " (possible user-agent or viewport dependent bug).")
         }

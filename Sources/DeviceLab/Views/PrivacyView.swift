@@ -139,7 +139,7 @@ struct PrivacyView: View {
         } header: {
             Text("What DeviceLab stores on this iPhone")
         } footer: {
-            Text("App data is encrypted with AES-256-GCM using a key kept in the Keychain (this device only) and protected by iOS Data Protection. Website data stays inside each device's own WebKit data store. Nothing is stored on any DeviceLab server; there is none.")
+            Text("Settings, test results, the audit log and command history are in one file that is encrypted with AES-256-GCM, using a key kept in the Keychain (this device only). Screenshots, reports, screen recordings and downloaded files are ordinary files, locked by iOS Data Protection while the iPhone is locked. All of it is left out of iCloud and computer backups. Website data stays inside each device's own WebKit data store. Nothing is stored on any DeviceLab server; there is none.")
         }
     }
 
@@ -298,7 +298,11 @@ struct AuditLogView: View {
         .navigationTitle("Audit log")
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
-                if let exportURL { ShareLink(item: exportURL) } else { Button("Export CSV") { exportURL = exportCSV() } }
+                // Each tap writes a fresh file, so the shared file is always the current log.
+                HStack {
+                    if let exportURL { ShareLink(item: exportURL) }
+                    Button(exportURL == nil ? "Export CSV" : "Export again") { exportURL = exportCSV() }
+                }
             }
         }
     }
@@ -328,7 +332,7 @@ struct PrivacyPolicyView: View {
 
     DeviceLab is a website-testing tool. It has no user accounts and no DeviceLab servers.
 
-    **Data stored on your iPhone.** Device configurations, test results, screenshots, reports, screen recordings, the audit log and command history are stored only on your iPhone, encrypted (AES-256-GCM) and protected by iOS Data Protection. Each emulated device keeps its own website data (cookies, storage, cache) in a separate WebKit data store. Your Anthropic API key is stored in the iOS Keychain on this device only.
+    **Data stored on your iPhone.** Device configurations, test results, screenshots, reports, screen recordings, the audit log and command history are stored only on your iPhone and are left out of iCloud and computer backups. Settings, results, the audit log and command history are in one encrypted file (AES-256-GCM). Screenshots, reports, screen recordings and files downloaded by a device are ordinary files, locked by iOS Data Protection while the iPhone is locked. Each emulated device keeps its own website data (cookies, storage, cache) in a separate WebKit data store. Your Anthropic API key is stored in the iOS Keychain on this device only.
 
     **Data sent to websites.** When you open or test a website, the emulated browser sends normal web requests to that website. Every request carries a user-agent tag identifying DeviceLab test traffic. If a simulated location is enabled, pages that ask for location, language or time zone receive the simulated values, which are not your real location, and page requests carry the simulated language. If you give a device a proxy route, that device's web traffic goes through the proxy server you entered (and the website sees the proxy's IP address); otherwise it uses this iPhone's own connection. If you set up a real browser for a device, the web addresses you open in it, its screenshots and the device profile (screen size, user agent, language, time zone, simulated coordinates) are sent to the WebDriver service you entered, which runs that browser. Nothing is sent to such a service unless you set one up.
 
@@ -336,7 +340,7 @@ struct PrivacyPolicyView: View {
 
     **No tracking.** DeviceLab contains no analytics, advertising, tracking or crash-reporting SDKs and does not track you across apps or websites.
 
-    **Retention and deletion.** You choose how long test data and logs are kept (7 days to until you delete). You can delete any device's website data, all test results, the audit log, the API key, or everything, at any time in Privacy & Settings. Deleting the app removes all of its data.
+    **Retention and deletion.** You choose how long test data and logs are kept (7 days to until you delete). You can delete any device's website data, all test results, the audit log, the API key, or everything, at any time in Privacy & Settings. Deleting the app removes its files; iOS keeps Keychain items (your API key) until you delete the key in the app or the app is installed and started again, which clears them.
 
     **Contact.** Questions about this policy: see the support link on the App Store page.
     """

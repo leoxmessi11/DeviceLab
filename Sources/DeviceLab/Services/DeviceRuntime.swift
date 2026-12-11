@@ -38,10 +38,18 @@ final class DeviceRuntime: ObservableObject, Identifiable {
     /// This device's genuine remote browser (off until the user or Claude connects it).
     let real = RealBrowser()
 
+    /// True while this device's own screen is showing, so a page alert can be answered by the user.
+    var screenVisible = false
+
     private var dataStore: WKWebsiteDataStore?
     private var ruleList: WKContentRuleList?
     private var blockAllList: WKContentRuleList?
     private var routeMonitor: Task<Void, Never>?
+    private var dialogTimer: Task<Void, Never>?
+    /// The start that is under way, if any, so a second caller waits for it instead of racing it.
+    private var startTask: Task<Void, Error>?
+    /// Goes up on every stop, so a start that was overtaken by a stop can notice and give up.
+    private var lifecycle = 0
 
     init(config: EnvironmentConfig) {
         self.id = config.id
@@ -62,15 +70,31 @@ final class DeviceRuntime: ObservableObject, Identifiable {
     // MARK: Session lifecycle
 
     func start() async throws {
+        // A start is already under way (it waits for the network rules and the proxy check): wait for it.
+        if let startTask { return try await startTask.value }
         if isActive { return }
+        let task = Task { try await self.performStart() }
+        startTask = task
+        defer { if startTask == task { startTask = nil } }
+        try await task.value
+    }
+
+    private func performStart() async throws {
+        let mine = lifecycle
         status = .starting
         lastError = nil
+        consoleLog.removeAll()
         do {
             dataStore = makeDataStore()
-            ruleList = try await Self.compileRules(for: config.network)
+            let rules = try await Self.compileRules(for: config.network)
+            try stillStarting(mine)
+            ruleList = rules
             if config.proxy != nil {
-                blockAllList = try await Self.compileBlockAll()
+                let blockAll = try await Self.compileBlockAll()
+                try stillStarting(mine)
+                blockAllList = blockAll
                 await checkRoute()
+                try stillStarting(mine)
                 startRouteMonitor()
             }
             sessionStarted = Date()
@@ -79,10 +103,16 @@ final class DeviceRuntime: ObservableObject, Identifiable {
             status = .active
             touch("Session started (\(config.osText), \(config.browser.rawValue))")
         } catch {
+            // Stopped while starting: stop() has already put everything back, so nothing is changed here.
+            guard lifecycle == mine else { throw error }
             status = .error
             touch("Could not start session: \(error.localizedDescription)", isError: true)
             throw error
         }
+    }
+
+    private func stillStarting(_ mine: Int) throws {
+        if lifecycle != mine { throw LabError("The session was stopped while it was starting.") }
     }
 
     /// Stops and starts the session again (same website data).
@@ -93,18 +123,56 @@ final class DeviceRuntime: ObservableObject, Identifiable {
     }
 
     func stop() {
+        lifecycle += 1
+        startTask = nil
         routeMonitor?.cancel()
         routeMonitor = nil
         routeBlocked = false
+        // A page alert that is still open must be answered before its page goes away.
+        dismissDialog(accept: false)
         for tab in tabs { tab.teardown() }
         tabs.removeAll()
         activeTabID = nil
         dataStore = nil
         ruleList = nil
         sessionStarted = nil
-        pendingDialog = nil
         status = .inactive
         touch("Session stopped")
+    }
+
+    // MARK: Page alerts and questions
+
+    /// Shows a page's alert or question. It can be answered on this device's screen. When nobody answers
+    /// (the screen is not showing, or a test or Claude is driving the page), it is closed automatically
+    /// so the page, tests and Claude are not left waiting: an alert is confirmed, a question is cancelled.
+    func present(_ dialog: PageDialog) {
+        dismissDialog(accept: false, note: "closed because the page showed another one")
+        pendingDialog = dialog
+        let wait: Double = screenVisible ? 60 : 3
+        let dialogID = dialog.id
+        let isQuestion = dialog.isConfirm
+        dialogTimer?.cancel()
+        dialogTimer = Task { [weak self] in
+            try? await Task.sleep(nanoseconds: UInt64(wait * 1_000_000_000))
+            guard !Task.isCancelled, let self, self.pendingDialog?.id == dialogID else { return }
+            self.dismissDialog(accept: !isQuestion, note: "closed automatically after \(Int(wait)) s without an answer")
+        }
+    }
+
+    /// Answers the open page dialog, if there is one.
+    func dismissDialog(accept: Bool, note: String? = nil) {
+        dialogTimer?.cancel()
+        dialogTimer = nil
+        guard let dialog = pendingDialog else { return }
+        pendingDialog = nil
+        dialog.respond(accept)
+        if let note { touch("Page \(dialog.isConfirm ? "question" : "alert") \(note): \(dialog.message.prefix(120))") }
+    }
+
+    /// Adds a line to this session's JavaScript error log (the newest 300 are kept).
+    func record(console line: String) {
+        consoleLog.append(ConsoleLine(text: line))
+        if consoleLog.count > 300 { consoleLog.removeFirst(consoleLog.count - 300) }
     }
 
     /// Applies a changed configuration. A running session is rebuilt so the
@@ -161,8 +229,11 @@ final class DeviceRuntime: ObservableObject, Identifiable {
         guard blocked != routeBlocked else { return }
         routeBlocked = blocked
         if let blockAllList {
+            // A window opened by a page shares its opener's settings object: change each object once.
+            var seen: Set<ObjectIdentifier> = []
             for tab in tabs {
                 let ucc = tab.webView.configuration.userContentController
+                guard seen.insert(ObjectIdentifier(ucc)).inserted else { continue }
                 if blocked { ucc.add(blockAllList) } else { ucc.remove(blockAllList) }
             }
         }
@@ -243,6 +314,18 @@ final class DeviceRuntime: ObservableObject, Identifiable {
         let configuration = makeConfiguration()
         let tab = BrowserTab(configuration: configuration, viewport: config.viewportSize, userAgent: config.effectiveUserAgent)
         configuration.userContentController.add(WeakMessageProxy(tab), name: WebScripts.messageHandlerName)
+        return add(tab)
+    }
+
+    /// A tab for a window that a page opened itself. WebKit hands over the configuration (a copy of the
+    /// opening tab's: same website data, same scripts and rules) and loads the page into it.
+    func newPopupTab(configuration: WKWebViewConfiguration) -> BrowserTab {
+        let tab = BrowserTab(configuration: configuration, viewport: config.viewportSize, userAgent: config.effectiveUserAgent)
+        tab.isPopup = true
+        return add(tab)
+    }
+
+    private func add(_ tab: BrowserTab) -> BrowserTab {
         tab.owner = self
         tab.acceptLanguage = config.acceptLanguage
         tabs.append(tab)
@@ -255,7 +338,11 @@ final class DeviceRuntime: ObservableObject, Identifiable {
     func closeTab(_ id: UUID) {
         guard let index = tabs.firstIndex(where: { $0.id == id }) else { return }
         let tab = tabs.remove(at: index)
-        tab.webView.configuration.userContentController.removeScriptMessageHandler(forName: WebScripts.messageHandlerName)
+        if pendingDialog?.tabID == id { dismissDialog(accept: false) }
+        // A window opened by a page shares its opener's message handler, which must stay in place.
+        if !tab.isPopup {
+            tab.webView.configuration.userContentController.removeScriptMessageHandler(forName: WebScripts.messageHandlerName)
+        }
         tab.teardown()
         if activeTabID == id { activeTabID = tabs.last?.id }
         touch("Closed a tab (\(tabs.count) open)")
@@ -264,7 +351,8 @@ final class DeviceRuntime: ObservableObject, Identifiable {
 
     /// Returns the active tab, starting the session first if needed.
     func ensureTab() async throws -> BrowserTab {
-        if !isActive { try await start() }
+        // Also waits for a start that is still under way, so no tab is made before its rules exist.
+        try await start()
         if let tab = activeTab { return tab }
         return newTab()
     }

@@ -1,5 +1,6 @@
 import Foundation
 import UIKit
+import UIKit.UIGestureRecognizerSubclass
 import WebKit
 
 /// Forwards script messages without retaining the tab (avoids a retain cycle
@@ -9,7 +10,10 @@ final class WeakMessageProxy: NSObject, WKScriptMessageHandler {
     weak var target: BrowserTab?
     init(_ target: BrowserTab) { self.target = target }
     func userContentController(_ controller: WKUserContentController, didReceive message: WKScriptMessage) {
-        target?.receive(message)
+        // A window the page opened itself shares this handler: hand the message to the tab it came from.
+        let source = message.webView
+        let tab = target?.owner?.tabs.first { $0.webView === source } ?? target
+        tab?.receive(message)
     }
 }
 
@@ -18,6 +22,69 @@ struct LoadOutcome {
     var title: String?
     var httpStatus: Int?
     var seconds: Double
+}
+
+/// Remembers when the web view was last touched, without getting in the way of the page.
+final class TouchTracker: UIGestureRecognizer, UIGestureRecognizerDelegate {
+    private(set) var lastTouch = Date.distantPast
+
+    override init(target: Any?, action: Selector?) {
+        super.init(target: target, action: action)
+        cancelsTouchesInView = false
+        delaysTouchesBegan = false
+        delaysTouchesEnded = false
+        delegate = self
+    }
+
+    override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent) {
+        lastTouch = Date()
+        state = .failed
+    }
+
+    func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer,
+                           shouldRecognizeSimultaneouslyWith otherGestureRecognizer: UIGestureRecognizer) -> Bool {
+        true
+    }
+}
+
+/// Holds the answer of one script call, so a page that never answers can be given up on.
+@MainActor
+final class ScriptWait {
+    private var result: Result<String, Error>?
+    private var continuation: CheckedContinuation<String, Error>?
+
+    func finish(_ outcome: Result<String, Error>) {
+        guard result == nil else { return }
+        result = outcome
+        continuation?.resume(with: outcome)
+        continuation = nil
+    }
+
+    func value() async throws -> String {
+        if let result { return try result.get() }
+        return try await withCheckedThrowingContinuation { continuation = $0 }
+    }
+}
+
+/// Holds the answer of one snapshot request, so a web view that never answers can be given up on.
+@MainActor
+final class ImageWait {
+    private var finished = false
+    private var image: UIImage?
+    private var continuation: CheckedContinuation<UIImage?, Never>?
+
+    func finish(_ result: UIImage?) {
+        guard !finished else { return }
+        finished = true
+        image = result
+        continuation?.resume(returning: result)
+        continuation = nil
+    }
+
+    func value() async -> UIImage? {
+        if finished { return image }
+        return await withCheckedContinuation { continuation = $0 }
+    }
 }
 
 /// One browser tab inside one device environment: a real WKWebView that uses
@@ -29,6 +96,8 @@ final class BrowserTab: NSObject, ObservableObject, Identifiable, WKNavigationDe
     weak var owner: DeviceRuntime?
     /// Accept-Language sent with page loads (the device's simulated language); nil = system value.
     var acceptLanguage: String?
+    /// True for a window that a page opened itself (it shares its opener's scripts and settings).
+    var isPopup = false
     private var languageReloadURL: URL?
 
     @Published var title = "New Tab"
@@ -46,6 +115,19 @@ final class BrowserTab: NSObject, ObservableObject, Identifiable, WKNavigationDe
     private var loadContinuation: CheckedContinuation<LoadOutcome, Error>?
     private var loadStarted = Date()
 
+    private let touches = TouchTracker(target: nil, action: nil)
+    private var lastScriptRun = Date.distantPast
+    private var lastCommit = Date.distantPast
+    /// Addresses of pages that sent the visitor straight on (script redirects). Back skips them.
+    private var bounces: Set<String> = []
+    /// Times at which this tab's web process ended, to stop an endless reload loop.
+    private var processEnds: [Date] = []
+
+    /// Set by tests and Claude: which addresses the tab may go to while the guard lasts.
+    private var navigationGuard: ((URL) -> Bool)?
+    private var guardSetAt = Date.distantPast
+    private var guardUntil = Date.distantPast
+
     init(configuration: WKWebViewConfiguration, viewport: CGSize, userAgent: String) {
         webView = WKWebView(frame: CGRect(origin: .zero, size: viewport), configuration: configuration)
         super.init()
@@ -54,6 +136,7 @@ final class BrowserTab: NSObject, ObservableObject, Identifiable, WKNavigationDe
         webView.uiDelegate = self
         webView.allowsBackForwardNavigationGestures = true
         webView.scrollView.contentInsetAdjustmentBehavior = .never
+        webView.addGestureRecognizer(touches)
         if #available(iOS 16.4, *) { webView.isInspectable = true }
         observations = [
             webView.observe(\.title, options: [.new]) { [weak self] view, _ in
@@ -118,6 +201,7 @@ final class BrowserTab: NSObject, ObservableObject, Identifiable, WKNavigationDe
     }
 
     /// Loads a URL and waits until the page finishes, fails or times out.
+    /// Cancelling the surrounding task stops the load.
     func load(_ url: URL, timeout: TimeInterval) async throws -> LoadOutcome {
         finishLoad(.failure(LabError("Replaced by a newer navigation.", recoverable: true)))
         lastError = nil
@@ -133,9 +217,16 @@ final class BrowserTab: NSObject, ObservableObject, Identifiable, WKNavigationDe
             }
         }
         defer { timer.cancel() }
-        return try await withCheckedThrowingContinuation { continuation in
-            self.loadContinuation = continuation
-            self.webView.load(self.request(for: url))
+        return try await withTaskCancellationHandler {
+            try await withCheckedThrowingContinuation { continuation in
+                self.loadContinuation = continuation
+                self.webView.load(self.request(for: url))
+            }
+        } onCancel: {
+            Task { @MainActor [weak self] in
+                self?.webView.stopLoading()
+                self?.finishLoad(.failure(LabError("Stopped.")))
+            }
         }
     }
 
@@ -145,22 +236,83 @@ final class BrowserTab: NSObject, ObservableObject, Identifiable, WKNavigationDe
         c.resume(with: result)
     }
 
-    func goBack() { if webView.canGoBack { webView.goBack() } }
+    /// Goes back one page. Pages that sent the visitor straight on (a redirect) are skipped,
+    /// otherwise Back would only bounce forward again.
+    func goBack() {
+        guard webView.canGoBack else { return }
+        let back = webView.backForwardList.backList
+        if let previous = back.last, bounces.contains(previous.url.absoluteString),
+           let target = back.last(where: { !bounces.contains($0.url.absoluteString) }) {
+            webView.go(to: target)
+        } else {
+            webView.goBack()
+        }
+    }
+
     func goForward() { if webView.canGoForward { webView.goForward() } }
-    func reload() { if webView.url != nil { webView.reload() } }
+    func reload() { if webView.url != nil { processEnds.removeAll(); webView.reload() } }
     func stop() { webView.stopLoading() }
+
+    // MARK: Guard for tests and Claude
+
+    /// Tests and Claude may only load pages on authorized domains. For `seconds`, this tab refuses to
+    /// leave them (for example through a redirect). The guard ends early when the user touches the page.
+    func guardNavigations(for seconds: TimeInterval, allow: @escaping (URL) -> Bool) {
+        navigationGuard = allow
+        guardSetAt = Date()
+        guardUntil = guardSetAt.addingTimeInterval(seconds)
+    }
+
+    func clearNavigationGuard() { navigationGuard = nil }
+
+    private var activeGuard: ((URL) -> Bool)? {
+        guard let navigationGuard, Date() < guardUntil, touches.lastTouch < guardSetAt else { return nil }
+        return navigationGuard
+    }
 
     // MARK: Page tools
 
-    func runJS(_ body: String) async throws -> String {
-        let result = try await webView.callAsyncJavaScript(body, arguments: [:], in: nil, contentWorld: .page)
-        return (result as? String) ?? ""
+    /// Runs a script in the page and returns its text result. A page that does not answer in time
+    /// (busy, or waiting in a dialog) gives an error instead of blocking forever.
+    func runJS(_ body: String, timeout: TimeInterval = 20) async throws -> String {
+        lastScriptRun = Date()
+        let wait = ScriptWait()
+        let view = webView
+        Task { @MainActor in
+            do {
+                let value = try await view.callAsyncJavaScript(body, arguments: [:], in: nil, contentWorld: .page)
+                wait.finish(.success((value as? String) ?? ""))
+            } catch {
+                wait.finish(.failure(error))
+            }
+        }
+        let timer = Task { @MainActor in
+            try? await Task.sleep(nanoseconds: UInt64(timeout * 1_000_000_000))
+            wait.finish(.failure(LabError("The page did not answer within \(Int(timeout)) seconds (it may be busy or waiting in a dialog).", recoverable: true)))
+        }
+        defer { timer.cancel() }
+        return try await wait.value()
     }
 
-    func snapshot() async -> UIImage? {
-        await withCheckedContinuation { continuation in
-            webView.takeSnapshot(with: nil) { image, _ in continuation.resume(returning: image) }
+    /// A picture of the page. WebKit only draws web views that are in a window, so a web view whose
+    /// screen is not showing is first moved to the app's on-screen parking place. Gives nil instead
+    /// of waiting forever when WebKit does not answer.
+    func snapshot(timeout: TimeInterval = 12) async -> UIImage? {
+        if webView.window == nil {
+            WebViewParking.shared.park(webView)
+            try? await Task.sleep(nanoseconds: 200_000_000)
         }
+        let wait = ImageWait()
+        webView.takeSnapshot(with: nil) { image, _ in
+            Task { @MainActor in wait.finish(image) }
+        }
+        let timer = Task { @MainActor in
+            try? await Task.sleep(nanoseconds: UInt64(timeout * 1_000_000_000))
+            wait.finish(nil)
+        }
+        let image = await wait.value()
+        timer.cancel()
+        return image
     }
 
     // MARK: WKNavigationDelegate
@@ -171,13 +323,34 @@ final class BrowserTab: NSObject, ObservableObject, Identifiable, WKNavigationDe
     func webView(_ webView: WKWebView, decidePolicyFor navigationAction: WKNavigationAction,
                  decisionHandler: @escaping (WKNavigationActionPolicy) -> Void) {
         let req = navigationAction.request
-        if let acceptLanguage, navigationAction.targetFrame?.isMainFrame == true,
-           !navigationAction.shouldPerformDownload,
+        let isMainFrame = navigationAction.targetFrame?.isMainFrame == true
+        // Tests and Claude stay on authorized domains, also when a page redirects somewhere else.
+        if isMainFrame, let allow = activeGuard, let url = req.url, let scheme = url.scheme?.lowercased(),
+           scheme == "http" || scheme == "https", !allow(url) {
+            decisionHandler(.cancel)
+            let message = "Stopped: the page tried to go to \(url.host ?? url.absoluteString), which is not on your authorized-domains list."
+            lastError = message
+            owner?.touch(message, isError: true)
+            finishLoad(.failure(LabError(message)))
+            return
+        }
+        // Links marked as downloads (and files made inside the page) are saved, not shown.
+        if navigationAction.shouldPerformDownload {
+            decisionHandler(.download)
+            return
+        }
+        if let acceptLanguage, isMainFrame,
            (req.httpMethod ?? "GET").uppercased() == "GET",
            let url = req.url, let scheme = url.scheme?.lowercased(), scheme == "http" || scheme == "https",
            navigationAction.navigationType != .backForward, navigationAction.navigationType != .reload,
            req.value(forHTTPHeaderField: "Accept-Language") != acceptLanguage,
            languageReloadURL != url {
+            // A page that sends the visitor on by script right after it opened, with nobody touching it,
+            // is a redirect: remember it, so Back does not land on it and bounce forward again.
+            if navigationAction.navigationType == .other, let current = webView.backForwardList.currentItem?.url, current != url,
+               Date().timeIntervalSince(lastCommit) < 3, touches.lastTouch < lastCommit, lastScriptRun < lastCommit {
+                bounces.insert(current.absoluteString)
+            }
             decisionHandler(.cancel)
             languageReloadURL = url
             var reissued = req
@@ -233,14 +406,22 @@ final class BrowserTab: NSObject, ObservableObject, Identifiable, WKNavigationDe
     func download(_ download: WKDownload, didFailWithError error: Error, resumeData: Data?) {
         downloadDestinations.removeValue(forKey: ObjectIdentifier(download))
         owner?.touch("Download failed: \(error.localizedDescription)", isError: true)
+        finishLoad(.failure(LabError("Download failed: \(error.localizedDescription)")))
     }
 
     func webView(_ webView: WKWebView, didStartProvisionalNavigation navigation: WKNavigation!) {
         owner?.touch("Loading \(webView.url?.host ?? "page")")
     }
 
+    /// A new page has replaced the old one: errors of the old page no longer apply.
+    func webView(_ webView: WKWebView, didCommit navigation: WKNavigation!) {
+        lastCommit = Date()
+        lastError = nil
+        jsErrors.removeAll()
+    }
+
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
-        owner?.touch("Loaded \(webView.url?.absoluteString ?? "")")
+        owner?.touch("Loaded \((webView.url?.absoluteString ?? "").withoutLogin)")
         finishLoad(.success(LoadOutcome(finalURL: webView.url?.absoluteString, title: webView.title,
                                         httpStatus: lastHTTPStatus, seconds: Date().timeIntervalSince(loadStarted))))
     }
@@ -271,7 +452,18 @@ final class BrowserTab: NSObject, ObservableObject, Identifiable, WKNavigationDe
         finishLoad(.failure(LabError(message, recoverable: recoverable)))
     }
 
+    /// iOS ends a page's web process when it uses too much memory. The page is reloaded, but only
+    /// twice in two minutes: a page that keeps running out of memory would otherwise reload forever.
     func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
+        let now = Date()
+        processEnds = processEnds.filter { now.timeIntervalSince($0) < 120 } + [now]
+        if processEnds.count > 2 {
+            let message = "This page keeps ending its web process (it probably needs more memory than iOS allows). It was not reloaded again. Tap reload to try once more."
+            lastError = message
+            owner?.touch("Web content process ended again; not reloading", isError: true)
+            finishLoad(.failure(LabError(message)))
+            return
+        }
         lastError = "The web content process ended (often low memory). Reloading."
         owner?.touch("Web content process ended; reloading", isError: true)
         webView.reload()
@@ -279,20 +471,30 @@ final class BrowserTab: NSObject, ObservableObject, Identifiable, WKNavigationDe
 
     // MARK: WKUIDelegate
 
-    /// Links that open a new window open as a new tab in the same environment.
+    /// A window the page opens (a link with target=_blank, or window.open) becomes a new tab in the same
+    /// environment. The tab is built from the configuration WebKit hands over and is returned to WebKit,
+    /// which loads the page into it. That gives the page a real window: window.open() is not null and
+    /// window.opener works, as sign-in and payment pop-ups need.
     func webView(_ webView: WKWebView, createWebViewWith configuration: WKWebViewConfiguration,
                  for navigationAction: WKNavigationAction, windowFeatures: WKWindowFeatures) -> WKWebView? {
-        if let url = navigationAction.request.url, let owner {
-            let tab = owner.newTab()
-            tab.open(url)
-        }
-        return nil
+        guard let owner else { return nil }
+        let tab = owner.newPopupTab(configuration: configuration)
+        tab.navigationGuard = navigationGuard
+        tab.guardSetAt = guardSetAt
+        tab.guardUntil = guardUntil
+        return tab.webView
+    }
+
+    /// The page closed its own window (window.close()).
+    func webViewDidClose(_ webView: WKWebView) {
+        owner?.closeTab(id)
     }
 
     func webView(_ webView: WKWebView, runJavaScriptAlertPanelWithMessage message: String,
                  initiatedByFrame frame: WKFrameInfo, completionHandler: @escaping () -> Void) {
-        owner?.touch("Page alert: \(message.prefix(120))")
-        owner?.pendingDialog = PageDialog(message: message, isConfirm: false) { _ in completionHandler() }
+        guard let owner else { completionHandler(); return }
+        owner.touch("Page alert: \(message.prefix(120))")
+        owner.present(PageDialog(message: message, isConfirm: false, tabID: id) { _ in completionHandler() })
     }
 
     /// Camera / microphone requests from web pages: iOS shows its own permission prompt.
@@ -305,25 +507,50 @@ final class BrowserTab: NSObject, ObservableObject, Identifiable, WKNavigationDe
 
     func webView(_ webView: WKWebView, runJavaScriptConfirmPanelWithMessage message: String,
                  initiatedByFrame frame: WKFrameInfo, completionHandler: @escaping (Bool) -> Void) {
-        owner?.pendingDialog = PageDialog(message: message, isConfirm: true, respond: completionHandler)
+        guard let owner else { completionHandler(false); return }
+        owner.touch("Page question: \(message.prefix(120))")
+        owner.present(PageDialog(message: message, isConfirm: true, tabID: id, respond: completionHandler))
     }
 
     // MARK: Script messages
 
     func receive(_ message: WKScriptMessage) {
         guard let body = message.body as? [String: Any], let text = body["message"] as? String else { return }
-        let kind = body["kind"] as? String ?? "error"
-        let line = "[\(kind)] \(text)"
+        let kind = String((body["kind"] as? String ?? "error").prefix(20))
+        // Any script on the page can post here, so the text is cut to a safe length.
+        let line = "[\(kind)] \(text.prefix(500))"
         if jsErrors.count < 200 { jsErrors.append(line) }
-        owner?.consoleLog.append(ConsoleLine(text: line))
+        owner?.record(console: line)
     }
 }
 
+/// A page's alert or question waiting for an answer. WebKit ends the app if the page's handler is
+/// never called, or called twice, so `respond` can be called any number of times: only the first counts.
 struct PageDialog: Identifiable {
     let id = UUID()
     var message: String
     var isConfirm: Bool
+    var tabID: UUID?
     var respond: (Bool) -> Void
+
+    init(message: String, isConfirm: Bool, tabID: UUID? = nil, respond: @escaping (Bool) -> Void) {
+        self.message = message
+        self.isConfirm = isConfirm
+        self.tabID = tabID
+        let once = DialogAnswer(respond)
+        self.respond = { once.answer($0) }
+    }
+}
+
+/// Calls a page dialog's handler exactly once (only ever used on the main thread).
+final class DialogAnswer {
+    private var handler: ((Bool) -> Void)?
+    init(_ handler: @escaping (Bool) -> Void) { self.handler = handler }
+    func answer(_ ok: Bool) {
+        let h = handler
+        handler = nil
+        h?(ok)
+    }
 }
 
 struct ConsoleLine: Identifiable, Hashable {

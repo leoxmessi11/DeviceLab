@@ -128,9 +128,20 @@ final class DeviceScreenHost: UIView {
         }
     }
 
+    /// When this screen leaves the window (the user switched to another tab of the app) the page moves
+    /// to the on-screen parking place, so tests and screenshots keep working; it comes back with the screen.
+    override func didMoveToWindow() {
+        super.didMoveToWindow()
+        if window == nil {
+            if let wv = webView, wv.superview === self { WebViewParking.shared.park(wv) }
+        } else {
+            setNeedsLayout()
+        }
+    }
+
     override func layoutSubviews() {
         super.layoutSubviews()
-        guard let wv = webView, viewport.width > 0, viewport.height > 0, bounds.width > 0 else { return }
+        guard window != nil, let wv = webView, viewport.width > 0, viewport.height > 0, bounds.width > 0 else { return }
         if wv.superview !== self { wv.removeFromSuperview(); addSubview(wv) }
         let scale = min(bounds.width / viewport.width, bounds.height / viewport.height)
         wv.transform = .identity

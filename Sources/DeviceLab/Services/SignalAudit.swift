@@ -50,7 +50,7 @@ enum SignalAudit {
                               actual: runtime.routeBlocked ? "blocked (proxy unreachable)" : (config.proxy.map { "sent through \($0.displayText)" } ?? "iPhone's own IP address"),
                               status: .info, note: "Websites see the proxy's address when a route is set. Only the website or proxy knows the exact public address.", measured: false))
         rows.append(SignalRow(signal: "Nickname, history, screenshots, test results", channel: .local, configured: "private", actual: "never sent",
-                              status: .info, note: "Stored encrypted on this iPhone only. DeviceLab has no code that sends them.", measured: false))
+                              status: .info, note: "Kept on this iPhone only (settings and results encrypted; screenshots as files locked with the iPhone). DeviceLab has no code that sends them.", measured: false))
         return SignalReport(engine: "Built-in browser (Apple WebKit on this iPhone)", pageURL: tab.urlText, rows: rows)
     }
 

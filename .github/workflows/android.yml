@@ -5,18 +5,18 @@ name: Android lab (real Android + Chrome)
 #   2. Chrome for Android inside Google's Android Emulator: a genuine Android system.
 # Results are pushed to the `ci-results-android` branch so they can be read without the Actions API.
 # Uses only software that GitHub preinstalls, plus Google's official Android Emulator and system
-# image (downloaded with Google's own sdkmanager). No third-party actions.
+# image (downloaded with Google's own sdkmanager), Ubuntu's own sound library package and Google's
+# official ChromeDriver 113 (the driver that matches the Chrome inside the Android image). Each of
+# those passed two separate safety checks before it was added. No third-party actions.
+# The job ends red when any check failed or could not run.
 
 on:
   push:
     branches: [main, android-lab]
     paths:
-      - "Tests/AndroidLab/**"
+      - "Sources/**"
+      - "Tests/**"
       - ".github/workflows/android.yml"
-      - "Sources/DeviceLab/Services/WebDriver.swift"
-      - "Sources/DeviceLab/Services/SignalRows.swift"
-      - "Sources/DeviceLab/Models/**"
-      - "Tests/Fixture/**"
   workflow_dispatch:
 
 permissions:
@@ -171,15 +171,32 @@ jobs:
             exit 0
           fi
           export PATH="$ANDROID_HOME/platform-tools:$PATH"
-          # The Chrome inside the Android image is older than this machine's ChromeDriver.
-          # --disable-build-check lets ChromeDriver drive it anyway (nothing is downloaded).
-          nohup "${CHROMEWEBDRIVER}/chromedriver" --port=9515 --disable-build-check --verbose > out/chromedriver-android.log 2>&1 &
+          # The Chrome inside the Android image is version 113. This machine's newer ChromeDriver can start
+          # it but cannot run scripts in it, so Google's own ChromeDriver 113 is used: downloaded from
+          # Google's storage and accepted only if it is byte-for-byte the file that passed the safety checks.
+          mkdir -p cd113
+          curl -sS --fail --retry 3 -o cd113/chromedriver.zip https://chromedriver.storage.googleapis.com/113.0.5672.63/chromedriver_linux64.zip
+          {
+            echo "126151e17b5e42a39d6945f1df2b675d08ad2c79b469a84ecca3aa32f9b9a127  cd113/chromedriver.zip" | sha256sum -c - \
+              && unzip -q -o cd113/chromedriver.zip chromedriver -d cd113 \
+              && echo "36968f7960085ef957f91bbae507ca257dff042f5f933cac1a327907c35a46df  cd113/chromedriver" | sha256sum -c - \
+              && chmod +x cd113/chromedriver && cd113/chromedriver --version
+          } > out/chromedriver-113.txt 2>&1
+          if [ "$?" != 0 ]; then
+            echo "not run: the ChromeDriver 113 download did not match its recorded fingerprint (see chromedriver-113.txt)" > out/lab-android.log
+            exit 0
+          fi
+          nohup cd113/chromedriver --port=9515 --verbose > out/chromedriver-android.log 2>&1 &
+          echo $! > chromedriver-android.pid
           for i in $(seq 1 20); do curl -sf http://127.0.0.1:9515/status > /dev/null && break; sleep 1; done
           LAB_MODE=android LAB_OUT="$GITHUB_WORKSPACE/out" LAB_SITE=http://localhost:8765 LAB_SYSTEM="$(cat out/android-system.txt)" \
             timeout 1200 "$LAB" > out/lab-android.log 2>&1
           echo "$?" > out/lab-android-exit.txt
           adb exec-out screencap -p > out/android-screen.png
           adb logcat -d -t 300 > out/logcat-tail.txt 2>&1
+          # Nothing downloaded keeps running while the results are published.
+          kill "$(cat chromedriver-android.pid)" 2>/dev/null
+          adb emu kill > /dev/null 2>&1
           tail -40 out/lab-android.log
           true
 
@@ -198,3 +215,16 @@ jobs:
           echo "run ${{ github.run_id }} attempt ${{ github.run_attempt }}" > RUN.txt
           git add -A && git commit -qm "Android lab results for $(cut -c1-12 commit.txt)"
           git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" ci-results-android
+
+      - name: Verdict (red when a check failed or could not run)
+        if: always()
+        run: |
+          cd "$GITHUB_WORKSPACE/out"
+          BAD=0
+          grep -q "errors: 0$" syntax-summary.txt 2>/dev/null || { echo "FAILED: Swift syntax check: $(cat syntax-summary.txt 2>/dev/null)"; BAD=1; }
+          grep -q "SYNTAX PROBLEM" syntax.txt 2>/dev/null && { echo "FAILED: Swift syntax check found problems"; BAD=1; }
+          [ "$(cat build-exit.txt 2>/dev/null)" = 0 ] || { echo "FAILED: the lab program did not build"; BAD=1; }
+          [ "$(cat lab-desktop-exit.txt 2>/dev/null)" = 0 ] || { echo "FAILED: the desktop Chrome check failed or did not run"; BAD=1; }
+          [ "$(cat lab-android-exit.txt 2>/dev/null)" = 0 ] || { echo "FAILED: the Android Chrome check failed or did not run"; BAD=1; }
+          [ "$BAD" = 0 ] && echo "All checks passed."
+          exit "$BAD"

@@ -18,13 +18,16 @@ struct DeviceLabApp: App {
                 .tint(Theme.accent)
         }
         .onChange(of: scenePhase) { _, phase in
-            if phase != .active { app.saveNow() }
+            // Old data is also cleaned up each time the app comes to the front, not only at launch.
+            if phase != .active { app.saveNow() } else { app.purgeExpired() }
         }
     }
 }
 
 struct RootView: View {
     @EnvironmentObject var app: AppState
+    @EnvironmentObject var claude: ClaudeController
+    @EnvironmentObject var tests: TestRunner
 
     var body: some View {
         TabView(selection: $app.selectedTab) {
@@ -62,6 +65,15 @@ struct RootView: View {
                     .onTapGesture { app.banner = nil }
                     .task { try? await Task.sleep(nanoseconds: 4_000_000_000); app.banner = nil }
             }
+        }
+        // A test or a Claude command can take minutes: the iPhone must not lock itself in the middle.
+        .onChange(of: claude.isWorking || tests.isRunning) { _, busy in
+            UIApplication.shared.isIdleTimerDisabled = busy
+        }
+        .alert("Saved settings could not be read", isPresented: Binding(get: { app.startupProblem != nil }, set: { if !$0 { app.startupProblem = nil } })) {
+            Button("OK", role: .cancel) { app.startupProblem = nil }
+        } message: {
+            Text(app.startupProblem ?? "")
         }
     }
 }

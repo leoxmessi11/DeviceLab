@@ -19,10 +19,7 @@ struct TestsView: View {
                     ForEach(app.data.testRuns) { run in
                         NavigationLink { TestRunDetailView(run: run) } label: { RunRow(run: run) }
                     }
-                    .onDelete { offsets in
-                        app.data.testRuns.remove(atOffsets: offsets)
-                        app.log(.user, "Delete data", "Deleted test run(s)")
-                    }
+                    .onDelete { offsets in app.deleteTestRuns(at: offsets) }
                 }
                 Section {
                     if reports.isEmpty { Text("No reports yet.").foregroundStyle(.secondary) }

@@ -42,31 +42,184 @@ enum WebScripts {
           PatchedDTF.prototype = RealDTF.prototype;
           PatchedDTF.supportedLocalesOf = RealDTF.supportedLocalesOf;
           Intl.DateTimeFormat = PatchedDTF;
-          const partsFmt = new RealDTF('en-US', { timeZone: tz, hourCycle: 'h23', year: 'numeric', month: 'numeric',
-              day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric' });
-          Date.prototype.getTimezoneOffset = function () {
-            const t = this.getTime();
-            if (isNaN(t)) return NaN;
-            const p = {}; partsFmt.formatToParts(this).forEach(x => { p[x.type] = x.value; });
-            const asUTC = Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour % 24, +p.minute, +p.second);
-            return Math.round((Math.floor(t / 1000) * 1000 - asUTC) / 60000);
-          };
-          const RealDate = Date, DP = Date.prototype;
-          // Local-time getters read the simulated time zone (UTC fields of a shifted copy).
-          const shifted = (d) => new RealDate(d.getTime() - d.getTimezoneOffset() * 60000);
-          [['getFullYear','getUTCFullYear'],['getMonth','getUTCMonth'],['getDate','getUTCDate'],['getDay','getUTCDay'],
-           ['getHours','getUTCHours'],['getMinutes','getUTCMinutes'],['getSeconds','getUTCSeconds']].forEach(function (p) {
-            const utc = DP[p[1]];
-            DP[p[0]] = function () { return isNaN(this.getTime()) ? NaN : utc.call(shifted(this)); };
-          });
-          const pad = (n) => String(n).padStart(2, '0');
-          const days = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
-          const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-          const tzName = (d) => { try { const p = new RealDTF('en-US', { timeZone: tz, timeZoneName: 'long' }).formatToParts(d).find(x => x.type === 'timeZoneName'); return p ? p.value : tz; } catch (e) { return tz; } };
-          const gmt = (d) => { const o = -d.getTimezoneOffset(); const s = o >= 0 ? '+' : '-'; const a = Math.abs(o); return 'GMT' + s + pad(Math.floor(a / 60)) + pad(a % 60); };
-          DP.toDateString = function () { if (isNaN(this.getTime())) return 'Invalid Date'; return days[this.getDay()] + ' ' + months[this.getMonth()] + ' ' + pad(this.getDate()) + ' ' + this.getFullYear(); };
-          DP.toTimeString = function () { if (isNaN(this.getTime())) return 'Invalid Date'; return pad(this.getHours()) + ':' + pad(this.getMinutes()) + ':' + pad(this.getSeconds()) + ' ' + gmt(this) + ' (' + tzName(this) + ')'; };
-          DP.toString = function () { if (isNaN(this.getTime())) return 'Invalid Date'; return this.toDateString() + ' ' + this.toTimeString(); };
+          // TZ-BEGIN  Time zone: everything a page can ask a Date about local time follows the simulated zone
+          // (reading, building from parts or text, changing parts, printing), the way a browser in that zone behaves.
+          const RealDate = Date, DP = RealDate.prototype;
+          let realZone = '';
+          try { realZone = new RealDTF().resolvedOptions().timeZone; } catch (e) {}
+          if (realZone !== tz) {
+            const partsFmt = new RealDTF('en-US', { timeZone: tz, hourCycle: 'h23', era: 'short', year: 'numeric', month: 'numeric',
+                day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric' });
+            const nameFmt = new RealDTF('en-US', { timeZone: tz, timeZoneName: 'long' });
+            const LIMIT = 8.64e15, DAY = 86400000;
+            const realGetTime = DP.getTime, realSetTime = DP.setTime, realParse = RealDate.parse, realUTC = RealDate.UTC;
+            const realOffsetMinutes = DP.getTimezoneOffset, setUTCYear = DP.setUTCFullYear, setUTCHour = DP.setUTCHours;
+            const SPAN = 345600000, STEP = 900000;
+            const spanCache = new Map(), stepCache = new Map();
+            const measure = (t) => {
+              if (t > LIMIT) t = LIMIT; else if (t < -LIMIT) t = -LIMIT;
+              const p = {};
+              partsFmt.formatToParts(new RealDate(t)).forEach(function (x) { p[x.type] = x.value; });
+              let year = +p.year;
+              if (p.era && p.era.charAt(0).toUpperCase() === 'B') year = 1 - year;
+              const wall = new RealDate(0);
+              setUTCYear.call(wall, year, +p.month - 1, +p.day);
+              setUTCHour.call(wall, +p.hour % 24, +p.minute, +p.second, 0);
+              const v = realGetTime.call(wall) - Math.floor(t / 1000) * 1000;
+              return v !== v ? 0 : v;
+            };
+            // How far the simulated zone's clock is ahead of UTC at the instant t, in milliseconds.
+            // Asking the system is slow, so answers are remembered: one per four days when the offset is
+            // the same at both ends (no clock change in between), otherwise one per quarter of an hour.
+            const off = (t) => {
+              if (t > LIMIT) t = LIMIT; else if (t < -LIMIT) t = -LIMIT;
+              const k = Math.floor(t / SPAN);
+              let v = spanCache.get(k);
+              if (v === undefined) {
+                const a = measure(k * SPAN), b = measure((k + 1) * SPAN);
+                v = a === b ? a : null;
+                if (spanCache.size > 4000) spanCache.clear();
+                spanCache.set(k, v);
+              }
+              if (v !== null) return v;
+              const f = Math.floor(t / STEP);
+              let w = stepCache.get(f);
+              if (w === undefined) {
+                w = measure(f * STEP);
+                if (stepCache.size > 4000) stepCache.clear();
+                stepCache.set(f, w);
+              }
+              return w;
+            };
+            // The instant at which the simulated zone's clock shows w (a clock reading written as if it were UTC).
+            // A reading that is skipped or happens twice at a clock change is resolved the way browsers do it:
+            // with the offset from before the change.
+            const toUTC = (w) => {
+              if (!(w >= -LIMIT - DAY && w <= LIMIT + DAY)) return NaN;
+              const before = off(w - DAY), after = off(w + DAY);
+              const a = w - before;
+              if (before === after || off(a) === before) return a;
+              const b = w - after;
+              return off(b) === after ? b : a;
+            };
+            // The simulated zone's clock reading for a date, as a Date whose UTC fields hold that reading.
+            const local = (d) => { const t = realGetTime.call(d); return new RealDate(t !== t ? NaN : t + off(t)); };
+            const put = (name, fn) => {
+              try { Object.defineProperty(fn, 'name', { value: name, configurable: true }); } catch (e) {}
+              DP[name] = fn;
+            };
+            [['getFullYear','getUTCFullYear'],['getMonth','getUTCMonth'],['getDate','getUTCDate'],['getDay','getUTCDay'],
+             ['getHours','getUTCHours'],['getMinutes','getUTCMinutes'],['getSeconds','getUTCSeconds'],
+             ['getMilliseconds','getUTCMilliseconds']].forEach(function (p) {
+              const utc = DP[p[1]];
+              put(p[0], function () { return utc.call(local(this)); });
+            });
+            const getFullYear = DP.getFullYear;
+            if (DP.getYear) put('getYear', function () { return getFullYear.call(this) - 1900; });
+            put('getTimezoneOffset', function () { const t = realGetTime.call(this); return t !== t ? NaN : -off(t) / 60000; });
+            // Changing a part works on the simulated clock reading, with JavaScript's own overflow rules.
+            [['setFullYear','setUTCFullYear'],['setMonth','setUTCMonth'],['setDate','setUTCDate'],['setHours','setUTCHours'],
+             ['setMinutes','setUTCMinutes'],['setSeconds','setUTCSeconds'],['setMilliseconds','setUTCMilliseconds']].forEach(function (p) {
+              const utc = DP[p[1]], isYear = p[0] === 'setFullYear';
+              put(p[0], function () {
+                const t = realGetTime.call(this);
+                const wall = new RealDate(t !== t ? (isYear ? 0 : NaN) : t + off(t));
+                return realSetTime.call(this, toUTC(utc.apply(wall, arguments)));
+              });
+            });
+            if (DP.setYear) put('setYear', function (y) {
+              const t = realGetTime.call(this);
+              const wall = new RealDate(t !== t ? 0 : t + off(t));
+              y = Number(y);
+              if (y !== y) return realSetTime.call(this, NaN);
+              const whole = Math.trunc(y);
+              return realSetTime.call(this, toUTC(setUTCYear.call(wall, whole >= 0 && whole <= 99 ? whole + 1900 : y)));
+            });
+            // Text to date. Date and time without a zone is a clock time in the simulated zone; a date alone is UTC;
+            // text that names its own zone or offset is left to the engine.
+            const isoLocal = /^([+-][0-9]{6}|[0-9]{4})-[0-9]{2}-[0-9]{2}[T ][0-9]{2}:[0-9]{2}(:[0-9]{2}([.,][0-9]+)?)?$/;
+            const isoDateOnly = /^([+-][0-9]{6}|[0-9]{4})(-[0-9]{2}(-[0-9]{2})?)?$/;
+            const namedZone = /(^|[^a-z])(gmt|utc|ut|z|est|edt|cst|cdt|mst|mdt|pst|pdt)([^a-z]|$)/i;
+            const numericZone = /[0-9]:[0-9]{2}(:[0-9]{2}([.,][0-9]+)?)? ?[+-][0-9]{2}(:?[0-9]{2})?/;
+            const parseText = (text) => {
+              const s = String(text);
+              if (isoLocal.test(s)) {
+                const w = realParse(s.replace(' ', 'T').replace(',', '.') + 'Z');
+                if (w === w) return toUTC(w);
+              }
+              const real = realParse(text);
+              if (real !== real || isoDateOnly.test(s) || namedZone.test(s) || numericZone.test(s)) return real;
+              // An older format without a zone: the engine read it as a clock time in the iPhone's own zone.
+              // Keep the clock time and place it in the simulated zone. Reading the same text once more as
+              // GMT gives the clock time directly, also for a time the iPhone's own zone skips at a clock change.
+              let w = real - realOffsetMinutes.call(new RealDate(real)) * 60000;
+              const direct = realParse(s + ' GMT');
+              if (direct === direct && Math.abs(direct - w) <= 7200000) w = direct;
+              return toUTC(w);
+            };
+            const primitive = (v) => {
+              if (v === null || (typeof v !== 'object' && typeof v !== 'function')) return v;
+              const exotic = v[Symbol.toPrimitive];
+              if (exotic !== undefined && exotic !== null) return exotic.call(v, 'default');
+              const r = v.valueOf();
+              if (r === null || (typeof r !== 'object' && typeof r !== 'function')) return r;
+              return v.toString();
+            };
+            const build = (args) => {
+              if (args.length === 0) return new RealDate();
+              if (args.length === 1) {
+                let v = args[0];
+                if (v instanceof RealDate) { try { return new RealDate(realGetTime.call(v)); } catch (e) {} }
+                v = primitive(v);
+                return new RealDate(typeof v === 'string' ? parseText(v) : v);
+              }
+              return new RealDate(toUTC(realUTC.apply(null, args)));
+            };
+            // The page's Date makes real Date objects and shares the real prototype, so instanceof,
+            // subclasses, JSON and copies keep working.
+            const NewDate = function Date() {
+              'use strict';
+              if (!new.target) return DP.toString.call(new RealDate());
+              const d = build(arguments);
+              if (new.target !== NewDate) Object.setPrototypeOf(d, new.target.prototype);
+              return d;
+            };
+            Object.defineProperty(NewDate, 'prototype', { value: DP, writable: false });
+            Object.defineProperty(NewDate, 'length', { value: 7, configurable: true });
+            const fixed = (name, value) => { Object.defineProperty(NewDate, name, { value: value, writable: true, enumerable: false, configurable: true }); };
+            fixed('now', RealDate.now);
+            fixed('UTC', realUTC);
+            fixed('parse', function parse(text) { return parseText(text); });
+            DP.constructor = NewDate;
+            window.Date = NewDate;
+            const pad = (n) => String(n).padStart(2, '0');
+            const days = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+            const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+            const longName = (t) => { const p = nameFmt.formatToParts(new RealDate(t)).find(function (x) { return x.type === 'timeZoneName'; }); return p ? p.value : tz; };
+            // Very old dates have no zone name of their own; browsers print the zone's present standard or summer name.
+            const probes = [1736942400000, 1752580800000];
+            const tzName = (t) => {
+              try {
+                let name = longName(t);
+                if (name.indexOf('GMT') === 0) {
+                  const y = new RealDate(t).getUTCFullYear();
+                  const summer = off(t) > Math.min(off(realUTC(y, 0, 15)), off(realUTC(y, 6, 15)));
+                  const a = off(probes[0]), b = off(probes[1]);
+                  if (a !== b) name = longName(summer === (a > b) ? probes[0] : probes[1]);
+                  else if (!summer) name = longName(probes[0]);
+                }
+                return name;
+              } catch (e) { return tz; }
+            };
+            const gmt = (t) => { const o = Math.trunc(off(t) / 60000), a = Math.abs(o); return 'GMT' + (o >= 0 ? '+' : '-') + pad(Math.floor(a / 60)) + pad(a % 60); };
+            const yearText = (y) => y >= 0 ? String(y).padStart(4, '0') : '-' + String(-y).padStart(6, '0');
+            const dateText = (l) => days[l.getUTCDay()] + ' ' + months[l.getUTCMonth()] + ' ' + pad(l.getUTCDate()) + ' ' + yearText(l.getUTCFullYear());
+            const timeText = (t, l) => pad(l.getUTCHours()) + ':' + pad(l.getUTCMinutes()) + ':' + pad(l.getUTCSeconds()) + ' ' + gmt(t) + ' (' + tzName(t) + ')';
+            put('toDateString', function () { const t = realGetTime.call(this); return t !== t ? 'Invalid Date' : dateText(local(this)); });
+            put('toTimeString', function () { const t = realGetTime.call(this); return t !== t ? 'Invalid Date' : timeText(t, local(this)); });
+            put('toString', function () { const t = realGetTime.call(this); if (t !== t) return 'Invalid Date'; const l = local(this); return dateText(l) + ' ' + timeText(t, l); });
+          }
+          // TZ-END
           const realToLocale = DP.toLocaleString, realToLocaleDate = DP.toLocaleDateString, realToLocaleTime = DP.toLocaleTimeString;
           const withTz = (o) => Object.assign({ timeZone: tz }, o || {});
           DP.toLocaleString = function (l, o) { return realToLocale.call(this, l === undefined ? lang : l, withTz(o)); };

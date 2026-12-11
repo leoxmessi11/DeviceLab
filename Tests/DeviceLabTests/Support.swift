@@ -12,7 +12,14 @@ import CryptoKit
 enum QA {
     static var checks: [[String: Any]] = []
 
-    static func record(_ area: String, _ check: String, _ status: String, _ evidence: String) {
+    /// Records a result. A FAIL also fails the test run, so a failed check can never end in a green result.
+    static func record(_ area: String, _ check: String, _ status: String, _ evidence: String,
+                       file: StaticString = #filePath, line: UInt = #line) {
+        add(area, check, status, evidence)
+        if status == "FAIL" { XCTFail("\(area) · \(check): \(evidence)", file: file, line: line) }
+    }
+
+    private static func add(_ area: String, _ check: String, _ status: String, _ evidence: String) {
         checks.append(["area": area, "check": check, "status": status, "evidence": evidence])
         print("QA [\(status)] \(area) · \(check) · \(evidence)")
     }
@@ -21,16 +28,18 @@ enum QA {
     @discardableResult
     static func expect(_ area: String, _ check: String, _ condition: Bool, _ evidence: String,
                        file: StaticString = #filePath, line: UInt = #line) -> Bool {
-        record(area, check, condition ? "PASS" : "FAIL", evidence)
+        add(area, check, condition ? "PASS" : "FAIL", evidence)
         XCTAssertTrue(condition, "\(area) · \(check): \(evidence)", file: file, line: line)
         return condition
     }
 
     static func flush() async {
         let payload: [String: Any] = ["generated": ISO8601DateFormatter().string(from: Date()), "checks": checks]
-        if let data = try? JSONSerialization.data(withJSONObject: payload, options: [.prettyPrinted, .sortedKeys]) {
-            await Fixture.upload("qa-report.json", data)
+        guard let data = try? JSONSerialization.data(withJSONObject: payload, options: [.prettyPrinted, .sortedKeys]) else {
+            XCTFail("The QA report could not be written as JSON")
+            return
         }
+        await Fixture.upload("qa-report.json", data)
     }
 }
 
@@ -50,12 +59,22 @@ enum Fixture {
         (try await get("/results?d=\(tag)")) as? [String: Any] ?? [:]
     }
 
-    static func upload(_ name: String, _ data: Data) async {
+    /// Hands a file to the fixture server, which writes it into the results. A failed hand-over fails the test run.
+    @discardableResult
+    static func upload(_ name: String, _ data: Data) async -> Bool {
         var req = URLRequest(url: url("/artifact?name=\(name)"))
         req.httpMethod = "POST"
         req.setValue("qa-harness", forHTTPHeaderField: "X-Harness")
         req.httpBody = data
-        _ = try? await URLSession.shared.data(for: req)
+        do {
+            let (_, response) = try await URLSession.shared.data(for: req)
+            let status = (response as? HTTPURLResponse)?.statusCode ?? 0
+            if status != 200 { XCTFail("Saving \(name) to the results failed: HTTP \(status)") }
+            return status == 200
+        } catch {
+            XCTFail("Saving \(name) to the results failed: \(error.localizedDescription)")
+            return false
+        }
     }
 
     static func isUp() async -> Bool {
@@ -68,6 +87,8 @@ enum Fixture {
 enum Env {
     static var app: AppState!
     static var window: UIWindow?
+    /// True when the tests run inside a real app window (then screenshots must work; otherwise they are BLOCKED).
+    static var hasRealWindow: Bool { window?.windowScene != nil }
 
     static func setUp() async throws {
         if app != nil { return }

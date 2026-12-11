@@ -4,6 +4,7 @@ name: QA on iOS Simulator
 # the local fixture website (Tests/Fixture/server.py). Results are pushed to the
 # `ci-results` branch so they can be read without the Actions API.
 # Uses only Apple's tools and plain git: no third-party actions.
+# The job ends red when the build or any test failed.
 
 on:
   push:
@@ -101,3 +102,11 @@ jobs:
           echo "run ${{ github.run_id }} attempt ${{ github.run_attempt }}" > RUN.txt
           git add -A && git commit -qm "QA results for $(cut -c1-12 commit.txt)"
           git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" ci-results
+
+      - name: Verdict (red when the build or any test failed)
+        if: always()
+        run: |
+          CODE="$(cat "$GITHUB_WORKSPACE/qa-out/xcodebuild-exit.txt" 2>/dev/null)"
+          echo "xcodebuild exit code: ${CODE:-missing}"
+          grep -E "Executed [0-9]+ tests" "$GITHUB_WORKSPACE/qa-out/xcodebuild-summary.txt" | tail -2 || true
+          [ "$CODE" = 0 ]

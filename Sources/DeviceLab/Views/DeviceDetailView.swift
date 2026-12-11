@@ -61,12 +61,14 @@ struct DeviceDetailView: View {
         } message: { Text(errorText ?? "") }
         .alert("Page says", isPresented: Binding(get: { runtime.pendingDialog != nil }, set: { _ in })) {
             if runtime.pendingDialog?.isConfirm == true {
-                Button("Cancel", role: .cancel) { runtime.pendingDialog?.respond(false); runtime.pendingDialog = nil }
-                Button("OK") { runtime.pendingDialog?.respond(true); runtime.pendingDialog = nil }
+                Button("Cancel", role: .cancel) { runtime.dismissDialog(accept: false) }
+                Button("OK") { runtime.dismissDialog(accept: true) }
             } else {
-                Button("OK") { runtime.pendingDialog?.respond(true); runtime.pendingDialog = nil }
+                Button("OK") { runtime.dismissDialog(accept: true) }
             }
         } message: { Text(runtime.pendingDialog?.message ?? "") }
+        .onAppear { runtime.screenVisible = true }
+        .onDisappear { runtime.screenVisible = false }
     }
 
     private var inactiveView: some View {
@@ -213,7 +215,7 @@ struct BrowserChrome: View {
             ?? URL(string: "https://duckduckgo.com/?q=" + (text.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? ""))
         guard let url else { return }
         tab.open(url)
-        app.log(.user, "Navigate", device: runtime.id, url.absoluteString)
+        app.log(.user, "Navigate", device: runtime.id, url.absoluteString.withoutLogin)
     }
 }
 

@@ -210,6 +210,17 @@ struct OpenRealSession: Codable, Hashable {
     var sessionID: String
 }
 
+extension String {
+    /// A web address without the user name and password some addresses carry
+    /// (https://user:secret@example.com/…). Used wherever an address is logged, stored in a report or sent to Claude.
+    var withoutLogin: String {
+        guard contains("@"), var parts = URLComponents(string: self), parts.user != nil || parts.password != nil else { return self }
+        parts.user = nil
+        parts.password = nil
+        return parts.string ?? self
+    }
+}
+
 /// Errors that the control layer reports back to the user and to Claude.
 struct LabError: LocalizedError {
     var message: String
@@ -233,10 +244,10 @@ struct DeviceProxy: Codable, Hashable {
 
     var isValid: Bool { !host.trimmingCharacters(in: .whitespaces).isEmpty && (1...65535).contains(port) && !host.contains(" ") }
 
-    /// Shown in lists and audit logs. Never includes the password.
+    /// Shown in lists, audit logs, reports and to Claude. Never includes the user name or the password.
     var displayText: String {
         let scheme = kind == .http ? "http" : "socks5"
-        return "\(scheme)://\(username.isEmpty ? "" : username + "@")\(host):\(port)"
+        return "\(scheme)://\(host):\(port)" + (username.isEmpty ? "" : " (with login)")
     }
 
     /// Parses "http://host:port" or "socks5://host:port" (credentials are not accepted here).

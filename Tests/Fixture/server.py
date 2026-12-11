@@ -264,6 +264,10 @@ class Handler(BaseHTTPRequestHandler):
                 document.getElementById('out').textContent = JSON.stringify(r);
               })();
               </script>"""))
+        if p == "/ua-title":
+            # A page that differs by visitor, for the cross-device comparison check.
+            kind = "Android visitor" if "Android" in (self.headers.get("User-Agent") or "") else "iPhone visitor"
+            return self._send(200, page(kind, f"<h1 id=h>{kind}</h1>"))
         if p == "/health":
             return self._json({"ok": True})
         return self._send(404, page("Not found", "<h1>404</h1>"))
