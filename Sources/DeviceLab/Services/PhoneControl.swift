@@ -355,11 +355,25 @@ final class PhoneSession {
         _ = try await client.execute("mobile: setGeolocation", args: [["latitude": latitude, "longitude": longitude]])
     }
 
-    /// The position the phone reports now (after asking Android to refresh its GPS cache).
-    func location() async throws -> (latitude: Double, longitude: Double)? {
-        _ = try? await client.execute("mobile: refreshGpsCache", args: [["timeoutMs": 15000]])
-        let value = try await client.execute("mobile: getGeolocation") as? [String: Any] ?? [:]
-        guard let lat = JSONValue.double(value["latitude"]), let lon = JSONValue.double(value["longitude"]) else { return nil }
-        return (lat, lon)
+    /// The position the phone reports. Appium's helper app on the phone needs a few seconds after it starts
+    /// before it has a position to report, so this asks again for up to `seconds`.
+    func location(waitingUpTo seconds: Double = 30) async throws -> (latitude: Double, longitude: Double)? {
+        let deadline = Date().addingTimeInterval(seconds)
+        var lastError: Error?
+        repeat {
+            _ = try? await client.execute("mobile: refreshGpsCache", args: [["timeoutMs": 5000]])
+            do {
+                let value = try await client.execute("mobile: getGeolocation") as? [String: Any] ?? [:]
+                if let lat = JSONValue.double(value["latitude"]), let lon = JSONValue.double(value["longitude"]),
+                   abs(lat) > 0.0001 || abs(lon) > 0.0001 {
+                    return (lat, lon)
+                }
+            } catch {
+                lastError = error
+            }
+            try? await Task.sleep(nanoseconds: 2_000_000_000)
+        } while Date() < deadline
+        if let lastError { throw lastError }
+        return nil
     }
 }
