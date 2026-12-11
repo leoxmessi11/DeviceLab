@@ -216,7 +216,7 @@ final class BrowserTab: NSObject, ObservableObject, Identifiable, WKNavigationDe
             guard !Task.isCancelled else { return }
             await MainActor.run {
                 self?.webView.stopLoading()
-                self?.finishLoad(.failure(LabError("Timed out after \(Int(timeout)) s loading \(url.absoluteString).", recoverable: true)))
+                self?.finishLoad(.failure(LabError("Timed out after \(Int(timeout)) s loading \(url.absoluteString.withoutLogin).", recoverable: true)))
             }
         }
         defer { timer.cancel() }

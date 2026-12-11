@@ -23,6 +23,9 @@ final class AppState: ObservableObject {
     private var cancellables: Set<AnyCancellable> = []
     /// Remote browsers that were still open when the app last stopped (closed again at start).
     private var leftoverRealSessions: [OpenRealSession] = []
+    /// True when the saved settings could not be read at start: the retention time in memory is then only
+    /// the default, and files must not be deleted by age on that basis.
+    private var retentionIsDefaultOnly = false
 
     init() {
         SecureStore.cleanUpAfterReinstall()
@@ -39,6 +42,7 @@ final class AppState: ObservableObject {
         }
         leftoverRealSessions = loaded.openRealSessions ?? []
         startupProblem = SecureStore.loadProblem
+        retentionIsDefaultOnly = SecureStore.loadProblem != nil
         purgeExpired()
         if !leftoverRealSessions.isEmpty { Task { await self.closeLeftoverRealSessions() } }
     }
@@ -203,7 +207,8 @@ final class AppState: ObservableObject {
             log(actor, "Navigate", device: id, "\(url.absoluteString.withoutLogin) → HTTP \(outcome.httpStatus.map(String.init) ?? "n/a")")
             return outcome
         } catch {
-            log(actor, "Navigate", device: id, "\(url.absoluteString.withoutLogin): \(error.localizedDescription)", success: false)
+            let reason = error.localizedDescription.replacingOccurrences(of: url.absoluteString, with: url.absoluteString.withoutLogin)
+            log(actor, "Navigate", device: id, "\(url.absoluteString.withoutLogin): \(reason)", success: false)
             throw error
         }
     }
@@ -312,6 +317,8 @@ final class AppState: ObservableObject {
         data.commands.removeAll { $0.date < cutoff }
         // Files that belong to no test run (screenshots taken by hand or from the real browser, reports,
         // recordings, downloads) follow the same retention time.
+        // Not while the saved settings could not be read: the user's own retention choice is unknown then.
+        guard !retentionIsDefaultOnly else { return }
         for folder in [SecureStore.screenshotDirectory, SecureStore.reportDirectory, SecureStore.recordingDirectory, SecureStore.downloadDirectory] {
             Self.deleteFiles(olderThan: cutoff, in: folder)
         }
@@ -372,6 +379,7 @@ final class AppState: ObservableObject {
         claude.refreshKeyState()
         data = AppData()
         startupProblem = nil
+        retentionIsDefaultOnly = false
         for r in runtimes { if let c = config(r.id) { await r.apply(c) } }
         saveNow()
         banner = "All DeviceLab data was deleted."
