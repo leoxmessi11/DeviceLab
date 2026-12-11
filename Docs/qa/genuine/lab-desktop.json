@@ -3,368 +3,734 @@
     {
       "area" : "Desktop Chrome, device profile D2",
       "check" : "Chrome starts with the device profile",
+      "environment" : "desktop check on the test machine",
       "evidence" : "chrome 158.0.8127.88 on linux. Applied: Client hints (Android, mobile); Screen 384×832 at 3.75x, touch; User agent with the DeviceLab test tag; Language en-GB,en;q=0.9 on every request; Time zone Europe\/London; Simulated coordinates",
-      "status" : "PASS"
+      "evidence_location" : "lab-desktop.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Desktop Chrome, device profile D2: Chrome starts with the device profile"
     },
     {
       "area" : "Desktop Chrome, device profile D2",
       "check" : "Every request carries the profile's user agent with the test tag",
+      "environment" : "desktop check on the test machine",
       "evidence" : "st\/1.0 (+automated-testing; emulated-device; device 2; Samsung Galaxy S25 Ultra) | st\/1.0 (+automated-testing; emulated-device; device 2; Samsung Galaxy S25 Ultra) | st\/1.0 (+automated-testing; emulated-device; device 2; Samsung Galaxy S25 Ultra)",
-      "status" : "PASS"
+      "evidence_location" : "lab-desktop.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Desktop Chrome, device profile D2: Every request carries the profile's user agent with the test tag"
     },
     {
       "area" : "Desktop Chrome, device profile D2",
       "check" : "Every request carries the profile's language",
+      "environment" : "desktop check on the test machine",
       "evidence" : "en-GB,en;q=0.9 | en-GB,en;q=0.9 | en-GB,en;q=0.9",
-      "status" : "PASS"
+      "evidence_location" : "lab-desktop.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Desktop Chrome, device profile D2: Every request carries the profile's language"
     },
     {
       "area" : "Desktop Chrome, device profile D2",
       "check" : "Screen, density, language and time zone follow the profile",
+      "environment" : "desktop check on the test machine",
       "evidence" : "screen 384, density 3.75, language en-GB, zone Europe\/London",
-      "status" : "PASS"
+      "evidence_location" : "lab-desktop.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Desktop Chrome, device profile D2: Screen, density, language and time zone follow the profile"
     },
     {
       "area" : "Desktop Chrome, device profile D2",
       "check" : "The page reads the simulated coordinates",
+      "environment" : "desktop check on the test machine",
       "evidence" : "page got 51.5074, -0.1278; configured 51.5074, -0.1278",
-      "status" : "PASS"
+      "evidence_location" : "lab-desktop.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Desktop Chrome, device profile D2: The page reads the simulated coordinates"
     },
     {
       "area" : "Desktop Chrome, device profile D2",
       "check" : "Network log comes from the browser's own DevTools record",
+      "environment" : "desktop check on the test machine",
       "evidence" : "6 requests; source: the browser's own DevTools network log (every request, redirect and failure)",
-      "status" : "PASS"
+      "evidence_location" : "lab-desktop.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Desktop Chrome, device profile D2: Network log comes from the browser's own DevTools record"
     },
     {
       "area" : "Desktop Chrome, device profile D2",
       "check" : "Network log shows the redirect and where it led",
+      "environment" : "desktop check on the test machine",
       "evidence" : "redirect line: status 302 → http:\/\/localhost:8765\/net-test?d=desktopprofile2ctl",
-      "status" : "PASS"
+      "evidence_location" : "lab-desktop.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Desktop Chrome, device profile D2: Network log shows the redirect and where it led"
     },
     {
       "area" : "Desktop Chrome, device profile D2",
       "check" : "Network log shows the page itself with status and time",
+      "environment" : "desktop check on the test machine",
       "evidence" : "status 200, 2 ms, 1085 bytes",
-      "status" : "PASS"
+      "evidence_location" : "lab-desktop.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Desktop Chrome, device profile D2: Network log shows the page itself with status and time"
     },
     {
       "area" : "Desktop Chrome, device profile D2",
       "check" : "Network log shows a missing file as 404",
+      "environment" : "desktop check on the test machine",
       "evidence" : "missing.png: 404",
-      "status" : "PASS"
+      "evidence_location" : "lab-desktop.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Desktop Chrome, device profile D2: Network log shows a missing file as 404"
     },
     {
       "area" : "Desktop Chrome, device profile D2",
       "check" : "Network log shows a failed request with the browser's error",
+      "environment" : "desktop check on the test machine",
       "evidence" : "refused.png: net::ERR_UNSAFE_PORT",
-      "status" : "PASS"
+      "evidence_location" : "lab-desktop.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Desktop Chrome, device profile D2: Network log shows a failed request with the browser's error"
     },
     {
       "area" : "Desktop Chrome, device profile D2",
       "check" : "Network log shows a request made by the page's script",
+      "environment" : "desktop check on the test machine",
       "evidence" : "fetch line: 200 fetch",
-      "status" : "PASS"
+      "evidence_location" : "lab-desktop.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Desktop Chrome, device profile D2: Network log shows a request made by the page's script"
     },
     {
       "area" : "Desktop Chrome, device profile D2",
       "check" : "The browser's log and the website's own record agree",
-      "evidence" : "website received \/img.png, \/missing.png, \/net-test, \/redirect; not in the browser's log: none. Log: 302 document \/redirect?d=desktopprofile2ctl&to=%2Fnet-test%3Fd%3Ddesktopprofile2ctl · 200 document \/net-test?d=desktopprofile2ctl · net::ERR_UNSAFE_PORT image http:\/\/127.0.0.1:9\/refused.png · 200 image \/img.png?d=desktopprofile2ctl&n=1 · 404 image \/missing.png?d=desktopprofile2ctl · 200 fetch \/img.png?d=desktopprofile2ctl&via=fetch",
-      "status" : "PASS"
+      "environment" : "desktop check on the test machine",
+      "evidence" : "website received \/img.png, \/missing.png, \/net-test, \/redirect; not in the browser's log: none. Log: 302 document \/redirect?d=desktopprofile2ctl&to=%2Fnet-test%3Fd%3Ddesktopprofile2ctl · net::ERR_UNSAFE_PORT image http:\/\/127.0.0.1:9\/refused.png · 404 image \/missing.png?d=desktopprofile2ctl · 200 image \/img.png?d=desktopprofile2ctl&n=1 · 200 document \/net-test?d=desktopprofile2ctl · 200 fetch \/img.png?d=desktopprofile2ctl&via=fetch",
+      "evidence_location" : "lab-desktop.json and .log on the results branch",
+      "independently_verified" : "yes: the evidence quotes the test website's own record",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Desktop Chrome, device profile D2: The browser's log and the website's own record agree"
     },
     {
       "area" : "Desktop Chrome, device profile D2",
       "check" : "Console messages and page errors are read from the browser",
-      "evidence" : "[severe] http:\/\/localhost:8765\/net-test?d=desktopprofile2ctl 0:772 \"net-test console error\" · [severe] http:\/\/127.0.0.1:9\/refused.png - Failed to load resource: net::ERR_UNSAFE_PORT · [severe] http:\/\/localhost:8765\/missing.png?d=desktopprofile2ctl - Failed to load resource: the serv",
-      "status" : "PASS"
+      "environment" : "desktop check on the test machine",
+      "evidence" : "[error] http:\/\/localhost:8765\/net-test?d=desktopprofile2ctl 0:772 \"net-test console error\" · [error] http:\/\/127.0.0.1:9\/refused.png - Failed to load resource: net::ERR_UNSAFE_PORT · [error] http:\/\/localhost:8765\/missing.png?d=desktopprofile2ctl - Failed to load resource: the serv",
+      "evidence_location" : "lab-desktop.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Desktop Chrome, device profile D2: Console messages and page errors are read from the browser"
     },
     {
       "area" : "Desktop Chrome, device profile D2",
       "check" : "Loading times are measured by the browser",
-      "evidence" : "first byte 21 ms, DOM ready 41 ms, load 56 ms, first paint 64 ms, 3 resources, viewport [384, 832]",
-      "status" : "PASS"
+      "environment" : "desktop check on the test machine",
+      "evidence" : "first byte 18 ms, DOM ready 52 ms, load 53 ms, first paint 64 ms, 3 resources, viewport [384, 832]",
+      "evidence_location" : "lab-desktop.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Desktop Chrome, device profile D2: Loading times are measured by the browser"
     },
     {
       "area" : "Desktop Chrome, device profile D2",
       "check" : "A click on a button, found by its text",
+      "environment" : "desktop check on the test machine",
       "evidence" : "the page's state text is 'clicked'; done by the browser driver's own click and keys (real input events)",
-      "status" : "PASS"
+      "evidence_location" : "lab-desktop.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Desktop Chrome, device profile D2: A click on a button, found by its text"
     },
     {
       "area" : "Desktop Chrome, device profile D2",
       "check" : "The click is real input from the driver, not a script",
+      "environment" : "desktop check on the test machine",
       "evidence" : "the browser driver's own click and keys (real input events)",
-      "status" : "PASS"
+      "evidence_location" : "lab-desktop.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Desktop Chrome, device profile D2: The click is real input from the driver, not a script"
     },
     {
       "area" : "Desktop Chrome, device profile D2",
       "check" : "A click on a link, found by its selector, loads the next page",
+      "environment" : "desktop check on the test machine",
       "evidence" : "browser is at http:\/\/localhost:8765\/page2?d=desktopprofile2ctl; website received \/page2: true",
-      "status" : "PASS"
+      "evidence_location" : "lab-desktop.json and .log on the results branch",
+      "independently_verified" : "yes: the evidence quotes the test website's own record",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Desktop Chrome, device profile D2: A click on a link, found by its selector, loads the next page"
     },
     {
       "area" : "Desktop Chrome, device profile D2",
       "check" : "Back and forward",
+      "environment" : "desktop check on the test machine",
       "evidence" : "back: http:\/\/localhost:8765\/net-test?d=desktopprofile2ctl; forward: http:\/\/localhost:8765\/page2?d=desktopprofile2ctl",
-      "status" : "PASS"
+      "evidence_location" : "lab-desktop.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Desktop Chrome, device profile D2: Back and forward"
     },
     {
       "area" : "Desktop Chrome, device profile D2",
       "check" : "Refresh loads the page again from the website",
+      "environment" : "desktop check on the test machine",
       "evidence" : "the website received \/page2 2 time(s) before and 3 after the refresh",
-      "status" : "PASS"
+      "evidence_location" : "lab-desktop.json and .log on the results branch",
+      "independently_verified" : "yes: the evidence quotes the test website's own record",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Desktop Chrome, device profile D2: Refresh loads the page again from the website"
     },
     {
       "area" : "Desktop Chrome, device profile D2",
       "check" : "Scrolling moves the real page",
+      "environment" : "desktop check on the test machine",
       "evidence" : "the page is scrolled down by 600 points",
-      "status" : "PASS"
+      "evidence_location" : "lab-desktop.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Desktop Chrome, device profile D2: Scrolling moves the real page"
     },
     {
       "area" : "Desktop Chrome, device profile D2",
       "check" : "A form is filled in and sent, and the website receives it",
+      "environment" : "desktop check on the test machine",
       "evidence" : "page answered: Received {\"name\": \"Grace desktopprofile2ctl\", \"email\": \"grace@example.com\", \"topic\": \"General\"}; website received: name=Grace+desktopprofile2ctl&email=grace%40example.com&topic=General&message=&file=; typed by the browser driver's own click and keys (real input events)",
-      "status" : "PASS"
+      "evidence_location" : "lab-desktop.json and .log on the results branch",
+      "independently_verified" : "yes: the evidence quotes the test website's own record",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Desktop Chrome, device profile D2: A form is filled in and sent, and the website receives it"
     },
     {
       "area" : "Desktop Chrome, device profile D2",
       "check" : "A new tab opens and loads a page",
+      "environment" : "desktop check on the test machine",
       "evidence" : "2 tabs, tab 2 in front; website received \/page3: true",
-      "status" : "PASS"
+      "evidence_location" : "lab-desktop.json and .log on the results branch",
+      "independently_verified" : "yes: the evidence quotes the test website's own record",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Desktop Chrome, device profile D2: A new tab opens and loads a page"
     },
     {
       "area" : "Desktop Chrome, device profile D2",
       "check" : "The new tab carries the same identity and test tag",
+      "environment" : "desktop check on the test machine",
       "evidence" : "first tab: …utomated-testing; emulated-device; device 2; Samsung Galaxy S25 Ultra) | new tab: …utomated-testing; emulated-device; device 2; Samsung Galaxy S25 Ultra)",
-      "status" : "PASS"
+      "evidence_location" : "lab-desktop.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Desktop Chrome, device profile D2: The new tab carries the same identity and test tag"
     },
     {
       "area" : "Desktop Chrome, device profile D2",
       "check" : "Switching between tabs",
+      "environment" : "desktop check on the test machine",
       "evidence" : "tab 1: http:\/\/localhost:8765\/form; tab 2: http:\/\/localhost:8765\/page3?d=desktopprofile2ctltab",
-      "status" : "PASS"
+      "evidence_location" : "lab-desktop.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Desktop Chrome, device profile D2: Switching between tabs"
     },
     {
       "area" : "Desktop Chrome, device profile D2",
       "check" : "Closing a tab",
+      "environment" : "desktop check on the test machine",
       "evidence" : "1 tab left, showing http:\/\/localhost:8765\/form",
-      "status" : "PASS"
+      "evidence_location" : "lab-desktop.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Desktop Chrome, device profile D2: Closing a tab"
     },
     {
       "area" : "Desktop Chrome, own identity D4",
       "check" : "The real browser starts",
+      "environment" : "desktop check on the test machine",
       "evidence" : "chrome 158.0.8127.88 on linux. Applied: DeviceLab test tag added to the device's own user agent; Language de-DE,de;q=0.9 on every request; Time zone Europe\/Berlin; Simulated coordinates. Not applied: Screen and user agent are the real device's or browser's own, not this profile's",
-      "status" : "PASS"
+      "evidence_location" : "lab-desktop.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Desktop Chrome, own identity D4: The real browser starts"
     },
     {
       "area" : "Desktop Chrome, own identity D4",
       "check" : "The browser's own user agent was read before the tag was added",
+      "environment" : "desktop check on the test machine",
       "evidence" : "Mozilla\/5.0 (X11; Linux x86_64) AppleWebKit\/537.36 (KHTML, like Gecko) HeadlessChrome\/158.0.0.0 Safari\/537.36",
-      "status" : "PASS"
+      "evidence_location" : "lab-desktop.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Desktop Chrome, own identity D4: The browser's own user agent was read before the tag was added"
     },
     {
       "area" : "Desktop Chrome, own identity D4",
       "check" : "Every request carries the browser's own user agent plus the DeviceLab test tag",
+      "environment" : "desktop check on the test machine",
       "evidence" : "page | image | script request: .0 Safari\/537.36 DeviceLab-Test\/1.0 (+automated-testing; real-browser; device 4) | .0 Safari\/537.36 DeviceLab-Test\/1.0 (+automated-testing; real-browser; device 4) | .0 Safari\/537.36 DeviceLab-Test\/1.0 (+automated-testing; real-browser; device 4)",
-      "status" : "PASS"
+      "evidence_location" : "lab-desktop.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Desktop Chrome, own identity D4: Every request carries the browser's own user agent plus the DeviceLab test tag"
     },
     {
       "area" : "Desktop Chrome, own identity D4",
       "check" : "Every request carries the profile's language",
+      "environment" : "desktop check on the test machine",
       "evidence" : "configured de-DE; page | image | script request: de-DE,de;q=0.9 | de-DE,de;q=0.9 | de-DE,de;q=0.9",
-      "status" : "PASS"
+      "evidence_location" : "lab-desktop.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Desktop Chrome, own identity D4: Every request carries the profile's language"
     },
     {
       "area" : "Desktop Chrome, own identity D4",
       "check" : "Client hints stay the browser's own",
+      "environment" : "desktop check on the test machine",
       "evidence" : "own platform 'Linux'; request headers: \"Chromium\";v=\"158\", \"Not.A\/Brand\";v=\"24\", \"Google Chrome\";v=\"158\" \/ \"Linux\" \/ ?0; scripts see 'Linux'",
-      "status" : "PASS"
+      "evidence_location" : "lab-desktop.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Desktop Chrome, own identity D4: Client hints stay the browser's own"
     },
     {
       "area" : "Desktop Chrome, own identity D4",
       "check" : "Scripts see the profile's language and time zone",
+      "environment" : "desktop check on the test machine",
       "evidence" : "language de-DE, time zone Europe\/Berlin (configured Europe\/Berlin)",
-      "status" : "PASS"
+      "evidence_location" : "lab-desktop.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Desktop Chrome, own identity D4: Scripts see the profile's language and time zone"
     },
     {
       "area" : "Desktop Chrome, own identity D4",
       "check" : "Automation is declared to the website",
+      "environment" : "desktop check on the test machine",
       "evidence" : "navigator.webdriver=true; test tag in the user agent of every request",
-      "status" : "PASS"
+      "evidence_location" : "lab-desktop.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Desktop Chrome, own identity D4: Automation is declared to the website"
     },
     {
       "area" : "Desktop Chrome, own identity D4",
       "check" : "The page reads the simulated coordinates",
+      "environment" : "desktop check on the test machine",
       "evidence" : "page got 52.52, 13.405; configured 52.52, 13.405",
-      "status" : "PASS"
+      "evidence_location" : "lab-desktop.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Desktop Chrome, own identity D4: The page reads the simulated coordinates"
     },
     {
       "area" : "Desktop Chrome, own identity D4",
       "check" : "The app's report describes this browser correctly",
+      "environment" : "desktop check on the test machine",
       "evidence" : "User agent: Mozilla\/5.0 (X11; Linux x86_64) AppleWebKit\/537.36 (KHTML, like Gecko) HeadlessChrome\/158.0.0.0 Safari\/537.36 DeviceLab-Test\/1.0 (+automated-testing; real-browser; device 4) [Matches]; Screen size: 800×600 [Info]; Page width: 1200 [Info]; Pixel density for scripts: 1x [Info]; Language for scripts: de-DE [Matches]; Time zone: Europe\/Berlin [Matches]; Graphics chip (WebGL): ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver) [Info]; Automation is declared: test tag in user agent, navigator.webdriver [Matches]; Language of every request (pages, images, style sheets, forms): de-DE,de [Matches]; Pixel density for style sheets: 1x [Info]; Browser engine: Chromium Blink (chrome 158.0.8127.88 on linux) [Matches]; Operating system: linux [Differs]; IP address: the network of 127.0.0.1 [Info]",
-      "status" : "PASS"
+      "evidence_location" : "lab-desktop.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Desktop Chrome, own identity D4: The app's report describes this browser correctly"
     },
     {
       "area" : "Desktop Chrome, own identity D4",
       "check" : "A tap on the page follows the link",
+      "environment" : "desktop check on the test machine",
       "evidence" : "http:\/\/localhost:8765\/page2?d=desktop4tap",
-      "status" : "PASS"
+      "evidence_location" : "lab-desktop.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Desktop Chrome, own identity D4: A tap on the page follows the link"
     },
     {
       "area" : "Desktop Chrome, own identity D4",
       "check" : "Typing reaches the page",
+      "environment" : "desktop check on the test machine",
       "evidence" : "'Ada Lovelace'",
-      "status" : "PASS"
+      "evidence_location" : "lab-desktop.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Desktop Chrome, own identity D4: Typing reaches the page"
     },
     {
       "area" : "Desktop Chrome, own identity D4",
       "check" : "A screenshot comes back from the browser",
+      "environment" : "desktop check on the test machine",
       "evidence" : "25111 bytes, saved as desktop-chrome-device4.png",
-      "status" : "PASS"
+      "evidence_location" : "lab-desktop.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Desktop Chrome, own identity D4: A screenshot comes back from the browser"
     },
     {
       "area" : "Desktop Chrome, own identity D4",
       "check" : "Network log comes from the browser's own DevTools record",
+      "environment" : "desktop check on the test machine",
       "evidence" : "6 requests; source: the browser's own DevTools network log (every request, redirect and failure)",
-      "status" : "PASS"
+      "evidence_location" : "lab-desktop.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Desktop Chrome, own identity D4: Network log comes from the browser's own DevTools record"
     },
     {
       "area" : "Desktop Chrome, own identity D4",
       "check" : "Network log shows the redirect and where it led",
+      "environment" : "desktop check on the test machine",
       "evidence" : "redirect line: status 302 → http:\/\/localhost:8765\/net-test?d=desktop4ctl",
-      "status" : "PASS"
+      "evidence_location" : "lab-desktop.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Desktop Chrome, own identity D4: Network log shows the redirect and where it led"
     },
     {
       "area" : "Desktop Chrome, own identity D4",
       "check" : "Network log shows the page itself with status and time",
-      "evidence" : "status 200, 2 ms, 1043 bytes",
-      "status" : "PASS"
+      "environment" : "desktop check on the test machine",
+      "evidence" : "status 200, 4 ms, 1043 bytes",
+      "evidence_location" : "lab-desktop.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Desktop Chrome, own identity D4: Network log shows the page itself with status and time"
     },
     {
       "area" : "Desktop Chrome, own identity D4",
       "check" : "Network log shows a missing file as 404",
+      "environment" : "desktop check on the test machine",
       "evidence" : "missing.png: 404",
-      "status" : "PASS"
+      "evidence_location" : "lab-desktop.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Desktop Chrome, own identity D4: Network log shows a missing file as 404"
     },
     {
       "area" : "Desktop Chrome, own identity D4",
       "check" : "Network log shows a failed request with the browser's error",
+      "environment" : "desktop check on the test machine",
       "evidence" : "refused.png: net::ERR_UNSAFE_PORT",
-      "status" : "PASS"
+      "evidence_location" : "lab-desktop.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Desktop Chrome, own identity D4: Network log shows a failed request with the browser's error"
     },
     {
       "area" : "Desktop Chrome, own identity D4",
       "check" : "Network log shows a request made by the page's script",
+      "environment" : "desktop check on the test machine",
       "evidence" : "fetch line: 200 fetch",
-      "status" : "PASS"
+      "evidence_location" : "lab-desktop.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Desktop Chrome, own identity D4: Network log shows a request made by the page's script"
     },
     {
       "area" : "Desktop Chrome, own identity D4",
       "check" : "The browser's log and the website's own record agree",
-      "evidence" : "website received \/img.png, \/missing.png, \/net-test, \/redirect; not in the browser's log: none. Log: 302 document \/redirect?d=desktop4ctl&to=%2Fnet-test%3Fd%3Ddesktop4ctl · 200 document \/net-test?d=desktop4ctl · net::ERR_UNSAFE_PORT image http:\/\/127.0.0.1:9\/refused.png · 404 image \/missing.png?d=desktop4ctl · 200 image \/img.png?d=desktop4ctl&n=1 · 200 fetch \/img.png?d=desktop4ctl&via=fetch",
-      "status" : "PASS"
+      "environment" : "desktop check on the test machine",
+      "evidence" : "website received \/img.png, \/missing.png, \/net-test, \/redirect; not in the browser's log: none. Log: 302 document \/redirect?d=desktop4ctl&to=%2Fnet-test%3Fd%3Ddesktop4ctl · 200 image \/img.png?d=desktop4ctl&n=1 · 404 image \/missing.png?d=desktop4ctl · net::ERR_UNSAFE_PORT image http:\/\/127.0.0.1:9\/refused.png · 200 document \/net-test?d=desktop4ctl · 200 fetch \/img.png?d=desktop4ctl&via=fetch",
+      "evidence_location" : "lab-desktop.json and .log on the results branch",
+      "independently_verified" : "yes: the evidence quotes the test website's own record",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Desktop Chrome, own identity D4: The browser's log and the website's own record agree"
     },
     {
       "area" : "Desktop Chrome, own identity D4",
       "check" : "Console messages and page errors are read from the browser",
-      "evidence" : "[severe] http:\/\/localhost:8765\/net-test?d=desktop4ctl 0:737 \"net-test console error\" · [severe] http:\/\/127.0.0.1:9\/refused.png - Failed to load resource: net::ERR_UNSAFE_PORT · [severe] http:\/\/localhost:8765\/missing.png?d=desktop4ctl - Failed to load resource: the server resp",
-      "status" : "PASS"
+      "environment" : "desktop check on the test machine",
+      "evidence" : "[error] http:\/\/localhost:8765\/missing.png?d=desktop4ctl - Failed to load resource: the server resp · [error] http:\/\/127.0.0.1:9\/refused.png - Failed to load resource: net::ERR_UNSAFE_PORT · [error] http:\/\/localhost:8765\/net-test?d=desktop4ctl 0:737 \"net-test console error\"",
+      "evidence_location" : "lab-desktop.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Desktop Chrome, own identity D4: Console messages and page errors are read from the browser"
     },
     {
       "area" : "Desktop Chrome, own identity D4",
       "check" : "Loading times are measured by the browser",
-      "evidence" : "first byte 4 ms, DOM ready 14 ms, load 18 ms, first paint 28 ms, 3 resources, viewport [1200, 757]",
-      "status" : "PASS"
+      "environment" : "desktop check on the test machine",
+      "evidence" : "first byte 6 ms, DOM ready 25 ms, load 26 ms, first paint 40 ms, 3 resources, viewport [1200, 757]",
+      "evidence_location" : "lab-desktop.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Desktop Chrome, own identity D4: Loading times are measured by the browser"
     },
     {
       "area" : "Desktop Chrome, own identity D4",
       "check" : "A click on a button, found by its text",
+      "environment" : "desktop check on the test machine",
       "evidence" : "the page's state text is 'clicked'; done by the browser driver's own click and keys (real input events)",
-      "status" : "PASS"
+      "evidence_location" : "lab-desktop.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Desktop Chrome, own identity D4: A click on a button, found by its text"
     },
     {
       "area" : "Desktop Chrome, own identity D4",
       "check" : "The click is real input from the driver, not a script",
+      "environment" : "desktop check on the test machine",
       "evidence" : "the browser driver's own click and keys (real input events)",
-      "status" : "PASS"
+      "evidence_location" : "lab-desktop.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Desktop Chrome, own identity D4: The click is real input from the driver, not a script"
     },
     {
       "area" : "Desktop Chrome, own identity D4",
       "check" : "A click on a link, found by its selector, loads the next page",
+      "environment" : "desktop check on the test machine",
       "evidence" : "browser is at http:\/\/localhost:8765\/page2?d=desktop4ctl; website received \/page2: true",
-      "status" : "PASS"
+      "evidence_location" : "lab-desktop.json and .log on the results branch",
+      "independently_verified" : "yes: the evidence quotes the test website's own record",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Desktop Chrome, own identity D4: A click on a link, found by its selector, loads the next page"
     },
     {
       "area" : "Desktop Chrome, own identity D4",
       "check" : "Back and forward",
+      "environment" : "desktop check on the test machine",
       "evidence" : "back: http:\/\/localhost:8765\/net-test?d=desktop4ctl; forward: http:\/\/localhost:8765\/page2?d=desktop4ctl",
-      "status" : "PASS"
+      "evidence_location" : "lab-desktop.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Desktop Chrome, own identity D4: Back and forward"
     },
     {
       "area" : "Desktop Chrome, own identity D4",
       "check" : "Refresh loads the page again from the website",
+      "environment" : "desktop check on the test machine",
       "evidence" : "the website received \/page2 2 time(s) before and 3 after the refresh",
-      "status" : "PASS"
+      "evidence_location" : "lab-desktop.json and .log on the results branch",
+      "independently_verified" : "yes: the evidence quotes the test website's own record",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Desktop Chrome, own identity D4: Refresh loads the page again from the website"
     },
     {
       "area" : "Desktop Chrome, own identity D4",
       "check" : "Scrolling moves the real page",
+      "environment" : "desktop check on the test machine",
       "evidence" : "the page is scrolled down by 600 points",
-      "status" : "PASS"
+      "evidence_location" : "lab-desktop.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Desktop Chrome, own identity D4: Scrolling moves the real page"
     },
     {
       "area" : "Desktop Chrome, own identity D4",
       "check" : "A form is filled in and sent, and the website receives it",
+      "environment" : "desktop check on the test machine",
       "evidence" : "page answered: Received {\"name\": \"Grace desktop4ctl\", \"email\": \"grace@example.com\", \"topic\": \"General\"}; website received: name=Grace+desktop4ctl&email=grace%40example.com&topic=General&message=&file=; typed by the browser driver's own click and keys (real input events)",
-      "status" : "PASS"
+      "evidence_location" : "lab-desktop.json and .log on the results branch",
+      "independently_verified" : "yes: the evidence quotes the test website's own record",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Desktop Chrome, own identity D4: A form is filled in and sent, and the website receives it"
     },
     {
       "area" : "Desktop Chrome, own identity D4",
       "check" : "A new tab opens and loads a page",
+      "environment" : "desktop check on the test machine",
       "evidence" : "2 tabs, tab 2 in front; website received \/page3: true",
-      "status" : "PASS"
+      "evidence_location" : "lab-desktop.json and .log on the results branch",
+      "independently_verified" : "yes: the evidence quotes the test website's own record",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Desktop Chrome, own identity D4: A new tab opens and loads a page"
     },
     {
       "area" : "Desktop Chrome, own identity D4",
       "check" : "The new tab carries the same identity and test tag",
+      "environment" : "desktop check on the test machine",
       "evidence" : "first tab: …537.36 DeviceLab-Test\/1.0 (+automated-testing; real-browser; device 4) | new tab: …537.36 DeviceLab-Test\/1.0 (+automated-testing; real-browser; device 4)",
-      "status" : "PASS"
+      "evidence_location" : "lab-desktop.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Desktop Chrome, own identity D4: The new tab carries the same identity and test tag"
     },
     {
       "area" : "Desktop Chrome, own identity D4",
       "check" : "Switching between tabs",
+      "environment" : "desktop check on the test machine",
       "evidence" : "tab 1: http:\/\/localhost:8765\/form; tab 2: http:\/\/localhost:8765\/page3?d=desktop4ctltab",
-      "status" : "PASS"
+      "evidence_location" : "lab-desktop.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Desktop Chrome, own identity D4: Switching between tabs"
     },
     {
       "area" : "Desktop Chrome, own identity D4",
       "check" : "Closing a tab",
+      "environment" : "desktop check on the test machine",
       "evidence" : "1 tab left, showing http:\/\/localhost:8765\/form",
-      "status" : "PASS"
+      "evidence_location" : "lab-desktop.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Desktop Chrome, own identity D4: Closing a tab"
     },
     {
       "area" : "Five genuine browsers at the same time",
       "check" : "Five separate browsers are open together",
-      "evidence" : "D1: chrome 158.0.8127.88 on linux, session 0d19dd44; D2: chrome 158.0.8127.88 on linux, session 5d54a143; D3: chrome 158.0.8127.88 on linux, session e51d52fa; D4: chrome 158.0.8127.88 on linux, session 99c85604; D5: chrome 158.0.8127.88 on linux, session d567754c",
-      "status" : "PASS"
+      "environment" : "desktop check on the test machine",
+      "evidence" : "D1: chrome 158.0.8127.88 on linux, session 9f180832; D2: chrome 158.0.8127.88 on linux, session 8b8fb401; D3: chrome 158.0.8127.88 on linux, session 0898ff18; D4: chrome 158.0.8127.88 on linux, session f572434c; D5: chrome 158.0.8127.88 on linux, session 376a7d8e",
+      "evidence_location" : "lab-desktop.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Five genuine browsers at the same time: Five separate browsers are open together"
     },
     {
       "area" : "Five genuine browsers at the same time",
       "check" : "Each one is reported as genuine Chrome showing a profile, not as a phone",
+      "environment" : "desktop check on the test machine",
       "evidence" : "D1: genuine Chrome on a computer, showing this device's profile (real browser, not this phone); D2: genuine Chrome on a computer, showing this device's profile (real browser, not this phone); D3: genuine Chrome on a computer, showing this device's profile (real browser, not this phone); D4: genuine Chrome on a computer, showing this device's profile (real browser, not this phone); D5: genuine Chrome on a computer, showing this device's profile (real browser, not this phone)",
-      "status" : "PASS"
+      "evidence_location" : "lab-desktop.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Five genuine browsers at the same time: Each one is reported as genuine Chrome showing a profile, not as a phone"
     },
     {
       "area" : "Five genuine browsers at the same time",
       "check" : "Cookies and storage stay separate between the five",
+      "environment" : "desktop check on the test machine",
       "evidence" : "D1: cookie five1, storage five1; D2: cookie five2, storage five2; D3: cookie five3, storage five3; D4: cookie five4, storage five4; D5: cookie five5, storage five5",
-      "status" : "PASS"
+      "evidence_location" : "lab-desktop.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Five genuine browsers at the same time: Cookies and storage stay separate between the five"
     },
     {
       "area" : "Five genuine browsers at the same time",
       "check" : "The website receives five different tagged identities, one per device",
+      "environment" : "desktop check on the test machine",
       "evidence" : "…utomated-testing; emulated-device; device 1; Apple iPhone 8) | …esting; emulated-device; device 2; Samsung Galaxy S25 Ultra) | …automated-testing; emulated-device; device 3; vivo X200 Pro) | …ated-testing; emulated-device; device 4; Google Pixel 9 Pro) | …tomated-testing; emulated-device; device 5; Xiaomi 15 Ultra) | D1: 375 wide, D2: 384 wide, D3: 420 wide, D4: 427 wide, D5: 411 wide",
-      "status" : "PASS"
+      "evidence_location" : "lab-desktop.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Five genuine browsers at the same time: The website receives five different tagged identities, one per device"
     }
   ],
   "counts" : {

@@ -5,16 +5,27 @@
 1. **The full app, on an iPhone simulator.** `.github/workflows/qa.yml` runs on a GitHub cloud Mac on every push to `main`.
    It builds the app, opens it on an iPhone simulator, and runs `Tests/DeviceLabTests` inside the running app
    against the test website `Tests/Fixture/server.py`. The results go to the `ci-results` branch.
-   Latest: **23 of 23 test groups passed, 455 checks PASS, 0 FAIL** (group 22 runs five genuine Chrome browsers at once through Claude's tools; group 23 is the live Anthropic API and is BLOCKED until the repository has the secret `ANTHROPIC_API_KEY`; group 20 checks the Android phone screen and Claude's phone tool against a stand-in Appium; group 21 checks site-owner verification, owner-approved test mode, the rate limit, Global Privacy Control and the phone apps Claude may use). The 9 PLATFORM LIMITATION results are iOS limits of the built-in browser; the same checks pass in a real Chrome (preinstalled on the cloud Mac, driven through the app's real-browser feature). They are, explained in
-   [QA_REPORT.md](QA_REPORT.md).
+   Latest (run 48863591629): **25 of 25 test groups passed; 486 PASS, 10 PARTLY, 10 BLOCKED, 1 NOT TESTED, 0 FAIL**.
+   Group 23 checks Claude's streaming, errors and key handling against a stand-in; group 24 checks the Safari
+   inspection code and the report rules. The live Anthropic API check is BLOCKED until the repository has the
+   secret `ANTHROPIC_API_KEY`. The full list is in [QA_RESULTS.md](QA_RESULTS.md); the story is in [QA_REPORT.md](QA_REPORT.md).
 2. **The injected JavaScript, in Chromium.** `Tests/WebScripts`: 32 of 32 checks pass.
 3. **Real Android and real Chrome.** `.github/workflows/android.yml` (Linux): Swift syntax check of every file, the
    app's real-browser code against desktop Chrome (61 of 61 PASS, with five browsers at once) and against genuine Chrome on Google's Android
    Emulator, Android 14 (63 PASS, 0 FAIL, 4 BLOCKED: a virtual phone is not the real handset), and the whole
    Android phone with its apps through Appium 4.1.0 (18 of 18 PASS). The Mac job runs the same lab against genuine
-   Safari with Apple's safaridriver, on the Mac (20 PASS) and on the iOS Simulator (19 PASS, 1 BLOCKED); Safari's own limits are listed as platform limitations. Results go to the
+   Safari with Apple's safaridriver (numbers in point 4). Results go to the
    `ci-results-android` branch.
-4. **Dates in the simulated time zone.** `node Tests/JS/dates/run.mjs`: 781,128 of 781,128 results equal.
+4. **Safari, native touch and the bridge on the Mac** (same `qa.yml` run): Safari on the Mac 36 PASS, 4 PARTLY,
+   5 BLOCKED; Safari on the iOS Simulator 38 PASS, 4 PARTLY, 4 BLOCKED; real finger input through the bridge and
+   Apple's XCUITest 18 PASS, 2 BLOCKED, 1 NOT TESTED.
+5. **The bridge's own tests.** `python3 -m unittest Tests/Bridge/test_bridge.py`: 49 of 49 (48 of 48 on the Mac
+   and on Linux in the last runs, before one more test was added).
+6. **Several Android emulators through the bridge** (`android.yml`, job "fleet"): 2 ran together on a machine with
+   2 cores and 7.7 GB; 7 PASS, 2 PARTLY, 1 BLOCKED, 2 NOT TESTED, **2 FAIL** (a bridge bug, fixed, not yet re-run).
+7. **The report maker.** `python3 Tests/Report/test_report.py`: 5 of 5. `python3 Tests/Report/make_report.py`
+   rebuilds `Docs/QA_RESULTS.md` from `Docs/qa/`.
+8. **Dates in the simulated time zone.** `node Tests/JS/dates/run.mjs`: 781,128 of 781,128 results equal.
 
    ```
    cd Tests/WebScripts && python3 extract.py && node run.js

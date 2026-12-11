@@ -3,152 +3,560 @@
     {
       "area" : "Genuine Safari on the iOS Simulator D1",
       "check" : "Safari starts under Apple's safaridriver",
+      "environment" : "safari check on macOS 15.8.3",
       "evidence" : "Safari 26.2 on iOS. Applied: . Not applied: Screen and user agent are the real device's or browser's own, not this profile's; Test tag and language: this browser service does not allow changing request headers. The browser still declares automation itself (navigator.webdriver); Time zone: this browser service does not allow setting it; Coordinates: this browser service does not allow setting them",
-      "status" : "PASS"
+      "evidence_location" : "lab-safari-simulator.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Genuine Safari on the iOS Simulator D1: Safari starts under Apple's safaridriver"
     },
     {
       "area" : "Genuine Safari on the iOS Simulator D1",
       "check" : "The engine is Apple's own WebKit Safari, not Chrome",
+      "environment" : "safari check on macOS 15.8.3",
       "evidence" : "Mozilla\/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit\/605.1.15 (KHTML, like Gecko) Version\/26.2 Mobile\/15E148 Safari\/604.1 | Apple Computer, Inc. | safari object: undefined | chrome object: undefined | touch points: 5 | screen: 402x874 at 3x",
-      "status" : "PASS"
+      "evidence_location" : "lab-safari-simulator.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Genuine Safari on the iOS Simulator D1: The engine is Apple's own WebKit Safari, not Chrome"
     },
     {
       "area" : "Genuine Safari on the iOS Simulator D1",
       "check" : "The app names this environment correctly",
+      "environment" : "safari check on macOS 15.8.3",
       "evidence" : "genuine Safari on Apple's iOS Simulator (virtual iPhone)",
-      "status" : "PASS"
+      "evidence_location" : "lab-safari-simulator.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Genuine Safari on the iOS Simulator D1: The app names this environment correctly"
     },
     {
       "area" : "Genuine Safari on the iOS Simulator D1",
       "check" : "Genuine iPhone 8 hardware",
+      "environment" : "safari check on macOS 15.8.3",
       "evidence" : "Safari and iOS were genuine, but they ran on Apple's iOS Simulator on a Mac (a virtual iPhone), not on a physical iPhone 8. That needs the phone itself, connected to a Mac.",
-      "status" : "BLOCKED"
+      "evidence_location" : "lab-safari-simulator.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "Safari and iOS were genuine, but they ran on Apple's iOS Simulator on a Mac (a virtual iPhone), not on a physical iPhone 8. That needs the phone itself, connected to a Mac.",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "BLOCKED",
+      "what_was_tested" : "Genuine Safari on the iOS Simulator D1: Genuine iPhone 8 hardware"
     },
     {
       "area" : "Genuine Safari on the iOS Simulator D1",
       "check" : "The website receives Safari's own request",
+      "environment" : "safari check on macOS 15.8.3",
       "evidence" : "User-Agent: Mozilla\/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit\/605.1.15 (KHTML, like Gecko) Version\/26.2 Mobile\/15E148 Safari\/604.1; Accept-Language: en-US,en;q=0.9",
-      "status" : "PASS"
+      "evidence_location" : "lab-safari-simulator.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Genuine Safari on the iOS Simulator D1: The website receives Safari's own request"
     },
     {
       "area" : "Genuine Safari on the iOS Simulator D1",
       "check" : "Automation is declared to the website",
+      "environment" : "safari check on macOS 15.8.3",
       "evidence" : "navigator.webdriver=true",
-      "status" : "PASS"
+      "evidence_location" : "lab-safari-simulator.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Genuine Safari on the iOS Simulator D1: Automation is declared to the website"
     },
     {
       "area" : "Genuine Safari on the iOS Simulator D1",
       "check" : "The DeviceLab test tag is on the requests",
+      "environment" : "safari check on macOS 15.8.3",
       "evidence" : "Safari does not let its driver change the user agent, so the tag cannot be added. Safari itself declares automation (navigator.webdriver is true). Screen and user agent are the real device's or browser's own, not this profile's; Test tag and language: this browser service does not allow changing request headers. The browser still declares automation itself (navigator.webdriver); Time zone: this browser service does not allow setting it; Coordinates: this browser service does not allow setting them",
-      "status" : "PLATFORM LIMITATION"
+      "evidence_location" : "lab-safari-simulator.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "Safari does not let its driver change the user agent, so the tag cannot be added. Safari itself declares automation (navigator.webdriver is true). Screen and user agent are the real device's or browser's own, not this profile's; Test tag and language: this browser service does not allow changing request headers. The browser still declares automation itself (navigator.webdriver); Time zone: this browser service does not allow setting it; Coordinates: this browser service does not allow setting them",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "BLOCKED",
+      "what_was_tested" : "Genuine Safari on the iOS Simulator D1: The DeviceLab test tag is on the requests"
     },
     {
       "area" : "Genuine Safari on the iOS Simulator D1",
-      "check" : "Network information comes from the browser (page timing)",
-      "evidence" : "4 entries; source: the page's timing records (finished requests of this page; failed ones and redirect hops are not listed by this browser). ? document \/net-test?d=safarisimctl · ? img \/img.png?d=safarisimctl&n=1 · ? img \/missing.png?d=safarisimctl · ? fetch \/img.png?d=safarisimctl&via=fetch",
-      "status" : "PASS"
+      "check" : "Network: requests of the page load come from the browser's own timing list",
+      "environment" : "safari check on macOS 15.8.3",
+      "evidence" : "5 lines; source: this browser's own page records: its timing list, plus a recorder DeviceLab places in the page after it has loaded (each line says which). ? document \/redirect?d=safarisimctl&to=%2Fnet-test%3Fd%3Dsafarisimctl · ? document \/net-test?d=safarisimctl · ? img \/img.png?d=safarisimctl&n=1 · ? img \/missing.png?d=safarisimctl · ? fetch \/img.png?d=safarisimctl&via=fetch",
+      "evidence_location" : "lab-safari-simulator.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Genuine Safari on the iOS Simulator D1: Network: requests of the page load come from the browser's own timing list"
     },
     {
       "area" : "Genuine Safari on the iOS Simulator D1",
-      "check" : "The website's own record shows the same requests",
+      "check" : "Network: the website's own record shows the same requests",
+      "environment" : "safari check on macOS 15.8.3",
       "evidence" : "website received \/img.png, \/missing.png, \/net-test, \/redirect",
-      "status" : "PASS"
+      "evidence_location" : "lab-safari-simulator.json and .log on the results branch",
+      "independently_verified" : "yes: the test website's own request record",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Genuine Safari on the iOS Simulator D1: Network: the website's own record shows the same requests"
     },
     {
       "area" : "Genuine Safari on the iOS Simulator D1",
-      "check" : "Failed requests and redirect hops in the network list",
-      "evidence" : "This browser's driver has no DevTools log. The list holds what the page's timing records hold: the failed request is not listed, the redirect hop is not listed.",
-      "status" : "PLATFORM LIMITATION"
+      "check" : "Network: start time and duration of the page load",
+      "environment" : "safari check on macOS 15.8.3",
+      "evidence" : "started 1797019439293 ms since 1970, took 165 ms, 1163 bytes",
+      "evidence_location" : "lab-safari-simulator.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Genuine Safari on the iOS Simulator D1: Network: start time and duration of the page load"
     },
     {
       "area" : "Genuine Safari on the iOS Simulator D1",
-      "check" : "Console messages and page errors are read from the browser",
-      "evidence" : "This browser does not hand out its console log over WebDriver (only Chrome does).",
-      "status" : "PLATFORM LIMITATION"
+      "check" : "Network: the redirect of the page load",
+      "environment" : "safari check on macOS 15.8.3",
+      "evidence" : "Shown: \/redirect?d=safarisimctl&to=%2Fnet-test%3Fd%3Dsafarisimctl led to \/net-test?d=safarisimctl (the address DeviceLab opened, and the browser's count of 1 redirect for this page load). Not shown: the redirect's own status code (302), which Safari does not give.",
+      "evidence_location" : "lab-safari-simulator.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "Shown: \/redirect?d=safarisimctl&to=%2Fnet-test%3Fd%3Dsafarisimctl led to \/net-test?d=safarisimctl (the address DeviceLab opened, and the browser's count of 1 redirect for this page load). Not shown: the redirect's own status code (302), which Safari does not give.",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PARTLY",
+      "what_was_tested" : "Genuine Safari on the iOS Simulator D1: Network: the redirect of the page load"
+    },
+    {
+      "area" : "Genuine Safari on the iOS Simulator D1",
+      "check" : "Network: status code of the page itself",
+      "environment" : "safari check on macOS 15.8.3",
+      "evidence" : "Safari's timing list has no status codes (responseStatus is missing), and its event stream sends no network events. The page loaded; its code is not available from this browser.",
+      "evidence_location" : "lab-safari-simulator.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "Safari's timing list has no status codes (responseStatus is missing), and its event stream sends no network events. The page loaded; its code is not available from this browser.",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "BLOCKED",
+      "what_was_tested" : "Genuine Safari on the iOS Simulator D1: Network: status code of the page itself"
+    },
+    {
+      "area" : "Genuine Safari on the iOS Simulator D1",
+      "check" : "Network: failed requests during the page load",
+      "environment" : "safari check on macOS 15.8.3",
+      "evidence" : "During the page load (before the recorder is in place) Safari gave: ssing.png?d=safarisimctl status none failure none. The website itself answered 404 for missing.png.",
+      "evidence_location" : "lab-safari-simulator.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "During the page load (before the recorder is in place) Safari gave: ssing.png?d=safarisimctl status none failure none. The website itself answered 404 for missing.png.",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "BLOCKED",
+      "what_was_tested" : "Genuine Safari on the iOS Simulator D1: Network: failed requests during the page load"
+    },
+    {
+      "area" : "Genuine Safari on the iOS Simulator D1",
+      "check" : "Network: the recorder is in the page and named as the source",
+      "environment" : "safari check on macOS 15.8.3",
+      "evidence" : "source: this browser's own page records: its timing list, plus a recorder DeviceLab places in the page after it has loaded (each line says which)",
+      "evidence_location" : "lab-safari-simulator.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Genuine Safari on the iOS Simulator D1: Network: the recorder is in the page and named as the source"
+    },
+    {
+      "area" : "Genuine Safari on the iOS Simulator D1",
+      "check" : "Network: a script request with method and status code",
+      "environment" : "safari check on macOS 15.8.3",
+      "evidence" : "GET \/img.png?d=safarisimctl&via=late-fetch → 200 [the browser's timing list and the page recorder] · GET \/missing.png?d=safarisimctl&via=late-fetch → 404 [the browser's timing list and the page recorder] · GET \/redirect?d=safarisimctl&to=%2Fimg.png%3Fd%3Dsafarisimctl%26 → ? [the browser's timing list] · POST \/collect?d=safarisimctl-late → 200 [the browser's timing list and the page recorder] · GET \/missing.png?d=safarisimctl&via=late-image → the page element reported a load error (this browser gives no reason) [the browser's timing list and the page element's error] · GET http:\/\/127.0.0.1:9\/late-refused → Load failed [the page recorder] · GET \/redirect?d=safarisimctl&to=%2Fimg.png%3Fd%3Dsafarisimctl%26 → ? (redirect) [the page recorder] · GET \/img.png?d=safarisimctl&via=late-redirect → 200 [the page recorder] · GET \/slow?d=safarisimctl&ms=6000 → under way [the page recorder]",
+      "evidence_location" : "lab-safari-simulator.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Genuine Safari on the iOS Simulator D1: Network: a script request with method and status code"
+    },
+    {
+      "area" : "Genuine Safari on the iOS Simulator D1",
+      "check" : "Network: a missing file is shown as 404",
+      "environment" : "safari check on macOS 15.8.3",
+      "evidence" : "missing.png by fetch: 404",
+      "evidence_location" : "lab-safari-simulator.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Genuine Safari on the iOS Simulator D1: Network: a missing file is shown as 404"
+    },
+    {
+      "area" : "Genuine Safari on the iOS Simulator D1",
+      "check" : "Network: a request that failed is shown with the browser's reason",
+      "environment" : "safari check on macOS 15.8.3",
+      "evidence" : "late-refused: Load failed",
+      "evidence_location" : "lab-safari-simulator.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Genuine Safari on the iOS Simulator D1: Network: a request that failed is shown with the browser's reason"
+    },
+    {
+      "area" : "Genuine Safari on the iOS Simulator D1",
+      "check" : "Network: a redirected script request shows where it led",
+      "environment" : "safari check on macOS 15.8.3",
+      "evidence" : "hop: \/redirect?d=safarisimctl&to=%2Fimg.png%3 → \/img.png?d=safarisimctl&via=late-redirect; final status 200",
+      "evidence_location" : "lab-safari-simulator.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Genuine Safari on the iOS Simulator D1: Network: a redirected script request shows where it led"
+    },
+    {
+      "area" : "Genuine Safari on the iOS Simulator D1",
+      "check" : "Network: an XMLHttpRequest with its method",
+      "environment" : "safari check on macOS 15.8.3",
+      "evidence" : "collect: POST 200",
+      "evidence_location" : "lab-safari-simulator.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Genuine Safari on the iOS Simulator D1: Network: an XMLHttpRequest with its method"
+    },
+    {
+      "area" : "Genuine Safari on the iOS Simulator D1",
+      "check" : "Network: a request is listed while it is still under way",
+      "environment" : "safari check on macOS 15.8.3",
+      "evidence" : "slow request after 2.5 s: under way since 1797019443316",
+      "evidence_location" : "lab-safari-simulator.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Genuine Safari on the iOS Simulator D1: Network: a request is listed while it is still under way"
+    },
+    {
+      "area" : "Genuine Safari on the iOS Simulator D1",
+      "check" : "Network: an image that fails later is listed as failed",
+      "environment" : "safari check on macOS 15.8.3",
+      "evidence" : "late image: failure the page element reported a load error (this browser gives no reason), status none [the browser's timing list and the page element's error]",
+      "evidence_location" : "lab-safari-simulator.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Genuine Safari on the iOS Simulator D1: Network: an image that fails later is listed as failed"
+    },
+    {
+      "area" : "Genuine Safari on the iOS Simulator D1",
+      "check" : "Network: the same request is later shown finished, with its duration",
+      "environment" : "safari check on macOS 15.8.3",
+      "evidence" : "slow request after 7 s: status 200, 6159 ms",
+      "evidence_location" : "lab-safari-simulator.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Genuine Safari on the iOS Simulator D1: Network: the same request is later shown finished, with its duration"
+    },
+    {
+      "area" : "Genuine Safari on the iOS Simulator D1",
+      "check" : "Network: the website's own record confirms the later requests",
+      "environment" : "safari check on macOS 15.8.3",
+      "evidence" : "website received: \/img.png via=late-fetch, \/img.png via=late-redirect, \/missing.png via=late-fetch, \/missing.png via=late-image",
+      "evidence_location" : "lab-safari-simulator.json and .log on the results branch",
+      "independently_verified" : "yes: the test website's own request record",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Genuine Safari on the iOS Simulator D1: Network: the website's own record confirms the later requests"
+    },
+    {
+      "area" : "Genuine Safari on the iOS Simulator D1",
+      "check" : "Network inspection as a whole in this browser",
+      "environment" : "safari check on macOS 15.8.3",
+      "evidence" : "Real requests of the real Safari session, from two of its own records. Limits: Requests of the page load itself are known from the browser's timing list only: address, type, start, duration and size. Safari leaves the status code and the method out of that list. The status code of the page itself is not given by Safari. Redirects of the page load: Safari gives their number for the same website only, not their addresses or codes. Redirects that pass through another website are not shown at all. Requests the page makes by script (fetch, XMLHttpRequest) after the recorder is in place are complete: method, status, failure, start and end, also while still under way. Images, styles and scripts that fail after the recorder is in place are listed as failed, without the reason (Safari gives the page none). Safari's event stream (WebDriver BiDi) accepts a network subscription and then sends no network events, so it cannot fill these gaps.",
+      "evidence_location" : "lab-safari-simulator.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "Real requests of the real Safari session, from two of its own records. Limits: Requests of the page load itself are known from the browser's timing list only: address, type, start, duration and size. Safari leaves the status code and the method out of that list. The status code of the page itself is not given by Safari. Redirects of the page load: Safari gives their number for the same website only, not their addresses or codes. Redirects that pass through another website are not shown at all. Requests the page makes by script (fetch, XMLHttpRequest) after the recorder is in place are complete: method, status, failure, start and end, also while still under way. Images, styles and scripts that fail after the recorder is in place are listed as failed, without the reason (Safari gives the page none). Safari's event stream (WebDriver BiDi) accepts a network subscription and then sends no network events, so it cannot fill these gaps.",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PARTLY",
+      "what_was_tested" : "Genuine Safari on the iOS Simulator D1: Network inspection as a whole in this browser"
+    },
+    {
+      "area" : "Genuine Safari on the iOS Simulator D1",
+      "check" : "Console: Safari's own event stream is connected and delivers",
+      "environment" : "safari check on macOS 15.8.3",
+      "evidence" : "WebDriver BiDi, switched on with safari:experimentalWebSocketUrl; events so far: browsingContext.domContentLoaded ×3, browsingContext.load ×3, browsingContext.navigationCommitted ×3, browsingContext.navigationStarted ×3, log.entryAdded ×3",
+      "evidence_location" : "lab-safari-simulator.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Genuine Safari on the iOS Simulator D1: Console: Safari's own event stream is connected and delivers"
+    },
+    {
+      "area" : "Genuine Safari on the iOS Simulator D1",
+      "check" : "Console: an error written while the page was loading is read from the browser",
+      "environment" : "safari check on macOS 15.8.3",
+      "evidence" : "[error] net-test console error at 1797019439390; read from the browser's own event stream (WebDriver BiDi)",
+      "evidence_location" : "lab-safari-simulator.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Genuine Safari on the iOS Simulator D1: Console: an error written while the page was loading is read from the browser"
+    },
+    {
+      "area" : "Genuine Safari on the iOS Simulator D1",
+      "check" : "Console: an error message with its time",
+      "environment" : "safari check on macOS 15.8.3",
+      "evidence" : "[error\/console] Not allowed to use restricted network port 9: http:\/\/127.0.0.1:9\/refus · [error\/console] net-test console error · [error\/console] Not allowed to use restricted network port 9: http:\/\/127.0.0.1:9\/late- · [error\/console] late console error safarisimctl (also in the event stream) · [warn\/console] late warning safarisimctl (also in the event stream) · [error\/javascript] TypeError: late uncaught safarisimctl line 4 (also in the event stream) · [error\/javascript] Unhandled Promise Rejection: Error: late rejection safarisimctl (also in the event stream)",
+      "evidence_location" : "lab-safari-simulator.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Genuine Safari on the iOS Simulator D1: Console: an error message with its time"
+    },
+    {
+      "area" : "Genuine Safari on the iOS Simulator D1",
+      "check" : "Console: a warning keeps its level",
+      "environment" : "safari check on macOS 15.8.3",
+      "evidence" : "level: warn",
+      "evidence_location" : "lab-safari-simulator.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Genuine Safari on the iOS Simulator D1: Console: a warning keeps its level"
+    },
+    {
+      "area" : "Genuine Safari on the iOS Simulator D1",
+      "check" : "Console: an uncaught page error is read",
+      "environment" : "safari check on macOS 15.8.3",
+      "evidence" : "uncaught: TypeError: late uncaught safarisimctl",
+      "evidence_location" : "lab-safari-simulator.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Genuine Safari on the iOS Simulator D1: Console: an uncaught page error is read"
+    },
+    {
+      "area" : "Genuine Safari on the iOS Simulator D1",
+      "check" : "Console: the uncaught error has a stack trace and a line",
+      "environment" : "safari check on macOS 15.8.3",
+      "evidence" : "line 4, column 69, source undefined; stack: brokenStep@\n@; read from a recorder DeviceLab placed in the page after it loaded",
+      "evidence_location" : "lab-safari-simulator.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Genuine Safari on the iOS Simulator D1: Console: the uncaught error has a stack trace and a line"
+    },
+    {
+      "area" : "Genuine Safari on the iOS Simulator D1",
+      "check" : "Console: an unhandled promise rejection is read",
+      "environment" : "safari check on macOS 15.8.3",
+      "evidence" : "rejection: Unhandled Promise Rejection: Error: late rejection safarisimctl",
+      "evidence_location" : "lab-safari-simulator.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Genuine Safari on the iOS Simulator D1: Console: an unhandled promise rejection is read"
+    },
+    {
+      "area" : "Genuine Safari on the iOS Simulator D1",
+      "check" : "Console: Safari's event stream reports the same errors as the recorder",
+      "environment" : "safari check on macOS 15.8.3",
+      "evidence" : "4 of the 4 late messages are also in the browser's own event stream",
+      "evidence_location" : "lab-safari-simulator.json and .log on the results branch",
+      "independently_verified" : "yes: two separate records of the same browser agree",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Genuine Safari on the iOS Simulator D1: Console: Safari's event stream reports the same errors as the recorder"
+    },
+    {
+      "area" : "Genuine Safari on the iOS Simulator D1",
+      "check" : "Console and page errors as a whole in this browser",
+      "environment" : "safari check on macOS 15.8.3",
+      "evidence" : "Sources: the browser's own event stream (WebDriver BiDi); a recorder DeviceLab placed in the page after it loaded. Limits: The browser's event stream gives the message, level and time of every console call and uncaught error, also during the page load, but no file, line or stack. The recorder adds file, line, column and stack, but only for messages after it was placed in the page.",
+      "evidence_location" : "lab-safari-simulator.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "Sources: the browser's own event stream (WebDriver BiDi); a recorder DeviceLab placed in the page after it loaded. Limits: The browser's event stream gives the message, level and time of every console call and uncaught error, also during the page load, but no file, line or stack. The recorder adds file, line, column and stack, but only for messages after it was placed in the page.",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PARTLY",
+      "what_was_tested" : "Genuine Safari on the iOS Simulator D1: Console and page errors as a whole in this browser"
     },
     {
       "area" : "Genuine Safari on the iOS Simulator D1",
       "check" : "Loading times are measured by the browser",
-      "evidence" : "first byte 59 ms, DOM ready 122 ms, load 263 ms, first paint 124 ms, 3 resources, viewport (\n    402,\n    714\n)",
-      "status" : "PASS"
+      "environment" : "safari check on macOS 15.8.3",
+      "evidence" : "first byte 82 ms, DOM ready 97 ms, load 165 ms, first paint 98 ms, 9 resources, viewport (\n    402,\n    714\n)",
+      "evidence_location" : "lab-safari-simulator.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Genuine Safari on the iOS Simulator D1: Loading times are measured by the browser"
     },
     {
       "area" : "Genuine Safari on the iOS Simulator D1",
       "check" : "A click on a button, found by its text",
+      "environment" : "safari check on macOS 15.8.3",
       "evidence" : "the page's state text is 'clicked'; done by a script in the page (the driver's own input did not reach the page in this browser, so the event is not marked as trusted)",
-      "status" : "PASS"
+      "evidence_location" : "lab-safari-simulator.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Genuine Safari on the iOS Simulator D1: A click on a button, found by its text"
     },
     {
       "area" : "Genuine Safari on the iOS Simulator D1",
       "check" : "The driver's own tap reaches the page",
-      "evidence" : "In this browser the driver's tap produced no click on the page, so DeviceLab clicked by a script instead. The click works, but the page can tell it was not a finger (the event is not marked as trusted).",
-      "status" : "PLATFORM LIMITATION"
+      "environment" : "safari check on macOS 15.8.3",
+      "evidence" : "In this browser the driver's tap produced no click on the page, so DeviceLab clicked by a script instead and says so. The click works, but the page can tell it was not a finger (the event is not marked as trusted). Real finger input on the simulator is done by the touch agent instead (see the native-touch check).",
+      "evidence_location" : "lab-safari-simulator.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "In this browser the driver's tap produced no click on the page, so DeviceLab clicked by a script instead and says so. The click works, but the page can tell it was not a finger (the event is not marked as trusted). Real finger input on the simulator is done by the touch agent instead (see the native-touch check).",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PARTLY",
+      "what_was_tested" : "Genuine Safari on the iOS Simulator D1: The driver's own tap reaches the page"
     },
     {
       "area" : "Genuine Safari on the iOS Simulator D1",
       "check" : "A click on a link, found by its selector, loads the next page",
+      "environment" : "safari check on macOS 15.8.3",
       "evidence" : "browser is at http:\/\/127.0.0.1:8765\/page2?d=safarisimctl; website received \/page2: true",
-      "status" : "PASS"
+      "evidence_location" : "lab-safari-simulator.json and .log on the results branch",
+      "independently_verified" : "yes: the evidence quotes the test website's own record",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Genuine Safari on the iOS Simulator D1: A click on a link, found by its selector, loads the next page"
     },
     {
       "area" : "Genuine Safari on the iOS Simulator D1",
       "check" : "Back and forward",
+      "environment" : "safari check on macOS 15.8.3",
       "evidence" : "back: http:\/\/127.0.0.1:8765\/net-test?d=safarisimctl; forward: http:\/\/127.0.0.1:8765\/page2?d=safarisimctl",
-      "status" : "PASS"
+      "evidence_location" : "lab-safari-simulator.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Genuine Safari on the iOS Simulator D1: Back and forward"
     },
     {
       "area" : "Genuine Safari on the iOS Simulator D1",
       "check" : "Refresh loads the page again from the website",
+      "environment" : "safari check on macOS 15.8.3",
       "evidence" : "the website received \/page2 1 time(s) before and 2 after the refresh",
-      "status" : "PASS"
+      "evidence_location" : "lab-safari-simulator.json and .log on the results branch",
+      "independently_verified" : "yes: the evidence quotes the test website's own record",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Genuine Safari on the iOS Simulator D1: Refresh loads the page again from the website"
     },
     {
       "area" : "Genuine Safari on the iOS Simulator D1",
       "check" : "Scrolling moves the real page",
+      "environment" : "safari check on macOS 15.8.3",
       "evidence" : "the page is scrolled down by 600 points",
-      "status" : "PASS"
+      "evidence_location" : "lab-safari-simulator.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Genuine Safari on the iOS Simulator D1: Scrolling moves the real page"
     },
     {
       "area" : "Genuine Safari on the iOS Simulator D1",
       "check" : "A form is filled in and sent, and the website receives it",
+      "environment" : "safari check on macOS 15.8.3",
       "evidence" : "page answered: Received {\"name\": \"Grace safarisimctl\", \"email\": \"grace@example.com\", \"topic\": \"General\"}; website received: name=Grace+safarisimctl&email=grace%40example.com&topic=General&message=&file=; typed by a script in the page (the driver's own input did not reach the page in this browser, so the event is not marked as trusted)",
-      "status" : "PASS"
+      "evidence_location" : "lab-safari-simulator.json and .log on the results branch",
+      "independently_verified" : "yes: the evidence quotes the test website's own record",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Genuine Safari on the iOS Simulator D1: A form is filled in and sent, and the website receives it"
     },
     {
       "area" : "Genuine Safari on the iOS Simulator D1",
       "check" : "A new tab opens and loads a page",
+      "environment" : "safari check on macOS 15.8.3",
       "evidence" : "2 tabs, tab 2 in front; website received \/page3: true",
-      "status" : "PASS"
+      "evidence_location" : "lab-safari-simulator.json and .log on the results branch",
+      "independently_verified" : "yes: the evidence quotes the test website's own record",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Genuine Safari on the iOS Simulator D1: A new tab opens and loads a page"
     },
     {
       "area" : "Genuine Safari on the iOS Simulator D1",
       "check" : "Switching between tabs",
+      "environment" : "safari check on macOS 15.8.3",
       "evidence" : "tab 1: http:\/\/127.0.0.1:8765\/form; tab 2: http:\/\/127.0.0.1:8765\/page3?d=safarisimctltab",
-      "status" : "PASS"
+      "evidence_location" : "lab-safari-simulator.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Genuine Safari on the iOS Simulator D1: Switching between tabs"
     },
     {
       "area" : "Genuine Safari on the iOS Simulator D1",
       "check" : "Closing a tab",
+      "environment" : "safari check on macOS 15.8.3",
       "evidence" : "1 tab left, showing http:\/\/127.0.0.1:8765\/form",
-      "status" : "PASS"
+      "evidence_location" : "lab-safari-simulator.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Genuine Safari on the iOS Simulator D1: Closing a tab"
     },
     {
       "area" : "Genuine Safari on the iOS Simulator D1",
       "check" : "A screenshot comes back from Safari",
-      "evidence" : "127258 bytes, saved as safari-simulator-device1.png",
-      "status" : "PASS"
+      "environment" : "safari check on macOS 15.8.3",
+      "evidence" : "126042 bytes, saved as safari-simulator-device1.png",
+      "evidence_location" : "lab-safari-simulator.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Genuine Safari on the iOS Simulator D1: A screenshot comes back from Safari"
     },
     {
       "area" : "Genuine Safari on the iOS Simulator D1",
       "check" : "A new Safari session starts without the earlier session's cookie",
+      "environment" : "safari check on macOS 15.8.3",
       "evidence" : "first session had 'st=safarisimkeep; probe_seen_safarisim=1'; second session: server saw cookie st=(none)",
-      "status" : "PASS"
+      "evidence_location" : "lab-safari-simulator.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Genuine Safari on the iOS Simulator D1: A new Safari session starts without the earlier session's cookie"
     }
   ],
   "counts" : {
-    "BLOCKED" : 1,
-    "PASS" : 19,
-    "PLATFORM LIMITATION" : 4
+    "BLOCKED" : 4,
+    "PARTLY" : 4,
+    "PASS" : 38
   },
   "hub" : "http:\/\/127.0.0.1:9516",
   "mode" : "safari",

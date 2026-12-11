@@ -3,110 +3,218 @@
     {
       "area" : "Android phone with apps (Appium), D4",
       "check" : "The screen reader turns Android's screen tree into tappable items",
+      "environment" : "phone check on Android 14 (API 34), device model sdk_gphone64_x86_64, Chrome versionName=113.0.5672.136",
       "evidence" : "Wi-Fi & network at 0.500,0.083",
-      "status" : "PASS"
+      "evidence_location" : "lab-phone.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Android phone with apps (Appium), D4: The screen reader turns Android's screen tree into tappable items"
     },
     {
       "area" : "Android phone with apps (Appium), D4",
       "check" : "Appium connects and the phone reports itself",
+      "environment" : "phone check on Android 14 (API 34), device model sdk_gphone64_x86_64, Chrome versionName=113.0.5672.136",
       "evidence" : "Phone: Google sdk_gphone64_x86_64; Kind: virtual phone: a genuine Android system on an emulator; Android: 14 (API 34); Brand: google; Screen: 1080x2400 at 420 dpi; Language and region: de_DE; Time zone: Etc\/UTC; Mobile network: T-Mobile; Connections: MOBILE, WIFI",
-      "status" : "PASS"
+      "evidence_location" : "lab-phone.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Android phone with apps (Appium), D4: Appium connects and the phone reports itself"
     },
     {
       "area" : "Android phone with apps (Appium), D4",
       "check" : "Profile settings applied on the phone",
+      "environment" : "phone check on Android 14 (API 34), device model sdk_gphone64_x86_64, Chrome versionName=113.0.5672.136",
       "evidence" : "applied: Phone language and region de_DE (the phone reports de_DE); GPS position Berlin (52.52, 13.405), as a test location of this phone (the phone reports 52.52, 13.4049983) | not applied: Time zone: Android keeps its own setting (Etc\/UTC). Change it in the phone's Settings → System → Date & time if needed.; Screen, model and hardware: the phone's own. A real phone is exactly what it is",
-      "status" : "PASS"
+      "evidence_location" : "lab-phone.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Android phone with apps (Appium), D4: Profile settings applied on the phone"
     },
     {
       "area" : "Android phone with apps (Appium), D4",
       "check" : "The phone's own language and region follow the profile",
+      "environment" : "phone check on Android 14 (API 34), device model sdk_gphone64_x86_64, Chrome versionName=113.0.5672.136",
       "evidence" : "profile de_DE, phone reports de_DE",
-      "status" : "PASS"
+      "evidence_location" : "lab-phone.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Android phone with apps (Appium), D4: The phone's own language and region follow the profile"
     },
     {
       "area" : "Android phone with apps (Appium), D4",
       "check" : "The phone's GPS reports the profile's position",
+      "environment" : "phone check on Android 14 (API 34), device model sdk_gphone64_x86_64, Chrome versionName=113.0.5672.136",
       "evidence" : "profile 52.52, 13.405; phone 52.52, 13.4049983",
-      "status" : "PASS"
+      "evidence_location" : "lab-phone.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Android phone with apps (Appium), D4: The phone's GPS reports the profile's position"
     },
     {
       "area" : "Android phone with apps (Appium), D4",
       "check" : "A screenshot of the whole phone screen",
-      "evidence" : "533868 bytes of PNG",
-      "status" : "PASS"
+      "environment" : "phone check on Android 14 (API 34), device model sdk_gphone64_x86_64, Chrome versionName=113.0.5672.136",
+      "evidence" : "535582 bytes of PNG",
+      "evidence_location" : "lab-phone.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Android phone with apps (Appium), D4: A screenshot of the whole phone screen"
     },
     {
       "area" : "Android phone with apps (Appium), D4",
       "check" : "Opens an installed app (Settings)",
+      "environment" : "phone check on Android 14 (API 34), device model sdk_gphone64_x86_64, Chrome versionName=113.0.5672.136",
       "evidence" : "app in front: com.android.settings",
-      "status" : "PASS"
+      "evidence_location" : "lab-phone.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Android phone with apps (Appium), D4: Opens an installed app (Settings)"
     },
     {
       "area" : "Android phone with apps (Appium), D4",
       "check" : "Android's \"not responding\" message was answered with Wait",
+      "environment" : "phone check on Android 14 (API 34), device model sdk_gphone64_x86_64, Chrome versionName=113.0.5672.136",
       "evidence" : "it covered the Settings app on the emulator",
-      "status" : "PASS"
+      "evidence_location" : "lab-phone.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Android phone with apps (Appium), D4: Android's \"not responding\" message was answered with Wait"
     },
     {
       "area" : "Android phone with apps (Appium), D4",
       "check" : "Reads the app's screen (texts and buttons)",
+      "environment" : "phone check on Android 14 (API 34), device model sdk_gphone64_x86_64, Chrome versionName=113.0.5672.136",
       "evidence" : "Profilbild, zum Öffnen des Google-Kontos doppeltippen · Einstellungen · Einstellungen durchsuchen · Netzwerk und Internet · Mobile Daten, WLAN, Hotspot · Verbundene Geräte · Bluetooth, Kopplung · Apps · Assistant, kürzlich geöffnete Apps, Standard-Apps · Benachrichtigungen · Benachrichtigungsverlauf, Unterhaltungen · Akku",
-      "status" : "PASS"
+      "evidence_location" : "lab-phone.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Android phone with apps (Appium), D4: Reads the app's screen (texts and buttons)"
     },
     {
       "area" : "Android phone with apps (Appium), D4",
       "check" : "Taps an item by its text and the app reacts",
+      "environment" : "phone check on Android 14 (API 34), device model sdk_gphone64_x86_64, Chrome versionName=113.0.5672.136",
       "evidence" : "tapped \"Netzwerk und Internet\"; screen now: ",
-      "status" : "PASS"
+      "evidence_location" : "lab-phone.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Android phone with apps (Appium), D4: Taps an item by its text and the app reacts"
     },
     {
       "area" : "Android phone with apps (Appium), D4",
       "check" : "The Back key goes back",
+      "environment" : "phone check on Android 14 (API 34), device model sdk_gphone64_x86_64, Chrome versionName=113.0.5672.136",
       "evidence" : "after Back: Profilbild, zum Öffnen des Google-Kontos doppeltippen · Einstellungen · Einstellungen durchsuchen · Netzwerk und Internet · Mobile Daten, WLAN, Hotspot · Verbundene Geräte · Bluetooth, Kopplung · Apps",
-      "status" : "PASS"
+      "evidence_location" : "lab-phone.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Android phone with apps (Appium), D4: The Back key goes back"
     },
     {
       "area" : "Android phone with apps (Appium), D4",
       "check" : "A finger swipe on the screen",
+      "environment" : "phone check on Android 14 (API 34), device model sdk_gphone64_x86_64, Chrome versionName=113.0.5672.136",
       "evidence" : "swiped up in Settings",
-      "status" : "PASS"
+      "evidence_location" : "lab-phone.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Android phone with apps (Appium), D4: A finger swipe on the screen"
     },
     {
       "area" : "Android phone with apps (Appium), D4",
       "check" : "The Home key leaves the app",
+      "environment" : "phone check on Android 14 (API 34), device model sdk_gphone64_x86_64, Chrome versionName=113.0.5672.136",
       "evidence" : "app in front after Home: com.google.android.apps.nexuslauncher",
-      "status" : "PASS"
+      "evidence_location" : "lab-phone.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Android phone with apps (Appium), D4: The Home key leaves the app"
     },
     {
       "area" : "Android phone with apps (Appium), D4",
       "check" : "Opens a link in the phone's own browser and the website gets the phone's real request",
+      "environment" : "phone check on Android 14 (API 34), device model sdk_gphone64_x86_64, Chrome versionName=113.0.5672.136",
       "evidence" : "User-Agent: Mozilla\/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit\/537.36 (KHTML, like Gecko) Chrome\/113.0.0.0 Mobile Safari\/537.36; Accept-Language: en-US,en;q=0.9; page report: received",
-      "status" : "PASS"
+      "evidence_location" : "lab-phone.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Android phone with apps (Appium), D4: Opens a link in the phone's own browser and the website gets the phone's real request"
     },
     {
       "area" : "Android phone with apps (Appium), D4",
       "check" : "The link opened in an app",
+      "environment" : "phone check on Android 14 (API 34), device model sdk_gphone64_x86_64, Chrome versionName=113.0.5672.136",
       "evidence" : "app in front: com.android.chrome",
-      "status" : "PASS"
+      "evidence_location" : "lab-phone.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Android phone with apps (Appium), D4: The link opened in an app"
     },
     {
       "area" : "Android phone with apps (Appium), D4",
       "check" : "Types with the phone's keyboard into the web page's form field",
+      "environment" : "phone check on Android 14 (API 34), device model sdk_gphone64_x86_64, Chrome versionName=113.0.5672.136",
       "evidence" : "typed into name; fields now: name=\"Hallo42\", email=\"\", message=\"\", com.android.chrome:id\/url_bar=\"localhost:8765\/form?d=phone4\"",
-      "status" : "PASS"
+      "evidence_location" : "lab-phone.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Android phone with apps (Appium), D4: Types with the phone's keyboard into the web page's form field"
     },
     {
       "area" : "Android phone with apps (Appium), D4",
       "check" : "Closes an app",
+      "environment" : "phone check on Android 14 (API 34), device model sdk_gphone64_x86_64, Chrome versionName=113.0.5672.136",
       "evidence" : "closed com.android.chrome; in front now: com.google.android.apps.nexuslauncher",
-      "status" : "PASS"
+      "evidence_location" : "lab-phone.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Android phone with apps (Appium), D4: Closes an app"
     },
     {
       "area" : "Android phone with apps (Appium), D4",
       "check" : "Knows which apps are installed",
+      "environment" : "phone check on Android 14 (API 34), device model sdk_gphone64_x86_64, Chrome versionName=113.0.5672.136",
       "evidence" : "Chrome installed: true; made-up app installed: false",
-      "status" : "PASS"
+      "evidence_location" : "lab-phone.json and .log on the results branch",
+      "independently_verified" : "no: read from the browser or device under test",
+      "limitations" : "",
+      "method" : "The app's own real-browser code, built as a command-line program, against a local test website",
+      "status" : "PASS",
+      "what_was_tested" : "Android phone with apps (Appium), D4: Knows which apps are installed"
     }
   ],
   "counts" : {

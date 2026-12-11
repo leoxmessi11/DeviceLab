@@ -1,0 +1,211 @@
+test_no_driver_is_said_plainly (__main__.ChoosingTheDriver.test_no_driver_is_said_plainly) ... ok
+test_the_driver_matching_the_phones_chrome_is_chosen (__main__.ChoosingTheDriver.test_the_driver_matching_the_phones_chrome_is_chosen) ... ok
+test_starts_until_memory_would_run_out_then_says_so (__main__.EmulatorCapacity.test_starts_until_memory_would_run_out_then_says_so) ... /home/runner/work/DeviceLab/DeviceLab/app/Tests/Bridge/test_bridge.py:816: ResourceWarning: unclosed file <_io.BufferedWriter name='/tmp/tmp0hqqetq9/emulator-devicelab-2.log'>
+  self.assertEqual(emulators.start("devicelab-2", 1536, 1), "emulator-5554")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/work/DeviceLab/DeviceLab/app/Tests/Bridge/test_bridge.py:817: ResourceWarning: unclosed file <_io.BufferedWriter name='/tmp/tmp0hqqetq9/emulator-devicelab-3.log'>
+  self.assertEqual(emulators.start("devicelab-3", 1536, 1), "emulator-5556")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_the_limit_still_applies_with_plenty_of_memory (__main__.EmulatorCapacity.test_the_limit_still_applies_with_plenty_of_memory) ... /home/runner/work/DeviceLab/DeviceLab/app/Tests/Bridge/test_bridge.py:827: ResourceWarning: unclosed file <_io.BufferedWriter name='/tmp/tmp4wu0eqbr/emulator-devicelab-2.log'>
+  emulators.start("devicelab-2", 1536)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_unknown_emulator_names_are_refused (__main__.EmulatorCapacity.test_unknown_emulator_names_are_refused) ... ok
+test_encrypted_bridge_and_its_certificate_check (__main__.Encrypted.test_encrypted_bridge_and_its_certificate_check) ... /home/runner/work/DeviceLab/DeviceLab/app/Tests/Bridge/../../Host/devicelab_bridge.py:1128: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpyoh2gbpj/cert.pem' mode='r' encoding='UTF-8'>
+  return hashlib.sha256(ssl.PEM_cert_to_DER_cert(open(cert_path).read())).hexdigest()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+19:57:11 127.0.0.1 GET /bridge/devices -> 200
+/home/runner/work/DeviceLab/DeviceLab/app/Tests/Bridge/../../Host/devicelab_bridge.py:1136: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpyoh2gbpj/cert-addresses.txt' mode='r' encoding='UTF-8'>
+  fresh = os.path.exists(cert) and os.path.exists(key) and os.path.exists(names_file) and open(names_file).read() == wanted \
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_a_plain_request_to_the_stream_address_is_refused (__main__.EventStreamPassedOn.test_a_plain_request_to_the_stream_address_is_refused) ... 19:57:11 127.0.0.1 POST /d/R5CX1234567/chrome/session -> 200
+19:57:11 127.0.0.1 GET /d/R5CX1234567/chrome/events/stream-session-0001 -> 400
+ok
+test_bytes_pass_both_ways_and_the_key_stays_at_the_bridge (__main__.EventStreamPassedOn.test_bytes_pass_both_ways_and_the_key_stays_at_the_bridge) ... 19:57:12 127.0.0.1 POST /d/R5CX1234567/chrome/session -> 200
+19:57:12 127.0.0.1 event stream of stream-s… opened
+ok
+test_stream_needs_the_key_the_right_phone_and_a_known_session (__main__.EventStreamPassedOn.test_stream_needs_the_key_the_right_phone_and_a_known_session) ... 19:57:13 127.0.0.1 POST /d/R5CX1234567/chrome/session -> 200
+19:57:13 127.0.0.1 GET /d/R5CX1234567/chrome/events/stream-session-0001 -> 401
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 46296)
+19:57:13 127.0.0.1 GET /d/R5CX1234567/chrome/events/stream-session-0001 -> 401
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 46304)
+19:57:13 127.0.0.1 GET /d/PIXEL0001/chrome/events/stream-session-0001 -> 404
+19:57:13 127.0.0.1 GET /d/R5CX1234567/appium/events/stream-session-0001 -> 404
+19:57:13 127.0.0.1 GET /d/R5CX1234567/chrome/events/someone-elses-session -> 404
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/usr/lib/python3.12/socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/usr/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/usr/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/usr/lib/python3.12/socketserver.py", line 761, in __init__
+    self.handle()
+  File "/usr/lib/python3.12/http/server.py", line 438, in handle
+    self.handle_one_request()
+  File "/usr/lib/python3.12/socketserver.py", line 761, in __init__
+    self.handle()
+  File "/usr/lib/python3.12/http/server.py", line 404, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/socket.py", line 707, in readinto
+    return self._sock.recv_into(b)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/http/server.py", line 438, in handle
+    self.handle_one_request()
+ConnectionResetError: [Errno 104] Connection reset by peer
+  File "/usr/lib/python3.12/http/server.py", line 404, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+----------------------------------------
+  File "/usr/lib/python3.12/socket.py", line 707, in readinto
+    return self._sock.recv_into(b)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [Errno 104] Connection reset by peer
+----------------------------------------
+ok
+test_the_stream_address_is_replaced_by_the_bridges_own (__main__.EventStreamPassedOn.test_the_stream_address_is_replaced_by_the_bridges_own) ... 19:57:14 127.0.0.1 POST /d/R5CX1234567/chrome/session -> 200
+ok
+test_a_phone_is_called_physical_only_when_it_says_so (__main__.ReadingPhones.test_a_phone_is_called_physical_only_when_it_says_so) ... ok
+test_adb_list_is_read_with_every_state (__main__.ReadingPhones.test_adb_list_is_read_with_every_state) ... ok
+test_an_emulator_is_never_matched_to_a_handset (__main__.ReadingPhones.test_an_emulator_is_never_matched_to_a_handset) ... ok
+test_apple_device_list_is_read (__main__.ReadingPhones.test_apple_device_list_is_read) ... ok
+test_states_come_with_plain_advice (__main__.ReadingPhones.test_states_come_with_plain_advice) ... ok
+test_the_five_models_are_matched_by_the_phones_own_model_code (__main__.ReadingPhones.test_the_five_models_are_matched_by_the_phones_own_model_code) ... ok
+test_a_new_session_replaces_a_stale_one_on_the_same_phone (__main__.TheBridge.test_a_new_session_replaces_a_stale_one_on_the_same_phone) ... 19:57:15 127.0.0.1 POST /d/R5CX123ABC/chrome/session -> 200
+19:57:15 127.0.0.1 POST /d/R5CX123ABC/chrome/session -> 200
+ok
+test_a_phone_that_is_still_starting_is_not_offered_yet (__main__.TheBridge.test_a_phone_that_is_still_starting_is_not_offered_yet) ... 19:57:16 127.0.0.1 GET /bridge/devices/emulator-5556 -> 200
+19:57:16 127.0.0.1 POST /d/emulator-5556/chrome/session -> 503
+19:57:16 127.0.0.1 GET /bridge/devices/emulator-5556 -> 200
+19:57:16 127.0.0.1 POST /d/emulator-5556/chrome/session -> 200
+ok
+test_a_session_opens_the_phone_of_its_address_whatever_was_asked (__main__.TheBridge.test_a_session_opens_the_phone_of_its_address_whatever_was_asked) ... 19:57:17 127.0.0.1 POST /d/PIX9PRO001/chrome/session -> 200
+ok
+test_an_unauthorized_phone_gets_advice_not_a_session (__main__.TheBridge.test_an_unauthorized_phone_gets_advice_not_a_session) ... 19:57:18 127.0.0.1 POST /d/NEWPHONE01/chrome/session -> 503
+19:57:18 127.0.0.1 GET /bridge/devices/NEWPHONE01/screenshot -> 503
+ok
+test_browser_and_app_sessions_of_one_phone_live_side_by_side (__main__.TheBridge.test_browser_and_app_sessions_of_one_phone_live_side_by_side) ... 19:57:19 127.0.0.1 POST /d/R5CX123ABC/chrome/session -> 200
+19:57:19 127.0.0.1 POST /d/R5CX123ABC/appium/session -> 200
+ok
+test_closing_a_session_ends_it (__main__.TheBridge.test_closing_a_session_ends_it) ... 19:57:19 127.0.0.1 POST /d/R5CX123ABC/chrome/session -> 200
+19:57:19 127.0.0.1 DELETE /d/R5CX123ABC/chrome/session/sess0007-aaaa-bbbb -> 200
+19:57:19 127.0.0.1 GET /d/R5CX123ABC/chrome/session/sess0007-aaaa-bbbb/url -> 404
+ok
+test_devices_are_listed_as_what_they_are (__main__.TheBridge.test_devices_are_listed_as_what_they_are) ... 19:57:20 127.0.0.1 GET /bridge/devices -> 200
+19:57:20 127.0.0.1 GET /bridge/info -> 200
+ok
+test_everything_else_needs_the_key (__main__.TheBridge.test_everything_else_needs_the_key) ... 19:57:21 127.0.0.1 GET /bridge/devices -> 401
+19:57:21 127.0.0.1 GET /bridge/devices -> 401
+19:57:21 127.0.0.1 GET /bridge/devices -> 401
+19:57:21 127.0.0.1 GET /bridge/info -> 401
+19:57:21 127.0.0.1 GET /bridge/info -> 401
+19:57:21 127.0.0.1 GET /bridge/info -> 401
+19:57:21 127.0.0.1 GET /bridge/devices/R5CX123ABC/screenshot -> 401
+19:57:21 127.0.0.1 GET /bridge/devices/R5CX123ABC/screenshot -> 401
+19:57:22 127.0.0.1 GET /bridge/devices/R5CX123ABC/screenshot -> 401
+19:57:22 127.0.0.1 POST /d/R5CX123ABC/chrome/session -> 401
+19:57:22 127.0.0.1 POST /d/R5CX123ABC/chrome/session -> 401
+19:57:22 127.0.0.1 POST /d/R5CX123ABC/chrome/session -> 401
+19:57:22 127.0.0.1 GET /d/R5CX123ABC/chrome/status -> 401
+19:57:22 127.0.0.1 GET /d/R5CX123ABC/chrome/status -> 401
+19:57:22 127.0.0.1 GET /d/R5CX123ABC/chrome/status -> 401
+ok
+test_one_phones_session_cannot_be_used_through_another_phone (__main__.TheBridge.test_one_phones_session_cannot_be_used_through_another_phone) ... 19:57:22 127.0.0.1 POST /d/R5CX123ABC/chrome/session -> 200
+19:57:22 127.0.0.1 POST /d/PIX9PRO001/chrome/session -> 200
+19:57:23 127.0.0.1 GET /d/R5CX123ABC/chrome/session/sess0008-aaaa-bbbb/url -> 200
+19:57:23 127.0.0.1 GET /d/PIX9PRO001/chrome/session/sess0008-aaaa-bbbb/url -> 404
+19:57:23 127.0.0.1 GET /d/R5CX123ABC/chrome/session/sess0009-aaaa-bbbb/url -> 404
+19:57:23 127.0.0.1 GET /d/R5CX123ABC/appium/session/sess0008-aaaa-bbbb/url -> 404
+19:57:23 127.0.0.1 GET /d/R5CX123ABC/chrome/session/made-up-id/url -> 404
+ok
+test_only_addresses_of_your_own_network_are_answered (__main__.TheBridge.test_only_addresses_of_your_own_network_are_answered) ... ok
+test_screenshot_comes_from_the_named_phone (__main__.TheBridge.test_screenshot_comes_from_the_named_phone) ... 19:57:25 127.0.0.1 GET /bridge/devices/PIX9PRO001/screenshot -> 200
+ok
+test_status_says_only_that_a_bridge_is_here (__main__.TheBridge.test_status_says_only_that_a_bridge_is_here) ... 19:57:26 127.0.0.1 GET /status -> 200
+ok
+test_the_key_never_reaches_the_driver_program (__main__.TheBridge.test_the_key_never_reaches_the_driver_program) ... 19:57:27 127.0.0.1 POST /d/R5CX123ABC/chrome/session -> 200
+ok
+test_this_computers_website_port_is_passed_to_each_phone_when_it_comes_online (__main__.TheBridge.test_this_computers_website_port_is_passed_to_each_phone_when_it_comes_online) ... ok
+test_unknown_phone_and_bad_names_are_refused (__main__.TheBridge.test_unknown_phone_and_bad_names_are_refused) ... 19:57:29 127.0.0.1 GET /bridge/devices/NOPE -> 404
+19:57:29 127.0.0.1 POST /d/NOPE/chrome/session -> 404
+19:57:29 127.0.0.1 POST /d/R5CX123ABC;rm/chrome/session -> 404
+19:57:29 127.0.0.1 POST /d/R5CX123ABC/telnet/session -> 404
+19:57:29 127.0.0.1 GET /d/R5CX123ABC/chrome/shutdown -> 404
+ok
+test_unplugged_phone_is_noticed_and_comes_back (__main__.TheBridge.test_unplugged_phone_is_noticed_and_comes_back) ... 19:57:30 127.0.0.1 POST /d/R5CX123ABC/chrome/session -> 200
+19:57:30 127.0.0.1 POST /d/PIX9PRO001/chrome/session -> 200
+19:57:30 127.0.0.1 GET /d/R5CX123ABC/chrome/session/sess0011-aaaa-bbbb/url -> 404
+19:57:30 127.0.0.1 GET /bridge/devices -> 200
+19:57:30 127.0.0.1 GET /d/PIX9PRO001/chrome/session/sess0012-aaaa-bbbb/url -> 200
+19:57:30 127.0.0.1 POST /d/R5CX123ABC/chrome/session -> 503
+19:57:30 127.0.0.1 POST /d/R5CX123ABC/chrome/session -> 200
+19:57:30 127.0.0.1 GET /bridge/devices -> 200
+19:57:30 127.0.0.1 GET /bridge/events -> 200
+ok
+test_wrong_keys_lock_the_address_out_for_a_minute (__main__.TheBridge.test_wrong_keys_lock_the_address_out_for_a_minute) ... 19:57:31 127.0.0.1 GET /bridge/devices -> 401
+19:57:31 127.0.0.1 GET /bridge/devices -> 401
+19:57:31 127.0.0.1 GET /bridge/devices -> 401
+19:57:31 127.0.0.1 GET /bridge/devices -> 401
+19:57:31 127.0.0.1 GET /bridge/devices -> 401
+19:57:31 127.0.0.1 GET /bridge/devices -> 401
+19:57:31 127.0.0.1 GET /bridge/devices -> 401
+19:57:31 127.0.0.1 GET /bridge/devices -> 401
+19:57:31 127.0.0.1 GET /bridge/devices -> 429
+19:57:31 127.0.0.1 GET /bridge/devices -> 200
+ok
+test_key_is_made_once_and_kept_private (__main__.TheSavedKey.test_key_is_made_once_and_kept_private) ... ok
+test_the_bridge_keeps_only_a_digest_of_the_key (__main__.TheSavedKey.test_the_bridge_keeps_only_a_digest_of_the_key) ... ok
+test_a_failed_start_is_reported_not_hidden (__main__.TouchRoute.test_a_failed_start_is_reported_not_hidden) ... 19:57:32 127.0.0.1 GET /d/AAAAAAAA-1111-2222-3333-444444444444/touch/status -> 500
+ok
+test_agent_that_ended_is_started_again (__main__.TouchRoute.test_agent_that_ended_is_started_again) ... 19:57:33 127.0.0.1 GET /d/AAAAAAAA-1111-2222-3333-444444444444/touch/status -> 503
+19:57:33 127.0.0.1 GET /d/AAAAAAAA-1111-2222-3333-444444444444/touch/status -> 200
+19:57:33 127.0.0.1 GET /d/AAAAAAAA-1111-2222-3333-444444444444/touch/status -> 503
+19:57:33 127.0.0.1 GET /d/AAAAAAAA-1111-2222-3333-444444444444/touch/status -> 200
+ok
+test_android_and_physical_iphone_are_told_the_truth (__main__.TouchRoute.test_android_and_physical_iphone_are_told_the_truth) ... 19:57:35 127.0.0.1 POST /d/R5CX1234567/touch/tap -> 501
+19:57:35 127.0.0.1 POST /d/00008030-000A1234ABCD/touch/tap -> 501
+ok
+test_commands_reach_the_agent_with_its_own_password_not_the_bridge_key (__main__.TouchRoute.test_commands_reach_the_agent_with_its_own_password_not_the_bridge_key) ... 19:57:36 127.0.0.1 GET /d/AAAAAAAA-1111-2222-3333-444444444444/touch/status -> 503
+19:57:36 127.0.0.1 GET /d/AAAAAAAA-1111-2222-3333-444444444444/touch/status -> 200
+19:57:36 127.0.0.1 POST /d/AAAAAAAA-1111-2222-3333-444444444444/touch/tap -> 200
+ok
+test_open_uses_simctl_and_only_web_addresses (__main__.TouchRoute.test_open_uses_simctl_and_only_web_addresses) ... 19:57:37 127.0.0.1 POST /d/AAAAAAAA-1111-2222-3333-444444444444/touch/open -> 200
+19:57:37 127.0.0.1 POST /d/AAAAAAAA-1111-2222-3333-444444444444/touch/open -> 400
+19:57:37 127.0.0.1 POST /d/AAAAAAAA-1111-2222-3333-444444444444/touch/open -> 400
+19:57:37 127.0.0.1 POST /d/AAAAAAAA-1111-2222-3333-444444444444/touch/open -> 400
+19:57:37 127.0.0.1 POST /d/AAAAAAAA-1111-2222-3333-444444444444/touch/open -> 400
+ok
+test_simulator_offers_touch_and_first_call_says_starting (__main__.TouchRoute.test_simulator_offers_touch_and_first_call_says_starting) ... 19:57:38 127.0.0.1 GET /d/AAAAAAAA-1111-2222-3333-444444444444/touch/status -> 503
+19:57:38 127.0.0.1 GET /d/AAAAAAAA-1111-2222-3333-444444444444/touch/status -> 503
+19:57:38 127.0.0.1 GET /d/AAAAAAAA-1111-2222-3333-444444444444/touch/status -> 200
+ok
+test_stop_ends_the_agent (__main__.TouchRoute.test_stop_ends_the_agent) ... 19:57:40 127.0.0.1 GET /d/AAAAAAAA-1111-2222-3333-444444444444/touch/status -> 503
+19:57:40 127.0.0.1 GET /d/AAAAAAAA-1111-2222-3333-444444444444/touch/status -> 200
+19:57:40 127.0.0.1 POST /d/AAAAAAAA-1111-2222-3333-444444444444/touch/stop -> 200
+ok
+test_touch_needs_the_bridge_key (__main__.TouchRoute.test_touch_needs_the_bridge_key) ... 19:57:41 127.0.0.1 POST /d/AAAAAAAA-1111-2222-3333-444444444444/touch/tap -> 401
+ok
+test_unknown_touch_commands_and_wrong_methods_are_refused (__main__.TouchRoute.test_unknown_touch_commands_and_wrong_methods_are_refused) ... 19:57:42 127.0.0.1 GET /d/AAAAAAAA-1111-2222-3333-444444444444/touch/status -> 503
+19:57:42 127.0.0.1 GET /d/AAAAAAAA-1111-2222-3333-444444444444/touch/status -> 200
+19:57:42 127.0.0.1 POST /d/AAAAAAAA-1111-2222-3333-444444444444/touch/shell -> 404
+19:57:42 127.0.0.1 GET /d/AAAAAAAA-1111-2222-3333-444444444444/touch/tap -> 404
+19:57:42 127.0.0.1 POST /d/AAAAAAAA-1111-2222-3333-444444444444/touch/status -> 404
+19:57:42 127.0.0.1 POST /d/AAAAAAAA-1111-2222-3333-444444444444/touch/../../bridge/info -> 404
+ok
+test_appium_always_opens_the_phone_of_the_address (__main__.TyingASessionToOnePhone.test_appium_always_opens_the_phone_of_the_address) ... ok
+test_chrome_always_opens_the_phone_of_the_address (__main__.TyingASessionToOnePhone.test_chrome_always_opens_the_phone_of_the_address) ... ok
+test_nonsense_input_does_not_break_it (__main__.TyingASessionToOnePhone.test_nonsense_input_does_not_break_it) ... ok
+test_safari_always_opens_the_iphone_of_the_address (__main__.TyingASessionToOnePhone.test_safari_always_opens_the_iphone_of_the_address) ... ok
+
+----------------------------------------------------------------------
+Ran 48 tests in 32.582s
+
+OK

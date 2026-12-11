@@ -18,7 +18,7 @@
           "Accept-Encoding" : "gzip, deflate",
           "Accept-Language" : "en-US,en;q=0.9",
           "Connection" : "keep-alive",
-          "Content-Length" : "1200",
+          "Content-Length" : "1201",
           "Content-Type" : "application\/json",
           "Cookie" : "probe_seen_det1=1",
           "Host" : "127.0.0.1:8765",
@@ -38,7 +38,7 @@
       },
       "cssStylesheetDppx3" : true,
       "d" : "det1",
-      "dateString" : "Fri Dec 11 2026 07:27:57 GMT-0800 (Pacific Standard Time)",
+      "dateString" : "Fri Dec 11 2026 11:59:53 GMT-0800 (Pacific Standard Time)",
       "deviceLabFlag" : {
         "device" : "Apple iPhone 8",
         "emulated" : true,
@@ -66,7 +66,7 @@
         "en-US",
         "en"
       ],
-      "localHour" : 7,
+      "localHour" : 11,
       "localStorageKeys" : [
 
       ],
@@ -129,7 +129,7 @@
       },
       "cssStylesheetDppx3" : true,
       "d" : "det2",
-      "dateString" : "Fri Dec 11 2026 15:27:58 GMT+0000 (GMT)",
+      "dateString" : "Fri Dec 11 2026 19:59:53 GMT+0000 (GMT)",
       "deviceLabFlag" : {
         "device" : "Samsung Galaxy S25 Ultra",
         "emulated" : true,
@@ -157,7 +157,7 @@
         "en-GB",
         "en"
       ],
-      "localHour" : 15,
+      "localHour" : 19,
       "localStorageKeys" : [
 
       ],
@@ -200,7 +200,7 @@
           "Accept-Encoding" : "gzip, deflate",
           "Accept-Language" : "hi-IN,hi;q=0.9",
           "Connection" : "keep-alive",
-          "Content-Length" : "1160",
+          "Content-Length" : "1159",
           "Content-Type" : "application\/json",
           "Cookie" : "probe_seen_det3=1",
           "Host" : "127.0.0.1:8765",
@@ -220,7 +220,7 @@
       },
       "cssStylesheetDppx3" : true,
       "d" : "det3",
-      "dateString" : "Fri Dec 11 2026 20:57:58 GMT+0530 (India Standard Time)",
+      "dateString" : "Sat Dec 12 2026 01:29:54 GMT+0530 (India Standard Time)",
       "deviceLabFlag" : {
         "device" : "vivo X200 Pro",
         "emulated" : true,
@@ -248,7 +248,7 @@
         "hi-IN",
         "hi"
       ],
-      "localHour" : 20,
+      "localHour" : 1,
       "localStorageKeys" : [
 
       ],
@@ -311,7 +311,7 @@
       },
       "cssStylesheetDppx3" : true,
       "d" : "det4",
-      "dateString" : "Fri Dec 11 2026 16:27:59 GMT+0100 (Central European Standard Time)",
+      "dateString" : "Fri Dec 11 2026 20:59:55 GMT+0100 (Central European Standard Time)",
       "deviceLabFlag" : {
         "device" : "Google Pixel 9 Pro",
         "emulated" : true,
@@ -339,7 +339,7 @@
         "de-DE",
         "de"
       ],
-      "localHour" : 16,
+      "localHour" : 20,
       "localStorageKeys" : [
 
       ],
@@ -382,7 +382,7 @@
           "Accept-Encoding" : "gzip, deflate",
           "Accept-Language" : "zh-CN,zh;q=0.9",
           "Connection" : "keep-alive",
-          "Content-Length" : "1169",
+          "Content-Length" : "1168",
           "Content-Type" : "application\/json",
           "Cookie" : "probe_seen_det5=1",
           "Host" : "127.0.0.1:8765",
@@ -402,7 +402,7 @@
       },
       "cssStylesheetDppx3" : true,
       "d" : "det5",
-      "dateString" : "Fri Dec 11 2026 23:28:00 GMT+0800 (China Standard Time)",
+      "dateString" : "Sat Dec 12 2026 03:59:56 GMT+0800 (China Standard Time)",
       "deviceLabFlag" : {
         "device" : "Xiaomi 15 Ultra",
         "emulated" : true,
@@ -430,7 +430,7 @@
         "zh-CN",
         "zh"
       ],
-      "localHour" : 23,
+      "localHour" : 3,
       "localStorageKeys" : [
 
       ],

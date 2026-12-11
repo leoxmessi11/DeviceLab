@@ -134,7 +134,9 @@ Tests/WebScripts                          browser tests for the injected JavaScr
 Tests/DeviceLabTests, Tests/HostApp       full-app QA suite, run inside the app on an iPhone simulator
 Tests/Fixture                             the test website the QA suite visits
 Tests/JS/dates                            checks the simulated time zone against the real one (Node)
-Tests/AndroidLab                          real-browser checks against desktop Chrome and an Android emulator
+Tests/AndroidLab                          real-browser checks against desktop Chrome, Android emulators, Safari
+Tests/Bridge, Tests/Report                tests of the bridge program and of the report maker (Python)
+Host/devicelab_bridge.py, Host/TouchAgent the bridge for your computer; Apple XCUITest agent for real finger input
 .github/workflows/qa.yml                  runs the QA suite on a GitHub cloud Mac (pushes to main)
 .github/workflows/android.yml             Linux job: Swift syntax check + the real-browser checks
 Docs/                                     architecture, App Store compliance report, test record
@@ -144,6 +146,9 @@ Docs/                                     architecture, App Store compliance rep
 
 - [Docs/AUTOMATED_TRAFFIC.md](Docs/AUTOMATED_TRAFFIC.md): what automated traffic is legitimate, what needs the owner's permission, what is left out, and why
 - [Docs/GENUINE_TRAFFIC.md](Docs/GENUINE_TRAFFIC.md): emulated browser, genuine browser, physical phone: what each is, what was measured, what needs hardware
+- [Docs/BRIDGE.md](Docs/BRIDGE.md): the bridge program for real phones, emulators and the iOS Simulator on your computer: setup, step by step
+- [Docs/SAFARI_INSPECTION.md](Docs/SAFARI_INSPECTION.md): what Safari really shows of network, console and errors, and what it does not
+- [Docs/QA_RESULTS.md](Docs/QA_RESULTS.md): every test result (PASS, PARTLY, BLOCKED, FAIL, NOT TESTED) with its evidence, made from the saved result files
 - [Docs/DEVICE_HOST.md](Docs/DEVICE_HOST.md): setting up real Android phones, real Chrome and real Safari on your computer
 - [Docs/ARCHITECTURE.md](Docs/ARCHITECTURE.md): design, why native iOS, data flow, limits and scaling
 - [Docs/APP_STORE_COMPLIANCE.md](Docs/APP_STORE_COMPLIANCE.md): optional, only needed for an App Store release

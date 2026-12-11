@@ -1,0 +1,183 @@
+{
+  "checks" : [
+    {
+      "area" : "Several Android systems at the same time",
+      "check" : "The bridge refuses a wrong key",
+      "environment" : "Google's Android Emulator (virtual phones, not handsets) with Chrome for Android, on a GitHub Linux machine ()",
+      "evidence" : "The bridge refused the key. Copy it again from the bridge's window (start it with --print-key).",
+      "evidence_location" : "ci-results-fleet: lab-fleet.json, lab-fleet.log, fleet-*-browser.png, fleet-*-screen.png, fleet-*-logcat.txt, bridge.log",
+      "independently_verified" : "no: the bridge's own answer",
+      "limitations" : "",
+      "method" : "The app's own bridge client and real-browser code, through Host\/devicelab_bridge.py with real adb, emulator and ChromeDriver",
+      "status" : "PASS",
+      "what_was_tested" : "Several Android systems at the same time: The bridge refuses a wrong key"
+    },
+    {
+      "area" : "Several Android systems at the same time",
+      "check" : "Tested capacity: how many Android systems ran at once",
+      "environment" : "Google's Android Emulator (virtual phones, not handsets) with Chrome for Android, on a GitHub Linux machine ()",
+      "evidence" : "2 at once: asked for 4; 4 exist; 2 finished starting within 153 s (limit 480 s), each with 1536 MB and 1 processor core(s), started one after the other. Serials: emulator-5554, emulator-5556",
+      "evidence_location" : "ci-results-fleet: lab-fleet.json, lab-fleet.log, fleet-*-browser.png, fleet-*-screen.png, fleet-*-logcat.txt, bridge.log",
+      "independently_verified" : "no: counted from the bridge's device list",
+      "limitations" : "2 at once: asked for 4; 4 exist; 2 finished starting within 153 s (limit 480 s), each with 1536 MB and 1 processor core(s), started one after the other. Serials: emulator-5554, emulator-5556",
+      "method" : "The app's own bridge client and real-browser code, through Host\/devicelab_bridge.py with real adb, emulator and ChromeDriver",
+      "status" : "PARTLY",
+      "what_was_tested" : "Several Android systems at the same time: Tested capacity: how many Android systems ran at once"
+    },
+    {
+      "area" : "Several Android systems at the same time",
+      "check" : "The bridge stops at the machine's capacity instead of overloading it",
+      "environment" : "Google's Android Emulator (virtual phones, not handsets) with Chrome for Android, on a GitHub Linux machine ()",
+      "evidence" : "After 2: The bridge answered: Not enough free memory for another emulator: 1355 MB are free and it needs about 2736 MB (2 running now). This computer's capacity is reached.",
+      "evidence_location" : "ci-results-fleet: lab-fleet.json, lab-fleet.log, fleet-*-browser.png, fleet-*-screen.png, fleet-*-logcat.txt, bridge.log",
+      "independently_verified" : "no: the bridge's own answer",
+      "limitations" : "",
+      "method" : "The app's own bridge client and real-browser code, through Host\/devicelab_bridge.py with real adb, emulator and ChromeDriver",
+      "status" : "PASS",
+      "what_was_tested" : "Several Android systems at the same time: The bridge stops at the machine's capacity instead of overloading it"
+    },
+    {
+      "area" : "Several Android systems at the same time",
+      "check" : "Four Android systems at once (devices 2 to 5)",
+      "environment" : "Google's Android Emulator (virtual phones, not handsets) with Chrome for Android, on a GitHub Linux machine ()",
+      "evidence" : "2 ran together on this machine (2 processor cores, 7776 MB of memory). The bridge answered: Not enough free memory for another emulator: 1355 MB are free and it needs about 2736 MB (2 running now). This computer's capacity is reached. The number is a setting (bridge: --max-emulators; test: LAB_FLEET_WANT); a computer with about 2 GB of free memory and one processor core per emulator runs more.",
+      "evidence_location" : "ci-results-fleet: lab-fleet.json, lab-fleet.log, fleet-*-browser.png, fleet-*-screen.png, fleet-*-logcat.txt, bridge.log",
+      "independently_verified" : "yes: the test website's own record of what each system sent",
+      "limitations" : "2 ran together on this machine (2 processor cores, 7776 MB of memory). The bridge answered: Not enough free memory for another emulator: 1355 MB are free and it needs about 2736 MB (2 running now). This computer's capacity is reached. The number is a setting (bridge: --max-emulators; test: LAB_FLEET_WANT); a computer with about 2 GB of free memory and one processor core per emulator runs more.",
+      "method" : "The app's own bridge client and real-browser code, through Host\/devicelab_bridge.py with real adb, emulator and ChromeDriver",
+      "status" : "PARTLY",
+      "what_was_tested" : "Several Android systems at the same time: Four Android systems at once (devices 2 to 5)"
+    },
+    {
+      "area" : "Several Android systems at the same time",
+      "check" : "Five environments at once on one machine",
+      "environment" : "Google's Android Emulator (virtual phones, not handsets) with Chrome for Android, on a GitHub Linux machine ()",
+      "evidence" : "Not run here. Device 1 is the iPhone, whose Safari runs on a Mac (tested there); devices 2 to 5 are the Android ones, of which 2 ran together on this machine (2 processor cores, 7776 MB of memory).",
+      "evidence_location" : "ci-results-fleet: lab-fleet.json, lab-fleet.log, fleet-*-browser.png, fleet-*-screen.png, fleet-*-logcat.txt, bridge.log",
+      "independently_verified" : "yes: the test website's own record of what each system sent",
+      "limitations" : "Not run here. Device 1 is the iPhone, whose Safari runs on a Mac (tested there); devices 2 to 5 are the Android ones, of which 2 ran together on this machine (2 processor cores, 7776 MB of memory).",
+      "method" : "The app's own bridge client and real-browser code, through Host\/devicelab_bridge.py with real adb, emulator and ChromeDriver",
+      "status" : "NOT TESTED",
+      "what_was_tested" : "Several Android systems at the same time: Five environments at once on one machine"
+    },
+    {
+      "area" : "Several Android systems at the same time",
+      "check" : "These are physical handsets",
+      "environment" : "Google's Android Emulator (virtual phones, not handsets) with Chrome for Android, on a GitHub Linux machine ()",
+      "evidence" : "No. Each one is Google's Android Emulator (a genuine Android system on a virtual phone). The bridge reports them as: Android emulator (virtual phone).",
+      "evidence_location" : "ci-results-fleet: lab-fleet.json, lab-fleet.log, fleet-*-browser.png, fleet-*-screen.png, fleet-*-logcat.txt, bridge.log",
+      "independently_verified" : "yes: the test website's own record of what each system sent",
+      "limitations" : "No. Each one is Google's Android Emulator (a genuine Android system on a virtual phone). The bridge reports them as: Android emulator (virtual phone).",
+      "method" : "The app's own bridge client and real-browser code, through Host\/devicelab_bridge.py with real adb, emulator and ChromeDriver",
+      "status" : "BLOCKED",
+      "what_was_tested" : "Several Android systems at the same time: These are physical handsets"
+    },
+    {
+      "area" : "Several Android systems at the same time",
+      "check" : "Every system is a separate Android installation (its own system id)",
+      "environment" : "Google's Android Emulator (virtual phones, not handsets) with Chrome for Android, on a GitHub Linux machine ()",
+      "evidence" : "emulator-5554: Google sdk_gphone64_x86_64 · Android 14, id fingerprint e7446459cedd; emulator-5556: Google sdk_gphone64_x86_64 · Android 14, id fingerprint 0393c9cf913e",
+      "evidence_location" : "ci-results-fleet: lab-fleet.json, lab-fleet.log, fleet-*-browser.png, fleet-*-screen.png, fleet-*-logcat.txt, bridge.log",
+      "independently_verified" : "no: read by adb on each system",
+      "limitations" : "",
+      "method" : "The app's own bridge client and real-browser code, through Host\/devicelab_bridge.py with real adb, emulator and ChromeDriver",
+      "status" : "PASS",
+      "what_was_tested" : "Several Android systems at the same time: Every system is a separate Android installation (its own system id)"
+    },
+    {
+      "area" : "Several Android systems at the same time",
+      "check" : "A genuine Chrome opens on every system, all started together",
+      "environment" : "Google's Android Emulator (virtual phones, not handsets) with Chrome for Android, on a GitHub Linux machine ()",
+      "evidence" : "D2 emulator-5554: chrome 113.0.5672.136 on android, session 4ae401cc; D3 emulator-5556: did not start: Real browser: unknown error (The driver program behind the bridge did not answer: [Errno 111] Connection refused)",
+      "evidence_location" : "ci-results-fleet: lab-fleet.json, lab-fleet.log, fleet-*-browser.png, fleet-*-screen.png, fleet-*-logcat.txt, bridge.log",
+      "independently_verified" : "no: the browsers' own answers",
+      "limitations" : "D2 emulator-5554: chrome 113.0.5672.136 on android, session 4ae401cc; D3 emulator-5556: did not start: Real browser: unknown error (The driver program behind the bridge did not answer: [Errno 111] Connection refused)",
+      "method" : "The app's own bridge client and real-browser code, through Host\/devicelab_bridge.py with real adb, emulator and ChromeDriver",
+      "status" : "FAIL",
+      "what_was_tested" : "Several Android systems at the same time: A genuine Chrome opens on every system, all started together"
+    },
+    {
+      "area" : "Several Android systems at the same time",
+      "check" : "Each one reports itself as a virtual phone, not as a handset",
+      "environment" : "Google's Android Emulator (virtual phones, not handsets) with Chrome for Android, on a GitHub Linux machine ()",
+      "evidence" : "D2: virtual phone: a genuine Android system on an emulator",
+      "evidence_location" : "ci-results-fleet: lab-fleet.json, lab-fleet.log, fleet-*-browser.png, fleet-*-screen.png, fleet-*-logcat.txt, bridge.log",
+      "independently_verified" : "no: the browser's own client hints",
+      "limitations" : "",
+      "method" : "The app's own bridge client and real-browser code, through Host\/devicelab_bridge.py with real adb, emulator and ChromeDriver",
+      "status" : "PASS",
+      "what_was_tested" : "Several Android systems at the same time: Each one reports itself as a virtual phone, not as a handset"
+    },
+    {
+      "area" : "Several Android systems at the same time",
+      "check" : "All of them worked at the same moment (their busy times overlap)",
+      "environment" : "Google's Android Emulator (virtual phones, not handsets) with Chrome for Android, on a GitHub Linux machine ()",
+      "evidence" : "D2: 20:04:24.443 to 20:04:33.517 (UTC); all busy together from 20:04:24.443 to 20:04:33.517",
+      "evidence_location" : "ci-results-fleet: lab-fleet.json, lab-fleet.log, fleet-*-browser.png, fleet-*-screen.png, fleet-*-logcat.txt, bridge.log",
+      "independently_verified" : "partly: the times are this program's; the website's record below shows the requests",
+      "limitations" : "D2: 20:04:24.443 to 20:04:33.517 (UTC); all busy together from 20:04:24.443 to 20:04:33.517",
+      "method" : "The app's own bridge client and real-browser code, through Host\/devicelab_bridge.py with real adb, emulator and ChromeDriver",
+      "status" : "FAIL",
+      "what_was_tested" : "Several Android systems at the same time: All of them worked at the same moment (their busy times overlap)"
+    },
+    {
+      "area" : "Several Android systems at the same time",
+      "check" : "Cookies and storage are separate on every system",
+      "environment" : "Google's Android Emulator (virtual phones, not handsets) with Chrome for Android, on a GitHub Linux machine ()",
+      "evidence" : "D2: page shows fleet2, storage fleet2, website got cookie \"st=fleet2\" and 7 requests",
+      "evidence_location" : "ci-results-fleet: lab-fleet.json, lab-fleet.log, fleet-*-browser.png, fleet-*-screen.png, fleet-*-logcat.txt, bridge.log",
+      "independently_verified" : "yes: the test website's own record of what each system sent",
+      "limitations" : "",
+      "method" : "The app's own bridge client and real-browser code, through Host\/devicelab_bridge.py with real adb, emulator and ChromeDriver",
+      "status" : "PASS",
+      "what_was_tested" : "Several Android systems at the same time: Cookies and storage are separate on every system"
+    },
+    {
+      "area" : "Several Android systems at the same time",
+      "check" : "The website received each system's own requests with its own cookie",
+      "environment" : "Google's Android Emulator (virtual phones, not handsets) with Chrome for Android, on a GitHub Linux machine ()",
+      "evidence" : "D2: page shows fleet2, storage fleet2, website got cookie \"st=fleet2\" and 7 requests",
+      "evidence_location" : "ci-results-fleet: lab-fleet.json, lab-fleet.log, fleet-*-browser.png, fleet-*-screen.png, fleet-*-logcat.txt, bridge.log",
+      "independently_verified" : "yes: the test website's own record of what each system sent",
+      "limitations" : "",
+      "method" : "The app's own bridge client and real-browser code, through Host\/devicelab_bridge.py with real adb, emulator and ChromeDriver",
+      "status" : "PASS",
+      "what_was_tested" : "Several Android systems at the same time: The website received each system's own requests with its own cookie"
+    },
+    {
+      "area" : "Several Android systems at the same time",
+      "check" : "Every system has its own browser picture, screen picture and system log",
+      "environment" : "Google's Android Emulator (virtual phones, not handsets) with Chrome for Android, on a GitHub Linux machine ()",
+      "evidence" : "D2: browser picture 24371 bytes, screen picture 86190 bytes, system log 437 lines",
+      "evidence_location" : "ci-results-fleet: lab-fleet.json, lab-fleet.log, fleet-*-browser.png, fleet-*-screen.png, fleet-*-logcat.txt, bridge.log",
+      "independently_verified" : "no: files written by this check",
+      "limitations" : "",
+      "method" : "The app's own bridge client and real-browser code, through Host\/devicelab_bridge.py with real adb, emulator and ChromeDriver",
+      "status" : "PASS",
+      "what_was_tested" : "Several Android systems at the same time: Every system has its own browser picture, screen picture and system log"
+    },
+    {
+      "area" : "Several Android systems at the same time",
+      "check" : "A system disappears and comes back",
+      "environment" : "Google's Android Emulator (virtual phones, not handsets) with Chrome for Android, on a GitHub Linux machine ()",
+      "evidence" : "Fewer than two systems were running, so there was nothing to compare against.",
+      "evidence_location" : "ci-results-fleet: lab-fleet.json, lab-fleet.log, fleet-*-browser.png, fleet-*-screen.png, fleet-*-logcat.txt, bridge.log",
+      "independently_verified" : "yes: the test website's own record of what each system sent",
+      "limitations" : "Fewer than two systems were running, so there was nothing to compare against.",
+      "method" : "The app's own bridge client and real-browser code, through Host\/devicelab_bridge.py with real adb, emulator and ChromeDriver",
+      "status" : "NOT TESTED",
+      "what_was_tested" : "Several Android systems at the same time: A system disappears and comes back"
+    }
+  ],
+  "counts" : {
+    "BLOCKED" : 1,
+    "FAIL" : 2,
+    "NOT TESTED" : 2,
+    "PARTLY" : 2,
+    "PASS" : 7
+  },
+  "hub" : "http:\/\/127.0.0.1:9515",
+  "mode" : "fleet",
+  "site" : "http:\/\/localhost:8765",
+  "system" : ""
+}

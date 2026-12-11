@@ -30,11 +30,11 @@ test machines did not have.
 | Five independent environments at once | **YES** (five genuine Chrome browsers); **PARTLY** for phones | Five separate browser sessions open together on Linux and on a Mac, started with one button and by Claude. Android Chrome was checked for devices 2-5 one after another on one emulator, not on four emulators at once. |
 | Separate cookies, storage, cache and sessions | **YES** | Each of the five wrote its own value to the same site and read back only its own: "D1: cookie five1, storage five1 … D5: cookie five5, storage five5". A second Safari session did not see the first one's cookie. |
 | Network requests, redirects, failures and timings can be inspected | **YES** in Chrome; **PARTLY** in Safari | Chrome's DevTools log: redirect `302 → /net-test`, missing file `404`, failed request `net::ERR_UNSAFE_PORT`, script request `200 fetch`, time and size per request. Safari's driver has no such log: finished requests of the page only, no failures, no redirect hops, no console. |
-| Console messages and page errors | **YES** in Chrome; **BLOCKED** by Safari's driver | `[severe] … "net-test console error"` read from Chrome on Linux, Mac and Android. |
+| Console messages and page errors | **YES** in Chrome; **YES** in Safari on the iOS Simulator; **PARTLY** in Safari on a Mac | Chrome: `[severe] … "net-test console error"`. Simulator Safari 26.2: Safari's own event stream gives every console call and uncaught error. Mac Safari 27.2: the stream connects but sends nothing, so only errors after the page loaded are read. Details: [SAFARI_INSPECTION.md](SAFARI_INSPECTION.md). |
 | Load timing measured by the browser | **YES** | For example Android Chrome: first byte 593 ms, load 14,552 ms; Safari on the simulator: first byte 19 ms, load 110 ms. |
 | Open, navigate, back, forward, refresh, scroll | **YES** | Checked in Chrome (Linux, Android) and Safari (Mac, simulator): "the website received /page2 1 time(s) before and 2 after the refresh"; "the page is scrolled down by 600 points". |
 | Tabs: create, switch, close | **YES** | "2 tabs, tab 2 in front" → switch → "1 tab left". The new tab keeps the device's identity and test tag (Chrome). |
-| Click by text or selector | **YES**; **PARTLY** on the iOS Simulator | Real driver input in Chrome and Mac Safari. On the simulator the driver's tap produced no click, so the app clicks by a script and says so (the page can tell it was not a finger). |
+| Click by text or selector | **YES**; on the iOS Simulator **YES** with real finger input (no driver session) and **PARTLY** inside a driver session | Real driver input in Chrome and Mac Safari. On the simulator the driver's tap produced no click, so inside a driver session the app clicks by a script and says so. Real taps, typing and swipes come from Apple's XCUITest through the bridge ([BRIDGE.md](BRIDGE.md)). |
 | Type, fill in and submit forms | **YES**; **PARTLY** on the iOS Simulator (same reason) | Website received `name=Grace+android2ctl&email=grace%40example.com`. |
 | Screenshots show the real environment | **YES** | PNG from each browser: five at once, Android Chrome, Safari on Mac and simulator (`Docs/qa/genuine/`). |
 | Device identity and automation are stated honestly | **YES** | Every Chrome request carries `DeviceLab-Test/1.0`; `navigator.webdriver` is true everywhere. Safari does not let its driver add the tag (recorded as a platform limitation); Safari declares automation itself. Nothing hides automation. |
@@ -46,10 +46,12 @@ test machines did not have.
 | Physical iPhone 8, Galaxy S25 Ultra, Vivo X200 Pro, Pixel 9 Pro, Xiaomi 15 Ultra | **BLOCKED** | No handset can be plugged into a cloud test machine. The app supports them (one adb serial per device; iPhone through safaridriver on a Mac). Closest tested: genuine Android on the emulator, genuine iOS Safari on the simulator. |
 | Fingerprint spoofing, hiding automation, getting past bot detection | **NO, on purpose** | Left out by the project's rules. For sites that block test traffic, use site-owner permission: [AUTOMATED_TRAFFIC.md](AUTOMATED_TRAFFIC.md). |
 
-Numbers of the final runs: the app on the iPhone simulator, 23 of 23 test groups, 455 PASS, 0 FAIL, 9 platform
-limitations, 10 blocked, 2 not applicable. Linux lab: desktop Chrome 61 of 61, Android Chrome 63 PASS and
-4 BLOCKED (virtual phone is not the handset), Android phone 18 of 18. Mac lab: Safari on the Mac 20 PASS and
-3 platform limitations; Safari on the iOS Simulator 19 PASS, 4 platform limitations, 1 BLOCKED.
+Numbers of the latest runs (11 December 2026): the app on the iPhone simulator, 25 of 25 test groups, 486 PASS,
+10 PARTLY, 10 BLOCKED, 1 NOT TESTED, 0 FAIL. Linux lab: desktop Chrome 61 of 61, Android Chrome 63 PASS and
+4 BLOCKED (virtual phone is not the handset), Android phone 18 of 18. Mac lab: Safari on the Mac 36 PASS, 4 PARTLY,
+5 BLOCKED; Safari on the iOS Simulator 38 PASS, 4 PARTLY, 4 BLOCKED; real finger input on the simulator 18 PASS.
+Several Android emulators through the bridge: 2 at once on a small machine, with 2 FAIL still open.
+All results in one list: [QA_RESULTS.md](QA_RESULTS.md).
 Every check with its evidence: `Docs/qa/qa-report.json` (areas "Five genuine environments", "Real engine") and
 `Docs/qa/genuine/*.json`.
 
@@ -63,13 +65,13 @@ Every check with its evidence: `Docs/qa/qa-report.json` (areas "Five genuine env
 | 4. Google Pixel 9 Pro | Same. Google's emulator image is the closest match to a Pixel | The handset |
 | 5. Xiaomi 15 Ultra | Same | The handset (HyperOS) |
 
-With the real phones: plug them into your computer by USB, switch on USB debugging, and give each device its
-phone's serial. The app then reports "physical phone" for them, read from the phone itself.
+With the real phones: plug them into your computer by USB, switch on USB debugging, start the bridge
+([BRIDGE.md](BRIDGE.md)) and link each device to its phone in the app. The app then reports "physical phone" for them, read from the phone itself.
 
 ## Real Claude API
 
 The app talks to the real Anthropic Messages API. The automatic tests use a stand-in for it, which proves the
-loop, the tools and the safety rules, but not the live service. A live check exists (test group 22): it sends
+loop, the tools and the safety rules, but not the live service. A live check exists (`test22_RealClaudeAPI`): it sends
 one real command and checks that Claude asked for a tool, the tool ran and Claude answered. It runs only when
 the repository has a secret named `ANTHROPIC_API_KEY`; without it the result is BLOCKED, not passed.
 

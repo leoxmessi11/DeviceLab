@@ -22,8 +22,11 @@ What it does:
 
 ## Honest status
 
-* Tested automatically: the bridge's own 49 tests, four Android emulators at once on a test machine, the iOS
-  Simulator on a test Mac.
+* Tested automatically: the bridge's own 49 tests, two Android emulators at once on a test machine with 2 processor
+  cores and 7.7 GB of memory (the bridge refused a third for lack of memory, as designed; a bigger computer runs
+  more, about 2 GB of free memory and one core each), the iOS Simulator on a test Mac.
+* Still open: in that emulator test, Chrome started on only one of the two emulators (a timing bug in the bridge).
+  It is fixed and has its own test, but the emulator test could not be run again yet. See `Docs/QA_RESULTS.md`.
 * **Not tested: any physical phone.** No handset was ever connected to the test machines. The code paths are
   the same ones Google's `adb` and Apple's tools use for emulators, but until you plug in each phone and see it
   work, treat each of the five phones as *not verified*.
