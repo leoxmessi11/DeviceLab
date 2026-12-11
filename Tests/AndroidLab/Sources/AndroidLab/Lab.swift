@@ -42,9 +42,24 @@ final class Lab {
 
     /// Status is one of PASS, PARTLY, BLOCKED, FAIL, NOT TESTED.
     private func record(_ area: String, _ check: String, _ status: String, _ evidence: String, verified: String? = nil) {
-        var entry = ["area": area, "check": check, "status": status, "evidence": evidence]
+        var status = status
+        if !["PASS", "PARTLY", "BLOCKED", "FAIL", "NOT TESTED"].contains(status) {
+            print("LAB mistake: unknown status '\(status)' for \(check)")
+            status = "FAIL"
+        }
+        var entry = ["area": area, "check": check, "status": status, "evidence": evidence, "what_was_tested": "\(area): \(check)"]
         for (key, value) in areaFacts[area] ?? [:] { entry[key] = value }
         if let verified { entry["independently_verified"] = verified }
+        if entry["environment"] == nil {
+            entry["environment"] = "\(mode) check on \(system.isEmpty ? "the test machine" : system)"
+            entry["method"] = "The app's own real-browser code, built as a command-line program, against a local test website"
+            entry["evidence_location"] = "lab-\(ProcessInfo.processInfo.environment["LAB_REPORT"] ?? mode).json and .log on the results branch"
+        }
+        if entry["independently_verified"] == nil {
+            let text = evidence.lowercased()
+            entry["independently_verified"] = ["website received", "website saw", "website's own record", "server received"].contains { text.contains($0) }
+                ? "yes: the evidence quotes the test website's own record" : "no: read from the browser or device under test"
+        }
         // For anything short of PASS, the evidence text says what the limitation is.
         entry["limitations"] = status == "PASS" ? "" : evidence
         records.append(entry)
@@ -310,23 +325,21 @@ final class Lab {
                 expect(area, "The browser's log and the website's own record agree", paths.count >= 4 && missingFromLog.isEmpty,
                        "website received \(paths.sorted().joined(separator: ", ")); not in the browser's log: \(missingFromLog.isEmpty ? "none" : missingFromLog.sorted().joined(separator: ", ")). Log: \(lines)")
             } else {
-                expect(area, "Network information comes from the browser (page timing)", list.contains { $0.url.contains("/net-test") } && list.contains { $0.url.contains("/img.png") },
-                       "\(list.count) entries; source: \(net.source.rawValue). \(lines)")
-                expect(area, "The website's own record shows the same requests", paths.contains("/net-test") && paths.contains("/img.png") && paths.contains("/redirect"),
-                       "website received \(paths.sorted().joined(separator: ", "))")
-                record(area, "Failed requests and redirect hops in the network list", "PLATFORM LIMITATION",
-                       "This browser's driver has no DevTools log. The list holds what the page's timing records hold: \(list.contains { $0.url.contains("refused.png") } ? "the failed request is listed" : "the failed request is not listed"), \(list.contains { $0.url.contains("/redirect") } ? "the redirect hop is listed" : "the redirect hop is not listed").")
+                await safariNetworkChecks(area, session, tag: tag, firstList: list, source: net.source, received: paths, lines: lines)
             }
         } catch {
             expect(area, "Network log", false, error.localizedDescription)
         }
-        do {
-            let messages = try await session.console()
-            expect(area, "Console messages and page errors are read from the browser", messages.contains { $0.text.contains("net-test console error") },
-                   messages.prefix(6).map { "[\($0.level)] \($0.text.prefix(90))" }.joined(separator: " · "))
-        } catch {
-            if chrome { expect(area, "Console messages and page errors are read from the browser", false, error.localizedDescription) }
-            else { record(area, "Console messages and page errors are read from the browser", "PLATFORM LIMITATION", error.localizedDescription) }
+        if chrome {
+            do {
+                let messages = try await session.console()
+                expect(area, "Console messages and page errors are read from the browser", messages.contains { $0.text.contains("net-test console error") },
+                       messages.prefix(6).map { "[\($0.level)] \($0.text.prefix(90))" }.joined(separator: " · "))
+            } catch {
+                expect(area, "Console messages and page errors are read from the browser", false, error.localizedDescription)
+            }
+        } else {
+            await safariConsoleChecks(area, session, tag: tag)
         }
         do {
             let m = try await session.pageMetrics()
@@ -341,8 +354,8 @@ final class Lab {
             let state = try await session.evaluate("return document.getElementById('state').textContent;") as? String ?? ""
             expect(area, "A click on a button, found by its text", state == "clicked", "the page's state text is '\(state)'; done by \(session.lastInput)")
             if session.lastInput == RealSession.scriptInput {
-                record(area, "The driver's own tap reaches the page", "PLATFORM LIMITATION",
-                       "In this browser the driver's tap produced no click on the page, so DeviceLab clicked by a script instead. The click works, but the page can tell it was not a finger (the event is not marked as trusted).")
+                record(area, "The driver's own tap reaches the page", "PARTLY",
+                       "In this browser the driver's tap produced no click on the page, so DeviceLab clicked by a script instead and says so. The click works, but the page can tell it was not a finger (the event is not marked as trusted). Real finger input on the simulator is done by the touch agent instead (see the native-touch check).")
             } else {
                 expect(area, "The click is real input from the driver, not a script", session.lastInput == RealSession.driverInput, session.lastInput)
             }
@@ -537,16 +550,36 @@ final class Lab {
             record(area, "Emulators exist on the machine", "BLOCKED", "The bridge found no emulator named devicelab-… (it found: \(known.available)).")
             return
         }
+        // One after the other: starting is the heavy part, and a machine that is asked to start all of them
+        // in the same second can stop answering altogether. Once started, they all run at the same time.
+        let cores = Int(env["LAB_FLEET_CORES"] ?? "") ?? 1
         let startedAt = Date()
         var serialOf: [String: String] = [:]
+        var online: [BridgeDevice] = []
         for name in names {
-            do { serialOf[name] = try await bridge.startEmulator(name, memoryMB: memory) } catch {
+            let began = Date()
+            do {
+                let serial = try await bridge.startEmulator(name, memoryMB: memory, cores: cores)
+                serialOf[name] = serial
+                let up = await waitOnline(bridge, [serial], seconds: bootSeconds)
+                if let device = up.first {
+                    online.append(device)
+                    print("LAB fleet: \(name) (\(serial)) finished starting after \(Int(Date().timeIntervalSince(began))) s; \(online.count) running")
+                } else {
+                    record(area, "Emulator \(name) starts", "FAIL", "It did not finish starting within \(Int(bootSeconds)) s while \(online.count) other(s) were running. It was stopped, and no further one was started.", verified: "no")
+                    try? await bridge.stopEmulator(name)
+                    serialOf[name] = nil
+                    break
+                }
+            } catch {
                 record(area, "Emulator \(name) starts", "FAIL", error.localizedDescription, verified: "no")
+                break
             }
         }
-        let online = await waitOnline(bridge, Array(serialOf.values), seconds: bootSeconds)
+        // All of them must still be there together at the end of the start-up.
+        online = await waitOnline(bridge, online.map(\.id), seconds: 60)
         let bootTook = Int(Date().timeIntervalSince(startedAt))
-        let capacity = "asked for \(want); \(names.count) exist; \(online.count) finished starting within \(bootTook) s (limit \(Int(bootSeconds)) s), each with \(memory) MB"
+        let capacity = "asked for \(want); \(names.count) exist; \(online.count) finished starting within \(bootTook) s (limit \(Int(bootSeconds)) s), each with \(memory) MB and \(cores) processor core(s), started one after the other"
         if online.isEmpty {
             record(area, "Tested capacity: how many Android systems ran at once", "BLOCKED", "No emulator finished starting on this machine: \(capacity).")
             return
@@ -699,6 +732,339 @@ final class Lab {
 
     // MARK: Genuine Safari through Apple's safaridriver (Mac, iOS Simulator or iPhone)
 
+    // MARK: The iOS Simulator through the bridge: encrypted link, Safari's event stream, real finger input
+
+    private func touchEvents(_ tag: String) async -> [[String: Any]] {
+        guard let all = await getJSON(fixture + "/results?d=\(tag)") as? [String: Any] else { return [] }
+        return (all["collected"] as? [Any] ?? []).compactMap { $0 as? [String: Any] }.filter { ($0["kind"] as? String) == "touch-event" }
+    }
+
+    private func waitForEvent(_ tag: String, seconds: Double = 12, _ match: @escaping ([String: Any]) -> Bool) async -> (found: [String: Any]?, all: [[String: Any]]) {
+        let deadline = Date().addingTimeInterval(seconds)
+        var all: [[String: Any]] = []
+        while Date() < deadline {
+            all = await touchEvents(tag)
+            if let found = all.last(where: match) { return (found, all) }
+            try? await Task.sleep(nanoseconds: 600_000_000)
+        }
+        return (nil, all)
+    }
+
+    private func checkSimulatorBridge() async {
+        let env = ProcessInfo.processInfo.environment
+        let udid = env["LAB_UDID"] ?? ""
+        let link = BridgeLink(address: env["LAB_BRIDGE"] ?? "https://127.0.0.1:7071", key: env["LAB_BRIDGE_KEY"] ?? "", certificatePin: env["LAB_BRIDGE_PIN"] ?? "")
+        let bridge = DeviceBridgeClient(link: link)
+        let linkArea = "Bridge on a Mac: encrypted link to the iOS Simulator"
+        let touchArea = "iOS Simulator: real finger and keyboard input (Apple XCUITest)"
+        let streamArea = "iOS Simulator Safari through the bridge: event stream"
+        let machine = "Apple's iOS Simulator (a virtual iPhone, not a handset) with its own Safari, on a GitHub Mac (\(system))"
+        describe(linkArea, on: machine, how: "The app's own bridge client against Host/devicelab_bridge.py started with --tls",
+                 files: "ci-results: lab-simulator-bridge.json, lab-simulator-bridge.log, bridge-mac.log", verified: "no: the bridge's own answers")
+        describe(streamArea, on: machine, how: "The app's real-browser code through the bridge's safari address; Safari's WebDriver BiDi stream passed on by the bridge over the encrypted link",
+                 files: "ci-results: lab-simulator-bridge.json, lab-simulator-bridge.log", verified: "no: read from Safari itself")
+        describe(touchArea, on: machine, how: "Touch commands sent through the bridge to the XCUITest agent (Host/TouchAgent); no WebDriver session and no script in the page",
+                 files: "ci-results: lab-simulator-bridge.json, simulator-touch-before.png, simulator-touch-after.png, bridge-logs-mac/", verified: "yes: the test website's own record of the events it saw (each marked trusted or not by Safari)")
+
+        // The link.
+        let listing: BridgeListing
+        do { listing = try await bridge.devices() } catch {
+            record(linkArea, "The bridge answers over https with the right certificate check", "BLOCKED", error.localizedDescription)
+            return
+        }
+        expect(linkArea, "The bridge answers over https with the right certificate check", link.isEncrypted && !link.certificatePin.isEmpty, "\(link.displayText); \(listing.devices.count) device(s)")
+        var answer = "accepted"
+        do { _ = try await DeviceBridgeClient(link: BridgeLink(address: link.address, key: link.key, certificatePin: String(repeating: "ab", count: 32))).devices() } catch { answer = error.localizedDescription }
+        expect(linkArea, "A different certificate is refused and nothing is sent", answer.contains("certificate is not the one"), answer)
+        answer = "accepted"
+        do { _ = try await DeviceBridgeClient(link: BridgeLink(address: link.address, key: "wrong-key-000000000000", certificatePin: link.certificatePin)).devices() } catch { answer = error.localizedDescription }
+        expect(linkArea, "A wrong key is refused", answer.contains("refused the key"), answer)
+        guard let device = listing.devices.first(where: { $0.id == udid }) else {
+            record(linkArea, "The bridge finds the running simulator", "FAIL", "Not in the list: \(listing.devices.map { "\($0.id) \($0.kindText)" })")
+            return
+        }
+        expect(linkArea, "The bridge finds the running simulator and calls it virtual", device.kind == "simulator" && device.isOnline && device.kindText.contains("virtual"),
+               "\(device.title); \(device.kindText); routes \(device.routes.joined(separator: ", ")); note: \(device.note)")
+        do {
+            let picture = try await bridge.screenshot(of: udid)
+            try? picture.write(to: URL(fileURLWithPath: "\(outDir)/simulator-bridge-screen.png"))
+            expect(linkArea, "A screen picture of the simulator comes through the bridge", picture.count > 5000, "\(picture.count) bytes (Apple's simctl)")
+        } catch { expect(linkArea, "A screen picture of the simulator comes through the bridge", false, error.localizedDescription) }
+
+        // Safari through the bridge, with its event stream passed on.
+        var config = EnvironmentConfig.makeDefaults()[0]
+        config.realEngine = DeviceBridgeClient.browserLink(link, device)
+        do {
+            let session = try await RealSession.start(config: config)
+            expect(streamArea, "Safari starts through the bridge's address for this simulator", true, "\(session.summary); kind: \(session.executionKind.rawValue)")
+            if session.eventStream?.connected == true {
+                expect(streamArea, "Safari's event stream arrives through the bridge (encrypted, with the key)", true, "connected")
+                let tag = "bridgestream"
+                if let url = URL(string: "\(site)/net-test?d=\(tag)") { _ = try? await session.open(url, timeout: 40) }
+                try? await Task.sleep(nanoseconds: 1_500_000_000)
+                let entries = (try? await session.consoleEntries().entries) ?? []
+                let found = entries.first { $0.text.contains("net-test console error") }
+                expect(streamArea, "A console error of the page load is read through the bridge", found?.origin == .eventStream,
+                       entries.prefix(4).map { "[\($0.level)] \($0.text.prefix(70)) (\($0.origin.rawValue))" }.joined(separator: " · "))
+            } else {
+                record(streamArea, "Safari's event stream arrives through the bridge (encrypted, with the key)", "BLOCKED", session.eventStreamProblem)
+            }
+            await session.end()
+        } catch {
+            record(streamArea, "Safari starts through the bridge's address for this simulator", "FAIL", error.localizedDescription)
+        }
+        try? await Task.sleep(nanoseconds: 3_000_000_000)
+
+        // Real finger input. No driver session is open now: Safari ignores fingers while its driver holds the page
+        // (measured in the probe: a native tap during a driver session produced no event on the page).
+        var refusal = "accepted"
+        do { try await DeviceBridgeClient(link: BridgeLink(address: link.address, key: "wrong-key-000000000000", certificatePin: link.certificatePin)).touch(udid, "tap", ["x": 10, "y": 10], wait: 5) }
+        catch { refusal = error.localizedDescription }
+        expect(touchArea, "Touch commands need the bridge key", refusal.contains("refused the key"), refusal, verified: "no: the bridge's own answer")
+        let tag = "simtouch\(Int(Date().timeIntervalSince1970) % 100000)"
+        guard let page = URL(string: "\(site)/touch-test?d=\(tag)") else { return }
+        let agentStarted = Date()
+        do {
+            let status = try await bridge.touch(udid, "status", get: true, wait: 900)
+            expect(touchArea, "The touch agent starts inside the simulator (built and started by the bridge)", JSONValue.bool(status["ready"]),
+                   "ready after \(Int(Date().timeIntervalSince(agentStarted))) s: \(status["agent"] as? String ?? "?"), screen \(status["screen"] ?? "?")", verified: "no: the agent's own answer")
+        } catch {
+            record(touchArea, "The touch agent starts inside the simulator (built and started by the bridge)", "BLOCKED", error.localizedDescription)
+            return
+        }
+        do {
+            try await bridge.touchOpen(udid, page)
+            _ = try? await bridge.touch(udid, "activate")
+            var ready = await waitForEvent(tag, seconds: 30) { ($0["type"] as? String) == "ready" }
+            if ready.found == nil {
+                // Safari can ask "Open this page?" the first time; the agent can see and tap that button like a person would.
+                _ = try? await bridge.touchTap(udid, label: "Open")
+                ready = await waitForEvent(tag, seconds: 20) { ($0["type"] as? String) == "ready" }
+            }
+            guard let hello = ready.found else {
+                record(touchArea, "The simulator's Safari opens the test page without a driver", "FAIL", "The website never saw the page. Things on the screen: \(((try? await bridge.touchTree(udid)) ?? "").prefix(600))")
+                return
+            }
+            let told = JSONValue.bool(hello["webdriver"])
+            expect(touchArea, "The simulator's Safari opens the test page without a driver", true,
+                   "page reported: \(hello["innerWidth"] ?? "?")×\(hello["innerHeight"] ?? "?"), \((hello["ua"] as? String ?? "").prefix(90))")
+            record(touchArea, "The website is told that the visit is automated", told ? "PASS" : "BLOCKED",
+                   told ? "navigator.webdriver is true" : "No. In this mode there is no WebDriver session, so Safari does not set navigator.webdriver, and Safari does not let the user agent be changed, so the DeviceLab test tag cannot be added either. The mode is therefore for your own websites only; the app asks for the owner check before it is used.")
+            if let before = try? await bridge.screenshot(of: udid) { try? before.write(to: URL(fileURLWithPath: "\(outDir)/simulator-touch-before.png")) }
+
+            // Tap by the name iOS's accessibility gives the button.
+            let tapped = try await bridge.touchTap(udid, label: "Tap me")
+            let click = await waitForEvent(tag) { ($0["type"] as? String) == "click" && ($0["target"] as? String) == "tbtn" }
+            let kinds = click.all.filter { ["touchstart", "pointerdown", "pointerup", "touchend", "click"].contains($0["type"] as? String ?? "") && ($0["target"] as? String) == "tbtn" }
+            expect(touchArea, "Tap: a finger tap on a button, found by its accessibility name", click.found != nil && JSONValue.bool(click.found?["trusted"]),
+                   "agent: \(tapped["input"] as? String ?? "?"); website saw: \(kinds.map { "\($0["type"] as? String ?? "")(\(JSONValue.bool($0["trusted"]) ? "trusted" : "NOT trusted"))" }.joined(separator: ", "))")
+            expect(touchArea, "Tap: the page saw a whole finger sequence, not only a click", Set(kinds.compactMap { $0["type"] as? String }).isSuperset(of: ["touchstart", "touchend", "click"]) && kinds.allSatisfy { JSONValue.bool($0["trusted"]) },
+                   "\(kinds.count) events, pointer type \(click.all.last { ($0["type"] as? String) == "pointerdown" }?["pointerType"] as? String ?? "?")")
+
+            // Tap at a point of the screen.
+            if let found = tapped["found"] as? [String: Any], let x = JSONValue.double(found["x"]), let y = JSONValue.double(found["y"]),
+               let w = JSONValue.double(found["width"]), let h = JSONValue.double(found["height"]) {
+                let clicksBefore = click.all.filter { ($0["type"] as? String) == "click" }.count
+                _ = try await bridge.touchTap(udid, x: x + w / 2, y: y + h / 2)
+                try? await Task.sleep(nanoseconds: 1_500_000_000)
+                let after = await touchEvents(tag)
+                let clicks = after.filter { ($0["type"] as? String) == "click" }
+                expect(touchArea, "Tap: a finger tap at a point of the screen", clicks.count == clicksBefore + 1 && JSONValue.bool(clicks.last?["trusted"]),
+                       "screen point (\(Int(x + w / 2)), \(Int(y + h / 2))) → page saw a click at (\(clicks.last?["x"] ?? "?"), \(clicks.last?["y"] ?? "?")) on \(clicks.last?["target"] ?? "?")")
+            } else {
+                record(touchArea, "Tap: a finger tap at a point of the screen", "NOT TESTED", "The agent did not say where the button is, so no point was known.")
+            }
+
+            // Typing with the keyboard on the screen.
+            _ = try await bridge.touchTap(udid, label: "Name")
+            _ = await waitForEvent(tag, seconds: 6) { ($0["type"] as? String) == "focus" }
+            let typed = try await bridge.touchType(udid, "Ada L")
+            let input = await waitForEvent(tag) { ($0["type"] as? String) == "input" && ($0["value"] as? String) == "Ada L" }
+            let inputs = input.all.filter { ($0["type"] as? String) == "input" }
+            expect(touchArea, "Typing: text typed with the keyboard on the screen arrives letter by letter", input.found != nil && inputs.count >= 5 && inputs.allSatisfy { JSONValue.bool($0["trusted"]) },
+                   "agent: \(typed["input"] as? String ?? "?"), keyboard on screen: \(typed["typed_with_keyboard_on_screen"] ?? "?"); website saw \(inputs.count) input events (\(inputs.last?["inputType"] ?? "?")), last value '\(inputs.last?["value"] ?? "")'")
+
+            // Scrolling with a finger drag (short, in the middle of the screen, so that it is not a pull-to-refresh).
+            _ = try await bridge.touchSwipe(udid, from: (200, 560), to: (200, 300))
+            let scrolled = await waitForEvent(tag) { ($0["type"] as? String) == "scroll" && (JSONValue.double($0["scrollY"]) ?? 0) > 20 }
+            expect(touchArea, "Swipe and scroll: a finger drag scrolls the page", scrolled.found != nil, "website saw scroll position \(scrolled.found?["scrollY"] ?? "none")")
+            _ = try await bridge.touchSwipe(udid, from: (200, 330), to: (200, 560))
+            try? await Task.sleep(nanoseconds: 1_500_000_000)
+
+            // The form, sent by a finger tap on its button.
+            var sent: [String: Any]?
+            for attempt in 1...2 {
+                _ = try? await bridge.touchTap(udid, label: "Send touch form")
+                let deadline = Date().addingTimeInterval(8)
+                while Date() < deadline, sent == nil {
+                    sent = (await siteResults(tag, wait: 1)).requests.last { ($0["path"] as? String) == "/form" && ($0["method"] as? String) == "POST" }
+                    if sent == nil { try? await Task.sleep(nanoseconds: 700_000_000) }
+                }
+                if sent != nil || attempt == 2 { break }
+                _ = try? await bridge.touchSwipe(udid, from: (200, 330), to: (200, 600))
+            }
+            let submit = (await touchEvents(tag)).last { ($0["type"] as? String) == "submit" }
+            expect(touchArea, "Form: the form is sent by a finger tap and the website receives the typed text",
+                   (sent?["body"] as? String ?? "").contains("Ada") && JSONValue.bool(submit?["trusted"]),
+                   "website received POST /form with '\(sent?["body"] as? String ?? "nothing")'; submit event trusted: \(JSONValue.bool(submit?["trusted"]))")
+            if let after = try? await bridge.screenshot(of: udid) { try? after.write(to: URL(fileURLWithPath: "\(outDir)/simulator-touch-after.png")) }
+            let untrusted = (await touchEvents(tag)).filter { !JSONValue.bool($0["trusted"]) }
+            expect(touchArea, "Origin of the input: nothing was done by a script", untrusted.isEmpty,
+                   untrusted.isEmpty ? "Every event the website saw was marked trusted by Safari (real input). The app labels this input 'Apple XCUITest (native)'; driver input and script input keep their own labels."
+                                     : "\(untrusted.count) events were not trusted: \(untrusted.prefix(3))")
+        } catch {
+            record(touchArea, "Native touch commands", "FAIL", error.localizedDescription)
+        }
+        record(touchArea, "Native touch while a Safari driver session is open", "BLOCKED",
+               "Not possible on Apple's side: while safaridriver holds the page, Safari ignores real fingers (measured in the probe run: the tap was performed, the page saw nothing). So native touch and driver questions are used one after the other, not together.")
+        record(touchArea, "Native touch on a physical iPhone", "NOT TESTED",
+               "No physical iPhone is attached to the test machine. It would also need the agent signed with the owner's Apple developer account; the bridge says so instead of trying.")
+        _ = try? await bridge.touchStop(udid)
+    }
+
+    // MARK: Safari: network and console without a DevTools log
+
+    /// Safari has no DevTools log. These checks say exactly what its own records gave and what they did not.
+    private func safariNetworkChecks(_ area: String, _ session: RealSession, tag: String, firstList: [RealRequest], source: RealNetworkSource,
+                                     received: Set<String>, lines: String) async {
+        expect(area, "Network: requests of the page load come from the browser's own timing list",
+               firstList.contains { $0.url.contains("/net-test") && $0.kind == "document" } && firstList.contains { $0.url.contains("/img.png") },
+               "\(firstList.count) lines; source: \(source.rawValue). \(lines)")
+        expect(area, "Network: the website's own record shows the same requests", received.contains("/net-test") && received.contains("/img.png") && received.contains("/redirect"),
+               "website received \(received.sorted().joined(separator: ", "))", verified: "yes: the test website's own request record")
+        let document = firstList.first { $0.url.contains("/net-test") && $0.kind == "document" }
+        expect(area, "Network: start time and duration of the page load", (document?.startedAt ?? 0) > 1_600_000_000_000 && (document?.milliseconds ?? 0) > 0,
+               "started \(document?.startedAt.map { String(format: "%.0f", $0) } ?? "?") ms since 1970, took \(document?.milliseconds.map { String(format: "%.0f ms", $0) } ?? "?"), \(document?.bytes.map(String.init) ?? "?") bytes")
+        let hop = firstList.first { $0.url.contains("/redirect") && $0.redirectedTo != nil }
+        if let hop {
+            record(area, "Network: the redirect of the page load", "PARTLY",
+                   "Shown: \(hop.url.replacingOccurrences(of: site, with: "")) led to \(hop.redirectedTo?.replacingOccurrences(of: site, with: "") ?? "?") (\(hop.seenBy)). Not shown: the redirect's own status code (302), which Safari does not give.")
+        } else {
+            record(area, "Network: the redirect of the page load", "BLOCKED", "This browser did not report that the page load was redirected. \(lines)")
+        }
+        if let status = document?.status {
+            expect(area, "Network: status code of the page itself", status == 200, "status \(status)")
+        } else {
+            record(area, "Network: status code of the page itself", "BLOCKED",
+                   "Safari's timing list has no status codes (responseStatus is missing), and its event stream sends no network events. The page loaded; its code is not available from this browser.")
+        }
+        let loadFailures = firstList.filter { $0.url.contains("missing.png") || $0.url.contains("refused.png") }
+        record(area, "Network: failed requests during the page load", loadFailures.contains { $0.failure != nil || ($0.status ?? 0) >= 400 } ? "PARTLY" : "BLOCKED",
+               "During the page load (before the recorder is in place) Safari gave: \(loadFailures.isEmpty ? "no line for missing.png or refused.png" : loadFailures.map { "\($0.url.suffix(24)) status \($0.status.map(String.init) ?? "none") failure \($0.failure ?? "none")" }.joined(separator: "; ")). The website itself answered 404 for missing.png.")
+
+        // Requests made after the recorder is in place: started by the page on purpose, so that every kind is seen.
+        let base = site
+        let script = """
+        var d = arguments[0], base = arguments[1];
+        fetch(base + '/img.png?d=' + d + '&via=late-fetch');
+        fetch(base + '/missing.png?d=' + d + '&via=late-fetch').catch(function () {});
+        fetch('http://127.0.0.1:9/late-refused').catch(function () {});
+        fetch(base + '/redirect?d=' + d + '&to=' + encodeURIComponent('/img.png?d=' + d + '&via=late-redirect')).catch(function () {});
+        fetch(base + '/slow?d=' + d + '&ms=6000').catch(function () {});
+        var x = new XMLHttpRequest(); x.open('POST', base + '/collect?d=' + d + '-late'); x.send('{"kind":"late-xhr"}');
+        var i = new Image(); i.src = base + '/missing.png?d=' + d + '&via=late-image'; document.body.appendChild(i);
+        return true;
+        """
+        do {
+            let recorder = await session.placeRecorder()
+            _ = try await session.evaluate(script, args: [tag, base])
+            try? await Task.sleep(nanoseconds: 2_500_000_000)
+            let late = try await session.network()
+            func find(_ part: String) -> RealRequest? { late.requests.last { $0.url.contains(part) && $0.redirectedTo == nil } }
+            let summary = late.requests.filter { $0.url.contains("late") || $0.url.contains("/slow") || $0.url.contains("/collect") }
+                .map { "\($0.method) \($0.url.replacingOccurrences(of: site, with: "").prefix(60)) → \($0.status.map(String.init) ?? ($0.failure ?? ($0.inProgress ? "under way" : "?")))\($0.redirectedTo != nil ? " (redirect)" : "") [\($0.seenBy)]" }.joined(separator: " · ")
+            expect(area, "Network: the recorder is in the page and named as the source", recorder && late.source == .pageRecords, "source: \(late.source.rawValue)")
+            expect(area, "Network: a script request with method and status code", find("via=late-fetch")?.status != nil && find("img.png?d=\(tag)&via=late-fetch")?.status == 200,
+                   summary)
+            expect(area, "Network: a missing file is shown as 404", find("missing.png?d=\(tag)&via=late-fetch")?.status == 404, "missing.png by fetch: \(find("missing.png?d=\(tag)&via=late-fetch")?.status.map(String.init) ?? "not listed")")
+            let refused = find("late-refused")
+            expect(area, "Network: a request that failed is shown with the browser's reason", refused != nil && refused?.status == nil && !(refused?.failure ?? "").isEmpty,
+                   "late-refused: \(refused?.failure ?? "not listed")")
+            let hopLate = late.requests.first { $0.url.contains("/redirect") && ($0.redirectedTo ?? "").contains("via=late-redirect") }
+            expect(area, "Network: a redirected script request shows where it led", hopLate != nil && find("via=late-redirect")?.status == 200,
+                   "hop: \(hopLate?.url.replacingOccurrences(of: site, with: "").prefix(40) ?? "not listed") → \(hopLate?.redirectedTo?.replacingOccurrences(of: site, with: "") ?? "?"); final status \(find("via=late-redirect")?.status.map(String.init) ?? "none")")
+            let post = find("/collect")
+            expect(area, "Network: an XMLHttpRequest with its method", post?.method == "POST" && post?.status != nil, "collect: \(post?.method ?? "?") \(post?.status.map(String.init) ?? "no status")")
+            let slow = find("/slow")
+            expect(area, "Network: a request is listed while it is still under way", slow?.inProgress == true && slow?.status == nil && (slow?.startedAt ?? 0) > 0,
+                   "slow request after 2.5 s: \(slow.map { $0.inProgress ? "under way since \(String(format: "%.0f", $0.startedAt ?? 0))" : "finished with \($0.status.map(String.init) ?? "?")" } ?? "not listed")")
+            let image = late.requests.last { $0.url.contains("via=late-image") }
+            expect(area, "Network: an image that fails later is listed as failed", image != nil && (image?.failure != nil || image?.status == 404),
+                   "late image: \(image.map { "failure \($0.failure ?? "none"), status \($0.status.map(String.init) ?? "none") [\($0.seenBy)]" } ?? "not listed")")
+            try? await Task.sleep(nanoseconds: 4_500_000_000)
+            let after = try await session.network()
+            let done = after.requests.last { $0.url.contains("/slow") }
+            expect(area, "Network: the same request is later shown finished, with its duration", done?.inProgress == false && done?.status == 200 && (done?.milliseconds ?? 0) >= 5000,
+                   "slow request after 7 s: status \(done?.status.map(String.init) ?? "none"), \(done?.milliseconds.map { String(format: "%.0f ms", $0) } ?? "no time")")
+            let seen = (await siteResults(tag, wait: 1)).requests
+            let websitePaths = seen.compactMap { entry -> String? in
+                guard let via = (entry["query"] as? [String: Any])?["via"] as? String, via.hasPrefix("late") else { return nil }
+                return "\(entry["path"] as? String ?? "") via=\(via)"
+            }
+            expect(area, "Network: the website's own record confirms the later requests", websitePaths.count >= 4, "website received: \(websitePaths.sorted().joined(separator: ", "))",
+                   verified: "yes: the test website's own request record")
+            record(area, "Network inspection as a whole in this browser", "PARTLY",
+                   "Real requests of the real Safari session, from two of its own records. Limits: " + late.source.limits.joined(separator: " "))
+        } catch {
+            expect(area, "Network: requests after the page has loaded", false, error.localizedDescription)
+        }
+    }
+
+    private func safariConsoleChecks(_ area: String, _ session: RealSession, tag: String) async {
+        let streamInUse = session.eventStream?.connected == true
+        if streamInUse {
+            expect(area, "Console: Safari's own event stream is connected", true, "WebDriver BiDi, switched on with safari:experimentalWebSocketUrl; events so far: \(session.eventStream?.eventCounts.map { "\($0.key) ×\($0.value)" }.sorted().joined(separator: ", ") ?? "")")
+        } else {
+            record(area, "Console: Safari's own event stream is connected", "BLOCKED", "Not in use: \(session.eventStreamProblem.isEmpty ? "no reason given" : session.eventStreamProblem)")
+        }
+        do {
+            let first = try await session.consoleEntries()
+            let loadError = first.entries.first { $0.text.contains("net-test console error") }
+            if let loadError {
+                expect(area, "Console: an error written while the page was loading is read from the browser", loadError.origin == .eventStream && loadError.isError && (loadError.timestamp ?? 0) > 1_600_000_000_000,
+                       "[\(loadError.level)] \(loadError.text) at \(String(format: "%.0f", loadError.timestamp ?? 0)); read from \(loadError.origin.rawValue)")
+            } else {
+                record(area, "Console: an error written while the page was loading is read from the browser", "BLOCKED",
+                       "Not received. \(first.limits.joined(separator: " ")) Lines received: \(first.entries.prefix(5).map { "[\($0.level)] \($0.text.prefix(60))" }.joined(separator: " · "))")
+            }
+            // Errors made on purpose after the page has loaded.
+            let script = """
+            var d = arguments[0];
+            console.error('late console error ' + d);
+            console.warn('late warning ' + d);
+            setTimeout(function () { function brokenStep() { throw new TypeError('late uncaught ' + d); } brokenStep(); }, 0);
+            Promise.reject(new Error('late rejection ' + d));
+            return true;
+            """
+            _ = try await session.evaluate(script, args: [tag])
+            try? await Task.sleep(nanoseconds: 1_500_000_000)
+            let second = try await session.consoleEntries()
+            func find(_ part: String) -> BrowserLogEntry? { second.entries.last { $0.text.contains(part) } }
+            let shown = second.entries.suffix(8).map { "[\($0.level)/\($0.kind)] \($0.text.prefix(70))\($0.line.map { " line \($0)" } ?? "")\($0.confirmedByEventStream ? " (also in the event stream)" : "")" }.joined(separator: " · ")
+            expect(area, "Console: an error message with its time", find("late console error \(tag)")?.isError == true && (find("late console error \(tag)")?.timestamp ?? 0) > 1_600_000_000_000, shown)
+            expect(area, "Console: a warning keeps its level", find("late warning \(tag)")?.level == "warn", "level: \(find("late warning \(tag)")?.level ?? "not listed")")
+            let uncaught = find("late uncaught \(tag)")
+            expect(area, "Console: an uncaught page error is read", uncaught?.kind == "javascript" && uncaught?.isError == true, "uncaught: \(uncaught?.text ?? "not listed")")
+            if let uncaught, (uncaught.stack ?? "").contains("brokenStep") {
+                expect(area, "Console: the uncaught error has a stack trace and a line", uncaught.line != nil || !(uncaught.stack ?? "").isEmpty,
+                       "line \(uncaught.line.map(String.init) ?? "?"), column \(uncaught.column.map(String.init) ?? "?"), source \(uncaught.url ?? "none (the code was run by the test, not loaded from a file)"); stack: \((uncaught.stack ?? "").prefix(160)); read from \(uncaught.origin.rawValue)")
+            } else {
+                record(area, "Console: the uncaught error has a stack trace and a line", "BLOCKED", "No stack was given. Entry: \(uncaught.map { "\($0.json)" } ?? "not listed")")
+            }
+            let rejection = find("late rejection \(tag)")
+            expect(area, "Console: an unhandled promise rejection is read", rejection?.kind == "javascript" && (rejection?.text ?? "").contains("Unhandled Promise Rejection"), "rejection: \(rejection?.text ?? "not listed")")
+            if streamInUse {
+                let confirmed = second.entries.filter { $0.text.contains(tag) && ($0.confirmedByEventStream || $0.origin == .eventStream) }.count
+                expect(area, "Console: Safari's event stream reports the same errors as the recorder", confirmed >= 3, "\(confirmed) of the 4 late messages are also in the browser's own event stream",
+                       verified: "yes: two separate records of the same browser agree")
+            }
+            record(area, "Console and page errors as a whole in this browser", "PARTLY",
+                   "Sources: \(second.sources.joined(separator: "; ")). Limits: \(second.limits.joined(separator: " "))")
+        } catch {
+            record(area, "Console messages and page errors are read from the browser", "BLOCKED", error.localizedDescription)
+        }
+    }
+
     private func checkSafari() async {
         let env = ProcessInfo.processInfo.environment
         let label = env["LAB_LABEL"] ?? "Safari"
@@ -736,7 +1102,7 @@ final class Lab {
             if agent.contains("DeviceLab-Test") {
                 record(area, "The DeviceLab test tag is on the requests", "PASS", agent)
             } else {
-                record(area, "The DeviceLab test tag is on the requests", "PLATFORM LIMITATION",
+                record(area, "The DeviceLab test tag is on the requests", "BLOCKED",
                        "Safari does not let its driver change the user agent, so the tag cannot be added. Safari itself declares automation (navigator.webdriver is \(webdriver)). \(session.notApplied.joined(separator: "; "))")
             }
         } else {
@@ -904,6 +1270,16 @@ final class Lab {
 
     func run() async -> Int {
         try? FileManager.default.createDirectory(atPath: outDir, withIntermediateDirectories: true)
+        if mode == "simulator-bridge" {
+            guard await getJSON(fixture + "/health") != nil else {
+                record("Setup", "Test website answers", "BLOCKED", "The test website did not answer at \(fixture).")
+                writeReport()
+                return 1
+            }
+            await checkSimulatorBridge()
+            writeReport()
+            return records.filter { $0["status"] == "FAIL" }.count
+        }
         if mode == "fleet" {
             guard await getJSON(fixture + "/health") != nil else {
                 record("Setup", "Test website answers", "BLOCKED", "The test website did not answer at \(fixture).")

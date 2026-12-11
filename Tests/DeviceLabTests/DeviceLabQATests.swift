@@ -89,16 +89,16 @@ final class DeviceLabQATests: XCTestCase {
             QA.expect(area, "Accept-Language after tapping a link = simulated language", linkLang == expectedLang, "'\(linkLang)'")
             let imgLang = langHeader("/img.png", tag)
             // No image request at all would be a real failure, not a limit of the platform.
-            QA.record(area, "Accept-Language of images and style sheets", imgLang == expectedLang ? "PASS" : (imgLang == "(no request)" ? "FAIL" : "PLATFORM LIMITATION"),
+            QA.record(area, "Accept-Language of images and style sheets", imgLang == expectedLang ? "PASS" : (imgLang == "(no request)" ? "FAIL" : "PARTLY"),
                       "Built-in browser sent '\(imgLang)', configured '\(expectedLang)'. Verified not working in the built-in browser: WebKit requests sub-resources with the iPhone's own language and iOS gives apps no per-device setting. The real-browser check for this device is in the Real engine section.")
             let dppx3 = ((js["cssResolution"] as? [String: Any])?["dppx3"] as? Bool) ?? false
             QA.expect(area, "matchMedia() resolution follows profile", dppx3 == (config.spec.devicePixelRatio >= 3),
                       "matchMedia('(min-resolution: 3dppx)') = \(dppx3); profile DPR \(config.spec.devicePixelRatio)")
             let cssDppx3 = (js["cssStylesheetDppx3"] as? Bool) ?? false
-            QA.record(area, "Stylesheet @media resolution follows profile", cssDppx3 == (config.spec.devicePixelRatio >= 3) ? "PASS" : "PLATFORM LIMITATION",
+            QA.record(area, "Stylesheet @media resolution follows profile", cssDppx3 == (config.spec.devicePixelRatio >= 3) ? "PASS" : "PARTLY",
                       "@media (min-resolution: 3dppx) applied = \(cssDppx3); profile DPR \(config.spec.devicePixelRatio). Verified not working in the built-in browser: style sheets use this iPhone's real screen density (\(UIScreen.main.scale)x) and iOS has no setting to change it.")
             if config.spec.platform == .android {
-                QA.record(area, "Engine signals consistent with Chrome/Samsung UA", (js["hasChromeObject"] as? Bool == true) ? "PASS" : "PLATFORM LIMITATION",
+                QA.record(area, "Engine signals consistent with Chrome/Samsung UA", (js["hasChromeObject"] as? Bool == true) ? "PASS" : "PARTLY",
                           "window.chrome=\(js["hasChromeObject"] ?? "?"), userAgentData=\(js["userAgentData"] ?? "null"), WebGL '\(js["webglRenderer"] ?? "?")'. Verified not working in the built-in browser: iOS requires WebKit, and DeviceLab does not fake Chrome's signals. The real-browser check for this device is in the Real engine section.")
             }
             let declared = ua.contains("DeviceLab-Test/1.0 (+automated-testing; emulated-device") && ((js["deviceLabFlag"] as? [String: Any])?["emulated"] as? Bool == true)
@@ -311,7 +311,7 @@ final class DeviceLabQATests: XCTestCase {
         let uploadEvent = ((try? await Fixture.get("/events")) as? [[String: Any]] ?? []).last { $0["event"] as? String == "upload" }
         QA.expect("Interactivity", "Upload a file (multipart from the page)", uploaded == "200" && uploadEvent?["contains_payload"] as? Bool == true, "\(uploadEvent ?? [:])")
         QA.record("Interactivity", "Choosing a file in the iOS file picker", "BLOCKED", "WebKit shows the system picker for <input type=file>; it needs a person to choose a file and cannot be automated in this test.")
-        QA.record("Interactivity", "Run ordinary mobile apps inside a device", "NOT APPLICABLE", "Each device is a browser environment, not a phone operating system. Native Android/iOS apps cannot run in it.")
+        QA.record("Interactivity", "Run ordinary mobile apps inside a device", "NOT TESTED", "No test was run, because the built-in devices cannot do this by design. Each device is a browser environment, not a phone operating system. Native Android/iOS apps cannot run in it.")
     }
 
     // MARK: 6. Network profiles and JavaScript switch
@@ -739,7 +739,7 @@ final class DeviceLabQATests: XCTestCase {
         // iOS sends traffic for the raw loopback address 127.0.0.1 straight to the Mac and skips proxies.
         // That traffic never leaves the phone, so it is recorded as information; route checks use a host name instead.
         let loop = await routeCheck(4, base: Fixture.base, tag: "route-loopback", proxyPort: 8766)
-        QA.record("Network route", "Raw 127.0.0.1 address uses the proxy", loop.proxied ? "PASS" : "NOT APPLICABLE",
+        QA.record("Network route", "Raw 127.0.0.1 address uses the proxy", loop.proxied ? "PASS" : "PARTLY",
                   loop.proxied ? loop.detail : "iOS sends 127.0.0.1 traffic directly; it never leaves the phone, so no IP address is exposed (\(loop.detail))")
         var candidates = ["http://localhost:8765"]
         if let lan = LocalNetwork.lanIPv4() { candidates.append("http://\(lan):8765") }

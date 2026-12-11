@@ -65,7 +65,8 @@ final class CertificatePin: NSObject, URLSessionDelegate {
 /// ChromeDriver, Selenium Grid, Appium and real-device clouds). Plain HTTPS/HTTP + JSON.
 final class WebDriverClient {
     let base: URL
-    private let authorization: String?
+    let authorization: String?
+    let certificatePin: String
     private let session: URLSession
     private(set) var sessionID: String?
 
@@ -78,6 +79,7 @@ final class WebDriverClient {
         } else {
             authorization = "Basic " + Data("\(username):\(accessKey)".utf8).base64EncodedString()
         }
+        self.certificatePin = certificatePin
         session = Self.transport(certificatePin: certificatePin, timeout: 120)
     }
 
@@ -370,6 +372,12 @@ final class RealSession {
     var consoleEvents: [[String: Any]] = []
     /// False once the browser said it has no DevTools log (then page timing is used instead).
     var devToolsLogAvailable = true
+    /// Safari's live event stream (console messages and page errors), when its driver offers one.
+    var eventStream: BrowserEventStream?
+    /// Why there is no event stream, in plain words.
+    var eventStreamProblem = ""
+    /// The address last opened on purpose (to show a redirect of the page load in browsers without a DevTools log).
+    var lastOpened: String?
     /// How the last click or typing reached the page: by the driver's real input, or by a script as a fallback.
     var lastInput = ""
     /// What the service says it started (browser name, version, platform).
@@ -472,7 +480,21 @@ final class RealSession {
             if (capabilities["browserName"] as? String ?? "").lowercased().contains("chrome"), capabilities["goog:loggingPrefs"] == nil {
                 capabilities["goog:loggingPrefs"] = ["performance": "ALL", "browser": "ALL"]
             }
-            reported = try await client.newSession(capabilities: capabilities)
+            if (capabilities["browserName"] as? String ?? "").lowercased().contains("safari"), capabilities["webSocketUrl"] == nil {
+                // Safari keeps its live event stream behind a switch of its own. An older Safari that refuses it is started without.
+                var withStream = capabilities
+                withStream["webSocketUrl"] = true
+                withStream["safari:experimentalWebSocketUrl"] = true
+                do {
+                    reported = try await client.newSession(capabilities: withStream)
+                } catch let error as LabError where !Self.isConnectionProblem(error) {
+                    eventStreamProblem = "this Safari refused the event-stream switch"
+                    reported = try await client.newSession(capabilities: capabilities)
+                }
+            } else {
+                reported = try await client.newSession(capabilities: capabilities)
+            }
+            await connectEventStream()
             notApplied.append("Screen and user agent are the real device's or browser's own, not this profile's")
             await tagRealDevice(config)
         }
@@ -562,7 +584,33 @@ final class RealSession {
         _ = try? await client.chromeCommand("Emulation.setLocaleOverride", ["locale": location.locale.replacingOccurrences(of: "_", with: "-")])
     }
 
-    func end() async { await client.deleteSession() }
+    func end() async {
+        eventStream?.stop()
+        await client.deleteSession()
+    }
+
+    /// Connects to the browser's event stream when the driver named one in its answer.
+    private func connectEventStream() async {
+        guard let address = reported["webSocketUrl"] as? String, var parts = URLComponents(string: address) else {
+            if eventStreamProblem.isEmpty { eventStreamProblem = "this browser's driver offered no event stream" }
+            return
+        }
+        // A driver names its own machine as 127.0.0.1. Through another address only the DeviceLab Bridge passes the stream on
+        // (it then names its own address), so a stream on "this machine" is used only when the driver is on this machine too.
+        let local = ["127.0.0.1", "localhost", "::1", "[::1]"]
+        if local.contains(parts.host ?? ""), !local.contains(client.base.host ?? "") {
+            eventStreamProblem = "the driver's event stream is only reachable on the computer it runs on (connect through the DeviceLab Bridge to use it)"
+            return
+        }
+        guard let url = parts.url else { return }
+        let stream = BrowserEventStream()
+        if await stream.start(url: url, authorization: client.authorization, certificatePin: client.certificatePin) {
+            eventStream = stream
+            eventStreamProblem = ""
+        } else {
+            eventStreamProblem = stream.problem
+        }
+    }
 
     /// Closes a browser that an earlier run of the app left open.
     static func close(_ leftover: OpenRealSession, credentials: RealEngine?) async {
@@ -581,7 +629,11 @@ final class RealSession {
         } catch let error as LabError where error.message.hasPrefix("Real browser: timeout") {
             throw LabError("The page did not finish loading in the real browser within \(Int(timeout)) seconds.", recoverable: true)
         }
-        return RealLoad(finalURL: try await client.currentURL(), title: try await client.title(), seconds: Date().timeIntervalSince(started))
+        lastOpened = url.absoluteString
+        let load = RealLoad(finalURL: try await client.currentURL(), title: try await client.title(), seconds: Date().timeIntervalSince(started))
+        // Browsers without a DevTools log get the recorder as soon as the page is there.
+        if !browserName.contains("chrome") { await placeRecorder() }
+        return load
     }
 
     /// A link that opens a new tab would leave the picture on the old page. The new page is moved

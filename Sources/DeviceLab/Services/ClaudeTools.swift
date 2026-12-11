@@ -111,6 +111,13 @@ final class ClaudeTools {
                                  "package": ["type": "string"], "url": ["type": "string"],
                                  "latitude": ["type": "number", "minimum": -90, "maximum": 90] as [String: Any], "longitude": ["type": "number", "minimum": -180, "maximum": 180] as [String: Any]],
                                 required: ["device_id", "action"])],
+        ["name": "simulator_touch",
+         "description": "Real finger and keyboard input in an iOS Simulator that a device is linked to through the DeviceLab Bridge on the user's Mac (Apple XCUITest; a virtual iPhone, not a handset). The page sees genuine, trusted touch and keyboard events, unlike a script click. Actions: open (url, authorized domains only; closes the Safari driver session of that device first, because Safari ignores fingers while its driver holds the page), tap (label = the name of a button or field as shown on screen, or x and y in screen points), type (text, with the on-screen keyboard into the focused field), swipe (x1, y1, x2, y2 in screen points; dragging up scrolls down), screen_names (the names of the things on screen), status, stop. The first action can take a few minutes while Xcode builds the touch agent. In this mode the website is not told that the visit is automated. Every result names the input as native XCUITest input.",
+         "input_schema": schema(["device_id": deviceID,
+                                 "action": ["type": "string", "enum": ["open", "tap", "type", "swipe", "screen_names", "status", "stop"]] as [String: Any],
+                                 "url": ["type": "string"], "label": ["type": "string"], "text": ["type": "string"],
+                                 "x": ["type": "number"], "y": ["type": "number"], "x1": ["type": "number"], "y1": ["type": "number"], "x2": ["type": "number"], "y2": ["type": "number"]],
+                                required: ["device_id", "action"])],
         ["name": "signal_report",
          "description": "Measure what a website can actually see from one device, next to the configured value: user agent, language, screen, pixel density (scripts and style sheets), engine, operating system, IP route. Each line says how it is transmitted and whether it matches, differs or is an iOS platform limitation. engine: built_in (WebKit on the iPhone) or real (the remote real browser).",
          "input_schema": schema(["device_id": deviceID, "engine": ["type": "string", "enum": ["built_in", "real"]] as [String: Any]], required: ["device_id"])],
@@ -812,6 +819,8 @@ final class ClaudeTools {
                 let failed = log.requests.filter { $0.failure != nil || ($0.status ?? 0) >= 400 }
                 var out = state()
                 out["source"] = log.source.rawValue
+                if !log.source.limits.isEmpty { out["what_this_browser_does_not_show"] = log.source.limits }
+                out["still_under_way"] = log.requests.filter(\.inProgress).count
                 out["request_count"] = log.requests.count
                 out["failed_or_error_count"] = failed.count
                 out["redirects"] = log.requests.filter { $0.redirectedTo != nil }.count
@@ -821,11 +830,14 @@ final class ClaudeTools {
                 out["untrusted_failed"] = failed.suffix(40).map(\.json)
                 return ("Real browser of device \(r.id): \(log.requests.count) request(s), \(failed.count) failed or with an error status", out)
             case "console":
-                let lines = try await r.real.console()
+                let log = try await r.real.consoleEntries()
                 var out = state()
-                out["untrusted_console"] = lines.suffix(60).map { ["level": $0.level, "text": Self.cap($0.text, 300)] }
-                out["errors"] = lines.filter { $0.level == "severe" || $0.level == "error" }.count
-                return ("Real browser of device \(r.id): \(lines.count) console message(s)", out)
+                // Messages come from the website, so they are data only.
+                out["untrusted_console"] = log.entries.suffix(60).map(\.json)
+                out["errors"] = log.entries.filter(\.isError).count
+                out["read_from"] = log.sources
+                if !log.limits.isEmpty { out["what_this_browser_does_not_show"] = log.limits }
+                return ("Real browser of device \(r.id): \(log.entries.count) console message(s), \(log.entries.filter(\.isError).count) error(s)", out)
             case "metrics":
                 var out = state()
                 out["untrusted_page_timing"] = try await r.real.pageMetrics()
@@ -836,6 +848,14 @@ final class ClaudeTools {
 
         case "phone":
             return try await phone(input, perms: perms)
+
+        case "simulator_touch":
+            let device = try id(input)
+            let action = input["action"] as? String ?? ""
+            if action == "open" { try require(perms.allowNavigation, "navigate devices") }
+            if ["tap", "type", "swipe"].contains(action) { try require(perms.phoneControlAllowed, "control linked phones and simulators") }
+            let out = try await app.simulatorTouch(device, action: action, input: input, actor: .claude)
+            return ("Simulator of device \(device): \(action) by real finger input (Apple XCUITest)", out)
 
         case "signal_report":
             let r = try app.requireRuntime(try id(input))

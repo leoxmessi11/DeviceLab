@@ -65,7 +65,7 @@ jobs:
           mkdir -p Sources/AndroidLab/Shared
           cp ../../Sources/DeviceLab/Models/Models.swift ../../Sources/DeviceLab/Models/DeviceCatalog.swift \
              ../../Sources/DeviceLab/Services/WebDriver.swift ../../Sources/DeviceLab/Services/SignalRows.swift \
-             ../../Sources/DeviceLab/Services/PhoneControl.swift ../../Sources/DeviceLab/Services/RealBrowserControl.swift ../../Sources/DeviceLab/Services/DeviceBridge.swift Sources/AndroidLab/Shared/
+             ../../Sources/DeviceLab/Services/PhoneControl.swift ../../Sources/DeviceLab/Services/RealBrowserControl.swift ../../Sources/DeviceLab/Services/DeviceBridge.swift ../../Sources/DeviceLab/Services/BrowserEvents.swift Sources/AndroidLab/Shared/
           swift build > "$GITHUB_WORKSPACE/out/build.txt" 2>&1
           echo "$?" > "$GITHUB_WORKSPACE/out/build-exit.txt"
           tail -5 "$GITHUB_WORKSPACE/out/build.txt"
@@ -304,7 +304,7 @@ jobs:
           mkdir -p Sources/AndroidLab/Shared
           cp ../../Sources/DeviceLab/Models/Models.swift ../../Sources/DeviceLab/Models/DeviceCatalog.swift \
              ../../Sources/DeviceLab/Services/WebDriver.swift ../../Sources/DeviceLab/Services/SignalRows.swift \
-             ../../Sources/DeviceLab/Services/PhoneControl.swift ../../Sources/DeviceLab/Services/RealBrowserControl.swift ../../Sources/DeviceLab/Services/DeviceBridge.swift Sources/AndroidLab/Shared/
+             ../../Sources/DeviceLab/Services/PhoneControl.swift ../../Sources/DeviceLab/Services/RealBrowserControl.swift ../../Sources/DeviceLab/Services/DeviceBridge.swift ../../Sources/DeviceLab/Services/BrowserEvents.swift Sources/AndroidLab/Shared/
           swift build > "$GITHUB_WORKSPACE/out/fleet-build.txt" 2>&1
           echo "$?" > "$GITHUB_WORKSPACE/out/fleet-build-exit.txt"
           tail -5 "$GITHUB_WORKSPACE/out/fleet-build.txt"
@@ -338,7 +338,7 @@ jobs:
           set +e
           cd app && RESULTS_DIR="$GITHUB_WORKSPACE/out" nohup python3 Tests/Fixture/server.py > "$GITHUB_WORKSPACE/out/fleet-fixture.log" 2>&1 &
           cd "$GITHUB_WORKSPACE"
-          for i in $(seq 1 30); do curl -sf http://127.0.0.1:8765/health && break; sleep 1; done
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:8765/health > /dev/null && break; sleep 1; done
           mkdir -p cd113
           curl -sS --fail --retry 3 -o cd113/chromedriver.zip https://chromedriver.storage.googleapis.com/113.0.5672.63/chromedriver_linux64.zip
           {
@@ -349,13 +349,13 @@ jobs:
           } > out/fleet-chromedriver-113.txt 2>&1 || { echo "ChromeDriver 113 did not match its recorded fingerprint"; exit 0; }
           # A key made for this run only; it is never printed.
           KEY=$(python3 -c "import secrets; print(secrets.token_urlsafe(32))")
-          echo "::add-mask::$KEY"
+          echo; echo "::add-mask::$KEY"
           echo "LAB_BRIDGE_KEY=$KEY" >> "$GITHUB_ENV"
           mkdir -p out/bridge-logs
           nohup python3 app/Host/devicelab_bridge.py serve --port 7070 --bind 127.0.0.1 --key "$KEY" --chromedriver "$GITHUB_WORKSPACE/cd113/chromedriver" \
             --reverse 8765 --headless-emulators --max-emulators 5 --stop-emulators-on-exit --log-dir "$GITHUB_WORKSPACE/out/bridge-logs" > out/bridge.log 2>&1 &
           echo $! > bridge.pid
-          for i in $(seq 1 20); do curl -sf http://127.0.0.1:7070/status && break; sleep 1; done
+          for i in $(seq 1 20); do curl -sf http://127.0.0.1:7070/status > /dev/null && break; sleep 1; done
           true
 
       - name: Check 4 - several Android systems at once, through the bridge
@@ -364,7 +364,7 @@ jobs:
           LAB=app/Tests/AndroidLab/.build/debug/AndroidLab
           if [ ! -x "$LAB" ]; then echo "not run: the lab program was not built" > out/lab-fleet.log; exit 0; fi
           export PATH="$ANDROID_HOME/platform-tools:$PATH"
-          LAB_MODE=fleet LAB_BRIDGE=http://127.0.0.1:7070 LAB_FLEET_WANT=4 LAB_FLEET_MEMORY=1536 LAB_OUT="$GITHUB_WORKSPACE/out" LAB_SITE=http://localhost:8765 \
+          LAB_MODE=fleet LAB_BRIDGE=http://127.0.0.1:7070 LAB_FLEET_WANT=4 LAB_FLEET_MEMORY=1536 LAB_FLEET_CORES=1 LAB_FLEET_BOOT_SECONDS=480 LAB_OUT="$GITHUB_WORKSPACE/out" LAB_SITE=http://localhost:8765 \
             timeout 3000 "$LAB" > out/lab-fleet.log 2>&1
           echo "$?" > out/lab-fleet-exit.txt
           { free -m | head -2; uptime; adb devices -l; } > out/fleet-machine-after.txt 2>&1

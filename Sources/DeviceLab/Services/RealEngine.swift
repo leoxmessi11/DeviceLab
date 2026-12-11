@@ -211,6 +211,10 @@ final class RealBrowser: ObservableObject {
         try await work { try await $0.console() }
     }
 
+    func consoleEntries() async throws -> (entries: [BrowserLogEntry], sources: [String], limits: [String]) {
+        try await work { try await $0.consoleEntries() }
+    }
+
     func pageMetrics() async throws -> [String: Any] {
         try await work { try await $0.pageMetrics() }
     }

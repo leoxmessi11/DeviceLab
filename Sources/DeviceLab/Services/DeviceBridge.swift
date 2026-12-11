@@ -185,6 +185,45 @@ final class DeviceBridgeClient {
         return String(decoding: data, as: UTF8.self)
     }
 
+    // MARK: Real finger and keyboard input on the iOS Simulator (Apple XCUITest, run by the bridge)
+
+    /// One touch command. The first one starts the agent on the Mac (a few minutes when Xcode has to build it),
+    /// so "starting" answers are waited out up to `wait` seconds.
+    @discardableResult
+    func touch(_ id: String, _ command: String, _ body: [String: Any] = [:], get: Bool = false, wait: TimeInterval = 420) async throws -> [String: Any] {
+        let deadline = Date().addingTimeInterval(wait)
+        while true {
+            let (status, data) = try await call(get ? "GET" : "POST", "/d/\(id)/touch/\(command)", body: body)
+            let json = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any] ?? [:]
+            if status == 200 { return json }
+            let message = (json["value"] as? [String: Any])?["message"] as? String ?? json["error"] as? String ?? "HTTP \(status)"
+            if status == 503, message.contains("starting"), Date() < deadline {
+                try? await Task.sleep(nanoseconds: 3_000_000_000)
+                continue
+            }
+            if status == 401 { throw LabError("The bridge refused the key.") }
+            throw LabError("Native touch: \(message)", recoverable: status == 503)
+        }
+    }
+
+    /// Opens an address in the simulator's Safari without a driver session (Apple's simctl).
+    func touchOpen(_ id: String, _ url: URL) async throws { try await touch(id, "open", ["url": url.absoluteString]) }
+    /// A finger tap on the element that iOS's accessibility names `label`.
+    func touchTap(_ id: String, label: String) async throws -> [String: Any] { try await touch(id, "tap", ["label": label]) }
+    /// A finger tap at a point of the screen (in points, from the top left).
+    func touchTap(_ id: String, x: Double, y: Double) async throws -> [String: Any] { try await touch(id, "tap", ["x": x, "y": y]) }
+    /// A finger drag from one point to another.
+    func touchSwipe(_ id: String, from: (x: Double, y: Double), to: (x: Double, y: Double)) async throws -> [String: Any] {
+        try await touch(id, "swipe", ["x1": from.x, "y1": from.y, "x2": to.x, "y2": to.y])
+    }
+    /// Types with the keyboard on the screen into the field that has the focus.
+    func touchType(_ id: String, _ text: String) async throws -> [String: Any] { try await touch(id, "type", ["text": text]) }
+    /// What the agent sees: screen size, whether Safari is in front, whether the keyboard is open.
+    func touchStatus(_ id: String) async throws -> [String: Any] { try await touch(id, "status", get: true) }
+    /// The names iOS's accessibility gives the things on the screen (text).
+    func touchTree(_ id: String) async throws -> String { (try await touch(id, "tree", get: true))["tree"] as? String ?? "" }
+    func touchStop(_ id: String) async throws { try await touch(id, "stop") }
+
     // MARK: Android emulators on that computer
 
     /// Emulators that exist on the computer, and which of them the bridge started.
@@ -198,8 +237,11 @@ final class DeviceBridgeClient {
     }
 
     /// Starts one emulator; returns its serial (it then needs a few minutes until it shows as online).
-    func startEmulator(_ name: String, memoryMB: Int? = nil) async throws -> String {
-        let json = try await object("POST", "/bridge/emulators/\(name)/start", body: memoryMB.map { ["memory_mb": $0] } ?? [:])
+    func startEmulator(_ name: String, memoryMB: Int? = nil, cores: Int? = nil) async throws -> String {
+        var body: [String: Any] = [:]
+        if let memoryMB { body["memory_mb"] = memoryMB }
+        if let cores { body["cores"] = cores }
+        let json = try await object("POST", "/bridge/emulators/\(name)/start", body: body)
         return json["serial"] as? String ?? ""
     }
 

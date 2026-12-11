@@ -6,7 +6,7 @@ import Darwin
 import CryptoKit
 @testable import DeviceLab
 
-/// Collects PASS / FAIL / BLOCKED / NOT APPLICABLE / PLATFORM LIMITATION results with evidence and
+/// Collects results with evidence. Every result is one of PASS / PARTLY / BLOCKED / FAIL / NOT TESTED and
 /// uploads them to the fixture server, which writes them into the CI results.
 @MainActor
 enum QA {
@@ -19,8 +19,54 @@ enum QA {
         if status == "FAIL" { XCTFail("\(area) · \(check): \(evidence)", file: file, line: line) }
     }
 
+    /// The only five results a check can have.
+    ///   PASS        verified successfully using real evidence
+    ///   PARTLY      some of it works, but limitations remain (named in the evidence)
+    ///   BLOCKED     cannot be executed or verified at present (the evidence says what is missing)
+    ///   FAIL        the test ran and the expected result was not achieved
+    ///   NOT TESTED  no actual test was performed
+    static let statuses = ["PASS", "PARTLY", "BLOCKED", "FAIL", "NOT TESTED"]
+
+    /// Where and how the checks of an area run, for areas that differ from the default. Longest matching prefix wins.
+    static var areaFacts: [(prefix: String, environment: String, method: String)] = [
+        ("Genuine", "Genuine Chrome (ChromeDriver) on the test Mac, driven by the app running in Apple's iOS Simulator",
+         "The app's real-browser code over W3C WebDriver against the local test website"),
+        ("Real engine", "Genuine Chrome (ChromeDriver) on the test Mac, driven by the app running in Apple's iOS Simulator",
+         "The app's real-browser code over W3C WebDriver against the local test website"),
+        ("Claude", "The app in Apple's iOS Simulator with a stand-in for the Anthropic API on the test machine (no real key was available)",
+         "XCTest drives the app's own Claude loop; the stand-in records every request it receives"),
+        ("Phone", "The app in Apple's iOS Simulator with a stand-in Appium server on the test machine",
+         "XCTest drives the app's phone-control code; the stand-in records every command"),
+    ]
+    static let defaultEnvironment = "DeviceLab's built-in device (WKWebView emulation, not a handset) inside the app, running in Apple's iOS Simulator on a GitHub Mac"
+    static let defaultMethod = "XCTest inside the app, against a local test website that records every request it receives"
+    static let evidenceLocation = "branch ci-results: qa-report.json (this entry), xcodebuild-summary.txt, qa-run-info.json and the saved screenshots"
+
+    /// Whether something other than the tested app confirmed the result. Decided from the evidence text:
+    /// only evidence that quotes the test website's (or a stand-in server's) own record counts as independent.
+    static func verification(_ evidence: String) -> String {
+        let text = evidence.lowercased()
+        let witnesses = ["website received", "server received", "website saw", "server saw", "website's own record", "received by the", "the website got", "request record", "stand-in recorded", "mock received"]
+        return witnesses.contains { text.contains($0) }
+            ? "yes: the evidence quotes the test server's own record"
+            : "no: read from the app or browser under test"
+    }
+
     private static func add(_ area: String, _ check: String, _ status: String, _ evidence: String) {
-        checks.append(["area": area, "check": check, "status": status, "evidence": evidence])
+        var status = status
+        if !statuses.contains(status) {
+            // A result outside the five is a mistake in the test itself and is reported as one.
+            XCTFail("Unknown QA status '\(status)' for \(area) · \(check)")
+            status = "FAIL"
+        }
+        let facts = areaFacts.filter { area.hasPrefix($0.prefix) }.max { $0.prefix.count < $1.prefix.count }
+        checks.append(["area": area, "check": check, "status": status, "evidence": evidence,
+                       "what_was_tested": "\(area): \(check)",
+                       "environment": facts?.environment ?? defaultEnvironment,
+                       "method": facts?.method ?? defaultMethod,
+                       "evidence_location": evidenceLocation,
+                       "limitations": status == "PASS" ? "" : evidence,
+                       "independently_verified": status == "NOT TESTED" ? "no: nothing was tested" : verification(evidence)])
         print("QA [\(status)] \(area) · \(check) · \(evidence)")
     }
 

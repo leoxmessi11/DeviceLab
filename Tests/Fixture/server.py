@@ -8,7 +8,8 @@ downloads and uploads. Everything is stored under RESULTS_DIR.
 
 Run: RESULTS_DIR=out python3 server.py   (listens on 127.0.0.1:8765)
 """
-import json, os, secrets, sys, threading, time, urllib.parse, html, socket, socketserver, select, base64, struct
+import json
+import time, os, secrets, sys, threading, time, urllib.parse, html, socket, socketserver, select, base64, struct
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 
 RESULTS = os.environ.get("RESULTS_DIR", "fixture-results")
@@ -268,6 +269,10 @@ class Handler(BaseHTTPRequestHandler):
         if p == "/events":
             with LOCK:
                 return self._json(EVENTS)
+        if p == "/slow":
+            # Answers late, so that a request can be watched while it is still under way.
+            time.sleep(min(int(q.get("ms", "4000")), 15000) / 1000)
+            return self._send(200, "slow answer", "text/plain")
         if p == "/redirect":
             return self._send(302, "", "text/plain", headers=[("Location", q.get("to", "/page2"))])
         if p == "/proxylog":
@@ -371,7 +376,7 @@ class Handler(BaseHTTPRequestHandler):
             tag = json.dumps(d)
             body = (f"<h1>Touch test {html.escape(d)}</h1>"
                     "<button id=tbtn type=button style='font-size:20px;padding:14px 22px'>Tap me</button><p id=tstate>idle</p>"
-                    "<form id=tform method=post action=/form><label>Name <input id=tname name=name autocapitalize=off autocorrect=off spellcheck=false></label>"
+                    f"<form id=tform method=post action='/form?d={urllib.parse.quote(d)}'><label>Name <input id=tname name=name autocapitalize=off autocorrect=off spellcheck=false></label>"
                     "<button id=tsend type=submit style='font-size:18px;padding:10px 18px'>Send touch form</button></form>"
                     "<div style='height:2600px'>tall content</div><p id=tbottom>bottom of the touch page</p>"
                     "<script>(function () {"

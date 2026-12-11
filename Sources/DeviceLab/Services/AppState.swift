@@ -327,6 +327,9 @@ final class AppState: ObservableObject {
 
     /// Asks the bridge which phones are connected right now. Returns false (with the reason in `bridgeStatus`) when it could not.
     @discardableResult
+    /// The authorized page each simulator was last opened on by native touch (not saved).
+    var simulatorTouchPages: [Int: URL] = [:]
+
     func refreshBridge(actor: Actor) async -> Bool {
         guard let link = data.settings.bridge, link.isValid else {
             bridgeStatus = data.settings.bridge?.transportProblem ?? data.settings.bridge?.pinProblem ?? "Enter the bridge's address and key first."
@@ -372,6 +375,79 @@ final class AppState: ObservableObject {
     func bridgeScreenshot(_ device: BridgeDevice) async throws -> Data {
         guard let link = data.settings.bridge, link.isValid else { throw LabError("Set up the bridge first.") }
         return try await DeviceBridgeClient(link: link).screenshot(of: device.id)
+    }
+
+    // MARK: Real finger input on the iOS Simulator (Apple XCUITest, through the bridge)
+
+    /// The label every result of this input carries, so that it is never mistaken for driver or script input.
+    static let nativeTouchInput = "Apple XCUITest finger/keyboard input in the iOS Simulator (native, through the bridge)"
+
+    /// The simulator a device is linked to through the bridge, if any.
+    func linkedSimulator(_ id: Int) -> String? {
+        guard let hub = config(id)?.realEngine?.hubURL, let range = hub.range(of: "/d/"), hub.hasSuffix("/safari"),
+              config(id)?.realEngine?.customCapabilities.contains("\"safari:useSimulator\":true") == true else { return nil }
+        return String(hub[range.upperBound...].dropLast("/safari".count))
+    }
+
+    /// One native touch action on the simulator linked to device `id`.
+    /// Actions: open (url), tap (label, or x and y in screen points), type (text), swipe (x1,y1,x2,y2), status, screen_names, stop.
+    /// In this mode no WebDriver session exists, so the website is not told that the visit is automated and the
+    /// test tag cannot be added. It is therefore limited to websites on the user's authorized list.
+    func simulatorTouch(_ id: Int, action: String, input: [String: Any], actor: Actor) async throws -> [String: Any] {
+        guard let link = data.settings.bridge, link.isValid else { throw LabError("Set up the bridge first (Dashboard → Phones on my computer).") }
+        guard let udid = linkedSimulator(id) else {
+            throw LabError("Device \(id) is not linked to an iOS Simulator through the bridge. Native touch works on the simulator; link one under Phones on my computer.")
+        }
+        let bridge = DeviceBridgeClient(link: link)
+        var out: [String: Any]
+        switch action {
+        case "open":
+            guard let text = input["url"] as? String, let url = URL(string: text), ["http", "https"].contains(url.scheme?.lowercased() ?? "") else { throw LabError("Give a web address.") }
+            guard isAuthorized(url) else {
+                log(actor, "Simulator touch: blocked", device: id, "\(url.host ?? "that site") is not on the authorized list", success: false)
+                throw LabError("\(url.host ?? "That site") is not on your list of authorized domains. Native touch does not tell the website that the visit is automated, so it only runs on sites you have confirmed as yours (Privacy → Authorized domains).")
+            }
+            // Safari listens to fingers only while its driver is not holding the page.
+            if runtime(id)?.real.isConnected == true { await disconnectReal(id, actor: actor) }
+            try await bridge.touchOpen(udid, url)
+            _ = try? await bridge.touch(udid, "activate")
+            simulatorTouchPages[id] = url
+            out = ["opened": url.absoluteString]
+        case "status":
+            out = try await bridge.touchStatus(udid)
+        case "stop":
+            try await bridge.touchStop(udid)
+            simulatorTouchPages[id] = nil
+            out = ["stopped": true]
+        case "tap", "type", "swipe", "screen_names":
+            guard simulatorTouchPages[id] != nil else { throw LabError("Open an authorized page with the open action first.") }
+            if runtime(id)?.real.isConnected == true {
+                throw LabError("The Safari driver session of device \(id) is connected. Safari ignores fingers while its driver holds the page; disconnect the real browser first.")
+            }
+            switch action {
+            case "tap":
+                if let label = input["label"] as? String, !label.isEmpty { out = try await bridge.touchTap(udid, label: label) }
+                else if let x = JSONValue.double(input["x"]), let y = JSONValue.double(input["y"]) { out = try await bridge.touchTap(udid, x: x, y: y) }
+                else { throw LabError("Give a label, or x and y in screen points.") }
+            case "type":
+                guard let text = input["text"] as? String, !text.isEmpty, text.count <= 500 else { throw LabError("Give the text to type (up to 500 characters).") }
+                out = try await bridge.touchType(udid, text)
+            case "swipe":
+                guard let x1 = JSONValue.double(input["x1"]), let y1 = JSONValue.double(input["y1"]), let x2 = JSONValue.double(input["x2"]), let y2 = JSONValue.double(input["y2"]) else {
+                    throw LabError("Give x1, y1, x2 and y2 in screen points.")
+                }
+                out = try await bridge.touchSwipe(udid, from: (x1, y1), to: (x2, y2))
+            default:
+                out = ["untrusted_screen_names": String(try await bridge.touchTree(udid).prefix(6000))]
+            }
+        default:
+            throw LabError("Unknown touch action \(action).")
+        }
+        out["input_done_by"] = Self.nativeTouchInput
+        out["simulator"] = udid
+        out["note"] = "A virtual iPhone (Apple's iOS Simulator), not a handset. The website is not told that this visit is automated."
+        log(actor, "Simulator touch", device: id, "\(action) on simulator \(udid.prefix(8))…")
+        return out
     }
 
     // MARK: Android phone with apps (remote, over Appium)

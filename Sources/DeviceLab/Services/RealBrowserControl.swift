@@ -14,9 +14,21 @@ struct RealRequest {
     var failure: String?
     var bytes: Int?
     var milliseconds: Double?
+    /// When the request started, in milliseconds since 1970 (when the browser says so).
+    var startedAt: Double?
+    /// True while the request has not finished yet.
+    var inProgress = false
+    /// Which record of the browser this line was read from (set for browsers without a DevTools log).
+    var seenBy = ""
+    /// Something this browser does not tell about the request.
+    var note: String?
 
     var json: [String: Any] {
         var out: [String: Any] = ["url": String(url.prefix(300)), "method": method, "kind": kind]
+        if let startedAt { out["started_ms_since_1970"] = startedAt.rounded() }
+        if inProgress { out["still_under_way"] = true }
+        if !seenBy.isEmpty { out["read_from"] = seenBy }
+        if let note { out["note"] = note }
         if let status { out["status"] = status }
         if let redirectedTo { out["redirected_to"] = String(redirectedTo.prefix(300)) }
         if let failure { out["failed"] = failure }
@@ -30,6 +42,22 @@ struct RealRequest {
 enum RealNetworkSource: String {
     case devTools = "the browser's own DevTools network log (every request, redirect and failure)"
     case pageTiming = "the page's timing records (finished requests of this page; failed ones and redirect hops are not listed by this browser)"
+    case pageRecords = "this browser's own page records: its timing list, plus a recorder DeviceLab places in the page after it has loaded (each line says which)"
+
+    /// What this source cannot show. Measured on Safari 26.2 (iOS Simulator) and Safari 27.2 (Mac); see Docs/SAFARI_INSPECTION.md.
+    var limits: [String] {
+        switch self {
+        case .devTools: return []
+        case .pageTiming: return ["Only finished requests of this page, without method or failure reason."]
+        case .pageRecords:
+            return ["Requests of the page load itself are known from the browser's timing list only: address, type, start, duration and size. Safari leaves the status code and the method out of that list.",
+                    "The status code of the page itself is not given by Safari.",
+                    "Redirects of the page load: Safari gives their number for the same website only, not their addresses or codes. Redirects that pass through another website are not shown at all.",
+                    "Requests the page makes by script (fetch, XMLHttpRequest) after the recorder is in place are complete: method, status, failure, start and end, also while still under way.",
+                    "Images, styles and scripts that fail after the recorder is in place are listed as failed, without the reason (Safari gives the page none).",
+                    "Safari's event stream (WebDriver BiDi) accepts a network subscription and then sends no network events, so it cannot fill these gaps."]
+        }
+    }
 }
 
 /// Page-level control of a genuine browser: elements, forms, tabs, the network log, console messages and
@@ -42,6 +70,7 @@ extension RealSession {
     func startNetworkCapture() async {
         networkEvents.removeAll()
         consoleEvents.removeAll()
+        eventStream?.clear()
         guard devToolsLogAvailable else { return }
         do {
             _ = try await client.log("performance")
@@ -62,21 +91,19 @@ extension RealSession {
                 devToolsLogAvailable = false
             }
         }
-        let script = """
-        const out = [], nav = performance.getEntriesByType('navigation')[0];
-        if (nav) out.push({url: nav.name, kind: 'document', status: nav.responseStatus || null, ms: nav.duration, bytes: nav.transferSize || null, redirects: nav.redirectCount});
-        for (const r of performance.getEntriesByType('resource')) out.push({url: r.name, kind: r.initiatorType, status: r.responseStatus || null, ms: r.duration, bytes: r.transferSize || null});
-        return JSON.stringify(out.slice(0, 300));
-        """
-        guard let text = try await client.execute(script) as? String, let data = text.data(using: .utf8),
-              let list = (try? JSONSerialization.jsonObject(with: data)) as? [[String: Any]] else {
+        // No DevTools log (Safari): the browser's timing list and the recorder in the page.
+        await placeRecorder()
+        guard let text = try await client.execute(PageRecorder.read) as? String, let reading = PageRecorder.reading(from: text, opened: lastOpened) else {
             throw LabError("This browser gave no network information for the page.", recoverable: true)
         }
-        let requests = list.map { item -> RealRequest in
-            RealRequest(url: item["url"] as? String ?? "", status: JSONValue.double(item["status"]).map { Int($0) }, kind: item["kind"] as? String ?? "",
-                        bytes: JSONValue.double(item["bytes"]).map { Int($0) }, milliseconds: JSONValue.double(item["ms"]))
-        }
-        return (requests, .pageTiming)
+        return (reading.requests, reading.recorderPresent ? .pageRecords : .pageTiming)
+    }
+
+    /// Places the recorder in the current page (once per page; a new page needs it again).
+    @discardableResult
+    func placeRecorder() async -> Bool {
+        guard !devToolsLogAvailable || !browserName.contains("chrome") else { return false }
+        return ((try? await client.execute(PageRecorder.install)) as? String) != nil
     }
 
     /// Turns Chrome's DevTools events into one line per request (a redirect makes one line per hop).
@@ -141,15 +168,53 @@ extension RealSession {
         return Array((done + order.compactMap { open[$0] }).suffix(300))
     }
 
-    /// Console messages and page errors since the last page load (Chrome's own log).
+    /// Console messages and page errors since the last page load, with where each was read from.
+    /// Chrome: its own DevTools log. Safari: its event stream when it connected, plus the recorder in the page.
+    func consoleEntries() async throws -> (entries: [BrowserLogEntry], sources: [String], limits: [String]) {
+        if devToolsLogAvailable {
+            do {
+                consoleEvents += try await client.log("browser")
+                let entries = consoleEvents.suffix(100).map { event -> BrowserLogEntry in
+                    var level = (event["level"] as? String ?? "").lowercased()
+                    if level == "severe" { level = "error" } else if level == "warning" { level = "warn" }
+                    let text = event["message"] as? String ?? ""
+                    return BrowserLogEntry(level: level, kind: (event["source"] as? String ?? "") == "javascript" ? "javascript" : "console", text: text,
+                                           timestamp: JSONValue.double(event["timestamp"]), origin: .devTools)
+                }
+                return (entries, [BrowserLogEntry.Origin.devTools.rawValue], [])
+            } catch {
+                devToolsLogAvailable = false
+            }
+        }
+        let streamed = eventStream?.connected == true ? (eventStream?.log() ?? []) : []
+        await placeRecorder()
+        var recorded: [BrowserLogEntry] = []
+        var recorderWorks = false
+        if let text = (try? await client.execute(PageRecorder.read)) as? String, let reading = PageRecorder.reading(from: text, opened: lastOpened) {
+            recorded = reading.log
+            recorderWorks = reading.recorderPresent
+        }
+        let streamWorks = eventStream?.connected == true
+        guard streamWorks || recorderWorks else {
+            throw LabError("This browser gave no console information: \(eventStreamProblem.isEmpty ? "it has no event stream" : eventStreamProblem), and no recorder could be placed in the page.")
+        }
+        var sources: [String] = [], limits: [String] = []
+        if streamWorks {
+            sources.append(BrowserLogEntry.Origin.eventStream.rawValue)
+            limits.append("The browser's event stream gives the message, level and time of every console call and uncaught error, also during the page load, but no file, line or stack.")
+        } else {
+            limits.append("The browser's event stream is not in use (\(eventStreamProblem.isEmpty ? "not offered" : eventStreamProblem)), so messages from before the recorder was placed (during the page load) are not seen.")
+        }
+        if recorderWorks {
+            sources.append(BrowserLogEntry.Origin.pageRecorder.rawValue)
+            limits.append("The recorder adds file, line, column and stack, but only for messages after it was placed in the page.")
+        }
+        return (Array(BrowserLogEntry.merged(stream: streamed, recorder: recorded).suffix(150)), sources, limits)
+    }
+
+    /// Console messages and page errors as plain level and text.
     func console() async throws -> [(level: String, text: String)] {
-        guard devToolsLogAvailable else {
-            throw LabError("This browser does not hand out its console log over WebDriver (only Chrome does).")
-        }
-        do { consoleEvents += try await client.log("browser") } catch {
-            throw LabError("This browser does not hand out its console log over WebDriver (only Chrome does).")
-        }
-        return consoleEvents.suffix(100).map { (($0["level"] as? String ?? "").lowercased(), String(($0["message"] as? String ?? "").prefix(400))) }
+        try await consoleEntries().entries.map { ($0.level, String($0.text.prefix(400))) }
     }
 
     /// Load timing of the current page, measured by the browser.

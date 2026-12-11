@@ -187,6 +187,8 @@ def describe_ios(entry):
         "matches_devicelab_device": None,
     }
     if entry["kind"] == "simulator":
+        if entry["state"] == "online":
+            device["routes"] = ["safari", "touch"]
         device["note"] = "Apple's iOS Simulator (a virtual iPhone on this Mac), not a handset."
     else:
         device["note"] = ("A physical Apple device called \"%s\" with iOS %s. Apple's tools do not tell this bridge the exact model, "
@@ -481,6 +483,107 @@ class Drivers:
             self.processes.clear()
 
 
+class TouchAgents:
+    """Real finger and keyboard input for the iOS Simulator, through Apple's own XCUITest.
+
+    The agent (Host/TouchAgent) is a small Apple UI test that stays running inside the simulator and
+    listens on this computer only. The bridge builds it once, starts one per simulator with a
+    password of its own, and passes on the touch commands that arrive with the bridge key.
+    """
+
+    COMMANDS = {"status": "GET", "screenshot": "GET", "tree": "GET", "activate": "POST", "tap": "POST", "press": "POST",
+                "swipe": "POST", "type": "POST"}
+
+    def __init__(self, tools, project_dir, build_dir, log_dir, runner=run, spawn=None, minutes=240):
+        self.tools, self.project_dir, self.build_dir, self.log_dir, self.run = tools, project_dir, build_dir, log_dir, runner
+        self.spawn = spawn or self._spawn
+        self.minutes = minutes
+        self.lock = threading.Lock()
+        self.agents = {}  # udid -> {"state", "port", "token", "process", "problem", "since"}
+
+    def available(self):
+        return bool(self.tools.get("xcrun")) and bool(self.project_dir) and os.path.isdir(self.project_dir)
+
+    def _xcodebuild(self):
+        return shutil.which("xcodebuild") or "/usr/bin/xcodebuild"
+
+    def _spawn(self, udid, port, token):
+        """Builds the agent when needed, then starts it in the simulator. Returns the running process."""
+        project = os.path.join(self.project_dir, "TouchAgent.xcodeproj")
+        if not os.path.isdir(project):
+            code, out = self.run([sys.executable, os.path.join(self.project_dir, "make_project.py")], 60)
+            if code != 0:
+                raise RuntimeError("The touch agent project could not be made: " + text_of(out)[-200:])
+        common = ["-project", project, "-scheme", "TouchAgent", "-destination", "id=" + udid, "-derivedDataPath", self.build_dir]
+        marker = os.path.join(self.build_dir, "built-for-" + re.sub(r"[^A-Za-z0-9-]", "", udid))
+        if not os.path.exists(marker):
+            log = os.path.join(self.log_dir, "touch-agent-build.log")
+            with open(log, "ab") as out_file:
+                code = subprocess.call([self._xcodebuild(), "build-for-testing"] + common, stdout=out_file, stderr=subprocess.STDOUT)
+            if code != 0:
+                raise RuntimeError("Xcode could not build the touch agent (see %s)." % log)
+            open(marker, "w").close()
+        env = dict(os.environ, TEST_RUNNER_DEVICELAB_AGENT_PORT=str(port), TEST_RUNNER_DEVICELAB_AGENT_TOKEN=token,
+                   TEST_RUNNER_DEVICELAB_AGENT_MINUTES=str(self.minutes))
+        log = open(os.path.join(self.log_dir, "touch-agent-%s.log" % udid[:8]), "ab")
+        return subprocess.Popen([self._xcodebuild(), "test-without-building"] + common +
+                                ["-only-testing:TouchAgentUITests/DeviceLabTouchAgent/testServe"], stdout=log, stderr=subprocess.STDOUT, env=env)
+
+    def _bring_up(self, udid, entry):
+        try:
+            entry["process"] = self.spawn(udid, entry["port"], entry["token"])
+            end = time.time() + 240
+            while time.time() < end:
+                if entry["process"].poll() is not None:
+                    raise RuntimeError("The touch agent stopped while starting (see the touch-agent log).")
+                try:
+                    status, _, _ = forward("127.0.0.1", entry["port"], "GET", "/status", None, None, timeout=5, extra_headers={"x-agent-token": entry["token"]})
+                    if status == 200:
+                        entry["state"] = "ready"
+                        return
+                except (OSError, http.client.HTTPException):
+                    pass
+                time.sleep(1)
+            raise RuntimeError("The touch agent did not answer within four minutes.")
+        except Exception as error:  # reported to the caller, never hidden
+            entry["state"], entry["problem"] = "failed", str(error)
+
+    def ensure(self, udid):
+        """Returns the agent's entry; starts it in the background when it is not running."""
+        if not self.available():
+            raise RuntimeError("Native touch needs a Mac with Xcode and the Host/TouchAgent folder next to the bridge.")
+        with self.lock:
+            entry = self.agents.get(udid)
+            if entry and entry["state"] == "ready" and entry["process"] is not None and entry["process"].poll() is not None:
+                entry = None  # it ended (its time ran out, or the simulator was shut down)
+            if entry is None or (entry["state"] == "failed" and time.time() - entry["since"] > 5):
+                entry = {"state": "starting", "port": free_port(), "token": secrets.token_urlsafe(24), "process": None, "problem": "", "since": time.time()}
+                self.agents[udid] = entry
+                threading.Thread(target=self._bring_up, args=(udid, entry), daemon=True).start()
+            return entry
+
+    def stop(self, udid):
+        with self.lock:
+            entry = self.agents.pop(udid, None)
+        if not entry:
+            return False
+        try:
+            forward("127.0.0.1", entry["port"], "POST", "/stop", b"{}", None, timeout=5, extra_headers={"x-agent-token": entry["token"]})
+        except (OSError, http.client.HTTPException):
+            pass
+        process = entry.get("process")
+        if process is not None:
+            try:
+                process.wait(10)
+            except Exception:
+                process.terminate()
+        return True
+
+    def stop_all(self):
+        for udid in list(self.agents):
+            self.stop(udid)
+
+
 class Emulators:
     """Starts and stops Android emulators that exist on this computer (never more than the limit)."""
 
@@ -501,7 +604,7 @@ class Emulators:
             live = {name: port for name, (process, port) in self.running.items() if process.poll() is None}
         return {"limit": self.limit, "available": self.available(), "started_by_bridge": [{"avd": n, "serial": "emulator-%d" % p} for n, p in sorted(live.items())]}
 
-    def start(self, name, memory_mb=None):
+    def start(self, name, memory_mb=None, cores=None):
         emulator = self.tools.get("emulator")
         if not emulator:
             raise RuntimeError("The Android emulator program was not found on this computer (set ANDROID_HOME).")
@@ -520,6 +623,8 @@ class Emulators:
                 command += ["-no-window", "-gpu", "swiftshader_indirect"]
             if memory_mb:
                 command += ["-memory", str(int(memory_mb))]
+            if cores:
+                command += ["-cores", str(max(1, min(int(cores), 8)))]
             log = open(os.path.join(self.log_dir, "emulator-%s.log" % name), "ab")
             self.running[name] = (subprocess.Popen(command, stdout=log, stderr=subprocess.STDOUT), port)
             return "emulator-%d" % port
@@ -557,6 +662,7 @@ class Bridge:
         self.key_digest = hashlib.sha256(key.encode()).digest()
         self.inventory, self.drivers, self.emulators = inventory, drivers, emulators
         self.tls, self.allow_any_address, self.clock = tls, allow_any_address, clock
+        self.touch = None  # TouchAgents, on a Mac with Xcode
         self.lock = threading.Lock()
         self.sessions = {}   # session id -> {"device", "route", "since", "upstream"}
         self.failures = {}   # client address -> [times of wrong keys]
@@ -623,6 +729,7 @@ class Bridge:
         return {"name": "DeviceLab Bridge", "version": VERSION, "computer": sys.platform, "encrypted": self.tls,
                 "chromedriver_versions": self.drivers.versions(), "appium": bool(self.drivers.appium_url),
                 "safari": bool(self.drivers.tools.get("safaridriver")), "adb": bool(self.inventory.tools.get("adb")),
+                "native_touch": bool(self.touch and self.touch.available()),
                 "online": {"android_physical": sum(1 for d in devices if d["platform"] == "android" and d["kind"] == "physical" and d["state"] == "online"),
                            "android_emulators": sum(1 for d in devices if d["kind"] == "emulator" and d["state"] == "online"),
                            "ios_physical": sum(1 for d in devices if d["platform"] == "ios" and d["kind"] == "physical" and d["state"] == "online"),
@@ -631,10 +738,11 @@ class Bridge:
                 "uptime_seconds": int(self.clock() - self.started)}
 
 
-def forward(host, port, method, path, body, content_type, timeout=310):
+def forward(host, port, method, path, body, content_type, timeout=310, extra_headers=None):
     connection = http.client.HTTPConnection(host, port, timeout=timeout)
     try:
         headers = {"Accept": "application/json", "Host": "%s:%d" % (host, port)}
+        headers.update(extra_headers or {})
         if body is not None:
             headers["Content-Type"] = content_type or "application/json; charset=utf-8"
             headers["Content-Length"] = str(len(body))
@@ -721,7 +829,7 @@ def make_handler(bridge):
                 if len(parts) == 3 and self.command == "POST" and ID_PATTERN.match(parts[1]):
                     if parts[2] == "start":
                         asked = json.loads(body or b"{}") if body else {}
-                        return self.reply(200, {"serial": bridge.emulators.start(parts[1], asked.get("memory_mb"))})
+                        return self.reply(200, {"serial": bridge.emulators.start(parts[1], asked.get("memory_mb"), asked.get("cores"))})
                     if parts[2] == "stop":
                         bridge.emulators.stop(parts[1])
                         return self.reply(200, {"stopped": parts[1]})
@@ -784,6 +892,11 @@ def make_handler(bridge):
                     device = bridge.inventory.get(device_id)
             if device is None:
                 return self.reply(404, webdriver_error("device disconnected", "No phone with the serial %s is connected to this computer." % device_id))
+            if route == "touch":
+                return self.touch_route(device, rest, body)
+            stream_match = re.match(r"^/events/([^/]+)$", rest)
+            if stream_match and self.command == "GET":
+                return self.event_stream(device_id, route, stream_match.group(1))
             if route not in ("chrome", "appium", "safari", "desktop") or (device["state"] == "online" and route not in device["routes"]):
                 return self.reply(404, webdriver_error("unknown command", "This phone has no \"%s\" route. It offers: %s." % (route, ", ".join(device.get("routes", [])) or "nothing while it is " + device["state"])))
             if device["state"] != "online":
@@ -825,10 +938,106 @@ def make_handler(bridge):
                     session_id = None
                 if session_id:
                     bridge.remember_session(session_id, device_id, route, (host, port, base))
+                    stream = (value.get("capabilities") or {}).get("webSocketUrl")
+                    if isinstance(stream, str):
+                        # The driver's live event stream is on this computer only. The bridge passes it on under its own address.
+                        target = urlparse(stream)
+                        if target.hostname in ("127.0.0.1", "localhost", "::1") and target.port:
+                            with bridge.lock:
+                                bridge.sessions[session_id]["stream"] = (target.hostname, target.port, target.path or "/")
+                            answer_body = json.loads(data)
+                            answer_body["value"]["capabilities"]["webSocketUrl"] = "%s://%s/d/%s/%s/events/%s" % (
+                                "wss" if bridge.tls else "ws", self.headers.get("Host", "127.0.0.1"), device_id, route, session_id)
+                            data = json.dumps(answer_body).encode()
             elif creating:
                 bridge.inventory.note(device_id, "%s session could not start (HTTP %d)%s" % (route, status, "; " + warning if warning else ""))
             if session_match and self.command == "DELETE" and not session_match.group(2):
                 bridge.forget_session(session_match.group(1))
+            return self.reply(status, data, content_type)
+
+        # --- /d/<id>/<route>/events/<session>: the driver's live event stream (a WebSocket), passed on unchanged
+        def event_stream(self, device_id, route, session_id):
+            owner = bridge.session_owner(session_id)
+            if owner is None or owner["device"] != device_id or owner["route"] != route:
+                return self.reply(404, webdriver_error("invalid session id", "This session does not belong to the phone %s." % device_id))
+            target = owner.get("stream")
+            if not target:
+                return self.reply(404, webdriver_error("unknown command", "The driver offered no event stream for this session."))
+            if self.headers.get("Upgrade", "").lower() != "websocket" or not self.headers.get("Sec-WebSocket-Key"):
+                return self.reply(400, webdriver_error("invalid argument", "This address only speaks WebSocket."))
+            host, port, path = target
+            try:
+                upstream = socket.create_connection((host, port), timeout=10)
+            except OSError as error:
+                return self.reply(502, webdriver_error("unknown error", "The driver's event stream did not answer: %s" % error))
+            lines = ["GET %s HTTP/1.1" % path, "Host: %s:%d" % (host, port), "Upgrade: websocket", "Connection: Upgrade",
+                     "Sec-WebSocket-Key: " + self.headers["Sec-WebSocket-Key"], "Sec-WebSocket-Version: " + self.headers.get("Sec-WebSocket-Version", "13")]
+            if self.headers.get("Sec-WebSocket-Protocol"):
+                lines.append("Sec-WebSocket-Protocol: " + self.headers["Sec-WebSocket-Protocol"])
+            upstream.sendall(("\r\n".join(lines) + "\r\n\r\n").encode())
+            upstream.settimeout(None)
+            client = self.connection
+            client.settimeout(None)
+            self.close_connection = True
+            sys.stdout.write("%s %s event stream of %s… opened\n" % (time.strftime("%H:%M:%S"), self.client_address[0], session_id[:8]))
+            sys.stdout.flush()
+
+            def pump(source, sink):
+                try:
+                    while True:
+                        chunk = source.recv(65536)
+                        if not chunk:
+                            break
+                        sink.sendall(chunk)
+                except OSError:
+                    pass
+                for end in (source, sink):
+                    try:
+                        end.shutdown(socket.SHUT_RDWR)
+                    except OSError:
+                        pass
+
+            back = threading.Thread(target=pump, args=(upstream, client), daemon=True)
+            back.start()
+            pump(client, upstream)
+            back.join(5)
+            upstream.close()
+
+        # --- /d/<simulator>/touch/<command>: Apple XCUITest finger and keyboard input
+        def touch_route(self, device, rest, body):
+            command = rest.strip("/")
+            if device.get("kind") != "simulator":
+                return self.reply(501, webdriver_error("unsupported operation",
+                    "Native touch through this bridge works on the iOS Simulator. A physical iPhone needs the touch agent signed with "
+                    "the owner's Apple developer account and installed from Xcode; that has not been set up or tested here."
+                    if device.get("platform") == "ios" else "Android phones take native touches through the appium route."))
+            if device["state"] != "online":
+                return self.reply(503, webdriver_error("device disconnected", "The simulator is %s." % device["state"]))
+            if bridge.touch is None or not bridge.touch.available():
+                return self.reply(501, webdriver_error("unsupported operation", "Native touch needs a Mac with Xcode and the Host/TouchAgent folder next to the bridge."))
+            if command == "stop" and self.command == "POST":
+                return self.reply(200, {"stopped": bridge.touch.stop(device["id"])})
+            if command == "open" and self.command == "POST":
+                try:
+                    url = str((json.loads(body or b"{}") or {}).get("url", ""))
+                except ValueError:
+                    url = ""
+                if not re.match(r"^https?://[^\s]+$", url):
+                    return self.reply(400, webdriver_error("invalid argument", "Give an http or https address."))
+                code, out = bridge.inventory.run([bridge.inventory.tools["xcrun"], "simctl", "openurl", device["id"], url], 30)
+                if code != 0:
+                    return self.reply(500, webdriver_error("unknown error", "The simulator did not open the address: " + text_of(out)[-200:]))
+                return self.reply(200, {"ok": True, "opened": url, "input": "Apple simctl openurl (the simulator's Safari opens the address itself)"})
+            if TouchAgents.COMMANDS.get(command) != self.command:
+                return self.reply(404, webdriver_error("unknown command", "Touch commands: open, stop, %s." % ", ".join(sorted(TouchAgents.COMMANDS))))
+            entry = bridge.touch.ensure(device["id"])
+            if entry["state"] == "failed":
+                return self.reply(500, webdriver_error("unknown error", "The touch agent could not start: " + entry["problem"]))
+            if entry["state"] != "ready":
+                return self.reply(503, webdriver_error("touch agent starting", "The touch agent is starting (the first start builds it with Xcode and takes a few minutes). Ask again shortly."),
+                                  extra={"Retry-After": "5"})
+            status, content_type, data = forward("127.0.0.1", entry["port"], self.command, "/" + command, body, self.headers.get("Content-Type"),
+                                                 timeout=120, extra_headers={"x-agent-token": entry["token"]})
             return self.reply(status, data, content_type)
 
     return Handler
@@ -937,7 +1146,10 @@ def build(args, key):
     inventory = Inventory(tools, reverse_ports=args.reverse or [])
     drivers = Drivers(tools, chromedrivers, args.appium, log_dir)
     emulators = Emulators(tools, args.max_emulators, args.headless_emulators, log_dir)
-    return Bridge(key, inventory, drivers, emulators, tls=args.tls, allow_any_address=args.allow_any_address), tools
+    bridge = Bridge(key, inventory, drivers, emulators, tls=args.tls, allow_any_address=args.allow_any_address)
+    agent_project = getattr(args, "touch_agent", None) or os.path.join(os.path.dirname(os.path.abspath(__file__)), "TouchAgent")
+    bridge.touch = TouchAgents(tools, agent_project, os.path.join(folder, "touch-agent-build"), log_dir)
+    return bridge, tools
 
 
 def print_devices(devices, gone):
@@ -1006,6 +1218,8 @@ def serve(args):
         pass
     finally:
         bridge.drivers.stop()
+        if bridge.touch:
+            bridge.touch.stop_all()
         if args.stop_emulators_on_exit:
             bridge.emulators.stop_all()
 
@@ -1059,6 +1273,7 @@ def main(argv=None):
     parser.add_argument("--chromedriver", action="append", help="path of a chromedriver; give it once per Chrome version")
     parser.add_argument("--appium", help="address of Appium on this computer, e.g. http://127.0.0.1:4723")
     parser.add_argument("--reverse", type=int, action="append", help="a port of this computer the phones should reach as localhost:<port> (repeatable)")
+    parser.add_argument("--touch-agent", help="folder of the iOS touch agent (default: TouchAgent next to this file)")
     parser.add_argument("--max-emulators", type=int, default=5)
     parser.add_argument("--headless-emulators", action="store_true", help="start emulators without a window")
     parser.add_argument("--stop-emulators-on-exit", action="store_true")

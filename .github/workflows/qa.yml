@@ -93,7 +93,7 @@ jobs:
           mkdir -p Sources/AndroidLab/Shared
           cp ../../Sources/DeviceLab/Models/Models.swift ../../Sources/DeviceLab/Models/DeviceCatalog.swift \
              ../../Sources/DeviceLab/Services/WebDriver.swift ../../Sources/DeviceLab/Services/SignalRows.swift \
-             ../../Sources/DeviceLab/Services/PhoneControl.swift ../../Sources/DeviceLab/Services/RealBrowserControl.swift ../../Sources/DeviceLab/Services/DeviceBridge.swift Sources/AndroidLab/Shared/
+             ../../Sources/DeviceLab/Services/PhoneControl.swift ../../Sources/DeviceLab/Services/RealBrowserControl.swift ../../Sources/DeviceLab/Services/DeviceBridge.swift ../../Sources/DeviceLab/Services/BrowserEvents.swift Sources/AndroidLab/Shared/
           swift build > "$OUT/safari-lab-build.txt" 2>&1
           echo "$?" > "$OUT/safari-lab-build-exit.txt"
           tail -5 "$OUT/safari-lab-build.txt"
@@ -114,6 +114,38 @@ jobs:
           run_lab safari-mac "Safari on a Mac" '{"browserName":"safari"}'
           run_lab safari-simulator "Safari on the iOS Simulator" "{\"browserName\":\"safari\",\"platformName\":\"iOS\",\"safari:useSimulator\":true,\"safari:deviceUDID\":\"$UDID\"}"
           kill "$DRIVER_PID" 2>/dev/null
+          true
+
+      - name: The bridge on this Mac (encrypted), Safari's event stream through it, and real finger input on the simulator
+        run: |
+          # Only Apple's tools (xcodebuild, simctl, safaridriver), Python's standard library and the openssl that ships with macOS.
+          set +e
+          OUT="$GITHUB_WORKSPACE/qa-out"
+          LAB="$GITHUB_WORKSPACE/app/Tests/AndroidLab/.build/debug/AndroidLab"
+          cd app
+          python3 Tests/Bridge/test_bridge.py > "$OUT/bridge-tests-mac.txt" 2>&1
+          echo "$?" > "$OUT/bridge-tests-mac-exit.txt"
+          tail -3 "$OUT/bridge-tests-mac.txt"
+          if [ ! -x "$LAB" ]; then echo "the lab program was not built for the Mac" > "$OUT/lab-simulator-bridge.log"; exit 0; fi
+          # The on-screen keyboard is used for typing, as on a phone.
+          defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false || true
+          KEY=$(python3 -c "import secrets; print(secrets.token_urlsafe(32))")
+          echo; echo "::add-mask::$KEY"
+          mkdir -p "$OUT/bridge-logs-mac"
+          nohup python3 Host/devicelab_bridge.py serve --port 7071 --bind 127.0.0.1 --tls --key "$KEY" --log-dir "$OUT/bridge-logs-mac" \
+            --ready-file "$GITHUB_WORKSPACE/bridge-ready.json" > "$OUT/bridge-mac.log" 2>&1 &
+          BRIDGE_PID=$!
+          for i in $(seq 1 40); do [ -f "$GITHUB_WORKSPACE/bridge-ready.json" ] && break; sleep 1; done
+          PIN=$(python3 -c "import json,sys; print(json.load(open(sys.argv[1]))['fingerprint'])" "$GITHUB_WORKSPACE/bridge-ready.json")
+          LAB_MODE=simulator-bridge LAB_REPORT=simulator-bridge LAB_BRIDGE=https://127.0.0.1:7071 LAB_BRIDGE_KEY="$KEY" LAB_BRIDGE_PIN="$PIN" LAB_UDID="$UDID" \
+            LAB_OUT="$OUT" LAB_SITE=http://127.0.0.1:8765 LAB_SYSTEM="$(sw_vers -productName) $(sw_vers -productVersion)" \
+            perl -e 'alarm shift; exec @ARGV' 1500 "$LAB" > "$OUT/lab-simulator-bridge.log" 2>&1
+          echo "$?" > "$OUT/lab-simulator-bridge-exit.txt"
+          kill "$BRIDGE_PID" 2>/dev/null
+          sleep 5
+          for f in "$OUT"/bridge-logs-mac/*; do [ -f "$f" ] && { tail -c 150000 "$f" > "$f.txt"; rm "$f"; }; done
+          grep -rl "$KEY" "$OUT" 2>/dev/null | while read -r f; do sed -i '' "s/$KEY/<key>/g" "$f"; done
+          tail -50 "$OUT/lab-simulator-bridge.log"
           true
 
       - name: Collect results
@@ -150,4 +182,7 @@ jobs:
             grep -h "LAB SUMMARY" "$GITHUB_WORKSPACE/qa-out/lab-$NAME.log" 2>/dev/null || echo "no summary for $NAME"
             [ "$(cat "$GITHUB_WORKSPACE/qa-out/lab-$NAME-exit.txt" 2>/dev/null)" = 0 ] || { echo "FAILED: the genuine Safari check ($NAME) failed or did not run"; BAD=1; }
           done
+          grep -h "LAB SUMMARY" "$GITHUB_WORKSPACE/qa-out/lab-simulator-bridge.log" 2>/dev/null || echo "no summary for the simulator bridge check"
+          [ "$(cat "$GITHUB_WORKSPACE/qa-out/lab-simulator-bridge-exit.txt" 2>/dev/null)" = 0 ] || { echo "FAILED: the bridge / native touch check on the simulator failed or did not run"; BAD=1; }
+          [ "$(cat "$GITHUB_WORKSPACE/qa-out/bridge-tests-mac-exit.txt" 2>/dev/null)" = 0 ] || { echo "FAILED: the bridge's own tests on the Mac"; BAD=1; }
           [ "$BAD" = 0 ]

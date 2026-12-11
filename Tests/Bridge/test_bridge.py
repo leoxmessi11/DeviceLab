@@ -12,10 +12,12 @@ import http.client
 import json
 import os
 import shutil
+import socket
 import ssl
 import sys
 import tempfile
 import threading
+import time
 import unittest
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
@@ -513,6 +515,274 @@ class TheSavedKey(unittest.TestCase):
         bridge = B.Bridge(KEY, B.Inventory({}), StubDrivers(1), None)
         self.assertNotIn(KEY, repr(vars(bridge)))
 
+
+
+class FakeAgent(BaseHTTPRequestHandler):
+    """A pretend touch agent: answers only when its own password comes with the request."""
+    seen = []
+    token = ""
+
+    def log_message(self, *args):
+        pass
+
+    def _answer(self):
+        length = int(self.headers.get("Content-Length") or 0)
+        body = json.loads(self.rfile.read(length) or b"{}") if length else None
+        ok = self.headers.get("x-agent-token") == FakeAgent.token
+        FakeAgent.seen.append((self.command, self.path, body, ok, self.headers.get("Authorization")))
+        data = json.dumps({"ok": True, "path": self.path} if ok else {"error": "wrong token"}).encode()
+        self.send_response(200 if ok else 401)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(data)))
+        self.end_headers()
+        self.wfile.write(data)
+
+    do_GET = do_POST = _answer
+
+
+class FakeProcess:
+    def __init__(self):
+        self.ended = None
+
+    def poll(self):
+        return self.ended
+
+    def wait(self, timeout=None):
+        self.ended = 0
+
+    def terminate(self):
+        self.ended = -15
+
+
+class TouchRoute(unittest.TestCase):
+    SIM = "AAAAAAAA-1111-2222-3333-444444444444"
+
+    def setUp(self):
+        self.rig = Rig()
+        self.folder = tempfile.mkdtemp()
+        self.spawned = []
+        self.servers = []
+        FakeAgent.seen = []
+        self.fail_spawn = False
+
+        def spawn(udid, port, token):
+            if self.fail_spawn:
+                raise RuntimeError("Xcode could not build the touch agent")
+            FakeAgent.token = token
+            server = ThreadingHTTPServer(("127.0.0.1", port), FakeAgent)
+            threading.Thread(target=server.serve_forever, daemon=True).start()
+            self.servers.append(server)
+            process = FakeProcess()
+            self.spawned.append((udid, port, token, process))
+            return process
+
+        self.opened = []
+
+        def runner(command, timeout=None, **_):
+            if command[1:3] == ["simctl", "openurl"]:
+                self.opened.append(command[3:])
+                return 0, b""
+            return self.rig.adb(command, timeout)
+
+        self.rig.inventory.run = runner
+        self.rig.inventory.tools["xcrun"] = "xcrun"
+        self.rig.bridge.touch = B.TouchAgents({"xcrun": "xcrun"}, self.folder, self.folder, self.folder, spawn=spawn)
+        self.rig.inventory.scan()
+        sim = B.describe_ios({"id": self.SIM, "kind": "simulator", "state": "online", "name": "iPhone 17 Pro", "model": "iPhone 17 Pro", "os_version": "26.2"})
+        self.rig.inventory.devices[self.SIM] = sim
+        self.rig.inventory.last_scan = self.rig.now[0]
+
+    def tearDown(self):
+        for server in self.servers:
+            server.shutdown()
+            server.server_close()
+        self.rig.close()
+
+    def wait_ready(self):
+        for _ in range(60):
+            status, answer = self.rig.call("GET", "/d/%s/touch/status" % self.SIM)
+            if status != 503:
+                return status, answer
+            time.sleep(0.2)
+        return status, answer
+
+    def test_simulator_offers_touch_and_first_call_says_starting(self):
+        self.assertEqual(B.describe_ios({"id": "x", "kind": "simulator", "state": "online"})["routes"], ["safari", "touch"])
+        self.assertEqual(B.describe_ios({"id": "x", "kind": "physical", "state": "online"})["routes"], ["safari"])
+        status, answer = self.rig.call("GET", "/d/%s/touch/status" % self.SIM)
+        self.assertIn(status, (200, 503))
+        status, answer = self.wait_ready()
+        self.assertEqual(status, 200)
+        self.assertEqual(len(self.spawned), 1, "one agent per simulator")
+
+    def test_commands_reach_the_agent_with_its_own_password_not_the_bridge_key(self):
+        self.wait_ready()
+        status, answer = self.rig.call("POST", "/d/%s/touch/tap" % self.SIM, {"label": "Tap me"})
+        self.assertEqual((status, answer["path"]), (200, "/tap"))
+        command, path, body, token_ok, authorization = FakeAgent.seen[-1]
+        self.assertEqual((command, path, body, token_ok), ("POST", "/tap", {"label": "Tap me"}, True))
+        self.assertIsNone(authorization, "the bridge key must not be passed on to the agent")
+        self.assertEqual(len(self.spawned), 1)
+
+    def test_touch_needs_the_bridge_key(self):
+        status, _ = self.rig.call("POST", "/d/%s/touch/tap" % self.SIM, {"x": 1, "y": 2}, key="wrong-key-wrong-key-wrong")
+        self.assertEqual(status, 401)
+        self.assertEqual(self.spawned, [])
+
+    def test_unknown_touch_commands_and_wrong_methods_are_refused(self):
+        self.wait_ready()
+        for method, command in (("POST", "shell"), ("GET", "tap"), ("POST", "status"), ("POST", "../../bridge/info")):
+            status, _ = self.rig.call(method, "/d/%s/touch/%s" % (self.SIM, command), {} if method == "POST" else None)
+            self.assertEqual(status, 404, command)
+
+    def test_open_uses_simctl_and_only_web_addresses(self):
+        status, answer = self.rig.call("POST", "/d/%s/touch/open" % self.SIM, {"url": "http://localhost:8765/touch-test?d=1"})
+        self.assertEqual(status, 200)
+        self.assertEqual(self.opened, [[self.SIM, "http://localhost:8765/touch-test?d=1"]])
+        for bad in ("file:///etc/passwd", "javascript:alert(1)", "", "http://a b"):
+            status, _ = self.rig.call("POST", "/d/%s/touch/open" % self.SIM, {"url": bad})
+            self.assertEqual(status, 400, bad)
+        self.assertEqual(len(self.opened), 1)
+
+    def test_android_and_physical_iphone_are_told_the_truth(self):
+        self.rig.adb.phones["R5CX1234567"] = ("device", SAMSUNG, "131.0.6778.200")
+        self.rig.inventory.scan()
+        status, answer = self.rig.call("POST", "/d/R5CX1234567/touch/tap", {"x": 1, "y": 1})
+        self.assertEqual(status, 501)
+        phone = B.describe_ios({"id": "00008030-000A1234ABCD", "kind": "physical", "state": "online", "name": "My iPhone", "os_version": "16.7"})
+        self.rig.inventory.devices[phone["id"]] = phone
+        status, answer = self.rig.call("POST", "/d/%s/touch/tap" % phone["id"], {"x": 1, "y": 1})
+        self.assertEqual(status, 501)
+        self.assertIn("not been set up or tested", answer["value"]["message"])
+        self.assertEqual(self.spawned, [])
+
+    def test_a_failed_start_is_reported_not_hidden(self):
+        self.fail_spawn = True
+        status, answer = self.wait_ready()
+        self.assertEqual(status, 500)
+        self.assertIn("could not build", answer["value"]["message"])
+
+    def test_agent_that_ended_is_started_again(self):
+        self.wait_ready()
+        self.spawned[0][3].ended = 0
+        self.servers[0].shutdown()
+        self.servers[0].server_close()
+        self.servers.clear()
+        status, _ = self.wait_ready()
+        self.assertEqual(status, 200)
+        self.assertEqual(len(self.spawned), 2)
+
+    def test_stop_ends_the_agent(self):
+        self.wait_ready()
+        status, answer = self.rig.call("POST", "/d/%s/touch/stop" % self.SIM, {})
+        self.assertEqual((status, answer["stopped"]), (200, True))
+        self.assertEqual(FakeAgent.seen[-1][1], "/stop")
+
+
+class EventStreamPassedOn(unittest.TestCase):
+    """The driver's live event stream (a WebSocket on the computer) reaches the app only through the bridge."""
+
+    def setUp(self):
+        self.rig = Rig()
+        self.rig.adb.phones["R5CX1234567"] = ("device", SAMSUNG, "113.0.5672.77")
+        self.rig.adb.phones["PIXEL0001"] = ("device", PIXEL, "113.0.5672.77")
+        self.rig.inventory.scan()
+        # A pretend event stream: answers the WebSocket greeting, then sends back whatever it gets, reversed.
+        self.upstream = socket.socket()
+        self.upstream.bind(("127.0.0.1", 0))
+        self.upstream.listen(2)
+        self.greetings = []
+
+        def serve():
+            while True:
+                try:
+                    peer, _ = self.upstream.accept()
+                except OSError:
+                    return
+                head = b""
+                while b"\r\n\r\n" not in head:
+                    head += peer.recv(4096)
+                self.greetings.append(head.decode())
+                peer.sendall(b"HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\n\r\n")
+                while True:
+                    chunk = peer.recv(4096)
+                    if not chunk:
+                        break
+                    peer.sendall(chunk[::-1])
+                peer.close()
+
+        threading.Thread(target=serve, daemon=True).start()
+        self.stream_port = self.upstream.getsockname()[1]
+        original = FakeDriver._answer
+
+        def with_stream(handler):
+            length = int(handler.headers.get("Content-Length") or 0)
+            body = json.loads(handler.rfile.read(length) or b"{}") if length else None
+            FakeDriver.seen.append((handler.command, handler.path, body, handler.headers.get("Authorization")))
+            data = json.dumps({"value": {"sessionId": "stream-session-0001", "capabilities": {"browserName": "chrome",
+                               "webSocketUrl": "ws://127.0.0.1:%d/session/stream-session-0001" % self.stream_port}}}).encode()
+            handler.send_response(200)
+            handler.send_header("Content-Type", "application/json")
+            handler.send_header("Content-Length", str(len(data)))
+            handler.end_headers()
+            handler.wfile.write(data)
+
+        self.original = original
+        FakeDriver.do_POST = with_stream
+
+    def tearDown(self):
+        FakeDriver.do_POST = self.original
+        self.upstream.close()
+        self.rig.close()
+
+    def upgrade(self, path, key=KEY):
+        peer = socket.create_connection(("127.0.0.1", self.rig.port), timeout=5)
+        auth = "Authorization: Basic %s\r\n" % base64.b64encode(("devicelab:" + key).encode()).decode() if key else ""
+        peer.sendall(("GET %s HTTP/1.1\r\nHost: 127.0.0.1:%d\r\nUpgrade: websocket\r\nConnection: Upgrade\r\n"
+                      "Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==\r\nSec-WebSocket-Version: 13\r\n%s\r\n" % (path, self.rig.port, auth)).encode())
+        head = b""
+        while b"\r\n\r\n" not in head:
+            chunk = peer.recv(4096)
+            if not chunk:
+                break
+            head += chunk
+        return peer, head.decode()
+
+    def test_the_stream_address_is_replaced_by_the_bridges_own(self):
+        status, answer = self.rig.call("POST", "/d/R5CX1234567/chrome/session", {"capabilities": {"alwaysMatch": {}}})
+        address = answer["value"]["capabilities"]["webSocketUrl"]
+        self.assertEqual(address, "ws://127.0.0.1:%d/d/R5CX1234567/chrome/events/stream-session-0001" % self.rig.port)
+        self.assertNotIn(str(self.stream_port), address, "the driver's own port must not be shown")
+
+    def test_bytes_pass_both_ways_and_the_key_stays_at_the_bridge(self):
+        self.rig.call("POST", "/d/R5CX1234567/chrome/session", {"capabilities": {"alwaysMatch": {}}})
+        peer, head = self.upgrade("/d/R5CX1234567/chrome/events/stream-session-0001")
+        self.assertTrue(head.startswith("HTTP/1.1 101"), head)
+        peer.sendall(b"abc123")
+        got = b""
+        while len(got) < 6:
+            got += peer.recv(64)
+        self.assertEqual(got, b"321cba")
+        peer.close()
+        self.assertIn("GET /session/stream-session-0001 HTTP/1.1", self.greetings[0])
+        self.assertNotIn("Authorization", self.greetings[0], "the bridge key must not travel to the driver")
+
+    def test_stream_needs_the_key_the_right_phone_and_a_known_session(self):
+        self.rig.call("POST", "/d/R5CX1234567/chrome/session", {"capabilities": {"alwaysMatch": {}}})
+        for path, key, code in (("/d/R5CX1234567/chrome/events/stream-session-0001", "wrong-key-wrong-key-wrong", "401"),
+                                ("/d/R5CX1234567/chrome/events/stream-session-0001", None, "401"),
+                                ("/d/PIXEL0001/chrome/events/stream-session-0001", KEY, "404"),
+                                ("/d/R5CX1234567/appium/events/stream-session-0001", KEY, "404"),
+                                ("/d/R5CX1234567/chrome/events/someone-elses-session", KEY, "404")):
+            peer, head = self.upgrade(path, key)
+            self.assertEqual(head.split(" ")[1], code, path)
+            peer.close()
+        self.assertEqual(self.greetings, [], "nothing may reach the driver's stream")
+
+    def test_a_plain_request_to_the_stream_address_is_refused(self):
+        self.rig.call("POST", "/d/R5CX1234567/chrome/session", {"capabilities": {"alwaysMatch": {}}})
+        status, answer = self.rig.call("GET", "/d/R5CX1234567/chrome/events/stream-session-0001")
+        self.assertEqual(status, 400)
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
