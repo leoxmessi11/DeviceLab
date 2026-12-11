@@ -341,6 +341,13 @@ final class BrowserTab: NSObject, ObservableObject, Identifiable, WKNavigationDe
         }
         // Links marked as downloads (and files made inside the page) are saved, not shown.
         if navigationAction.shouldPerformDownload {
+            if let url = req.url, let scheme = url.scheme?.lowercased(), scheme == "blob" || scheme == "data" {
+                // A file the page made itself. WebKit's own download of these is not reliable, so the
+                // app reads the file out of the page (it belongs to that page) and saves it.
+                decisionHandler(.cancel)
+                Task { await self.saveFileMadeInPage(url) }
+                return
+            }
             decisionHandler(.download)
             return
         }
@@ -386,6 +393,44 @@ final class BrowserTab: NSObject, ObservableObject, Identifiable, WKNavigationDe
 
     func webView(_ webView: WKWebView, navigationAction: WKNavigationAction, didBecome download: WKDownload) {
         download.delegate = self
+    }
+
+    /// Reads a file that the page made itself (a blob: or data: address) and saves it in Downloads.
+    private func saveFileMadeInPage(_ url: URL) async {
+        let script = """
+        const links = Array.from(document.querySelectorAll('a[download]'));
+        const link = links.find(a => a.href === address);
+        const response = await fetch(address);
+        const blob = await response.blob();
+        if (blob.size > 50 * 1024 * 1024) { return JSON.stringify({ error: 'The file is larger than 50 MB.' }); }
+        const bytes = new Uint8Array(await blob.arrayBuffer());
+        let text = '';
+        for (let i = 0; i < bytes.length; i += 32768) { text += String.fromCharCode.apply(null, bytes.subarray(i, i + 32768)); }
+        return JSON.stringify({ name: (link && link.download) || '', data: btoa(text) });
+        """
+        do {
+            // The app's own script world first (page scripts can't interfere there), then the page's world.
+            var value: Any?
+            do {
+                value = try await webView.callAsyncJavaScript(script, arguments: ["address": url.absoluteString], in: nil, contentWorld: .defaultClient)
+            } catch {
+                value = try await webView.callAsyncJavaScript(script, arguments: ["address": url.absoluteString], in: nil, contentWorld: .page)
+            }
+            guard let text = value as? String, let info = (try? JSONSerialization.jsonObject(with: Data(text.utf8))) as? [String: Any] else {
+                throw LabError("The page did not hand over the file.")
+            }
+            if let problem = info["error"] as? String { throw LabError(problem) }
+            guard let encoded = info["data"] as? String, let data = Data(base64Encoded: encoded) else { throw LabError("The page did not hand over the file.") }
+            var name = (info["name"] as? String ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+            if name.isEmpty { name = "download" }
+            let safeName = String(name.components(separatedBy: CharacterSet(charactersIn: "/\\:")).joined(separator: "_").prefix(120))
+            let file = SecureStore.downloadDirectory.appendingPathComponent("D\(owner?.id ?? 0)-\(AppState.fileStamp())-\(safeName)")
+            try SecureStore.writeProtected(data, to: file)
+            owner?.downloads.insert(file, at: 0)
+            owner?.touch("Downloaded \(file.lastPathComponent) (made in the page)")
+        } catch {
+            owner?.touch("Download failed: \(error.localizedDescription)", isError: true)
+        }
     }
 
     // MARK: WKDownloadDelegate

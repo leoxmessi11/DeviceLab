@@ -184,7 +184,9 @@ extension DeviceLabQATests {
         let gotBlob = await Env.wait(10) { runtime.downloads.count > beforeBlob }
         let blobFile = gotBlob ? runtime.downloads.first : nil
         let blobContent = blobFile.flatMap { try? String(contentsOf: $0, encoding: .utf8) } ?? ""
-        QA.expect("Downloads", "A file made inside the page can be saved", gotBlob && blobContent.contains("made,in,page"), blobFile?.lastPathComponent ?? "no file")
+        QA.expect("Downloads", "A file made inside the page can be saved",
+                  gotBlob && blobContent.contains("made,in,page") && (blobFile?.lastPathComponent.hasSuffix("made-in-page.csv") ?? false),
+                  "\(blobFile?.lastPathComponent ?? "no file"); activity: \(runtime.activity.prefix(3).map(\.text).joined(separator: " | "))")
     }
 
     // MARK: 18. Guard for Claude, Back button, domains, saved data and housekeeping
@@ -197,12 +199,17 @@ extension DeviceLabQATests {
 
         // A redirect cannot carry Claude off the authorized domains.
         let four = try app.requireRuntime(4)
+        // The site the tab is on (the blocked name also appears inside the test page's own address, so the host is compared).
+        func onBlockedSite() -> Bool? {
+            guard let text = four.activeTab?.urlText else { return nil }
+            return URL(string: text)?.host == "not-authorized.invalid"
+        }
         var r = await tools.execute(name: "navigate", input: ["device_ids": [4], "url": Fixture.base + "/redirect?to=http://not-authorized.invalid:8765/page2"])
         QA.expect("Guard", "A server redirect cannot carry Claude off the authorized domains",
-                  !r.success && r.summary.contains("not on your authorized-domains list") && !(four.activeTab?.urlText.contains("not-authorized.invalid") ?? true), r.summary)
+                  !r.success && r.summary.contains("not on your authorized-domains list") && onBlockedSite() == false, r.summary)
         r = await tools.execute(name: "navigate", input: ["device_ids": [4], "url": Fixture.base + "/js-redirect?to=http://not-authorized.invalid:8765/page2"])
         try await Task.sleep(nanoseconds: 1_500_000_000)
-        let stayed = !(four.activeTab?.urlText.contains("not-authorized.invalid") ?? true)
+        let stayed = onBlockedSite() == false
         let noted = !r.success || (four.activeTab?.lastError ?? "").hasPrefix("Stopped:")
         QA.expect("Guard", "A page script cannot send Claude's tab to an unauthorized site either", stayed && noted,
                   "\(r.summary); tab at \(four.activeTab?.urlText ?? "?"); note: \(four.activeTab?.lastError ?? "none")")
