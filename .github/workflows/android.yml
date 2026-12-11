@@ -103,6 +103,11 @@ jobs:
           SDK="$ANDROID_HOME"
           ADB="$SDK/platform-tools/adb"
           IMAGE="system-images;android-34;google_apis;x86_64"
+          # The virtual phone needs about 7.4 GB of free disk and this machine has less. Make room by
+          # removing preinstalled software this job never uses (the machine is thrown away afterwards).
+          echo "free disk before: $(df -h / | tail -1)"
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android/sdk/ndk /opt/hostedtoolcache/CodeQL /usr/local/.ghcup /usr/local/share/powershell
+          echo "free disk after:  $(df -h / | tail -1)"
           yes | "$SDK/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1
           "$SDK/cmdline-tools/latest/bin/sdkmanager" --install "emulator" "platform-tools" "$IMAGE" 2>&1 | tr '\r' '\n' | grep -v '^\[' | tail -15
           # Both Google tools must look in the same folder for the virtual phone's settings.
@@ -110,7 +115,7 @@ jobs:
           mkdir -p "$ANDROID_AVD_HOME"
           echo no | "$SDK/cmdline-tools/latest/bin/avdmanager" create avd --force -n devicelab -k "$IMAGE" --device pixel_6
           echo "virtual phones the emulator can see: $("$SDK/emulator/emulator" -list-avds 2>/dev/null | tr '\n' ' ')"
-          # A smaller data disk for the virtual phone: this machine has about 7 GB free and the default asks for more.
+          # Ask for a smaller data disk too (the emulator may ignore this and keep its own minimum).
           CFG="$ANDROID_AVD_HOME/devicelab.avd/config.ini"
           grep -v '^disk.dataPartition.size' "$CFG" > "$CFG.new"; echo 'disk.dataPartition.size=2G' >> "$CFG.new"; mv "$CFG.new" "$CFG"
           grep -E '^(disk.dataPartition.size|hw.ramSize|image.sysdir.1)' "$CFG"
