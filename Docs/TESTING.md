@@ -5,7 +5,7 @@
 1. **The full app, on an iPhone simulator.** `.github/workflows/qa.yml` runs on a GitHub cloud Mac on every push to `main`.
    It builds the app, opens it on an iPhone simulator, and runs `Tests/DeviceLabTests` inside the running app
    against the test website `Tests/Fixture/server.py`. The results go to the `ci-results` branch.
-   Latest: **20 of 20 test groups passed, 408 checks PASS, 0 FAIL** (group 20 checks the Android phone screen and Claude's phone tool against a stand-in Appium). The 9 PLATFORM LIMITATION results are iOS limits of the built-in browser; the same checks pass in a real Chrome (preinstalled on the cloud Mac, driven through the app's real-browser feature). They are, explained in
+   Latest: **21 of 21 test groups passed, 433 checks PASS, 0 FAIL** (group 20 checks the Android phone screen and Claude's phone tool against a stand-in Appium; group 21 checks site-owner verification, owner-approved test mode, the rate limit, Global Privacy Control and the phone apps Claude may use). The 9 PLATFORM LIMITATION results are iOS limits of the built-in browser; the same checks pass in a real Chrome (preinstalled on the cloud Mac, driven through the app's real-browser feature). They are, explained in
    [QA_REPORT.md](QA_REPORT.md).
 2. **The injected JavaScript, in Chromium.** `Tests/WebScripts`: 32 of 32 checks pass.
 3. **Real Android and real Chrome.** `.github/workflows/android.yml` (Linux): Swift syntax check of every file, the

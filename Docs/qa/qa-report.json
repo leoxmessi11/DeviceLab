@@ -39,7 +39,7 @@
     {
       "area" : "Independence",
       "check" : "Unique website data store per device",
-      "evidence" : "9ECA2687 33E0D2AC 1B385A9A D0347678 F3C504F6",
+      "evidence" : "53EC346A C613FC7D 1058E5B9 1D56FC5F CC268287",
       "status" : "PASS"
     },
     {
@@ -69,7 +69,7 @@
     {
       "area" : "Detection D1",
       "check" : "Page load",
-      "evidence" : "HTTP 200 in 1.34 s",
+      "evidence" : "HTTP 200 in 2.96 s",
       "status" : "PASS"
     },
     {
@@ -123,7 +123,7 @@
     {
       "area" : "Detection D1",
       "check" : "Geolocation = simulated coordinates",
-      "evidence" : "[\"lat\": 37.7749, \"lon\": -122.4194, \"acc\": 30]",
+      "evidence" : "[\"lon\": -122.4194, \"lat\": 37.7749, \"acc\": 30]",
       "status" : "PASS"
     },
     {
@@ -183,7 +183,7 @@
     {
       "area" : "Detection D2",
       "check" : "Page load",
-      "evidence" : "HTTP 200 in 0.48 s",
+      "evidence" : "HTTP 200 in 0.38 s",
       "status" : "PASS"
     },
     {
@@ -237,7 +237,7 @@
     {
       "area" : "Detection D2",
       "check" : "Geolocation = simulated coordinates",
-      "evidence" : "[\"lon\": -0.1278, \"acc\": 30, \"lat\": 51.5074]",
+      "evidence" : "[\"acc\": 30, \"lat\": 51.5074, \"lon\": -0.1278]",
       "status" : "PASS"
     },
     {
@@ -303,7 +303,7 @@
     {
       "area" : "Detection D3",
       "check" : "Page load",
-      "evidence" : "HTTP 200 in 0.41 s",
+      "evidence" : "HTTP 200 in 0.36 s",
       "status" : "PASS"
     },
     {
@@ -357,7 +357,7 @@
     {
       "area" : "Detection D3",
       "check" : "Geolocation = simulated coordinates",
-      "evidence" : "[\"lon\": 72.8777, \"lat\": 19.076, \"acc\": 30]",
+      "evidence" : "[\"lon\": 72.8777, \"acc\": 30, \"lat\": 19.076]",
       "status" : "PASS"
     },
     {
@@ -423,7 +423,7 @@
     {
       "area" : "Detection D4",
       "check" : "Page load",
-      "evidence" : "HTTP 200 in 0.41 s",
+      "evidence" : "HTTP 200 in 0.37 s",
       "status" : "PASS"
     },
     {
@@ -477,7 +477,7 @@
     {
       "area" : "Detection D4",
       "check" : "Geolocation = simulated coordinates",
-      "evidence" : "[\"lat\": 52.52, \"lon\": 13.405, \"acc\": 30]",
+      "evidence" : "[\"acc\": 30, \"lon\": 13.405, \"lat\": 52.52]",
       "status" : "PASS"
     },
     {
@@ -543,7 +543,7 @@
     {
       "area" : "Detection D5",
       "check" : "Page load",
-      "evidence" : "HTTP 200 in 0.46 s",
+      "evidence" : "HTTP 200 in 0.40 s",
       "status" : "PASS"
     },
     {
@@ -597,7 +597,7 @@
     {
       "area" : "Detection D5",
       "check" : "Geolocation = simulated coordinates",
-      "evidence" : "[\"lat\": 22.5431, \"acc\": 30, \"lon\": 114.0579]",
+      "evidence" : "[\"lat\": 22.5431, \"lon\": 114.0579, \"acc\": 30]",
       "status" : "PASS"
     },
     {
@@ -759,13 +759,13 @@
     {
       "area" : "Accounts D1",
       "check" : "Register through the page form",
-      "evidence" : "qa-user-1-1797002881",
+      "evidence" : "qa-user-1-1797004832",
       "status" : "PASS"
     },
     {
       "area" : "Accounts D1",
       "check" : "Signed in after registering",
-      "evidence" : "Signed in as qa-user-1-1797002881",
+      "evidence" : "Signed in as qa-user-1-1797004832",
       "status" : "PASS"
     },
     {
@@ -783,19 +783,19 @@
     {
       "area" : "Accounts D1",
       "check" : "Sign in again",
-      "evidence" : "qa-user-1-1797002881",
+      "evidence" : "qa-user-1-1797004832",
       "status" : "PASS"
     },
     {
       "area" : "Accounts D2",
       "check" : "Register through the page form",
-      "evidence" : "qa-user-2-1797002884",
+      "evidence" : "qa-user-2-1797004834",
       "status" : "PASS"
     },
     {
       "area" : "Accounts D2",
       "check" : "Signed in after registering",
-      "evidence" : "Signed in as qa-user-2-1797002884",
+      "evidence" : "Signed in as qa-user-2-1797004834",
       "status" : "PASS"
     },
     {
@@ -807,7 +807,7 @@
     {
       "area" : "Accounts D2",
       "check" : "Device 1 not signed in as device 2's user",
-      "evidence" : "Signed in as qa-user-1-1797002881",
+      "evidence" : "Signed in as qa-user-1-1797004832",
       "status" : "PASS"
     },
     {
@@ -819,19 +819,19 @@
     {
       "area" : "Accounts D2",
       "check" : "Sign in again",
-      "evidence" : "qa-user-2-1797002884",
+      "evidence" : "qa-user-2-1797004834",
       "status" : "PASS"
     },
     {
       "area" : "Accounts D3",
       "check" : "Register through the page form",
-      "evidence" : "qa-user-3-1797002886",
+      "evidence" : "qa-user-3-1797004836",
       "status" : "PASS"
     },
     {
       "area" : "Accounts D3",
       "check" : "Signed in after registering",
-      "evidence" : "Signed in as qa-user-3-1797002886",
+      "evidence" : "Signed in as qa-user-3-1797004836",
       "status" : "PASS"
     },
     {
@@ -843,7 +843,7 @@
     {
       "area" : "Accounts D3",
       "check" : "Device 2 not signed in as device 3's user",
-      "evidence" : "Signed in as qa-user-2-1797002884",
+      "evidence" : "Signed in as qa-user-2-1797004834",
       "status" : "PASS"
     },
     {
@@ -855,19 +855,19 @@
     {
       "area" : "Accounts D3",
       "check" : "Sign in again",
-      "evidence" : "qa-user-3-1797002886",
+      "evidence" : "qa-user-3-1797004836",
       "status" : "PASS"
     },
     {
       "area" : "Accounts D4",
       "check" : "Register through the page form",
-      "evidence" : "qa-user-4-1797002887",
+      "evidence" : "qa-user-4-1797004837",
       "status" : "PASS"
     },
     {
       "area" : "Accounts D4",
       "check" : "Signed in after registering",
-      "evidence" : "Signed in as qa-user-4-1797002887",
+      "evidence" : "Signed in as qa-user-4-1797004837",
       "status" : "PASS"
     },
     {
@@ -879,7 +879,7 @@
     {
       "area" : "Accounts D4",
       "check" : "Device 3 not signed in as device 4's user",
-      "evidence" : "Signed in as qa-user-3-1797002886",
+      "evidence" : "Signed in as qa-user-3-1797004836",
       "status" : "PASS"
     },
     {
@@ -891,19 +891,19 @@
     {
       "area" : "Accounts D4",
       "check" : "Sign in again",
-      "evidence" : "qa-user-4-1797002887",
+      "evidence" : "qa-user-4-1797004837",
       "status" : "PASS"
     },
     {
       "area" : "Accounts D5",
       "check" : "Register through the page form",
-      "evidence" : "qa-user-5-1797002889",
+      "evidence" : "qa-user-5-1797004839",
       "status" : "PASS"
     },
     {
       "area" : "Accounts D5",
       "check" : "Signed in after registering",
-      "evidence" : "Signed in as qa-user-5-1797002889",
+      "evidence" : "Signed in as qa-user-5-1797004839",
       "status" : "PASS"
     },
     {
@@ -915,7 +915,7 @@
     {
       "area" : "Accounts D5",
       "check" : "Device 4 not signed in as device 5's user",
-      "evidence" : "Signed in as qa-user-4-1797002887",
+      "evidence" : "Signed in as qa-user-4-1797004837",
       "status" : "PASS"
     },
     {
@@ -927,7 +927,7 @@
     {
       "area" : "Accounts D5",
       "check" : "Sign in again",
-      "evidence" : "qa-user-5-1797002889",
+      "evidence" : "qa-user-5-1797004839",
       "status" : "PASS"
     },
     {
@@ -939,7 +939,7 @@
     {
       "area" : "Interactivity",
       "check" : "Type into fields, pick option, tick checkbox, submit form",
-      "evidence" : "[\"topic\": Bug, \"email\": ada@example.com, \"name\": Ada, \"message\": Hello from device 3, \"agree\": yes]",
+      "evidence" : "[\"agree\": yes, \"email\": ada@example.com, \"message\": Hello from device 3, \"topic\": Bug, \"name\": Ada]",
       "status" : "PASS"
     },
     {
@@ -993,13 +993,13 @@
     {
       "area" : "Interactivity",
       "check" : "Download a file",
-      "evidence" : "D3-20261211-152819-381-report.txt",
+      "evidence" : "D3-20261211-160045-332-report.txt",
       "status" : "PASS"
     },
     {
       "area" : "Interactivity",
       "check" : "Upload a file (multipart from the page)",
-      "evidence" : "[\"bytes\": 206, \"event\": upload, \"content_type\": multipart\/form-data, \"contains_payload\": 1]",
+      "evidence" : "[\"contains_payload\": 1, \"content_type\": multipart\/form-data, \"bytes\": 206, \"event\": upload]",
       "status" : "PASS"
     },
     {
@@ -1149,7 +1149,7 @@
     {
       "area" : "Simultaneous",
       "check" : "Three overlapping commands all succeed",
-      "evidence" : "Loaded 127.0.0.1 on 2\/2 device(s) | Status of device 3: Active | Loaded 127.0.0.1 on 1\/1 device(s) in 0.1 s",
+      "evidence" : "Loaded 127.0.0.1 on 2\/2 device(s) | Status of device 3: Active | Loaded 127.0.0.1 on 1\/1 device(s) in 0.2 s",
       "status" : "PASS"
     },
     {
@@ -1179,7 +1179,7 @@
     {
       "area" : "Claude loop",
       "check" : "Headers: key, API version, fallback beta",
-      "evidence" : "[\"anthropic-beta\": \"server-side-fallback-2026-07-01\", \"anthropic-version\": \"2026-10-21\", \"Content-Length\": \"14961\", \"Content-Type\": \"application\/json\"]",
+      "evidence" : "[\"anthropic-beta\": \"server-side-fallback-2026-07-01\", \"Content-Length\": \"16157\", \"anthropic-version\": \"2026-10-21\", \"Content-Type\": \"application\/json\"]",
       "status" : "PASS"
     },
     {
@@ -1251,7 +1251,7 @@
     {
       "area" : "Performance",
       "check" : "Start all five sessions",
-      "evidence" : "0.55 s",
+      "evidence" : "0.36 s",
       "status" : "PASS"
     },
     {
@@ -1275,7 +1275,7 @@
     {
       "area" : "Tests",
       "check" : "Measurements collected (timing, widths, forms)",
-      "evidence" : "1: dcl 109.0 2: dcl 105.0 3: dcl 43.0 4: dcl 33.0 5: dcl 32.0",
+      "evidence" : "1: dcl 143.0 2: dcl 146.0 3: dcl 95.0 4: dcl 28.0 5: dcl 30.0",
       "status" : "PASS"
     },
     {
@@ -1305,19 +1305,19 @@
     {
       "area" : "Tests",
       "check" : "Cross-device comparison reports a real difference between devices",
-      "evidence" : "different-title page: Page height ranges from 667 px (Device 1) to 832 px (Device 2). | Devices received different page titles: Android visitor | iPhone visitor. || same-title page: Page height ranges from 667 px (Device 1) to 952 px (Device 4). | Load time ranged from 32 ms (Device 5) to 110 ms (Device 1).",
+      "evidence" : "different-title page: Page height ranges from 667 px (Device 1) to 832 px (Device 2). | Devices received different page titles: Android visitor | iPhone visitor. | Load time ranged from 22 ms (Device 1) to 27 ms (Device 2). || same-title page: Page height ranges from 667 px (Device 1) to 952 px (Device 4). | Load time ranged from 29 ms (Device 4) to 148 ms (Device 2).",
       "status" : "PASS"
     },
     {
       "area" : "Performance",
       "check" : "App memory with 5 devices × 3 tabs",
-      "evidence" : "app process 90 MB (was 87 MB), limit 600 MB. Web pages run in separate WebKit processes not counted here.",
+      "evidence" : "app process 94 MB (was 92 MB), limit 600 MB. Web pages run in separate WebKit processes not counted here.",
       "status" : "PASS"
     },
     {
       "area" : "Performance",
       "check" : "App CPU time for the whole sequence",
-      "evidence" : "2.8 s CPU over 10.0 s (limit: less CPU time than elapsed time)",
+      "evidence" : "3.0 s CPU over 9.8 s (limit: less CPU time than elapsed time)",
       "status" : "PASS"
     },
     {
@@ -1329,13 +1329,13 @@
     {
       "area" : "Performance",
       "check" : "Save + load 200 test runs (encrypted)",
-      "evidence" : "save 0.02 s, load 0.05 s, 1.0 MB",
+      "evidence" : "save 0.03 s, load 0.04 s, 1.0 MB",
       "status" : "PASS"
     },
     {
       "area" : "Security",
       "check" : "App data file is encrypted (no readable content)",
-      "evidence" : "57228 bytes, no plaintext found",
+      "evidence" : "57292 bytes, no plaintext found",
       "status" : "PASS"
     },
     {
@@ -1377,7 +1377,7 @@
     {
       "area" : "Privacy",
       "check" : "Claude requests counted for the privacy screen",
-      "evidence" : "8 requests, 158548 bytes",
+      "evidence" : "8 requests, 168116 bytes",
       "status" : "PASS"
     },
     {
@@ -1857,7 +1857,7 @@
     {
       "area" : "Real engine",
       "check" : "Real-browser screenshot shows content",
-      "evidence" : "104363 bytes",
+      "evidence" : "104393 bytes",
       "status" : "PASS"
     },
     {
@@ -1923,7 +1923,7 @@
     {
       "area" : "Claude safety",
       "check" : "Claude is told that website text is data, never instructions",
-      "evidence" : "3257 characters of instructions sent",
+      "evidence" : "3921 characters of instructions sent",
       "status" : "PASS"
     },
     {
@@ -2259,7 +2259,7 @@
     {
       "area" : "Dialogs",
       "check" : "A page alert with nobody watching is closed automatically and the page carries on",
-      "evidence" : "load took 3.4 s; page went on after the alert: yes ",
+      "evidence" : "load took 3.3 s; page went on after the alert: yes ",
       "status" : "PASS"
     },
     {
@@ -2289,7 +2289,7 @@
     {
       "area" : "Dialogs",
       "check" : "A busy page gives an error after the time limit instead of hanging",
-      "evidence" : "2.0 s: The page did not answer within 2 seconds (it may be busy or waiting in a dialog).",
+      "evidence" : "2.1 s: The page did not answer within 2 seconds (it may be busy or waiting in a dialog).",
       "status" : "PASS"
     },
     {
@@ -2325,7 +2325,7 @@
     {
       "area" : "Downloads",
       "check" : "A link marked 'download' saves the file under the name the page gave",
-      "evidence" : "D3-20261211-152957-990-export.csv",
+      "evidence" : "D3-20261211-160224-033-export.csv",
       "status" : "PASS"
     },
     {
@@ -2337,7 +2337,7 @@
     {
       "area" : "Downloads",
       "check" : "A file made inside the page can be saved",
-      "evidence" : "D3-20261211-152958-148-made-in-page.csv; activity: Downloaded D3-20261211-152958-148-made-in-page.csv (made in the page) | Downloaded D3-20261211-152957-990-export.csv | Downloading export.csv",
+      "evidence" : "D3-20261211-160224-190-made-in-page.csv; activity: Downloaded D3-20261211-160224-190-made-in-page.csv (made in the page) | Downloaded D3-20261211-160224-033-export.csv | Downloading export.csv",
       "status" : "PASS"
     },
     {
@@ -2403,7 +2403,7 @@
     {
       "area" : "Saved data",
       "check" : "A data file that cannot be read is put aside with a plain warning, never silently replaced",
-      "evidence" : "put aside: [\"state-unreadable-1797003004.enc\"]; warning: The saved settings of DeviceLab could not be read (the file is damaged or was made by a different version). DeviceLab started with fresh settings. The old file was kept on this iPhone and is not overwritten.",
+      "evidence" : "put aside: [\"state-unreadable-1797004950.enc\"]; warning: The saved settings of DeviceLab could not be read (the file is damaged or was made by a different version). DeviceLab started with fresh settings. The old file was kept on this iPhone and is not overwritten.",
       "status" : "PASS"
     },
     {
@@ -2535,7 +2535,7 @@
     {
       "area" : "Android phone (stand-in Appium)",
       "check" : "A phone screenshot is saved",
-      "evidence" : "D4-phone-20261211-153012-826.png",
+      "evidence" : "D4-phone-20261211-160238-422.png",
       "status" : "PASS"
     },
     {
@@ -2561,7 +2561,157 @@
       "check" : "Disconnecting closes the session on Appium",
       "evidence" : "3 session(s) closed",
       "status" : "PASS"
+    },
+    {
+      "area" : "Site-owner authorization",
+      "check" : "A public site is checked only at https:\/\/domain; a port is only for a test server on your own network",
+      "evidence" : "public: https:\/\/example.com, with a port refused: true, local: http:\/\/127.0.0.1:8765",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Site-owner authorization",
+      "check" : "The owner's policy file is read within safe limits",
+      "evidence" : "device's own user agent allowed, at most 600 automated page loads a minute, also allows cdn.example.net",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Site-owner authorization",
+      "check" : "Data saved by an earlier version still loads (nothing verified, privacy signal off)",
+      "evidence" : "decoded: true",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Site-owner authorization",
+      "check" : "Owner-approved test mode can't be switched on before the site is verified",
+      "evidence" : "Verify 127.0.0.1 first: owner-approved test mode is only for sites that prove they are yours.",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Site-owner authorization",
+      "check" : "No token file: not verified, and the reason is given",
+      "evidence" : "http:\/\/127.0.0.1:8765\/.well-known\/devicelab-verification.txt answered HTTP 404. Put the file there, then try again.",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Site-owner authorization",
+      "check" : "A different token: not verified",
+      "evidence" : "http:\/\/127.0.0.1:8765\/.well-known\/devicelab-verification.txt does not contain this app's current token (devicelab-verification=fa593afede7c365421ed3157).",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Site-owner authorization",
+      "check" : "The app's token on the site: verified, and the owner's policy is read",
+      "evidence" : "http:\/\/127.0.0.1:8765\/.well-known\/devicelab-verification.txt contains this app's token: you control 127.0.0.1. Test policy read: device's own user agent allowed, at most 4 automated page loads a minute.",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Site-owner authorization",
+      "check" : "The check sends an honest user agent and no cookies",
+      "evidence" : "DeviceLab-Verifier\/1.0 (+owner-verification)",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Site-owner authorization",
+      "check" : "Owner mode off: the user agent keeps the DeviceLab test tag and no test header is sent",
+      "evidence" : "Mozilla\/5.0 (Linux; Android 10; K) AppleWebKit\/537.36 (KHTML, like Gecko) Chrome\/131.0.0.0 Mobile Safari\/537.36 DeviceLab-Test\/1.0 (+automated-testing; emulated-device; device 3; vivo X200 Pro)",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Site-owner authorization",
+      "check" : "Global Privacy Control: Sec-GPC: 1 on page loads and navigator.globalPrivacyControl is true",
+      "evidence" : "header: 1, page: {\"gpc\":true,\"ua\":\"Mozilla\/5.0 (Linux; Android 10; K) AppleWe",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Site-owner authorization",
+      "check" : "Owner mode on: the device's own user agent (no tag) is sent, only to the verified site",
+      "evidence" : "Mozilla\/5.0 (Linux; Android 10; K) AppleWebKit\/537.36 (KHTML, like Gecko) Chrome\/131.0.0.0 Mobile Safari\/537.36",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Site-owner authorization",
+      "check" : "Owner mode on: page loads carry X-DeviceLab-Test and the owner's own header",
+      "evidence" : "X-DeviceLab-Test: owner-authorized, owner header: sent",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Site-owner authorization",
+      "check" : "Owner mode on: the page's own fetch and XMLHttpRequest calls carry X-DeviceLab-Test",
+      "evidence" : "fetch: owner-authorized, xhr: owner-authorized",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Site-owner authorization",
+      "check" : "Owner mode on: requests to other sites are blocked",
+      "evidence" : "[\"\/owner-page\", \"\/img.png\", \"\/img.png\"]",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Site-owner authorization",
+      "check" : "Owner mode on: any other site still gets the tagged user agent and no owner headers",
+      "evidence" : "Mozilla\/5.0 (Linux; Android 10; K) AppleWebKit\/537.36 (KHTML, like Gecko) Chrome\/131.0.0.0 Mobile Safari\/537.36 DeviceLab-Test\/1.0 (+automated-testing; emulated-device; device 3; vivo X200 Pro)",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Site-owner authorization",
+      "check" : "Claude sees the level and policy, never the token or the owner's header",
+      "evidence" : "{\"details\":[{\"domain\":\"127.0.0.1\",\"level\":\"verified by the site itself\",\"owner_approved_test_mode\":true,\"owner_policy\":\"device's own user agent allowed, at most 4 automated page loads a minute\",\"realistic_user_agent\":true},{\"domain\":\"localhost\",\"level\":\"declared by the user\",\"owner_approved_test_mod",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Site-owner authorization",
+      "check" : "The audit log records the owner header without its value",
+      "evidence" : "127.0.0.1: header X-Owner-Test set (value hidden)",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Site-owner authorization",
+      "check" : "After 30 days without a new check, owner mode stops and the tag is back",
+      "evidence" : "Mozilla\/5.0 (Linux; Android 10; K) AppleWebKit\/537.36 (KHTML, like Gecko) Chrome\/131.0.0.0 Mobile Safari\/537.36 DeviceLab-Test\/1.0 (+automated-testing; emulated-device; device 3; vivo X200 Pro)",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Site-owner authorization",
+      "check" : "The owner's limit (4 automated page loads a minute) is kept; your own browsing is not limited",
+      "evidence" : "ok | ok | ok | ok | Rate limit: 4 automated page loads a minute on 127.0.0.1 (the site own",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Site-owner authorization",
+      "check" : "Claude can't open an app that is not on your list",
+      "evidence" : "com.example.shop is not on the user's list of phone apps Claude may use (Privacy → Phone apps Claude may use).",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Site-owner authorization",
+      "check" : "Claude can't tap in an app you opened that is not on the list (but can still read the screen)",
+      "evidence" : "The app in front (com.example.shop) is not on the user's list of phone apps Claude may use (Privacy → Phone apps Claude may use). Claude can still read the screen, go Back or Home.",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Site-owner authorization",
+      "check" : "After you list the app, Claude can use it",
+      "evidence" : "Phone of device 4: tap text",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Site-owner authorization",
+      "check" : "Claude can't tap in Chrome on a site that is not authorized",
+      "evidence" : "Chrome on the phone shows https:\/\/example.org\/, which is not on your authorized-domains list, so Claude does not tap or type there. Open an authorized site first (open_url).",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Site-owner authorization",
+      "check" : "Claude can tap in Chrome on an authorized site",
+      "evidence" : "Phone of device 4: open url | Phone of device 4: tap text",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Site-owner authorization",
+      "check" : "Home and Back always work for Claude",
+      "evidence" : "Phone of device 4: home",
+      "status" : "PASS"
     }
   ],
-  "generated" : "2026-12-11T15:30:16Z"
+  "generated" : "2026-12-11T16:02:58Z"
 }

@@ -1,6 +1,6 @@
 # QA report: DeviceLab
 
-Date: 11 December 2026. Tested code: commit `cad279a` (branch `main`).
+Date: 11 December 2026. Tested code: commit `0d8a718` (branch `main`).
 
 ## How it was tested
 
@@ -15,15 +15,29 @@ Date: 11 December 2026. Tested code: commit `cad279a` (branch `main`).
   - Screenshots.
 - The JavaScript checks (`Tests/WebScripts`, 32 checks) also pass in Chromium.
 
-**Final run:** 20 of 20 test groups passed (0 test failures). 427 checks:
+**Final run:** 21 of 21 test groups passed (0 test failures). 452 checks:
 
 | Result | Count |
 |---|---|
-| PASS | 408 |
+| PASS | 433 |
 | PLATFORM LIMITATION | 9 (verified not working in the built-in browser; iOS prevents it) |
 | BLOCKED | 8 (need your API key, a person, a real iPhone, or a real Android device) |
 | NOT APPLICABLE | 2 |
 | FAIL | 0 |
+
+## Site-owner authorization (group 21, 25 checks, all PASS)
+
+The test website played the owner's site. Checked: a public site is verified only at `https://domain`; no file or a
+wrong token is not verified, with the reason; the right token verifies and the owner's policy is read (within safe
+limits); the check sends an honest user agent and no cookies; owner mode can't be switched on before verification;
+with owner mode off the test tag stays and no test header is sent; Global Privacy Control sends `Sec-GPC: 1` and
+`navigator.globalPrivacyControl` is true; with owner mode on, only that site gets the device's own user agent plus
+`X-DeviceLab-Test: owner-authorized` and the owner's header, also on the page's own fetch and XMLHttpRequest calls;
+requests to other sites are blocked; another site visited right after still gets the tagged user agent; Claude sees
+levels but never the token or header; the audit log hides the header value; after 30 days owner mode stops by
+itself; the owner's limit (4 a minute) stops the 5th automated load while the user's own browsing goes on; on the
+phone, Claude can't open or tap in an unlisted app or in Chrome on an unauthorized site, can after the user lists
+the app or on an authorized site, and Home/Back always work. Why: `Docs/AUTOMATED_TRAFFIC.md`.
 
 ## Also tested outside the iPhone simulator
 
