@@ -293,10 +293,19 @@ final class Lab {
             try? await Task.sleep(nanoseconds: 2_000_000_000)
             let current = try await phone.currentApp()
             expect(area, "Opens an installed app (Settings)", current == "com.android.settings", "app in front: \(current)")
-            let before = try await phone.elements()
+            // A slow emulator may show Android's "isn't responding" message over the app: answer "Wait" like a person would.
+            var before = try await phone.elements()
+            let busyWords = ["isn't responding", "reagiert nicht", "not responding"]
+            if before.contains(where: { item in busyWords.contains { item.shownText.lowercased().contains($0) } }),
+               let wait = before.first(where: { ["wait", "warten"].contains($0.shownText.lowercased()) }) {
+                try await phone.tap(xFraction: wait.x, yFraction: wait.y)
+                try? await Task.sleep(nanoseconds: 2_000_000_000)
+                record(area, "Android's \"not responding\" message was answered with Wait", "PASS", "it covered the Settings app on the emulator")
+                before = try await phone.elements()
+            }
             expect(area, "Reads the app's screen (texts and buttons)", before.filter { !$0.shownText.isEmpty }.count >= 3,
                    before.map(\.shownText).filter { !$0.isEmpty }.prefix(12).joined(separator: " · "))
-            if let target = before.first(where: { $0.clickable && !$0.shownText.isEmpty && $0.y > 0.25 && $0.y < 0.9 }) ?? before.first(where: { !$0.shownText.isEmpty && $0.y > 0.25 && $0.y < 0.9 }) {
+            if let target = before.first(where: { $0.resourceID == "android:id/title" && $0.y > 0.25 && $0.y < 0.9 }) ?? before.first(where: { $0.clickable && !$0.shownText.isEmpty && $0.y > 0.25 && $0.y < 0.9 }) ?? before.first(where: { !$0.shownText.isEmpty && $0.y > 0.25 && $0.y < 0.9 }) {
                 let hit = try await phone.tap(text: target.shownText)
                 try? await Task.sleep(nanoseconds: 2_000_000_000)
                 let after = try await phone.elements().map(\.shownText)

@@ -125,6 +125,9 @@ def fake_appium(h, method, path, body):
                        "networks": [{"typeName": "WIFI"}], "batteryInfo": {"level": 1.0, "state": 2}})
         if script == "mobile: setGeolocation":
             FAKE["loc"] = {"latitude": a.get("latitude"), "longitude": a.get("longitude"), "altitude": 0}; return ok(None)
+        if script == "mobile: getGeolocation": return ok(FAKE["loc"] or {"latitude": 0, "longitude": 0, "altitude": 0})
+        if script == "mobile: isGpsEnabled": return ok(True)
+        if script == "mobile: refreshGpsCache": return ok(None)
         if script == "mobile: getCurrentPackage": return ok(FAKE["app"])
         if script == "mobile: isAppInstalled": return ok(a.get("appId") in FAKE["installed"])
         if script == "mobile: activateApp":

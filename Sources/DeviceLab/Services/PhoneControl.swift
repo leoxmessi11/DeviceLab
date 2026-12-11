@@ -123,8 +123,19 @@ final class PhoneSession {
         if link.applyProfile, config.locationEnabled {
             let place = config.location
             do {
+                if let on = try? await client.execute("mobile: isGpsEnabled"), !JSONValue.bool(on) {
+                    // The position can only be given to apps while the phone's location setting is on.
+                    _ = try await client.execute("mobile: toggleGps")
+                    applied.append("Turned on the phone's location setting (it was off)")
+                }
                 try await setLocation(latitude: place.latitude, longitude: place.longitude)
-                applied.append("GPS position \(place.city) (\(place.latitude), \(place.longitude)), as a test location of this phone")
+                // Checked by reading the position back from the phone, not assumed.
+                let reported = try? await location()
+                if let reported, abs(reported.latitude - place.latitude) < 0.01, abs(reported.longitude - place.longitude) < 0.01 {
+                    applied.append("GPS position \(place.city) (\(place.latitude), \(place.longitude)), as a test location of this phone (the phone reports \(reported.latitude), \(reported.longitude))")
+                } else {
+                    notApplied.append("GPS position: \(place.city) was sent, but the phone reports \(reported.map { "\($0.latitude), \($0.longitude)" } ?? "no position yet")")
+                }
             } catch {
                 notApplied.append("GPS position: the phone did not accept a test location (\(error.localizedDescription.prefix(160))). On a real phone, allow Appium Settings as the mock-location app in Developer options.")
             }
@@ -344,9 +355,10 @@ final class PhoneSession {
         _ = try await client.execute("mobile: setGeolocation", args: [["latitude": latitude, "longitude": longitude]])
     }
 
-    /// The position the phone reports now.
+    /// The position the phone reports now (after asking Android to refresh its GPS cache).
     func location() async throws -> (latitude: Double, longitude: Double)? {
-        let value = try await client.sessionCall("GET", "/location") as? [String: Any] ?? [:]
+        _ = try? await client.execute("mobile: refreshGpsCache", args: [["timeoutMs": 15000]])
+        let value = try await client.execute("mobile: getGeolocation") as? [String: Any] ?? [:]
         guard let lat = JSONValue.double(value["latitude"]), let lon = JSONValue.double(value["longitude"]) else { return nil }
         return (lat, lon)
     }
