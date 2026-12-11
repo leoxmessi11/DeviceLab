@@ -121,6 +121,24 @@ SID = value["sessionId"]
 S = "/session/" + SID
 result["reported_capabilities"] = value.get("capabilities", {})
 ws_url = value.get("capabilities", {}).get("webSocketUrl")
+result["webSocketUrl_answer"] = ws_url
+if asked_bidi and not isinstance(ws_url, str) and os.environ.get("PROBE_BIDI_PORT"):
+    # The driver did not say where its event stream is. Try the places the standard names.
+    port = os.environ["PROBE_BIDI_PORT"]
+    tried = {}
+    for candidate in ["ws://127.0.0.1:%s/session/%s" % (port, SID), "ws://127.0.0.1:%s/session" % port, "ws://127.0.0.1:%s/" % port, "ws://localhost:%s/session/%s" % (port, SID)]:
+        try:
+            trial = WebSocket(candidate)
+            answer = trial.command("session.status", {}, 6)
+            tried[candidate] = "connected; session.status: " + json.dumps(answer)[:200]
+            trial.s.close()
+            if answer.get("type") in ("success", "error"):
+                ws_url = candidate
+                break
+        except Exception as e:
+            tried[candidate] = repr(e)[:160]
+    result["bidi_places_tried"] = tried
+    print("bidi places", json.dumps(tried), flush=True)
 result["bidi_offered"] = bool(asked_bidi and isinstance(ws_url, str))
 
 
@@ -234,6 +252,8 @@ def element(css):
 
 WATCH = """
   window.__probe = [];
+  if (window.__probeOn) { return true; }
+  window.__probeOn = true;
   ['pointerdown', 'pointerup', 'pointercancel', 'touchstart', 'touchend', 'touchcancel', 'mousedown', 'mouseup', 'click', 'keydown', 'keypress', 'beforeinput', 'input', 'keyup', 'focusin'].forEach(function (t) {
     document.addEventListener(t, function (e) { window.__probe.push({type: t, trusted: e.isTrusted, target: e.target.id || e.target.tagName,
       pointerType: e.pointerType || null, x: Math.round(e.clientX || (e.touches && e.touches[0] && e.touches[0].clientX) || 0),

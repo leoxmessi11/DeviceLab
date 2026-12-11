@@ -1,0 +1,206 @@
+import Foundation
+#if canImport(FoundationNetworking)
+import FoundationNetworking
+#endif
+
+// The app's side of the DeviceLab Bridge (Host/devicelab_bridge.py): a small program on the user's own
+// computer that finds the phones plugged into it. No screen code here; the lab check compiles this file too.
+
+/// Where the bridge is, and the key it asks for.
+struct BridgeLink: Codable, Hashable {
+    /// For example http://192.168.1.20:7070 or https://192.168.1.20:7070
+    var address = ""
+    var key = ""
+    /// SHA-256 fingerprint of the bridge's certificate (the bridge prints it when started with --tls).
+    var certificatePin = ""
+
+    private var asEngine: RealEngine { RealEngine(hubURL: address) }
+    var url: URL? { asEngine.url }
+    var transportProblem: String? { asEngine.transportProblem }
+    var isEncrypted: Bool { url?.scheme?.lowercased() == "https" }
+    /// An encrypted bridge has a certificate of its own, so its fingerprint is needed to recognise it.
+    var pinProblem: String? {
+        guard isEncrypted else { return nil }
+        let pin = certificatePin.lowercased().filter { $0.isHexDigit }
+        return pin.count == 64 ? nil : "For an https:// bridge, also enter the certificate check the bridge printed (64 letters and digits)."
+    }
+    var isValid: Bool { url != nil && transportProblem == nil && pinProblem == nil && key.count >= 16 }
+
+    /// Shown in lists and logs: never contains the key.
+    var displayText: String {
+        guard let u = url else { return "not set up" }
+        return "bridge at \(u.host ?? "")\(u.port.map { ":\($0)" } ?? "")\(isEncrypted ? " (encrypted)" : " (not encrypted)")"
+    }
+
+    /// The address without a slash at the end.
+    var root: String {
+        let text = address.trimmingCharacters(in: .whitespacesAndNewlines)
+        return text.hasSuffix("/") ? String(text.dropLast()) : text
+    }
+}
+
+/// One phone, emulator or simulator as the bridge found it. Everything here is what the device or the
+/// computer's own tools reported; nothing is taken from the DeviceLab profile.
+struct BridgeDevice: Identifiable, Hashable {
+    var id: String
+    var platform: String        // "android" or "ios"
+    var kind: String            // "physical", "emulator", "simulator" or "unknown"
+    var state: String           // "online", "unauthorized", "offline", …
+    var manufacturer: String
+    var model: String
+    var name: String
+    var osVersion: String
+    var chromeVersion: String
+    var connection: String
+    var advice: String
+    var note: String
+    var driverNote: String
+    var routes: [String]
+    /// The DeviceLab device (1–5) whose model code this phone reports, if any. A hint, not a verification.
+    var matchesDevice: Int?
+    var disconnects: Int
+    var openSessions: Int
+
+    init?(json: [String: Any]) {
+        guard let id = json["id"] as? String, !id.isEmpty else { return nil }
+        self.id = id
+        func text(_ key: String) -> String { json[key] as? String ?? "" }
+        platform = text("platform"); kind = text("kind"); state = text("state")
+        manufacturer = text("manufacturer"); model = text("model"); name = text("name")
+        osVersion = text("os_version"); chromeVersion = text("chrome_version"); connection = text("connection")
+        advice = text("advice"); note = text("note"); driverNote = text("driver_note")
+        routes = json["routes"] as? [String] ?? []
+        matchesDevice = (json["matches_devicelab_device"] as? NSNumber)?.intValue
+        disconnects = (json["disconnects"] as? NSNumber)?.intValue ?? 0
+        openSessions = (json["open_sessions"] as? NSNumber)?.intValue ?? 0
+    }
+
+    var isOnline: Bool { state == "online" }
+    var isPhysical: Bool { kind == "physical" }
+
+    /// For example "samsung SM-S938B · Android 15".
+    var title: String {
+        let what = [manufacturer, model.isEmpty ? name : model].filter { !$0.isEmpty }.joined(separator: " ")
+        let system = platform == "ios" ? "iOS" : "Android"
+        return "\(what.isEmpty ? id : what) · \(system) \(osVersion)".trimmingCharacters(in: .whitespaces)
+    }
+
+    /// Plain words for what this is. A virtual device is always called virtual.
+    var kindText: String {
+        switch kind {
+        case "physical": return platform == "ios" ? "Physical Apple device" : "Physical Android phone"
+        case "emulator": return "Android emulator (virtual phone)"
+        case "simulator": return "iOS Simulator (virtual iPhone)"
+        default: return "Not identified yet"
+        }
+    }
+}
+
+struct BridgeListing {
+    var devices: [BridgeDevice]
+    /// Serials that were connected earlier and are not any more.
+    var noLongerConnected: [String]
+}
+
+/// Talks to the bridge. Every request carries the key; with https the certificate is checked by fingerprint.
+final class DeviceBridgeClient {
+    let link: BridgeLink
+    private let session: URLSession
+
+    init(link: BridgeLink) {
+        self.link = link
+        session = WebDriverClient.transport(certificatePin: link.certificatePin, timeout: 60)
+    }
+
+    private func call(_ method: String, _ path: String) async throws -> (status: Int, data: Data) {
+        guard link.url != nil, let url = URL(string: link.root + path) else { throw LabError("The bridge address is not valid.") }
+        if let problem = link.transportProblem ?? link.pinProblem { throw LabError(problem) }
+        var request = URLRequest(url: url)
+        request.httpMethod = method
+        request.setValue("Basic " + Data("devicelab:\(link.key)".utf8).base64EncodedString(), forHTTPHeaderField: "Authorization")
+        if method == "POST" {
+            request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+            request.httpBody = Data("{}".utf8)
+        }
+        do {
+            let (data, response) = try await WebDriverClient.exchange(session, request)
+            return ((response as? HTTPURLResponse)?.statusCode ?? 0, data)
+        } catch let error as URLError where error.code == .cancelled || error.code == .serverCertificateUntrusted || error.code == .secureConnectionFailed {
+            throw LabError(link.isEncrypted
+                ? "The bridge's certificate is not the one you entered, so nothing was sent. Copy the certificate check again from the bridge's window."
+                : "The connection to the bridge was refused.")
+        } catch {
+            throw LabError("The bridge could not be reached: \(error.localizedDescription) Check that it is running and that this iPhone is on the same network.")
+        }
+    }
+
+    private func object(_ method: String, _ path: String) async throws -> [String: Any] {
+        let (status, data) = try await call(method, path)
+        let json = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any] ?? [:]
+        switch status {
+        case 200: return json
+        case 401: throw LabError("The bridge refused the key. Copy it again from the bridge's window (start it with --print-key).")
+        case 429: throw LabError("The bridge is refusing this iPhone for a minute, after several wrong keys.")
+        default:
+            let message = (json["value"] as? [String: Any])?["message"] as? String ?? "HTTP \(status)"
+            throw LabError("The bridge answered: \(message)")
+        }
+    }
+
+    /// What the bridge is and what it has (driver versions, how many phones).
+    func info() async throws -> [String: Any] { try await object("GET", "/bridge/info") }
+
+    func devices() async throws -> BridgeListing {
+        let json = try await object("GET", "/bridge/devices")
+        let devices = (json["devices"] as? [[String: Any]] ?? []).compactMap(BridgeDevice.init(json:))
+        let gone = (json["no_longer_connected"] as? [[String: Any]] ?? []).compactMap { $0["id"] as? String }
+        return BridgeListing(devices: devices, noLongerConnected: gone)
+    }
+
+    /// The phone's whole screen as a PNG (Android: adb's screen capture; iOS Simulator: Apple's simctl).
+    func screenshot(of id: String) async throws -> Data {
+        let (status, data) = try await call("GET", "/bridge/devices/\(id)/screenshot")
+        guard status == 200, data.starts(with: [0x89, 0x50, 0x4E, 0x47]) else {
+            let json = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any]
+            throw LabError("No screen picture: \((json?["value"] as? [String: Any])?["message"] as? String ?? "HTTP \(status)")")
+        }
+        return data
+    }
+
+    /// Asks the computer to look for the phone again (after it was unplugged, or shows as offline).
+    func reconnect(_ id: String) async throws -> BridgeDevice? {
+        BridgeDevice(json: try await object("POST", "/bridge/devices/\(id)/reconnect"))
+    }
+
+    func events() async throws -> [[String: Any]] {
+        (try await object("GET", "/bridge/events"))["events"] as? [[String: Any]] ?? []
+    }
+
+    // MARK: Linking a found phone to a DeviceLab device
+
+    /// The real-browser link for this phone: its own Chrome (Android) or Safari (iPhone), through the bridge.
+    /// The bridge ties the session to this serial whatever is asked, so two devices can never share a phone.
+    static func browserLink(_ link: BridgeLink, _ device: BridgeDevice) -> RealEngine? {
+        let capabilities: [String: Any]
+        let route: String
+        if device.platform == "android", device.routes.contains("chrome") {
+            route = "chrome"
+            capabilities = ["browserName": "chrome", "goog:chromeOptions": ["androidPackage": "com.android.chrome", "androidDeviceSerial": device.id]]
+        } else if device.platform == "ios", device.routes.contains("safari") {
+            route = "safari"
+            capabilities = ["browserName": "safari", "platformName": "iOS", "safari:deviceUDID": device.id, "safari:useSimulator": device.kind == "simulator"]
+        } else {
+            return nil
+        }
+        let text = String(data: (try? JSONSerialization.data(withJSONObject: capabilities, options: [.sortedKeys])) ?? Data("{}".utf8), encoding: .utf8) ?? "{}"
+        return RealEngine(kind: .custom, hubURL: "\(link.root)/d/\(device.id)/\(route)", username: "devicelab", accessKey: link.key,
+                          headless: false, customCapabilities: text, certificatePin: link.isEncrypted ? link.certificatePin : nil)
+    }
+
+    /// The whole-phone link (apps, home screen) for an Android phone, through the bridge's Appium route.
+    static func phoneLink(_ link: BridgeLink, _ device: BridgeDevice) -> PhoneLink? {
+        guard device.platform == "android", device.routes.contains("appium") else { return nil }
+        return PhoneLink(appiumURL: "\(link.root)/d/\(device.id)/appium", deviceSerial: device.id, username: "devicelab", accessKey: link.key,
+                         applyProfile: true, certificatePin: link.isEncrypted ? link.certificatePin : nil)
+    }
+}

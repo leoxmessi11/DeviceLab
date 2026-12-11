@@ -106,15 +106,17 @@ final class DeviceLabTouchAgent: XCTestCase {
         var found = inside.matching(exact).firstMatch
         if !found.waitForExistence(timeout: 4) { found = inside.matching(partly).firstMatch }
         guard found.exists else { return .problem("Nothing on the page is called \"\(label)\".", status: 404) }
+        // Everything about the element is read before the tap: the tap may load another page, and then it is gone.
         let frame = found.frame
+        let label = found.label
+        let kind = kindName(found.elementType)
         if found.isHittable {
             found.tap()
         } else {
             point(Double(frame.midX), Double(frame.midY)).tap()
         }
-        return .json(["ok": true, "found": ["label": found.label, "kind": kindName(found.elementType),
-                                            "x": frame.minX, "y": frame.minY, "width": frame.width, "height": frame.height],
-                      "input": "XCUITest touch on the element iOS's accessibility names \"\(found.label)\""])
+        return .json(["ok": true, "found": ["label": label, "kind": kind, "x": frame.minX, "y": frame.minY, "width": frame.width, "height": frame.height],
+                      "input": "XCUITest touch on the element iOS's accessibility names \"\(label)\""])
     }
 
     private func type(_ text: String) -> AgentAnswer {

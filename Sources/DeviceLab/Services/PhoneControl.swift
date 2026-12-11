@@ -71,7 +71,7 @@ final class PhoneSession {
             throw LabError("Device \(config.id) has no Android phone set up. Add one in the device settings (Android phone with apps).")
         }
         func fresh() -> PhoneSession {
-            PhoneSession(link: link, client: WebDriverClient(base: hub, username: link.username, accessKey: link.accessKey))
+            PhoneSession(link: link, client: WebDriverClient(base: hub, username: link.username, accessKey: link.accessKey, certificatePin: link.certificatePin ?? ""))
         }
         var session = fresh()
         try await session.client.checkReachable()

@@ -206,6 +206,8 @@ struct AppSettings: Codable, Hashable {
     var claudeConsentGiven = false
     var claudeConsentDate: Date?
     var permissions = ClaudePermissions()
+    /// The DeviceLab Bridge on the user's computer (phones plugged into it). Optional so older data still loads.
+    var bridge: BridgeLink? = nil
 }
 
 /// Everything DeviceLab persists, stored encrypted on disk by `SecureStore`.
@@ -355,6 +357,8 @@ struct PhoneLink: Codable, Hashable {
     var accessKey = ""
     /// Set the phone's language and GPS position to this device's profile when connecting.
     var applyProfile = true
+    /// SHA-256 fingerprint of the server's certificate (set when linked through an encrypted DeviceLab Bridge).
+    var certificatePin: String? = nil
 
     private var asEngine: RealEngine { RealEngine(hubURL: appiumURL) }
     var url: URL? { asEngine.url }
@@ -388,6 +392,8 @@ struct RealEngine: Codable, Hashable {
     var headless = true
     /// JSON object with WebDriver capabilities, used when kind is .custom.
     var customCapabilities = ""
+    /// SHA-256 fingerprint of the server's certificate (set when linked through an encrypted DeviceLab Bridge).
+    var certificatePin: String? = nil
 
     var url: URL? {
         let text = hubURL.trimmingCharacters(in: .whitespacesAndNewlines)

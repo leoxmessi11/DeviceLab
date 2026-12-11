@@ -54,9 +54,13 @@ jobs:
           echo $! > "$OUT/driver.pid"
           for i in $(seq 1 15); do curl -sf http://127.0.0.1:9516/status && break; sleep 1; done
           SIM_CAPS="{\"browserName\":\"safari\",\"platformName\":\"iOS\",\"safari:useSimulator\":true,\"safari:deviceUDID\":\"$UDID\"}"
+          export PROBE_BIDI_PORT=9517
           perl -e 'alarm shift; exec @ARGV' 300 python3 Tests/Probe/safari_probe.py http://127.0.0.1:9516 http://127.0.0.1:8765 "$OUT/safari-capabilities-mac.json" > "$OUT/safari-probe-mac.log" 2>&1
           perl -e 'alarm shift; exec @ARGV' 420 python3 Tests/Probe/safari_probe.py http://127.0.0.1:9516 http://127.0.0.1:8765 "$OUT/safari-capabilities-simulator.json" "$SIM_CAPS" > "$OUT/safari-probe-simulator.log" 2>&1
           tail -3 "$OUT/safari-probe-mac.log" "$OUT/safari-probe-simulator.log"
+          { lsof -nP -iTCP -sTCP:LISTEN | grep -i -E "safari|9516|9517"; echo; ls -la ~/Library/Logs/com.apple.WebDriver/ 2>&1; } > "$OUT/safaridriver-listening.txt" 2>&1
+          for f in ~/Library/Logs/com.apple.WebDriver/*; do [ -f "$f" ] && { echo "==== $f"; grep -i -E "bidi|websocket|ws://|error" "$f" | head -60; echo "---- start"; head -60 "$f"; } ; done > "$OUT/safaridriver-diagnose.txt" 2>&1
+          man safaridriver 2>/dev/null | col -b > "$OUT/safaridriver-man.txt"
           true
 
       - name: Native touch agent (Apple XCUITest)

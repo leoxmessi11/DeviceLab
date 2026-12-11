@@ -212,9 +212,12 @@ enum ProcessStats {
 
 /// Fake Claude API for testing the control loop without a real key.
 final class MockClaudeAPI: URLProtocol {
-    struct Reply { var status: Int; var json: [String: Any] }
+    /// `sse` set: the reply is sent as a stream of server-sent events (as the real API does for "stream": true).
+    struct Reply { var status: Int; var json: [String: Any]; var sse: String? = nil }
     nonisolated(unsafe) static var replies: [Reply] = []
     nonisolated(unsafe) static var requests: [(headers: [String: String], body: [String: Any])] = []
+    /// The address of every request, in the same order as `requests`.
+    nonisolated(unsafe) static var urls: [String] = []
     static let lock = NSLock()
 
     override class func canInit(with request: URLRequest) -> Bool { request.url?.host == "api.anthropic.com" }
@@ -235,11 +238,12 @@ final class MockClaudeAPI: URLProtocol {
         let body = (try? JSONSerialization.jsonObject(with: bodyData)) as? [String: Any] ?? [:]
         Self.lock.lock()
         Self.requests.append((request.allHTTPHeaderFields ?? [:], body))
+        Self.urls.append(request.url?.absoluteString ?? "")
         let reply = Self.replies.isEmpty ? Reply(status: 500, json: ["error": ["message": "no scripted reply"]]) : Self.replies.removeFirst()
         Self.lock.unlock()
-        let data = (try? JSONSerialization.data(withJSONObject: reply.json)) ?? Data()
+        let data = reply.sse.map { Data($0.utf8) } ?? (try? JSONSerialization.data(withJSONObject: reply.json)) ?? Data()
         let response = HTTPURLResponse(url: request.url!, statusCode: reply.status, httpVersion: "HTTP/1.1",
-                                       headerFields: ["content-type": "application/json", "retry-after": "1"])!
+                                       headerFields: ["content-type": reply.sse == nil ? "application/json" : "text/event-stream", "retry-after": "1"])!
         client?.urlProtocol(self, didReceive: response, cacheStoragePolicy: .notAllowed)
         client?.urlProtocol(self, didLoad: data)
         client?.urlProtocolDidFinishLoading(self)
@@ -250,6 +254,15 @@ final class MockClaudeAPI: URLProtocol {
     static func toolUse(_ calls: [(id: String, name: String, input: [String: Any])]) -> Reply {
         Reply(status: 200, json: ["id": "msg_test", "type": "message", "role": "assistant", "stop_reason": "tool_use",
                                   "content": calls.map { ["type": "tool_use", "id": $0.id, "name": $0.name, "input": $0.input] as [String: Any] }])
+    }
+
+    /// Turns events into the text the real API streams: "event: <type>" and "data: <json>" lines.
+    static func stream(_ events: [[String: Any]]) -> Reply {
+        let text = events.map { event -> String in
+            let json = String(data: (try? JSONSerialization.data(withJSONObject: event, options: [.sortedKeys])) ?? Data(), encoding: .utf8) ?? "{}"
+            return "event: \(event["type"] as? String ?? "message")\ndata: \(json)\n\n"
+        }.joined()
+        return Reply(status: 200, json: [:], sse: text)
     }
 
     static func text(_ text: String, stop: String = "end_turn") -> Reply {

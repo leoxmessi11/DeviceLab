@@ -114,13 +114,17 @@ def swipe():
 step("native_swipe_scrolls", swipe)
 
 def submit():
-    agent("POST", "/swipe", {"x1": 200, "y1": 300, "x2": 200, "y2": 700}); time.sleep(1.5)
+    # Scroll back up with small drags from the middle (a long drag at the top would reload the page).
+    for _ in range(3):
+        agent("POST", "/swipe", {"x1": 200, "y1": 380, "x2": 200, "y2": 640}); time.sleep(1.0)
+    code0, a0 = agent("POST", "/tap", {"label": "Name"}); time.sleep(1.2)
+    code1, a1 = agent("POST", "/type", {"text": "Eve"}); time.sleep(1.2)
     code, answer = agent("POST", "/tap", {"label": "Send touch form"})
     time.sleep(2.5)
     code2, all_requests = http("GET", SITE + "/requests?last=40")
     posts = [r for r in all_requests if r.get("method") == "POST" and r.get("path") == "/form"] if code2 == 200 else []
-    return {"http": code, "agent": answer, "submit_seen": short(seen("agentA", "submit")[-1:]), "form_posts_on_website": len(posts),
-            "posted": (posts[-1].get("form") or posts[-1].get("body")) if posts else None}
+    return {"http": code, "agent": answer, "typed": [code1, a1], "submit_seen": short(seen("agentA", "submit")[-1:]), "form_posts_on_website": len(posts),
+            "posted": posts[-1].get("body") if posts else None, "agent_alive_after": agent("GET", "/status")[0]}
 step("native_form_submit", submit)
 step("native_screenshot_after_bytes", lambda: save_shot("agent-native-after.png"))
 
@@ -145,6 +149,32 @@ if DRIVER:
             return {"http": code, "agent": answer, "website_saw": short([e for e in seen("agentB") if e.get("target") == "tbtn"]),
                     "state_read_by_driver": js("return document.getElementById('tstate').textContent;")}
         step("driver_native_tap_by_name", tap_in_session)
+
+        def calibrate():
+            # A see-through layer over the page catches one real touch and says where the page saw it.
+            js("""var o = document.createElement('div'); o.id = '__dl_cal'; o.style.cssText = 'position:fixed;left:0;top:0;right:0;bottom:0;z-index:2147483647;background:transparent';
+                  window.__dl_cal = null;
+                  o.addEventListener('pointerdown', function (e) { window.__dl_cal = {x: e.clientX, y: e.clientY, trusted: e.isTrusted, type: e.pointerType}; e.preventDefault(); e.stopPropagation(); }, true);
+                  ['touchstart', 'touchend', 'click', 'pointerup', 'mousedown', 'mouseup'].forEach(function (t) { o.addEventListener(t, function (e) { e.preventDefault(); e.stopPropagation(); }, true); });
+                  document.documentElement.appendChild(o); return true;""")
+            status = agent("GET", "/status")[1]
+            screen = status.get("screen", {})
+            sx, sy = screen.get("width", 400) / 2, screen.get("height", 800) / 2
+            code, answer = agent("POST", "/tap", {"x": sx, "y": sy}); time.sleep(1.2)
+            got = js("return window.__dl_cal;")
+            js("var o = document.getElementById('__dl_cal'); if (o) { o.remove(); } return true;")
+            return {"screen_point": [sx, sy], "page_saw": got, "offset": [sx - got["x"], sy - got["y"]] if got else None, "agent": [code, answer], "status": status}
+        step("driver_calibration_touch", calibrate)
+
+        def tap_with_calibration():
+            cal = result["steps"].get("driver_calibration_touch", {}).get("offset")
+            if not cal: return {"skipped": "the calibration touch did not reach the page"}
+            box = js("const r = document.getElementById('tbtn').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2];")
+            before = len(seen("agentB", "click"))
+            agent("POST", "/tap", {"x": box[0] + cal[0], "y": box[1] + cal[1]}); time.sleep(1.3)
+            clicks = seen("agentB", "click")
+            return {"box_in_page": box, "new_clicks": len(clicks) - before, "website_saw_last": short(clicks[-1:]), "state_read_by_driver": js("return document.getElementById('tstate').textContent;")}
+        step("driver_native_tap_with_calibration", tap_with_calibration)
 
         def tap_by_page_coordinates():
             box = js("const r = document.getElementById('tbtn').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2, window.innerWidth, window.innerHeight, window.visualViewport ? window.visualViewport.scale : 1];")

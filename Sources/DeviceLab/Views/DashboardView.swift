@@ -7,6 +7,7 @@ struct DashboardView: View {
     @EnvironmentObject var tests: TestRunner
     @State private var command = ""
     @State private var working = false
+    @State private var showBridge = false
 
     private let columns = [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)]
 
@@ -92,6 +93,9 @@ struct DashboardView: View {
                 Button("Disconnect all") { Task { await app.disconnectAllGenuine(actor: .user) } }
             }
             .font(.callout).padding(.top, 4)
+            Button("Phones on my computer…") { showBridge = true }
+                .font(.callout)
+                .sheet(isPresented: $showBridge) { BridgeView().environmentObject(app) }
             Text("Emulated = Apple WebKit on this iPhone with the device's profile. Genuine environments run on other machines you link in each device's settings.")
                 .font(.caption2).foregroundStyle(.secondary)
         }

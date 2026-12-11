@@ -5,6 +5,9 @@ struct PrivacyView: View {
     @EnvironmentObject var claude: ClaudeController
     @AppStorage("appearance") private var appearance = "system"
     @State private var apiKey = ""
+    @State private var testingKey = false
+    @State private var keyTestResult: String?
+    @State private var keyTestOK = false
     @State private var newDomain = ""
     @State private var domainConfirmed = false
     @State private var showConsent = false
@@ -56,7 +59,21 @@ struct PrivacyView: View {
             Button(app.data.settings.claudeConsentGiven ? "Review or withdraw permission" : "Review and allow…") { showConsent = true }
             if claude.hasAPIKey {
                 LabeledContent("API key", value: "Saved in Keychain")
-                Button("Delete API key", role: .destructive) { claude.deleteAPIKey() }
+                Button(testingKey ? "Asking Anthropic…" : "Test the key") {
+                    testingKey = true
+                    Task {
+                        let result = await claude.testConnection()
+                        keyTestResult = result.message
+                        keyTestOK = result.ok
+                        testingKey = false
+                    }
+                }
+                .disabled(testingKey)
+                if let keyTestResult {
+                    Label(keyTestResult, systemImage: keyTestOK ? "checkmark.circle.fill" : "exclamationmark.triangle.fill")
+                        .font(.footnote).foregroundStyle(keyTestOK ? Theme.good : Theme.bad)
+                }
+                Button("Delete API key", role: .destructive) { claude.deleteAPIKey(); keyTestResult = nil }
             } else {
                 SecureField("Anthropic API key (sk-ant-…)", text: $apiKey)
                     .textInputAutocapitalization(.never).autocorrectionDisabled()

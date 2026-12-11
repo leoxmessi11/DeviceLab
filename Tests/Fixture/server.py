@@ -385,7 +385,7 @@ class Handler(BaseHTTPRequestHandler):
                     " document.getElementById('tbtn').addEventListener('click', function () { document.getElementById('tstate').textContent = 'tapped'; });"
                     " document.getElementById('tname').addEventListener('input', function (e) { tell({type: 'input', trusted: e.isTrusted, inputType: e.inputType || null, target: 'tname', value: e.target.value}); });"
                     " document.getElementById('tname').addEventListener('focus', function (e) { tell({type: 'focus', trusted: e.isTrusted, target: 'tname'}); });"
-                    " window.addEventListener('scroll', function () { var now = Date.now(); if (now - last > 250) { last = now; tell({type: 'scroll', trusted: true, target: 'window'}); } });"
+                    " window.addEventListener('scroll', function () { clearTimeout(last); last = setTimeout(function () { tell({type: 'scroll', trusted: true, target: 'window'}); }, 300); });"
                     " tell({type: 'ready', trusted: true, target: 'page', innerWidth: window.innerWidth, innerHeight: window.innerHeight, dpr: window.devicePixelRatio,"
                     "       webdriver: navigator.webdriver === true, ua: navigator.userAgent});"
                     "})();</script>")

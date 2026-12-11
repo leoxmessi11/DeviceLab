@@ -2,6 +2,10 @@ import Foundation
 #if canImport(FoundationNetworking)
 import FoundationNetworking
 #endif
+#if canImport(CryptoKit) && canImport(Security)
+import CryptoKit
+import Security
+#endif
 
 // This file has no screen code in it. The app uses it through `RealBrowser`, and the Android lab
 // check (Tests/AndroidLab) compiles this same file on Linux to run it against a genuine Android system.
@@ -20,6 +24,41 @@ enum JSONValue {
     }
 }
 
+#if canImport(CryptoKit) && canImport(Security)
+/// Accepts a server only when its certificate is exactly the expected one (compared by SHA-256 fingerprint).
+/// Used for the DeviceLab Bridge, which makes its own certificate: no authority vouches for it, the
+/// fingerprint the user copied from the bridge does.
+final class CertificatePin: NSObject, URLSessionDelegate {
+    let expected: String
+
+    init(expected: String) { self.expected = expected }
+
+    /// Lower-case hex without colons or spaces ("AB:CD…" and "abcd…" are the same fingerprint).
+    static func normalized(_ text: String) -> String {
+        text.lowercased().filter { $0.isHexDigit }
+    }
+
+    static func fingerprint(ofDER data: Data) -> String {
+        SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
+    }
+
+    func urlSession(_ session: URLSession, didReceive challenge: URLAuthenticationChallenge,
+                    completionHandler: @escaping (URLSession.AuthChallengeDisposition, URLCredential?) -> Void) {
+        guard challenge.protectionSpace.authenticationMethod == NSURLAuthenticationMethodServerTrust,
+              let trust = challenge.protectionSpace.serverTrust,
+              let chain = SecTrustCopyCertificateChain(trust) as? [SecCertificate], let leaf = chain.first else {
+            completionHandler(.cancelAuthenticationChallenge, nil)
+            return
+        }
+        if Self.fingerprint(ofDER: SecCertificateCopyData(leaf) as Data) == expected {
+            completionHandler(.useCredential, URLCredential(trust: trust))
+        } else {
+            completionHandler(.cancelAuthenticationChallenge, nil)
+        }
+    }
+}
+#endif
+
 // MARK: WebDriver client
 
 /// A small client for the W3C WebDriver protocol (the standard remote-control protocol of
@@ -30,18 +69,48 @@ final class WebDriverClient {
     private let session: URLSession
     private(set) var sessionID: String?
 
-    init(base: URL, username: String, accessKey: String) {
+    /// `certificatePin`: when set, the connection is only used if the server shows exactly the certificate
+    /// with this SHA-256 fingerprint (the DeviceLab Bridge prints it). Anything else is refused.
+    init(base: URL, username: String, accessKey: String, certificatePin: String = "") {
         self.base = base
         if username.isEmpty && accessKey.isEmpty {
             authorization = nil
         } else {
             authorization = "Basic " + Data("\(username):\(accessKey)".utf8).base64EncodedString()
         }
+        session = Self.transport(certificatePin: certificatePin, timeout: 120)
+    }
+
+    /// A URLSession without cookies or cache, with the certificate check when a fingerprint is given.
+    static func transport(certificatePin: String, timeout: TimeInterval) -> URLSession {
         let configuration = URLSessionConfiguration.ephemeral
-        configuration.timeoutIntervalForRequest = 120
+        configuration.timeoutIntervalForRequest = timeout
         configuration.httpCookieStorage = nil
         configuration.urlCache = nil
-        session = URLSession(configuration: configuration)
+        #if canImport(CryptoKit) && canImport(Security)
+        let pin = CertificatePin.normalized(certificatePin)
+        if !pin.isEmpty {
+            return URLSession(configuration: configuration, delegate: CertificatePin(expected: pin), delegateQueue: nil)
+        }
+        #endif
+        return URLSession(configuration: configuration)
+    }
+
+    /// One HTTP exchange on any session (works the same on iOS and on Linux).
+    static func exchange(_ session: URLSession, _ request: URLRequest) async throws -> (Data, URLResponse) {
+        #if canImport(FoundationNetworking)
+        return try await withCheckedThrowingContinuation { continuation in
+            session.dataTask(with: request) { data, response, error in
+                if let response = response, error == nil {
+                    continuation.resume(returning: (data ?? Data(), response))
+                } else {
+                    continuation.resume(throwing: error ?? URLError(.badServerResponse))
+                }
+            }.resume()
+        }
+        #else
+        return try await session.data(for: request)
+        #endif
     }
 
     private func endpoint(_ path: String) -> URL {
@@ -343,7 +412,7 @@ final class RealSession {
             throw LabError("Device \(config.id) has no real browser set up. Add one in the device settings.")
         }
         func fresh() -> RealSession {
-            RealSession(engine: engine, client: WebDriverClient(base: hub, username: engine.username, accessKey: engine.accessKey))
+            RealSession(engine: engine, client: WebDriverClient(base: hub, username: engine.username, accessKey: engine.accessKey, certificatePin: engine.certificatePin ?? ""))
         }
         var session = fresh()
         try await session.client.checkReachable()
@@ -498,7 +567,7 @@ final class RealSession {
     /// Closes a browser that an earlier run of the app left open.
     static func close(_ leftover: OpenRealSession, credentials: RealEngine?) async {
         guard let hub = RealEngine(hubURL: leftover.hubURL).url else { return }
-        let client = WebDriverClient(base: hub, username: credentials?.username ?? "", accessKey: credentials?.accessKey ?? "")
+        let client = WebDriverClient(base: hub, username: credentials?.username ?? "", accessKey: credentials?.accessKey ?? "", certificatePin: credentials?.certificatePin ?? "")
         await client.deleteSession(id: leftover.sessionID)
     }
 

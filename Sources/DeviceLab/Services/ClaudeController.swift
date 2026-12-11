@@ -27,6 +27,8 @@ final class ClaudeController: ObservableObject {
     /// Injection points for automated tests (mock API server, test key).
     var urlSession: URLSession = .shared
     var apiKeyOverride: String?
+    /// True when the last answer arrived as a stream (false for a plain JSON answer).
+    private(set) var lastAnswerWasStreamed = false
     private var currentTask: Task<Void, Never>?
     /// Every command gets a number. `liveRun` is the command whose loop may still change the chat;
     /// Stop and New conversation set it to nil, so a loop that is still finishing its last tool
@@ -41,6 +43,7 @@ final class ClaudeController: ObservableObject {
     lazy var tools = ClaudeTools(app: app)
 
     static let endpoint = URL(string: "https://api.anthropic.com/v1/messages")!
+    static let modelsEndpoint = URL(string: "https://api.anthropic.com/v1/models")!
     static let apiVersion = "2026-10-21"
     static let maxToolRounds = 16
     static let models = ["claude-opus-5-5", "claude-sonnet-5-5", "claude-haiku-5-5"]
@@ -70,6 +73,34 @@ final class ClaudeController: ObservableObject {
     }
 
     /// Looks again whether a key is stored (for example after "Delete everything").
+    /// Asks Anthropic whether the saved key works and whether the chosen model is available to it.
+    /// Sends only the key and the model's name: no page content, no conversation, and nothing is billed.
+    func testConnection() async -> (ok: Bool, message: String) {
+        guard let key = apiKeyOverride ?? apiKey else { return (false, "No API key is saved yet.") }
+        let model = app.data.settings.claudeModel
+        var req = URLRequest(url: Self.modelsEndpoint.appendingPathComponent(model))
+        req.timeoutInterval = 30
+        req.setValue(key, forHTTPHeaderField: "x-api-key")
+        req.setValue(Self.apiVersion, forHTTPHeaderField: "anthropic-version")
+        app.data.claudeRequestCount += 1
+        do {
+            let (data, response) = try await urlSession.data(for: req)
+            let status = (response as? HTTPURLResponse)?.statusCode ?? 0
+            let json = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any] ?? [:]
+            let apiMessage = ((json["error"] as? [String: Any])?["message"] as? String) ?? "HTTP \(status)"
+            switch status {
+            case 200: return (true, "The key works, and \((json["display_name"] as? String) ?? model) is available to it.")
+            case 401: return (false, "Anthropic rejected this key (401). Delete it and save a correct one.")
+            case 403: return (false, "The key is valid but may not use \(model) (403): \(apiMessage)")
+            case 404: return (false, "The key was accepted, but the model \(model) was not found (404). Pick another model.")
+            case 429: return (false, "The key was accepted, but the account is over its limit right now (429): \(apiMessage)")
+            default: return (false, "Anthropic answered with an error (\(status)): \(apiMessage)")
+            }
+        } catch {
+            return (false, "Anthropic could not be reached: \(error.localizedDescription)")
+        }
+    }
+
     func refreshKeyState() {
         hasAPIKey = Keychain.get(SecureStore.apiKeyAccount) != nil
     }
@@ -304,6 +335,8 @@ final class ClaudeController: ObservableObject {
             "system": systemPrompt(),
             "tools": ClaudeTools.definitions,
             "messages": messages,
+            // The answer arrives piece by piece (server-sent events), so long answers do not hit a time limit.
+            "stream": true,
         ]
         // Server-side refusal fallback (opt-in beta) for the 5.5 Opus/Sonnet models.
         if settings.claudeModel.hasPrefix("claude-opus") || settings.claudeModel.hasPrefix("claude-sonnet") {
@@ -325,9 +358,45 @@ final class ClaudeController: ObservableObject {
             app.data.claudeRequestCount += 1
             app.data.claudeBytesSent += payload.count
             do {
-                let (data, response) = try await urlSession.data(for: req)
+                let (bytes, response) = try await urlSession.bytes(for: req)
                 try checkLive(run)
                 let status = (response as? HTTPURLResponse)?.statusCode ?? 0
+                let contentType = ((response as? HTTPURLResponse)?.value(forHTTPHeaderField: "content-type") ?? "").lowercased()
+                if status == 200 && contentType.contains("text/event-stream") {
+                    var stream = ClaudeStreamAssembler()
+                    var shown = 0
+                    for try await line in bytes.lines {
+                        stream.feed(line: line)
+                        if stream.textSoFar.count - shown >= 40 {
+                            shown = stream.textSoFar.count
+                            try checkLive(run)
+                            statusText = "Claude is answering… (\(shown) characters so far)"
+                        }
+                        if stream.isComplete || stream.error != nil { break }
+                    }
+                    try checkLive(run)
+                    lastAnswerWasStreamed = true
+                    if let problem = stream.error {
+                        if ["overloaded_error", "api_error", "rate_limit_error", "timeout_error"].contains(problem.type) && attempt < 4 {
+                            statusText = "Claude API busy (\(problem.type)); retrying…"
+                            try await Task.sleep(nanoseconds: UInt64(pow(2, Double(attempt)) * 1_000_000_000))
+                            try checkLive(run)
+                            continue
+                        }
+                        throw LabError("Claude API error while answering (\(problem.type)): \(problem.message)")
+                    }
+                    // The connection ended before the answer was finished: treated like any lost connection.
+                    guard stream.isComplete else { throw URLError(.networkConnectionLost) }
+                    if let broken = stream.brokenToolInputs.first {
+                        throw LabError("Claude's answer was cut off in the middle of a tool call (\(broken)). Nothing was run. Try again.")
+                    }
+                    return stream.finishedMessage()
+                }
+                // Not a stream: an error, or a plain JSON answer.
+                lastAnswerWasStreamed = false
+                var data = Data()
+                for try await byte in bytes { data.append(byte) }
+                try checkLive(run)
                 let json = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any] ?? [:]
                 if status == 200 { return json }
                 let apiMessage = ((json["error"] as? [String: Any])?["message"] as? String) ?? "HTTP \(status)"

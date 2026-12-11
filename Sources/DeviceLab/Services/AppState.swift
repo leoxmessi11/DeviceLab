@@ -78,7 +78,7 @@ final class AppState: ObservableObject {
         for leftover in leftovers {
             let credentials = data.configs.compactMap(\.realEngine).first { $0.hubURL == leftover.hubURL }
                 ?? data.configs.compactMap(\.phone).first { $0.appiumURL == leftover.hubURL }
-                    .map { RealEngine(hubURL: $0.appiumURL, username: $0.username, accessKey: $0.accessKey) }
+                    .map { RealEngine(hubURL: $0.appiumURL, username: $0.username, accessKey: $0.accessKey, certificatePin: $0.certificatePin) }
             await RealSession.close(leftover, credentials: credentials)
         }
         leftoverRealSessions.removeAll { leftovers.contains($0) }
@@ -315,6 +315,63 @@ final class AppState: ObservableObject {
             await disconnectReal(r.id, actor: actor)
             await disconnectPhone(r.id, actor: actor)
         }
+    }
+
+    // MARK: Phones plugged into the user's computer (DeviceLab Bridge)
+
+    @Published var bridgeDevices: [BridgeDevice] = []
+    /// Serials that were connected earlier and are not any more.
+    @Published var bridgeGone: [String] = []
+    @Published var bridgeStatus = ""
+    @Published var bridgeBusy = false
+
+    /// Asks the bridge which phones are connected right now. Returns false (with the reason in `bridgeStatus`) when it could not.
+    @discardableResult
+    func refreshBridge(actor: Actor) async -> Bool {
+        guard let link = data.settings.bridge, link.isValid else {
+            bridgeStatus = data.settings.bridge?.transportProblem ?? data.settings.bridge?.pinProblem ?? "Enter the bridge's address and key first."
+            bridgeDevices = []
+            return false
+        }
+        bridgeBusy = true
+        defer { bridgeBusy = false }
+        do {
+            let listing = try await DeviceBridgeClient(link: link).devices()
+            bridgeDevices = listing.devices
+            bridgeGone = listing.noLongerConnected
+            let online = listing.devices.filter(\.isOnline)
+            bridgeStatus = listing.devices.isEmpty ? "The bridge answered. No phone is connected to that computer."
+                : "\(online.count) of \(listing.devices.count) connected device(s) ready: \(online.filter(\.isPhysical).count) physical, \(online.count - online.filter(\.isPhysical).count) virtual."
+            log(actor, "Bridge", "Asked the \(link.displayText) for its devices: \(listing.devices.count) found")
+            return true
+        } catch {
+            bridgeDevices = []
+            bridgeStatus = error.localizedDescription
+            log(actor, "Bridge", "The \(link.displayText) could not be asked: \(error.localizedDescription)", success: false)
+            return false
+        }
+    }
+
+    /// Links a phone the bridge found to one of the five devices: its own browser, and for Android also the
+    /// whole phone (apps). The device keeps its emulation; this only adds the genuine side.
+    func linkBridgeDevice(_ device: BridgeDevice, to id: Int, actor: Actor) async throws {
+        guard let link = data.settings.bridge, link.isValid else { throw LabError("Set up the bridge first.") }
+        guard var config = config(id) else { throw LabError("There is no device \(id).") }
+        guard device.isOnline else { throw LabError("This phone is \(device.state). \(device.advice)") }
+        if let other = data.configs.first(where: { $0.id != id && ($0.realEngine?.hubURL.contains("/d/\(device.id)/") == true || $0.phone?.deviceSerial == device.id) }) {
+            throw LabError("This phone is already linked to device \(other.id). One phone can only be one device.")
+        }
+        guard let browser = DeviceBridgeClient.browserLink(link, device) else { throw LabError("The bridge offers no browser for this phone.") }
+        await disconnectReal(id, actor: actor)
+        await disconnectPhone(id, actor: actor)
+        config.realEngine = browser
+        config.phone = DeviceBridgeClient.phoneLink(link, device)
+        await updateConfig(config, actor: actor, summary: "Linked to \(device.kindText.lowercased()) \(device.title) (\(device.id)) through the bridge")
+    }
+
+    func bridgeScreenshot(_ device: BridgeDevice) async throws -> Data {
+        guard let link = data.settings.bridge, link.isValid else { throw LabError("Set up the bridge first.") }
+        return try await DeviceBridgeClient(link: link).screenshot(of: device.id)
     }
 
     // MARK: Android phone with apps (remote, over Appium)
