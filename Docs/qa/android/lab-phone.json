@@ -9,7 +9,7 @@
     {
       "area" : "Android phone with apps (Appium), D4",
       "check" : "Appium connects and the phone reports itself",
-      "evidence" : "Phone: Google sdk_gphone64_x86_64; Android: 14 (API 34); Brand: google; Screen: 1080x2400 at 420 dpi; Language and region: de_DE; Time zone: Etc\/UTC; Mobile network: T-Mobile; Connections: MOBILE, WIFI",
+      "evidence" : "Phone: Google sdk_gphone64_x86_64; Kind: virtual phone: a genuine Android system on an emulator; Android: 14 (API 34); Brand: google; Screen: 1080x2400 at 420 dpi; Language and region: de_DE; Time zone: Etc\/UTC; Mobile network: T-Mobile; Connections: MOBILE, WIFI",
       "status" : "PASS"
     },
     {
@@ -33,13 +33,19 @@
     {
       "area" : "Android phone with apps (Appium), D4",
       "check" : "A screenshot of the whole phone screen",
-      "evidence" : "1366134 bytes of PNG",
+      "evidence" : "534926 bytes of PNG",
       "status" : "PASS"
     },
     {
       "area" : "Android phone with apps (Appium), D4",
       "check" : "Opens an installed app (Settings)",
       "evidence" : "app in front: com.android.settings",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Android phone with apps (Appium), D4",
+      "check" : "Android's \"not responding\" message was answered with Wait",
+      "evidence" : "it covered the Settings app on the emulator",
       "status" : "PASS"
     },
     {
@@ -75,7 +81,7 @@
     {
       "area" : "Android phone with apps (Appium), D4",
       "check" : "Opens a link in the phone's own browser and the website gets the phone's real request",
-      "evidence" : "User-Agent: Mozilla\/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit\/537.36 (KHTML, like Gecko) Chrome\/113.0.0.0 Mobile Safari\/537.36; Accept-Language: en-US,en;q=0.9; page report: none",
+      "evidence" : "User-Agent: Mozilla\/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit\/537.36 (KHTML, like Gecko) Chrome\/113.0.0.0 Mobile Safari\/537.36; Accept-Language: en-US,en;q=0.9; page report: received",
       "status" : "PASS"
     },
     {
@@ -104,7 +110,7 @@
     }
   ],
   "counts" : {
-    "PASS" : 17
+    "PASS" : 18
   },
   "hub" : "http:\/\/127.0.0.1:4723",
   "mode" : "phone",

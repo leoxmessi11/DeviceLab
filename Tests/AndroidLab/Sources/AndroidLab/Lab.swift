@@ -348,11 +348,23 @@ final class Lab {
             try? await Task.sleep(nanoseconds: 800_000_000)
             let forward = try await session.currentURL()
             expect(area, "Back and forward", back.contains("/net-test") && forward.contains("/page2"), "back: \(back); forward: \(forward)")
+            // Refresh: the website must receive the page a second time.
+            func pageTwoCount() async -> Int { (await siteResults(tag, wait: 1)).requests.filter { ($0["path"] as? String) == "/page2" }.count }
+            let beforeReload = await pageTwoCount()
+            try await session.reload()
+            try? await Task.sleep(nanoseconds: 1_500_000_000)
+            let afterReload = await pageTwoCount()
+            expect(area, "Refresh loads the page again from the website", beforeReload >= 1 && afterReload == beforeReload + 1, "the website received /page2 \(beforeReload) time(s) before and \(afterReload) after the refresh")
         } catch { expect(area, "Clicks on the page", false, error.localizedDescription) }
 
         // A form: typed into, sent, and received by the website.
         do {
             if let form = URL(string: "\(site)/form?d=\(tag)") { _ = try await session.open(form, timeout: 40) }
+            // Scrolling on a tall page.
+            try await session.scroll(by: 600)
+            try? await Task.sleep(nanoseconds: 700_000_000)
+            let scrolled = JSONValue.double(try await session.evaluate("return window.scrollY;")) ?? 0
+            expect(area, "Scrolling moves the real page", scrolled > 100, "the page is scrolled down by \(Int(scrolled)) points")
             let name = "Grace \(tag)"
             try await session.fill(selector: "#name", value: name)
             try await session.fill(selector: "#email", value: "grace@example.com", submit: true)

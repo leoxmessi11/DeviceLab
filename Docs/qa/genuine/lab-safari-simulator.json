@@ -1,0 +1,145 @@
+{
+  "checks" : [
+    {
+      "area" : "Genuine Safari on the iOS Simulator D1",
+      "check" : "Safari starts under Apple's safaridriver",
+      "evidence" : "Safari 26.2 on iOS. Applied: . Not applied: Screen and user agent are the real device's or browser's own, not this profile's; Test tag and language: this browser service does not allow changing request headers. The browser still declares automation itself (navigator.webdriver); Time zone: this browser service does not allow setting it; Coordinates: this browser service does not allow setting them",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Genuine Safari on the iOS Simulator D1",
+      "check" : "The engine is Apple's own WebKit Safari, not Chrome",
+      "evidence" : "Mozilla\/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit\/605.1.15 (KHTML, like Gecko) Version\/26.2 Mobile\/15E148 Safari\/604.1 | Apple Computer, Inc. | safari object: undefined | chrome object: undefined | touch points: 5 | screen: 402x874 at 3x",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Genuine Safari on the iOS Simulator D1",
+      "check" : "The app names this environment correctly",
+      "evidence" : "genuine Safari on Apple's iOS Simulator (virtual iPhone)",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Genuine Safari on the iOS Simulator D1",
+      "check" : "Genuine iPhone 8 hardware",
+      "evidence" : "Safari and iOS were genuine, but they ran on Apple's iOS Simulator on a Mac (a virtual iPhone), not on a physical iPhone 8. That needs the phone itself, connected to a Mac.",
+      "status" : "BLOCKED"
+    },
+    {
+      "area" : "Genuine Safari on the iOS Simulator D1",
+      "check" : "The website receives Safari's own request",
+      "evidence" : "User-Agent: Mozilla\/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit\/605.1.15 (KHTML, like Gecko) Version\/26.2 Mobile\/15E148 Safari\/604.1; Accept-Language: en-US,en;q=0.9",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Genuine Safari on the iOS Simulator D1",
+      "check" : "Automation is declared to the website",
+      "evidence" : "navigator.webdriver=true",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Genuine Safari on the iOS Simulator D1",
+      "check" : "The DeviceLab test tag is on the requests",
+      "evidence" : "Safari does not let its driver change the user agent, so the tag cannot be added. Safari itself declares automation (navigator.webdriver is true). Screen and user agent are the real device's or browser's own, not this profile's; Test tag and language: this browser service does not allow changing request headers. The browser still declares automation itself (navigator.webdriver); Time zone: this browser service does not allow setting it; Coordinates: this browser service does not allow setting them",
+      "status" : "PLATFORM LIMITATION"
+    },
+    {
+      "area" : "Genuine Safari on the iOS Simulator D1",
+      "check" : "Network information comes from the browser (page timing)",
+      "evidence" : "4 entries; source: the page's timing records (finished requests of this page; failed ones and redirect hops are not listed by this browser). ? document \/net-test?d=safarisimctl · ? img \/img.png?d=safarisimctl&n=1 · ? img \/missing.png?d=safarisimctl · ? fetch \/img.png?d=safarisimctl&via=fetch",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Genuine Safari on the iOS Simulator D1",
+      "check" : "The website's own record shows the same requests",
+      "evidence" : "website received \/img.png, \/missing.png, \/net-test, \/redirect",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Genuine Safari on the iOS Simulator D1",
+      "check" : "Failed requests and redirect hops in the network list",
+      "evidence" : "This browser's driver has no DevTools log. The list holds what the page's timing records hold: the failed request is not listed, the redirect hop is not listed.",
+      "status" : "PLATFORM LIMITATION"
+    },
+    {
+      "area" : "Genuine Safari on the iOS Simulator D1",
+      "check" : "Console messages and page errors are read from the browser",
+      "evidence" : "This browser does not hand out its console log over WebDriver (only Chrome does).",
+      "status" : "PLATFORM LIMITATION"
+    },
+    {
+      "area" : "Genuine Safari on the iOS Simulator D1",
+      "check" : "Loading times are measured by the browser",
+      "evidence" : "first byte 28 ms, DOM ready 44 ms, load 105 ms, first paint 46 ms, 3 resources, viewport (\n    402,\n    714\n)",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Genuine Safari on the iOS Simulator D1",
+      "check" : "A click on a button, found by its text",
+      "evidence" : "the page's state text is 'clicked'; done by a script in the page (the driver's own input did not reach the page in this browser, so the event is not marked as trusted)",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Genuine Safari on the iOS Simulator D1",
+      "check" : "The driver's own tap reaches the page",
+      "evidence" : "In this browser the driver's tap produced no click on the page, so DeviceLab clicked by a script instead. The click works, but the page can tell it was not a finger (the event is not marked as trusted).",
+      "status" : "PLATFORM LIMITATION"
+    },
+    {
+      "area" : "Genuine Safari on the iOS Simulator D1",
+      "check" : "A click on a link, found by its selector, loads the next page",
+      "evidence" : "browser is at http:\/\/127.0.0.1:8765\/page2?d=safarisimctl; website received \/page2: true",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Genuine Safari on the iOS Simulator D1",
+      "check" : "Back and forward",
+      "evidence" : "back: http:\/\/127.0.0.1:8765\/net-test?d=safarisimctl; forward: http:\/\/127.0.0.1:8765\/page2?d=safarisimctl",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Genuine Safari on the iOS Simulator D1",
+      "check" : "A form is filled in and sent, and the website receives it",
+      "evidence" : "page answered: Received {\"name\": \"Grace safarisimctl\", \"email\": \"grace@example.com\", \"topic\": \"General\"}; website received: name=Grace+safarisimctl&email=grace%40example.com&topic=General&message=&file=; typed by a script in the page (the driver's own input did not reach the page in this browser, so the event is not marked as trusted)",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Genuine Safari on the iOS Simulator D1",
+      "check" : "A new tab opens and loads a page",
+      "evidence" : "2 tabs, tab 2 in front; website received \/page3: true",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Genuine Safari on the iOS Simulator D1",
+      "check" : "Switching between tabs",
+      "evidence" : "tab 1: http:\/\/127.0.0.1:8765\/form; tab 2: http:\/\/127.0.0.1:8765\/page3?d=safarisimctltab",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Genuine Safari on the iOS Simulator D1",
+      "check" : "Closing a tab",
+      "evidence" : "1 tab left, showing http:\/\/127.0.0.1:8765\/form",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Genuine Safari on the iOS Simulator D1",
+      "check" : "A screenshot comes back from Safari",
+      "evidence" : "126255 bytes, saved as safari-simulator-device1.png",
+      "status" : "PASS"
+    },
+    {
+      "area" : "Genuine Safari on the iOS Simulator D1",
+      "check" : "A new Safari session starts without the earlier session's cookie",
+      "evidence" : "first session had 'st=safarisimkeep; probe_seen_safarisim=1'; second session: server saw cookie st=(none)",
+      "status" : "PASS"
+    }
+  ],
+  "counts" : {
+    "BLOCKED" : 1,
+    "PASS" : 17,
+    "PLATFORM LIMITATION" : 4
+  },
+  "hub" : "http:\/\/127.0.0.1:9516",
+  "mode" : "safari",
+  "site" : "http:\/\/127.0.0.1:8765",
+  "system" : "macOS 15.8.3"
+}
