@@ -41,6 +41,13 @@ emulated phones at once, from one dashboard, with Claude as an optional natural-
   Free way: on your laptop, download ChromeDriver from Google's "Chrome for Testing" page, run
   `chromedriver --port=9515 --allowed-ips=<iphone-ip>` (your iPhone's Wi-Fi address) and enter `http://<laptop-ip>:9515` in the device's settings
   (phone and laptop on the same Wi-Fi). This laptop setup was tested on a cloud Mac with the iPhone simulator, not yet on a real phone and Windows laptop. Android phones (Appium) and device services work with the custom kind.
+- **Genuine browser control** (for a device's real browser): click by text or selector, fill in and send forms,
+  tabs (new, switch, close), back, forward, reload, scroll, screenshots, the browser's own **network log** (every
+  request with status, redirects, failures, size and time; from Chrome's DevTools record), console messages and
+  page errors, and load timing. The dashboard's **Execution environments** card shows for every device what each
+  place really is (emulated, genuine Chrome on a computer, virtual phone, physical phone) and connects or
+  disconnects all genuine ones together. Claude uses the same controls (`real_browser`, and `engine: genuine` on
+  `navigate` and `take_screenshots`). What was measured, and what needs hardware: [Docs/GENUINE_TRAFFIC.md](Docs/GENUINE_TRAFFIC.md).
 - **Android phone with apps** (optional, per device): a genuine Android phone or Android emulator on your
   computer, remote-controlled through Appium over your Wi-Fi. Real apps run on it (Play Store, sign-ups, logins).
   On the iPhone you see its live screen and tap, swipe and type on it, use Back / Home / Recent apps, open apps,

@@ -94,3 +94,52 @@ Or tell Claude: "Link device 3 to the phone at http://192.168.1.20:4723, serial 
 - **Not on the same Wi-Fi?** Use a device cloud that offers Appium (for example BrowserStack or
   Sauce Labs): put their Appium address in "Appium address" and your user name and access key below it.
   Check their terms first.
+
+## Real Chrome on the phones, five at once (ChromeDriver)
+
+Appium (above) controls the whole phone. If you only need each phone's **real Chrome**, with the network
+log, console and load times, link the phone's browser instead:
+
+1. On the computer, download **ChromeDriver** from Google's "Chrome for Testing" page (the version that
+   matches Chrome on the phone) and start it: `chromedriver --port=9515 --allowed-ips=<iphone-ip>`.
+2. On the iPhone, for each device: settings → **Real browser** → kind **Real device or other browser (custom)** →
+   address `http://<computer-ip>:9515` → tap **Fill in an Android phone example (ChromeDriver and a USB cable)**.
+3. Several phones on one computer: inside `goog:chromeOptions` add
+   `"androidDeviceSerial": "<serial from adb devices>"`, a different serial for each device.
+4. On the dashboard, **Execution environments → Connect all genuine** starts all of them together.
+
+No phone at hand? Kind **Chrome with this device's profile** starts a separate real Chrome on the computer
+for each device (five windows, five sets of cookies). That is genuine Chrome traffic, but from a computer:
+the app always calls it "genuine Chrome on a computer, showing this device's profile", never a phone.
+
+## Real Safari (needs a Mac)
+
+Apple's Safari driver, `safaridriver`, is part of macOS and only runs there. On Windows or Linux there is
+no genuine Safari; the app's built-in browser (Apple WebKit on your iPhone) is the closest thing.
+
+On a Mac:
+
+1. Once: `sudo safaridriver --enable`
+2. Start it: `safaridriver --port 9516`. It only listens on the Mac itself, so the iPhone can reach it
+   only through a Selenium server on that Mac. Without one, use it from the Mac for checks (see `Docs/TESTING.md`).
+3. In the device's settings → **Real browser** → kind **Real device or other browser (custom)** → tap
+   **Fill in an iPhone example** (a real iPhone plugged into the Mac, with *Settings → Safari → Advanced →
+   Remote Automation* switched on) or **Fill in an iOS Simulator example**.
+
+Limits that come from Safari itself: one automated Safari window at a time per Mac or phone; its driver can't
+change the user agent, so the DeviceLab test tag can't be added (Safari declares automation itself with
+`navigator.webdriver`); and it has no DevTools log, so the network list shows finished requests of the
+page only, without failed requests or redirect hops, and no console messages.
+
+## What each kind of environment really is
+
+| The app says | What it is | What websites receive |
+|---|---|---|
+| Emulated (built-in) | Apple WebKit on your iPhone with the device's profile | Real requests from your iPhone, WebKit engine, profile user agent with the test tag |
+| Genuine Chrome on a computer, showing this device's profile | A real Chrome on your computer in phone mode | Real Chrome (Blink) requests from the computer |
+| Virtual phone | A genuine Android system on Google's emulator | Real Android Chrome or app requests from the emulator |
+| Physical phone | A real handset, as it reports itself | Real requests from that handset |
+| Genuine Safari on the iOS Simulator / on an iPhone | Apple's Safari under safaridriver | Real Safari requests from the Mac's simulator or the iPhone |
+
+The app never moves a device up this list by itself: it reads the kind from what the machine reports
+(adb serial, model, browser name) and shows it on the dashboard and to Claude.

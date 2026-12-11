@@ -70,7 +70,8 @@ final class Lab {
         var requests: [[String: Any]] = []
         while Date() < deadline {
             if let all = await getJSON(fixture + "/results?d=\(tag)") as? [String: Any] {
-                requests = (all["requests"] as? [Any] ?? []).compactMap { $0 as? [String: Any] }
+                // Without this program's own questions to the test website (/results).
+                requests = (all["requests"] as? [Any] ?? []).compactMap { $0 as? [String: Any] }.filter { ($0["path"] as? String) != "/results" }
                 if let page = (all["collected"] as? [Any])?.last as? [String: Any] { return (page, requests) }
             }
             try? await Task.sleep(nanoseconds: 500_000_000)
@@ -418,7 +419,7 @@ final class Lab {
             let cookieOK = text.contains("st=five\(config.id)") && local == "five\(config.id)"
             if !cookieOK { isolated = false }
             seen.append("D\(config.id): cookie \(text.components(separatedBy: "st=").last?.prefix(8) ?? "?"), storage \(local)")
-            let request = (await siteResults("five\(config.id)", wait: 1)).requests.last
+            let request = (await siteResults("five\(config.id)", wait: 1)).requests.last { ($0["path"] as? String) == "/state/get" }
             let agent = header(request, "User-Agent")
             agents.append(agent)
             let width = Int(JSONValue.double(try? await session.evaluate("return window.innerWidth;")) ?? 0)
@@ -546,6 +547,14 @@ final class Lab {
             expect(area, "Opens an installed app (Settings)", current == "com.android.settings", "app in front: \(current)")
             // A slow emulator may show Android's "isn't responding" message over the app: answer "Wait" like a person would.
             var before = try await phone.elements()
+            // A slow emulator needs a moment to draw the app: wait for its first texts, as a person would.
+            var waited = 0
+            while before.filter({ !$0.shownText.isEmpty }).isEmpty, waited < 10 {
+                try? await Task.sleep(nanoseconds: 1_500_000_000)
+                before = try await phone.elements()
+                waited += 1
+            }
+            if waited > 0 { print("LAB note: waited \(Double(waited) * 1.5) s for the Settings screen to be drawn") }
             let busyWords = ["isn't responding", "reagiert nicht", "not responding"]
             if before.contains(where: { item in busyWords.contains { item.shownText.lowercased().contains($0) } }),
                let wait = before.first(where: { ["wait", "warten"].contains($0.shownText.lowercased()) }) {
