@@ -79,5 +79,15 @@
   },
   "what_happened": "Check run on the final code: same result as 48990472401.",
   "fix": "None."
+ },
+ {
+  "run": "48999421643",
+  "result": "PASS (no FAIL)",
+  "totals": {
+   "PASS": 190,
+   "NOT TESTED": 5
+  },
+  "what_happened": "Physical activity (ACTIVITY_RECOGNITION) now tested through Google Play services' activity recognition, since the emulator has no step counter: refused without the permission (SecurityException), accepted with it, reported 'still' on all five; during the lab's simulated walking rhythm Samsung, Xiaomi and vivo reported 'on foot' / 'walking enter', Pixel and Device 5 'unknown'. Only genuine human touch remains NOT TESTED.",
+  "fix": "None possible without a person and a physical phone."
  }
 ]

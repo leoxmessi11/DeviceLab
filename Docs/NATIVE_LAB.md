@@ -15,6 +15,7 @@ five devices at the same time. It sits next to the iPhone app, which stays as it
 | Test website | `Tests/Fixture/server.py`, `inspect_page.py` | `/inspect` reads what any website can read and records gestures with honest labels; `/native/hello` and `/native/report` take the app's traffic; `/report?d=<device>` is the server's own record per device. |
 | Dashboard | `Tests/Report/make_native_dashboard.py`, `native_dashboard.html` | Turns the lab's results into a web page: five devices side by side, inspector, comparison, permissions, touch paths, network, lifecycle, history, errors and the acceptance table. |
 | Workflow | `.github/workflows/native.yml` | Five GitHub Linux machines at the same time, one phone each; a last job combines them, checks that the five sessions are independent and that the phones really ran together. Results go to the `ci-results-native` branch. |
+| Google Play services library | `Android/Probe/build.sh`, `Android/Probe/compat/` | The one outside library (approved by the owner after two safety reviews: one SAFE, one UNSURE because the version labels inside the code are one release older than the file names). The build downloads it from Google's Maven repository and refuses it unless each file matches the SHA-256 recorded at review. `compat/` holds small stand-ins for the few AndroidX/Kotlin helpers it calls. |
 | Results kept in the project | `Docs/qa/native/` | The latest combined results, the dashboard data and the history of every run. |
 
 ## The five devices
@@ -80,7 +81,10 @@ Only this connected-phone test can show the maker's real hardware. The lab never
 - **No physical phones were connected**, so maker hardware, real sensors, real camera and microphone, real
   fingerprint and genuine human touch are NOT TESTED.
 - The emulators' microphones are virtual: recording works (the app checks the samples) but no real sound comes in.
-- The emulators have no step counter, so the motion check is PARTIAL.
+- The emulators have no step counter (checked in the emulator's own sensor list and programs). The physical-activity
+  permission (ACTIVITY_RECOGNITION) is therefore tested through Google Play services' activity recognition: refused
+  without the permission, accepted with it, and its answers recorded. The "walking" part uses a rhythm the lab feeds
+  into the virtual accelerometer: simulated motion, not a person walking.
 - Fingerprint: the lab sets a test PIN (1234) and enrols one fingerprint through Android's Settings screens with the emulator's virtual sensor, then checks Android's fingerprint prompt (an unknown finger is refused, the enrolled one accepted). A real finger on a real sensor is not tested.
 - Health Connect permissions are granted on Health Connect's own screen if the lab's script can complete it. If it
   can't, the lab uses `pm grant`, and the report says which was used.
