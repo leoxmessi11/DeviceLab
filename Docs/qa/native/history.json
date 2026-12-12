@@ -188,5 +188,16 @@
   },
   "what_happened": "Stalls measured on every stroke: 1 of 45 over 20 ms (62.5 ms, Device 5, first model stroke); repeatability PARTIAL there only. Pixel: 3 of 4 Android input-command flings were taken as plain drags by Chrome (no momentum), so scrolling PARTIAL. Device 5: one fling's measured speed rose for 300 ms after release before slowing (scrollTop read on the main thread lags the compositor). Device 5 typing: the first check saw 'test cas', the second attempt 'test case'. Detector 20/20; human dataset unchanged.",
   "fix": "Typing: the lab now waits up to 3 s for the page's report of the last letter before calling a miss; expected text unchanged. The fling and stall findings are kept as they are: they come from the emulator and the input command, not from the test page."
+ },
+ {
+  "run": "49028519770",
+  "result": "success",
+  "totals": {
+   "PASS": 309,
+   "PARTIAL": 1,
+   "NOT TESTED": 5
+  },
+  "what_happened": "Every Touch QA check passed on four phones. Xiaomi typing PARTIAL: even after waiting 3 s the page had 'test cas'; the last letter of Android's input text command was lost on the first attempt (the second attempt typed it all). Stalls: 1 of 45 strokes over 20 ms (25 ms). Flings recognised on all phones this time. Detector 20/20; human dataset unchanged.",
+  "fix": "None applied: the lost last key is a finding about Android's input text command on this emulator (also seen once on Device 5 in the run before), kept as PARTIAL."
  }
 ]

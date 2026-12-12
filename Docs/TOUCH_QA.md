@@ -94,3 +94,62 @@ The boundary is kept in the code, not only in this text:
 - `adb input swipe` sends only a straight line at a steady pace, so its path fidelity covers start, end and line only.
 - Multi-finger gestures (pinch, rotate) are not tested yet.
 - The human reference data comes from a person on a physical iPhone (WebKit). The emulators run Android Chrome, so device and browser differences are part of every comparison.
+
+## Results across four runs (all five phones each time)
+
+| Run | Pass | Partial | Fail | Not tested | What changed after it |
+|---|---|---|---|---|---|
+| 49021262704 | 299 | 10 | 1 | 5 | Two measurement bugs fixed: the hold-menu time used Chrome's finger-down stamp, and the scroll stop used the last frame instead of the last movement. Typing: the keyboard is now turned off before the box appears. |
+| 49023935124 | 308 | 2 | 0 | 5 | Stalls of 134 ms and 65 ms in the first model stroke on 2 phones. A per-stroke stall measure was added instead of hiding them. |
+| 49026070921 | 306 | 4 | 0 | 5 | Typing check now waits up to 3 s for the last letter. Fling findings kept as they are. |
+| 49028519770 | 309 | 1 | 0 | 5 | None. Xiaomi lost the last typed letter on the first attempt; it stays PARTIAL. |
+
+The 5 NOT TESTED in every run are genuine human touch on a physical phone (row "Physical interaction").
+
+Measured in the latest run:
+
+- **Taps:**
+  - coordinate error at most 0.36 CSS px on every phone
+  - every target from 48 down to 10 px activated
+  - every deliberate near miss ignored
+- **Press and hold:** the menu opened 100–110 ms after each phone's own delay (400, 500, 600, 1000, 1500 ms), never for a shorter hold.
+- **Path fidelity:**
+  - model, input-command and replayed paths arrived within 0.3 CSS px of the drawn line on average, with duration ratio 1.000
+  - before the timed writer, replays ran about 9 times too slow
+- **Stalls:** strokes with a pause over 20 ms beyond the specification: 3 of 90 in runs 2 and 3, and 1 of 45 in run 4 (25 ms).
+  - Every one was the first stroke of the pad task (model-0, run 1). Later strokes were even. The cause is not proven; the emulators have 3 cores each, so it is not simply too few cores.
+- **Smoothness:** 95% of frames within 16.7 ms on all five. The longest single frame per phone was 0.77–1.28 s. When those long frames happen has not been analysed yet.
+- **Latency:** touch to next frame was at most about 17 ms for 95% of touches.
+
+Findings that stay open, because they come from Android's input command or the emulator, not from the test page:
+
+- Android's `input swipe` flings were sometimes taken as plain drags by Chrome (3 of 4 on the Pixel in run 3).
+- Android's `input text` sometimes lost its last letter (Device 5 in run 3, Xiaomi in run 4).
+- The page reads the scroll position on the main thread, which can lag Chrome's compositor. So a fling's speed can look like it rises for a moment after release.
+
+Every run, the behaviour detector still classified all 20 research sessions as what they really were, including the replays, which are now timing-faithful. The SHA-256 of the human dataset was the same before and after every analysis.
+
+## Engineering decision
+
+1. **Implemented completely:**
+   - five independent emulated environments, each with its own seed, task order, settings, sessions and records
+   - real Android input events: the input command, kernel touchscreen events, and key events
+   - seeded, repeatable plans
+   - tap and coordinate accuracy
+   - gesture completion: holds, flings, swipes, typing, navigation, rotation
+   - smoothness and latency
+   - path fidelity and repeatability, and replay of recorded sessions with the recordings left unchanged
+   - a separate label for every input source
+   - the recorded-vs-generated measurement report
+2. **Implemented with limitations:**
+   - the emulators are not the makers' hardware; frame timing reflects software graphics
+   - `adb input` sends straight, even-speed swipes only
+   - multi-finger gestures are not tested yet
+   - the human reference data comes from an iPhone, not Android
+   - scroll speed is read from inside the page
+3. **Needs physical Android hardware:**
+   - genuine human touch on each maker's phone
+   - real touch panels (sampling rate, pressure, contact size)
+   - real GPUs and frame timing
+   - the makers' own Android versions and browsers
+4. **Not implemented, and why:** using the comparison to tune generated input toward human statistics, or any loop that lowers the difference to people. That would make automation harder to tell from a person, which is what fake accounts and fake engagement depend on. The plans use fixed formulas, and nothing reads `compare.py`'s output.
