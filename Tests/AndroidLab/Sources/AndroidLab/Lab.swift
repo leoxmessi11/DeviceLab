@@ -698,12 +698,13 @@ final class Lab {
         }
 
         // The profile's screen on each virtual phone: what Android reports, and what the genuine Chrome itself measures.
-        var screensMatch = !live.isEmpty, touchGenuine = !live.isEmpty
+        var screensMatch = !live.isEmpty, touchGenuine = !live.isEmpty, pointerCoarseEverywhere = !live.isEmpty
         var screenLines: [String] = [], touchLines: [String] = []
         let measure = """
         return JSON.stringify({sw: screen.width, sh: screen.height, dpr: window.devicePixelRatio,
           exact: matchMedia('(device-width: ' + screen.width + 'px)').matches,
-          coarse: matchMedia('(pointer: coarse)').matches, hoverNone: matchMedia('(hover: none)').matches,
+          coarse: matchMedia('(pointer: coarse)').matches, fine: matchMedia('(pointer: fine)').matches, none: matchMedia('(pointer: none)').matches,
+          anyCoarse: matchMedia('(any-pointer: coarse)').matches, hoverNone: matchMedia('(hover: none)').matches,
           points: navigator.maxTouchPoints, touchEvents: ('ontouchstart' in window), ua: navigator.userAgent});
         """
         for member in live {
@@ -723,14 +724,21 @@ final class Lab {
             screenLines.append("D\(member.number) \(spec.name): profile \(spec.resolutionWidthPx)×\(spec.resolutionHeightPx) px at \(spec.devicePixelRatio)x → expected CSS screen \(wantWidth)×\(wantHeight); Android reports \(android?.text ?? "nothing") (its own panel \(android.map { "\($0.physicalWidth)×\($0.physicalHeight) at density \($0.physicalDensity)" } ?? "?")); Chrome measures screen \(sw)×\(sh), devicePixelRatio \(dpr), device-width media query exact: \(JSONValue.bool(page["exact"]))")
             let coarse = JSONValue.bool(page["coarse"]), hoverNone = JSONValue.bool(page["hoverNone"])
             let points = Int(JSONValue.double(page["points"]) ?? 0), events = JSONValue.bool(page["touchEvents"])
-            if !(coarse && hoverNone && points > 0 && events) { touchGenuine = false }
-            touchLines.append("D\(member.number): pointer coarse \(coarse), hover none \(hoverNone), maxTouchPoints \(points), touch events \(events)")
+            let pointerKind = coarse ? "coarse" : JSONValue.bool(page["fine"]) ? "fine" : JSONValue.bool(page["none"]) ? "none" : "no match"
+            if !(points > 0 && events && hoverNone) { touchGenuine = false }
+            if !coarse { pointerCoarseEverywhere = false }
+            touchLines.append("D\(member.number): touch events \(events), maxTouchPoints \(points), hover none \(hoverNone), pointer \(pointerKind), any-pointer coarse \(JSONValue.bool(page["anyCoarse"]))")
         }
         expect(area, "Each virtual phone has its profile's screen, and the genuine Chrome lays pages out at that size", screensMatch,
                screenLines.joined(separator: " | ") + ". The size and density are settings of the Android system on an emulator; Chrome's numbers are its own measurements (rounding of ±1 CSS pixel allowed).",
                verified: "no: Android's own report (wm) and Chrome's own measurements")
-        expect(area, "Touch features are the genuine Android Chrome's own (not simulated)", touchGenuine, touchLines.joined(separator: " | "),
+        expect(area, "Touch features are the genuine Android Chrome's own (touch events, touch points, no hover)", touchGenuine, touchLines.joined(separator: " | "),
                verified: "no: the browser's own answers")
+        // A first run expected pointer: coarse here and failed: Chrome on Google's emulator does not report a coarse
+        // pointer, although touch events work. That is the emulator's own input device, reported as it is.
+        record(area, "The pointer kind a website reads (pointer media query)", pointerCoarseEverywhere ? "PASS" : "PARTLY",
+               pointerCoarseEverywhere ? touchLines.joined(separator: " | ")
+               : "Genuine Chrome on the emulator reports: \(touchLines.joined(separator: " | ")). A physical phone's touchscreen is normally reported as a coarse pointer; the emulator's input device is not. Websites that choose their layout by (pointer: coarse) may behave differently here than on a handset. Verifying the handset value needs a physical phone.")
 
         // Pictures and logs, one set per system.
         var files: [String] = []
