@@ -167,6 +167,13 @@ struct BrowserChrome: View {
     @State private var address = ""
     @FocusState private var editing: Bool
 
+    /// Set when a website is open for which this device simulates nothing.
+    private var identityOffReason: String? {
+        guard let url = URL(string: tab.urlText), let scheme = url.scheme?.lowercased(), scheme == "http" || scheme == "https" else { return nil }
+        let reason = runtime.identityOffReason(for: url)
+        return reason.isEmpty ? nil : reason
+    }
+
     var body: some View {
         VStack(spacing: 6) {
             if runtime.tabs.count > 1 {
@@ -196,6 +203,9 @@ struct BrowserChrome: View {
             .padding(.horizontal, 12).padding(.vertical, 9)
             .background(Theme.card, in: RoundedRectangle(cornerRadius: 11))
             .padding(.horizontal)
+            if let reason = identityOffReason {
+                IdentityOffBanner(reason: reason)
+            }
             if tab.isLoading {
                 ProgressView(value: tab.progress).padding(.horizontal)
             }
@@ -259,7 +269,8 @@ struct SpecCard: View {
                 row("Storage ID", String(config.storeID.uuidString.prefix(8)) + "…")
             }
             .font(.footnote)
-            Text(DeviceCatalog.emulationNote).font(.caption2).foregroundStyle(.secondary)
+            Text(DeviceCatalog.emulationNote + " " + (config.identitySimulationOn ? "The profile is simulated only on authorized sites and test addresses." : "Device identity simulation is off for this device."))
+                .font(.caption2).foregroundStyle(.secondary)
         }
     }
 

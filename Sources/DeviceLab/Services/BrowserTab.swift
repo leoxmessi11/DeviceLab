@@ -134,7 +134,7 @@ final class BrowserTab: NSObject, ObservableObject, Identifiable, WKNavigationDe
     init(configuration: WKWebViewConfiguration, viewport: CGSize, userAgent: String) {
         webView = WKWebView(frame: CGRect(origin: .zero, size: viewport), configuration: configuration)
         super.init()
-        webView.customUserAgent = userAgent
+        webView.customUserAgent = userAgent.isEmpty ? nil : userAgent
         webView.navigationDelegate = self
         webView.uiDelegate = self
         webView.allowsBackForwardNavigationGestures = true
@@ -201,8 +201,11 @@ final class BrowserTab: NSObject, ObservableObject, Identifiable, WKNavigationDe
     /// header (and the owner's own header). The user agent keeps the DeviceLab tag everywhere else.
     func pageProfile(for url: URL) -> (userAgent: String?, headers: [String: String]) {
         var headers: [String: String] = [:]
-        if let acceptLanguage { headers["Accept-Language"] = acceptLanguage }
         if owner?.config.sendsGPC == true { headers["Sec-GPC"] = "1" }
+        // Device identity simulation is only for authorized sites and controlled test addresses. Elsewhere the
+        // page gets this iPhone's own WebKit user agent (with the test tag) and no simulated language.
+        guard owner?.identityApplies(to: url) ?? true else { return (DeviceRuntime.ownUserAgent, headers) }
+        if let acceptLanguage { headers["Accept-Language"] = acceptLanguage }
         var userAgent = owner?.config.effectiveUserAgent
         if let access = owner?.ownerAccess?(url) {
             headers.merge(access.headers) { current, _ in current }
@@ -211,11 +214,18 @@ final class BrowserTab: NSObject, ObservableObject, Identifiable, WKNavigationDe
         return (userAgent, headers)
     }
 
+    /// Sets the web view's user agent; an empty text means the web view's own.
+    private func use(userAgent ua: String) -> Bool {
+        guard (webView.customUserAgent ?? "") != ua else { return false }
+        webView.customUserAgent = ua.isEmpty ? nil : ua
+        return true
+    }
+
     /// A page request carrying this device's language (and the other page-load headers above).
     private func request(for url: URL) -> URLRequest {
         var r = URLRequest(url: url)
         let profile = pageProfile(for: url)
-        if let ua = profile.userAgent, webView.customUserAgent != ua { webView.customUserAgent = ua }
+        if let ua = profile.userAgent { _ = use(userAgent: ua) }
         for (name, value) in profile.headers { r.setValue(value, forHTTPHeaderField: name) }
         return r
     }
@@ -379,10 +389,7 @@ final class BrowserTab: NSObject, ObservableObject, Identifiable, WKNavigationDe
             unwanted = (owner?.ownerHeaderNames?() ?? []).filter { name in
                 !wanted.keys.contains { $0.caseInsensitiveCompare(name) == .orderedSame } && req.value(forHTTPHeaderField: name) != nil
             }
-            if let ua = profile.userAgent, webView.customUserAgent != ua {
-                webView.customUserAgent = ua
-                needsReissue = true
-            }
+            if let ua = profile.userAgent, use(userAgent: ua) { needsReissue = true }
             if wanted.contains(where: { req.value(forHTTPHeaderField: $0.key) != $0.value }) || !unwanted.isEmpty { needsReissue = true }
         }
         if needsReissue, isMainFrame,

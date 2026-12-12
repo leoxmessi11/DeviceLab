@@ -6,21 +6,70 @@ struct DeviceSettingsView: View {
     @State var config: EnvironmentConfig
     @State private var saving = false
     @State private var confirmClear = false
+    @State private var editingProfile = false
 
     private var timeZones: [String] { TimeZone.knownTimeZoneIdentifiers.sorted() }
 
     var body: some View {
         NavigationStack {
             Form {
-                Section("Device") {
+                Section {
                     LabeledContent("Number", value: "\(config.id)")
-                    LabeledContent("Model", value: "\(config.spec.manufacturer) \(config.spec.model)")
+                    Menu {
+                        ForEach(DeviceCatalog.profileLibrary, id: \.self) { spec in
+                            Button("\(spec.name) · \(spec.cssViewportWidth)×\(spec.cssViewportHeight)") { config.useProfile(spec) }
+                        }
+                    } label: {
+                        LabeledContent("Phone profile", value: config.spec.name)
+                    }
                     LabeledContent("Screen", value: config.spec.resolutionText)
                     LabeledContent("Viewport", value: config.spec.viewportText)
+                    LabeledContent("Pixel ratio", value: SignalRows.densityText(config.spec.devicePixelRatio))
+                    DisclosureGroup("Change the profile's values", isExpanded: $editingProfile) {
+                        TextField("Maker", text: $config.spec.manufacturer).autocorrectionDisabled()
+                        TextField("Model", text: $config.spec.model).autocorrectionDisabled()
+                        TextField("Model code", text: $config.spec.modelCode).textInputAutocapitalization(.characters).autocorrectionDisabled()
+                        Picker("System", selection: Binding(get: { config.spec.platform }, set: { platform in
+                            guard platform != config.spec.platform else { return }
+                            var spec = config.spec
+                            spec.platform = platform
+                            config.useProfile(spec)
+                        })) {
+                            ForEach(DevicePlatform.allCases) { Text($0.rawValue).tag($0) }
+                        }
+                        number("Viewport width (CSS px)", $config.spec.cssViewportWidth)
+                        number("Viewport height (CSS px)", $config.spec.cssViewportHeight)
+                        LabeledContent("Pixel ratio") {
+                            TextField("3", value: $config.spec.devicePixelRatio, format: .number.precision(.fractionLength(0...4)))
+                                .keyboardType(.decimalPad).multilineTextAlignment(.trailing)
+                        }
+                        number("Screen width (px)", $config.spec.resolutionWidthPx)
+                        number("Screen height (px)", $config.spec.resolutionHeightPx)
+                    }
+                    if let problem = config.spec.problem {
+                        Text(problem).font(.caption).foregroundStyle(.red)
+                    }
                     TextField("Nickname (optional)", text: $config.nickname)
                     Picker("Orientation", selection: $config.orientation) {
                         ForEach(Orientation.allCases) { Text($0.rawValue).tag($0) }
                     }
+                } header: {
+                    Text("Device profile")
+                } footer: {
+                    Text("Pick a ready-made Samsung, vivo, Google Pixel, Xiaomi, OnePlus or iPhone profile, or change the values yourself. A profile describes a phone for simulation. It never turns this device into the physical phone. Android viewports are estimates (screen pixels ÷ pixel ratio).")
+                }
+
+                Section {
+                    Toggle("Simulate this profile for websites", isOn: Binding(
+                        get: { config.identitySimulationOn }, set: { config.identitySimulation = $0 }))
+                    NavigationLink("What is simulated and what is not") {
+                        DeviceIdentityView(config: config, pageURL: app.runtime(config.id)?.activeTab.flatMap { URL(string: $0.urlText) },
+                                           authorized: app.data.authorizedDomains, connected: app.runtime(config.id)?.real.executionKind)
+                    }
+                } header: {
+                    Text("Device identity simulation")
+                } footer: {
+                    Text(IdentityScope.explanation + " The page always runs in Apple WebKit: it is never reported as Android Chrome.")
                 }
 
                 Section {
@@ -220,9 +269,17 @@ struct DeviceSettingsView: View {
     private var isValid: Bool {
         (-90...90).contains(config.location.latitude) && (-180...180).contains(config.location.longitude)
             && !config.osVersion.trimmingCharacters(in: .whitespaces).isEmpty
+            && config.spec.problem == nil
             && (config.proxy?.isValid ?? true)
             && (config.realEngine?.isValid ?? true)
             && (config.phone?.isValid ?? true)
+    }
+
+    private func number(_ label: String, _ value: Binding<Int>) -> some View {
+        LabeledContent(label) {
+            TextField(label, value: value, format: .number.grouping(.never))
+                .keyboardType(.numberPad).multilineTextAlignment(.trailing)
+        }
     }
 
     private func save() {
@@ -232,7 +289,7 @@ struct DeviceSettingsView: View {
         Task {
             try? await Task.sleep(nanoseconds: 150_000_000)
             guard isValid else { saving = false; return }
-            await app.updateConfig(config, actor: .user, summary: "Settings saved (\(config.osText), \(config.browser.rawValue), \(config.network.rawValue), location \(config.locationEnabled ? config.location.city : "off"), route \(config.proxy?.displayText ?? "direct"), real browser \(config.realEngine?.displayText ?? "none"), phone \(config.phone?.displayText ?? "none"))")
+            await app.updateConfig(config, actor: .user, summary: "Settings saved (profile \(config.spec.name), identity simulation \(config.identitySimulationOn ? "on" : "off"), \(config.osText), \(config.browser.rawValue), \(config.network.rawValue), location \(config.locationEnabled ? config.location.city : "off"), route \(config.proxy?.displayText ?? "direct"), real browser \(config.realEngine?.displayText ?? "none"), phone \(config.phone?.displayText ?? "none"))")
             saving = false
             dismiss()
         }

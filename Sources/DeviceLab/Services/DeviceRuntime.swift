@@ -52,6 +52,9 @@ final class DeviceRuntime: ObservableObject, Identifiable {
     var ownerHeaderNames: (() -> [String])?
     private var ownerRules: WKContentRuleList?
     private var ownerScript: String?
+    /// The authorized domains (set by AppState). Device identity simulation is limited to them and to
+    /// controlled test addresses; see IdentityScope.
+    private(set) var identityHosts: [String] = []
     private var routeMonitor: Task<Void, Never>?
     private var dialogTimer: Task<Void, Never>?
     /// The start that is under way, if any, so a second caller waits for it instead of racing it.
@@ -309,6 +312,8 @@ final class DeviceRuntime: ObservableObject, Identifiable {
         c.allowsInlineMediaPlayback = true
         c.defaultWebpagePreferences.allowsContentJavaScript = config.javaScriptEnabled
         c.defaultWebpagePreferences.preferredContentMode = .mobile
+        // Used only where no device profile is simulated: this iPhone's own WebKit user agent, plus the test tag.
+        c.applicationNameForUserAgent = "Mobile/15E148 " + DeviceCatalog.ownEngineTag(deviceID: config.id)
         let ucc = WKUserContentController()
         addScripts(to: ucc)
         if let ruleList { ucc.add(ruleList) }
@@ -318,8 +323,40 @@ final class DeviceRuntime: ObservableObject, Identifiable {
         return c
     }
 
+    /// True when this device may show its profile to the site at this address.
+    /// A document without a host (about:blank, a page built by the app) is not a website: it counts as local.
+    func identityApplies(to url: URL?) -> Bool {
+        guard config.identitySimulationOn else { return false }
+        guard let host = url?.host, !host.isEmpty else { return true }
+        return IdentityScope.allows(host: host, authorized: identityHosts)
+    }
+
+    /// Why the profile is not simulated for this address, in plain words (empty when it is).
+    func identityOffReason(for url: URL?) -> String {
+        if !config.identitySimulationOn { return "Device identity simulation is switched off for this device." }
+        if identityApplies(to: url) { return "" }
+        return "\(url?.host ?? "This site") is not on your authorized-domains list, so no device profile is simulated for it."
+    }
+
+    /// The user agent for a site outside the identity scope: empty means the web view's own (this iPhone's
+    /// WebKit user agent, which ends with the own-engine test tag set in the configuration).
+    static let ownUserAgent = ""
+
+    /// Takes over the authorized-domains list and renews the page script in every open tab.
+    func setIdentityHosts(_ hosts: [String]) {
+        guard hosts != identityHosts else { return }
+        identityHosts = hosts
+        var seen: Set<ObjectIdentifier> = []
+        for tab in tabs {
+            let ucc = tab.webView.configuration.userContentController
+            guard seen.insert(ObjectIdentifier(ucc)).inserted else { continue }
+            ucc.removeAllUserScripts()
+            addScripts(to: ucc)
+        }
+    }
+
     private func addScripts(to ucc: WKUserContentController) {
-        ucc.addUserScript(WKUserScript(source: WebScripts.emulationShim(config: config), injectionTime: .atDocumentStart, forMainFrameOnly: false))
+        ucc.addUserScript(WKUserScript(source: WebScripts.emulationShim(config: config, authorizedHosts: identityHosts), injectionTime: .atDocumentStart, forMainFrameOnly: false))
         ucc.addUserScript(WKUserScript(source: WebScripts.errorCapture, injectionTime: .atDocumentStart, forMainFrameOnly: true))
         if let ownerScript {
             ucc.addUserScript(WKUserScript(source: ownerScript, injectionTime: .atDocumentStart, forMainFrameOnly: false))
@@ -349,7 +386,7 @@ final class DeviceRuntime: ObservableObject, Identifiable {
     func newTab() -> BrowserTab {
         if dataStore == nil { dataStore = makeDataStore() }
         let configuration = makeConfiguration()
-        let tab = BrowserTab(configuration: configuration, viewport: config.viewportSize, userAgent: config.effectiveUserAgent)
+        let tab = BrowserTab(configuration: configuration, viewport: config.viewportSize, userAgent: config.identitySimulationOn ? config.effectiveUserAgent : Self.ownUserAgent)
         configuration.userContentController.add(WeakMessageProxy(tab, runtime: self), name: WebScripts.messageHandlerName)
         return add(tab)
     }
@@ -357,7 +394,7 @@ final class DeviceRuntime: ObservableObject, Identifiable {
     /// A tab for a window that a page opened itself. WebKit hands over the configuration (a copy of the
     /// opening tab's: same website data, same scripts and rules) and loads the page into it.
     func newPopupTab(configuration: WKWebViewConfiguration) -> BrowserTab {
-        let tab = BrowserTab(configuration: configuration, viewport: config.viewportSize, userAgent: config.effectiveUserAgent)
+        let tab = BrowserTab(configuration: configuration, viewport: config.viewportSize, userAgent: config.identitySimulationOn ? config.effectiveUserAgent : Self.ownUserAgent)
         tab.isPopup = true
         return add(tab)
     }

@@ -505,6 +505,10 @@ def _upstream(host, port):
     """Connect to the target. The test site runs on this machine, so a target that is one of this
     machine's own addresses is reached over loopback from 127.0.0.2: the site then sees the proxy's
     address, exactly as it would with a real proxy elsewhere."""
+    # A made-up outside website for the identity-scope check: any name under devicelab-outside.example
+    # (.example can never be a real site) is this same test website, reached through the proxy.
+    if host and host.lower().endswith("devicelab-outside.example"):
+        host = "127.0.0.1"
     if PROXY_SOURCE:
         target = "127.0.0.1" if _is_local(host) else host
         try: return socket.create_connection((target, port), timeout=10, source_address=(PROXY_SOURCE, 0))

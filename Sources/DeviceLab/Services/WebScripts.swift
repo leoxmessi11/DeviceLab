@@ -13,7 +13,12 @@ enum WebScripts {
 
     /// Emulation shim: screen size and pixel ratio as JavaScript sees them,
     /// plus the *simulated* location (geolocation, language, time zone).
-    static func emulationShim(config: EnvironmentConfig) -> String {
+    /// The device profile for page scripts. It changes nothing unless the page's own site is inside the
+    /// identity scope: an authorized domain or a controlled test address (see IdentityScope). Elsewhere, and
+    /// when the device's identity simulation is switched off, it only leaves a marker saying so.
+    static func emulationShim(config: EnvironmentConfig, authorizedHosts: [String] = []) -> String {
+        let hostList = "[" + authorizedHosts.map { jsString($0.lowercased()) }.joined(separator: ",") + "]"
+        let landscape = config.orientation == .landscape
         let vp = config.viewportSize
         let loc = config.location
         let baseLang = loc.language.split(separator: "-").first.map(String.init) ?? loc.language
@@ -247,8 +252,26 @@ enum WebScripts {
         return """
         (function () {
           try {
+            // Device identity simulation is only for sites on the authorized list and for controlled test addresses.
+            const inScope = \(IdentityScope.scriptRule);
+            let pageHost = location.hostname;
+            let localDocument = false;
+            if (!pageHost) {
+              // A document without a host (about:blank, a page built by the app): it belongs to the page that holds it.
+              try { pageHost = window.top.location.hostname; localDocument = !pageHost; } catch (e) { pageHost = ''; }
+            }
+            if (!\(config.identitySimulationOn) || !(localDocument || inScope(pageHost, \(hostList)))) {
+              window.__deviceLab = Object.freeze({ emulated: false, identitySimulation: false, device: \(jsString(config.spec.manufacturer + " " + config.spec.model)),
+                reason: \(config.identitySimulationOn) ? 'this site is not on the authorized list' : 'switched off for this device',
+                note: 'DeviceLab test environment. No device profile is simulated for this page: it sees the real WebKit of the iPhone it runs on.' });
+              return;
+            }
             const def = (obj, key, getter) => { try { Object.defineProperty(obj, key, { get: getter, configurable: true }); } catch (e) {} };
             def(window, 'devicePixelRatio', () => \(config.spec.devicePixelRatio));
+            if (window.ScreenOrientation && screen.orientation) {
+              def(ScreenOrientation.prototype, 'type', () => \(jsString(landscape ? "landscape-primary" : "portrait-primary")));
+              def(ScreenOrientation.prototype, 'angle', () => \(landscape ? 90 : 0));
+            }
             def(Screen.prototype, 'width', () => \(Int(vp.width)));
             def(Screen.prototype, 'height', () => \(Int(vp.height)));
             def(Screen.prototype, 'availWidth', () => \(Int(vp.width)));
@@ -280,7 +303,7 @@ enum WebScripts {
             def(Navigator.prototype, 'vendor', () => \(jsString(config.spec.platform == .iOS ? "Apple Computer, Inc." : "Google Inc.")));
             \(locationPart)
             \(config.sendsGPC ? "def(Navigator.prototype, 'globalPrivacyControl', () => true);" : "")
-            window.__deviceLab = Object.freeze({ emulated: true, device: \(jsString(config.spec.manufacturer + " " + config.spec.model)),
+            window.__deviceLab = Object.freeze({ emulated: true, identitySimulation: true, engine: 'Apple WebKit (not Android Chrome)', device: \(jsString(config.spec.manufacturer + " " + config.spec.model)),
               simulatedLocation: \(config.locationEnabled), note: 'DeviceLab emulated test environment, not a physical device' });
           } catch (e) {}
         })();

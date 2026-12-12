@@ -9,7 +9,13 @@ enum AppTab: Hashable { case dashboard, devices, claude, tests, privacy }
 /// device runtimes, and every operation the UI and Claude can perform.
 @MainActor
 final class AppState: ObservableObject {
-    @Published var data: AppData { didSet { scheduleSave() } }
+    @Published var data: AppData {
+        didSet {
+            scheduleSave()
+            // Device identity simulation follows the authorized-domains list at once, in every open tab.
+            if data.authorizedDomains != oldValue.authorizedDomains { for runtime in runtimes { runtime.setIdentityHosts(data.authorizedDomains) } }
+        }
+    }
     let runtimes: [DeviceRuntime]
     @Published var selectedTab: AppTab = .dashboard
     @Published var devicePath: [Int] = []
@@ -35,6 +41,7 @@ final class AppState: ObservableObject {
         SecureStore.excludeFromBackup()
         data = loaded
         runtimes = loaded.configs.map { DeviceRuntime(config: $0) }
+        for runtime in runtimes { runtime.setIdentityHosts(loaded.authorizedDomains) }
         // Re-publish runtime changes so dashboard numbers stay live.
         for runtime in runtimes {
             runtime.objectWillChange
@@ -254,6 +261,12 @@ final class AppState: ObservableObject {
     /// Opens a page in the device's real browser, connecting it first if needed.
     func navigateReal(_ id: Int, to url: URL, actor: Actor) async throws -> RealLoad {
         let r = try requireRuntime(id)
+        // Chrome in device mode carries this device's simulated profile, so it only opens sites inside the identity scope.
+        if r.config.realEngine?.kind == .chromeProfile, let host = url.host, !host.isEmpty, !IdentityScope.allows(host: host, authorized: data.authorizedDomains) {
+            let error = LabError("\(host) is not on your authorized-domains list. The real browser of device \(id) shows a simulated device profile, which is only for sites you own or may test and for test addresses on your own network. Add the site under Privacy → Authorized domains, or use a real phone or browser with its own identity.")
+            log(actor, "Real browser navigate", device: id, "\(url.absoluteString.withoutLogin): \(error.message)", success: false)
+            throw error
+        }
         if !r.real.isConnected { try await connectReal(id, actor: actor) }
         do {
             try checkAutomatedRate(url, actor: actor)

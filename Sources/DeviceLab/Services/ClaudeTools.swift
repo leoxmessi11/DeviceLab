@@ -45,6 +45,9 @@ final class ClaudeTools {
         p["real_browser_url"] = ["type": "string", "description": "WebDriver address (http://host:port) of a ChromeDriver or Selenium service the user runs, to give these devices a genuine Chrome engine with the device's profile. Empty string removes it. User names and access keys are not accepted here; the user enters them in device settings."] as [String: Any]
         p["phone_appium_url"] = ["type": "string", "description": "Appium address (http://host:port) on the user's computer that controls a genuine Android phone or emulator for these devices. Empty string removes the phone link. User names and access keys are not accepted here; the user enters them in device settings."] as [String: Any]
         p["phone_serial"] = ["type": "string", "description": "Which phone on that computer, as `adb devices` lists it (e.g. emulator-5556). Empty string means the only connected phone."] as [String: Any]
+        p["device_profile"] = ["type": "string", "enum": DeviceCatalog.profileLibrary.map(\.name),
+                               "description": "Switch these devices to another ready-made phone profile (screen, viewport, pixel ratio, user agent). A profile is simulated; it never makes the device the physical phone."] as [String: Any]
+        p["identity_simulation"] = ["type": "boolean", "description": "Device identity simulation on or off. On: the profile is shown to websites on the authorized list and to controlled test addresses only. Off: the device always shows the iPhone's own WebKit identity."] as [String: Any]
         p["browser"] = ["type": "string", "enum": [BrowserProfile.safari.rawValue, BrowserProfile.chrome.rawValue, BrowserProfile.samsungInternet.rawValue]] as [String: Any]
         return p
     }()
@@ -121,6 +124,10 @@ final class ClaudeTools {
         ["name": "signal_report",
          "description": "Measure what a website can actually see from one device, next to the configured value: user agent, language, screen, pixel density (scripts and style sheets), engine, operating system, IP route. Each line says how it is transmitted and whether it matches, differs or is an iOS platform limitation. engine: built_in (WebKit on the iPhone) or real (the remote real browser).",
          "input_schema": schema(["device_id": deviceID, "engine": ["type": "string", "enum": ["built_in", "real"]] as [String: Any]], required: ["device_id"])],
+        ["name": "identity_report",
+         "description": "Device Identity Simulation: for one device, list every property of its phone profile sorted into: simulated (the page reads the profile's value), real values of the iPhone that are not simulated, and things that need a real Android browser engine (never faked). Says whether simulation is on for an address (it only works on authorized domains and controlled test addresses), which backend a connected real browser is, and the steps to use a real Android emulator or phone. Use it before describing a result, and never call a simulated device a physical phone or WebKit Chrome.",
+         "input_schema": schema(["device_id": deviceID, "url": ["type": "string", "description": "Optional address to check; default is the page open in the device."] as [String: Any],
+                                 "engine": ["type": "string", "enum": ["built_in", "real"]] as [String: Any]], required: ["device_id"])],
         ["name": "list_authorized_domains",
          "description": "List the domains the user has confirmed they own or may test, with each one's level (declared by the user, or verified by the site itself), whether owner-approved test mode is on, the owner's published test policy, and the phone apps Claude may use. Only the user can add domains, verify them or turn owner mode on.",
          "input_schema": schema([:])],
@@ -637,6 +644,13 @@ final class ClaudeTools {
                     c.phone = link
                     notes.append("phone serial \(link.deviceSerial.isEmpty ? "(the only connected phone)" : link.deviceSerial)")
                 }
+                if let v = input["device_profile"] as? String {
+                    guard let spec = DeviceCatalog.profileLibrary.first(where: { $0.name.lowercased() == v.lowercased() }) else {
+                        throw LabError("Unknown device profile \(v). Use one of: " + DeviceCatalog.profileLibrary.map(\.name).joined(separator: ", "))
+                    }
+                    c.useProfile(spec); notes.append("device profile \(spec.name) (simulated)")
+                }
+                if let v = input["identity_simulation"] as? Bool { c.identitySimulation = v; notes.append("device identity simulation \(v ? "on (authorized sites and test addresses only)" : "off")") }
                 if let v = input["browser"] as? String, let b = BrowserProfile(rawValue: v) {
                     guard DeviceCatalog.browsers(for: c.spec.platform).contains(b) else { throw LabError("\(v) is not available on \(c.spec.platform.rawValue) devices.") }
                     c.browser = b; notes.append("browser \(v)")
@@ -862,6 +876,20 @@ final class ClaudeTools {
             let report: SignalReport
             if (input["engine"] as? String) == "real" { report = try await SignalAudit.real(r) } else { report = try await SignalAudit.builtIn(r) }
             return ("Device \(r.id) signals (\(report.engine)): \(report.limitations) platform limitation(s), \(report.differences) difference(s)", report.json)
+
+        case "identity_report":
+            let r = try app.requireRuntime(try id(input))
+            if (input["engine"] as? String) == "real" {
+                guard let kind = r.real.executionKind else { throw LabError("Device \(r.id) has no real browser connected. Connect it first (real_browser, action connect).") }
+                let plan = IdentityPlan.remote(r.config, kind: kind)
+                return ("Device \(r.id): \(plan.statement)", plan.json)
+            }
+            let address = (input["url"] as? String).flatMap { URL(string: $0) } ?? r.activeTab.flatMap { URL(string: $0.urlText) }
+            let on = r.identityApplies(to: address)
+            let plan = IdentityPlan.builtIn(r.config, simulationOn: on, offReason: r.identityOffReason(for: address))
+            var out = plan.json
+            out["checked_address"] = address?.absoluteString.withoutLogin ?? "(no page open)"
+            return ("Device \(r.id): \(plan.statement)", out)
 
         case "list_authorized_domains":
             // Levels only: tokens and the owner's own header are never sent to Claude.

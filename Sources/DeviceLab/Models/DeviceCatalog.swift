@@ -37,6 +37,17 @@ struct DeviceSpec: Codable, Hashable {
         "\(cssViewportWidth) × \(cssViewportHeight) CSS px" + (cssViewportEstimated ? " (est.)" : "")
     }
     var displayText: String { "\(String(format: "%.2f", displayInches))\" \(displayTech), \(ppi) ppi, \(refreshRateHz) Hz" }
+    var name: String { "\(manufacturer) \(model)" }
+
+    /// Why this profile cannot be used (for a profile the user typed in), or nil when it is fine.
+    var problem: String? {
+        if manufacturer.trimmingCharacters(in: .whitespaces).isEmpty || model.trimmingCharacters(in: .whitespaces).isEmpty { return "Enter the maker and the model." }
+        if !(240...1400).contains(cssViewportWidth) || !(320...3000).contains(cssViewportHeight) { return "The viewport must be 240–1400 wide and 320–3000 high (CSS pixels)." }
+        if !(1.0...5.0).contains(devicePixelRatio) { return "The pixel ratio must be between 1 and 5." }
+        if resolutionWidthPx < cssViewportWidth || resolutionHeightPx < cssViewportHeight { return "The screen resolution cannot be smaller than the viewport." }
+        if modelCode.contains(where: { !($0.isLetter || $0.isNumber || " -_./".contains($0)) }) { return "The model code may only have letters, digits, spaces and - _ . /" }
+        return nil
+    }
 }
 
 enum BrowserProfile: String, Codable, CaseIterable, Identifiable {
@@ -157,6 +168,49 @@ enum DeviceCatalog {
                    launchOS: "Android 15 (HyperOS 2)", hasHomeButton: false, cornerRadius: 28),
     ]
 
+    /// More phone profiles a device can use (Device settings → Device profile). Panel and resolution figures are the
+    /// makers' published specifications; every CSS viewport here is an estimate (screen pixels ÷ typical pixel ratio)
+    /// and is flagged as one. A profile is a description for simulation: it never makes a device the physical phone.
+    static let moreProfiles: [DeviceSpec] = [
+        DeviceSpec(manufacturer: "Samsung", model: "Galaxy S24", modelCode: "SM-S921B", platform: .android, releaseYear: 2024,
+                   displayInches: 6.2, displayTech: "Dynamic AMOLED 2X", resolutionWidthPx: 1080, resolutionHeightPx: 2340, ppi: 416, refreshRateHz: 120,
+                   cssViewportWidth: 360, cssViewportHeight: 780, cssViewportEstimated: true, devicePixelRatio: 3,
+                   launchOS: "Android 14 (One UI 6.1)", hasHomeButton: false, cornerRadius: 26),
+        DeviceSpec(manufacturer: "Samsung", model: "Galaxy A55 5G", modelCode: "SM-A556B", platform: .android, releaseYear: 2024,
+                   displayInches: 6.6, displayTech: "Super AMOLED", resolutionWidthPx: 1080, resolutionHeightPx: 2340, ppi: 390, refreshRateHz: 120,
+                   cssViewportWidth: 384, cssViewportHeight: 832, cssViewportEstimated: true, devicePixelRatio: 2.8125,
+                   launchOS: "Android 14 (One UI 6.1)", hasHomeButton: false, cornerRadius: 24),
+        DeviceSpec(manufacturer: "vivo", model: "V40", modelCode: "V2348", platform: .android, releaseYear: 2024,
+                   displayInches: 6.78, displayTech: "AMOLED", resolutionWidthPx: 1260, resolutionHeightPx: 2800, ppi: 453, refreshRateHz: 120,
+                   cssViewportWidth: 420, cssViewportHeight: 933, cssViewportEstimated: true, devicePixelRatio: 3,
+                   launchOS: "Android 14 (Funtouch OS 14)", hasHomeButton: false, cornerRadius: 30),
+        DeviceSpec(manufacturer: "Google", model: "Pixel 8", modelCode: "GKWS6", platform: .android, releaseYear: 2023,
+                   displayInches: 6.2, displayTech: "Actua OLED", resolutionWidthPx: 1080, resolutionHeightPx: 2400, ppi: 428, refreshRateHz: 120,
+                   cssViewportWidth: 412, cssViewportHeight: 915, cssViewportEstimated: true, devicePixelRatio: 2.625,
+                   launchOS: "Android 14", hasHomeButton: false, cornerRadius: 30),
+        DeviceSpec(manufacturer: "Google", model: "Pixel 7", modelCode: "GVU6C", platform: .android, releaseYear: 2022,
+                   displayInches: 6.3, displayTech: "OLED", resolutionWidthPx: 1080, resolutionHeightPx: 2400, ppi: 416, refreshRateHz: 90,
+                   cssViewportWidth: 412, cssViewportHeight: 915, cssViewportEstimated: true, devicePixelRatio: 2.625,
+                   launchOS: "Android 13", hasHomeButton: false, cornerRadius: 28),
+        DeviceSpec(manufacturer: "Xiaomi", model: "14", modelCode: "23127PN0CG", platform: .android, releaseYear: 2023,
+                   displayInches: 6.36, displayTech: "LTPO AMOLED", resolutionWidthPx: 1200, resolutionHeightPx: 2670, ppi: 460, refreshRateHz: 120,
+                   cssViewportWidth: 400, cssViewportHeight: 890, cssViewportEstimated: true, devicePixelRatio: 3,
+                   launchOS: "Android 14 (HyperOS)", hasHomeButton: false, cornerRadius: 28),
+        DeviceSpec(manufacturer: "OnePlus", model: "13", modelCode: "CPH2653", platform: .android, releaseYear: 2024,
+                   displayInches: 6.82, displayTech: "LTPO AMOLED", resolutionWidthPx: 1440, resolutionHeightPx: 3168, ppi: 510, refreshRateHz: 120,
+                   cssViewportWidth: 411, cssViewportHeight: 905, cssViewportEstimated: true, devicePixelRatio: 3.5,
+                   launchOS: "Android 15 (OxygenOS 15)", hasHomeButton: false, cornerRadius: 30),
+    ]
+
+    /// Every ready-made profile: the five standard devices first, then the others.
+    static var profileLibrary: [DeviceSpec] { specs + moreProfiles }
+
+    /// The tag in the user agent when a device simulates nothing: this iPhone's own WebKit identity is sent,
+    /// with this tag so the site's owner can still recognise DeviceLab test traffic.
+    static func ownEngineTag(deviceID: Int) -> String {
+        "DeviceLab-Test/1.0 (+automated-testing; own-engine; device \(deviceID))"
+    }
+
     static let chromeVersion = "131.0.0.0"
 
     static func userAgent(spec: DeviceSpec, osVersion: String, browser: BrowserProfile) -> String {
@@ -179,15 +233,16 @@ enum DeviceCatalog {
     }
 
     static func defaultOS(for spec: DeviceSpec) -> String {
-        spec.platform == .iOS ? "16.7" : "15"
+        if spec.platform == .iOS { return "16.7" }
+        // The Android version the phone was launched with, when the profile names one ("Android 14 (One UI 6.1)").
+        let words = spec.launchOS.split(separator: " ")
+        if words.count >= 2, words[0] == "Android", let major = Int(words[1]), (5...30).contains(major), !specs.contains(spec) { return String(major) }
+        return "15"
     }
 
     static func defaultBrowser(for spec: DeviceSpec) -> BrowserProfile {
-        switch spec.manufacturer {
-        case "Apple": return .safari
-        case "Samsung": return .samsungInternet
-        default: return .chrome
-        }
+        if spec.platform == .iOS { return .safari }
+        return spec.manufacturer == "Samsung" ? .samsungInternet : .chrome
     }
 
     static func browsers(for platform: DevicePlatform) -> [BrowserProfile] {

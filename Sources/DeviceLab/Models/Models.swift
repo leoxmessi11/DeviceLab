@@ -32,6 +32,11 @@ struct EnvironmentConfig: Codable, Identifiable, Hashable {
     /// navigator.globalPrivacyControl). A privacy request, not a disguise. nil = off (older settings).
     var globalPrivacyControl: Bool? = nil
     var sendsGPC: Bool { globalPrivacyControl ?? false }
+    /// Device identity simulation: the profile's user agent, screen, platform, language and time zone are
+    /// shown to websites on the authorized list and to controlled test addresses. Off = the device always
+    /// shows this iPhone's own WebKit identity (still at the profile's layout size). nil = on (older settings).
+    var identitySimulation: Bool? = nil
+    var identitySimulationOn: Bool { identitySimulation ?? true }
 
     /// Accept-Language value matching the simulated language, or nil to leave the system value.
     var acceptLanguage: String? {
@@ -58,6 +63,16 @@ struct EnvironmentConfig: Codable, Identifiable, Hashable {
     }
 
     var osText: String { "\(spec.platform.rawValue) \(osVersion)" }
+
+    /// Switches this device to another phone profile. The device number, storage, location and links stay.
+    mutating func useProfile(_ newSpec: DeviceSpec) {
+        let platformChanged = newSpec.platform != spec.platform
+        spec = newSpec
+        osVersion = DeviceCatalog.defaultOS(for: newSpec)
+        if platformChanged || !DeviceCatalog.browsers(for: newSpec.platform).contains(browser) || browser != .custom {
+            browser = DeviceCatalog.defaultBrowser(for: newSpec)
+        }
+    }
 
     var viewportSize: CGSize {
         let w = CGFloat(spec.cssViewportWidth), h = CGFloat(spec.cssViewportHeight)

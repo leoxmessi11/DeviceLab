@@ -114,6 +114,24 @@ Two rules of this mode:
 * The website is **not told** the visit is automated (there is no driver session, and Safari does not allow
   changing its user agent). So the app only allows it on domains on your authorized list.
 
+## Safari's network list (Mac): the recording proxy
+
+Safari gives its driver no status codes. The bridge can record them from outside the browser:
+
+```
+python3 Host/devicelab_bridge.py serve --record-proxy            # recorder on 127.0.0.1:8899
+sudo python3 Host/devicelab_bridge.py system-proxy on            # the Mac's web proxy now points at it
+sudo python3 Host/devicelab_bridge.py system-proxy off           # switch it off again when you are done
+```
+
+- It listens on the Mac itself only (127.0.0.1). The records are given out only with the bridge key (`GET /bridge/traffic`).
+- Plain http: method, address, status code, size, redirect target, failures, start and end.
+- https is passed on unread (host and timing only). No certificate is installed.
+- For a test website on the same Mac use a name: `--proxy-name my-site.test=127.0.0.1`.
+- While the Mac's proxy is on, all programs on the Mac send their web traffic through it. Switch it off afterwards.
+
+Details and measurements: [SAFARI_INSPECTION.md](SAFARI_INSPECTION.md).
+
 ## All options
 
 `python3 Host/devicelab_bridge.py --help`

@@ -10,6 +10,7 @@ enum ReportBuilder {
             "kind": run.kind,
             "url": run.url,
             "date": run.date.formatted(date: .abbreviated, time: .standard),
+            "identity_note": "Built-in results come from simulated device profiles in Apple WebKit on an iPhone: not Android Chrome, not physical phones. Use identity_report for the property-by-property list.",
             "requested_by": run.requestedBy.rawValue,
             "summary": run.summary,
             "cross_device_notes": run.crossDeviceNotes,
@@ -74,6 +75,26 @@ enum ReportBuilder {
         for c in app.data.configs {
             md += "- **Device \(c.id)** \(c.spec.manufacturer) \(c.spec.model): \(c.spec.viewportText), \(c.osText), \(c.browser.rawValue), simulated location \(c.locationEnabled ? c.location.summary : "off"), network \(c.network.rawValue), route \(c.proxy?.displayText ?? "direct"), real browser \(c.realEngine?.displayText ?? "none")\n"
         }
+        md += "\n## Device identity: what was simulated and what was not\n\n"
+        md += "\(IdentityScope.explanation)\n\nNo device in this report is a physical phone unless a line says the phone reported itself. Apple WebKit is never reported as Android Chrome.\n\n"
+        for c in app.data.configs {
+            let plan = IdentityPlan.builtIn(c, simulationOn: c.identitySimulationOn, offReason: c.identitySimulationOn ? "" : "Device identity simulation is switched off for this device.")
+            md += "### Device \(c.id) · \(plan.profileName) · built-in browser\n\n\(plan.statement)\n\n"
+            func block(_ title: String, _ list: [IdentityProperty]) {
+                guard !list.isEmpty else { return }
+                md += "**\(title)**\n\n"
+                for p in list { md += "- \(p.name): website sees \(p.websiteSees.replacingOccurrences(of: "\n", with: " "))\n" }
+                md += "\n"
+            }
+            block("Simulated", plan.simulated)
+            block("Real values of this iPhone (not simulated)", plan.real)
+            block("Needs a real Android browser engine (not simulated, not faked)", plan.needsAndroid)
+            if let kind = app.runtime(c.id)?.real.executionKind {
+                let remote = IdentityPlan.remote(c, kind: kind)
+                md += "Real browser connected for this device: \(remote.backend.title). \(remote.statement)\n\n"
+            }
+        }
+        md += "To run a profile on a real Android engine: " + IdentityBackend.all.filter(\.genuineAndroidEngine).map { "\($0.title): \($0.activation)" }.joined(separator: " ") + "\n"
         return md
     }
 
