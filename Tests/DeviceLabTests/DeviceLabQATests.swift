@@ -552,8 +552,11 @@ final class DeviceLabQATests: XCTestCase {
         await claude.waitUntilIdle()
         let errBlock = ((MockClaudeAPI.requests.last?.body["messages"] as? [[String: Any]])?.last?["content"] as? [[String: Any]])?.first
         QA.expect("Claude loop", "Tool errors sent back with is_error", errBlock?["is_error"] as? Bool == true, "\(errBlock?["content"] ?? "")")
-        QA.record("Claude loop", "Live natural-language control with the real Claude API", "BLOCKED",
-                  "No Anthropic API key is available in the test environment. Add your key in the app to run the live commands; the loop, tools and error handling above are tested with a scripted API.")
+        // This group uses a scripted API. The live check is group 22, which runs only when the key is given to the test run.
+        let liveKey = (ProcessInfo.processInfo.environment["DEVICELAB_ANTHROPIC_KEY"] ?? "").trimmingCharacters(in: .whitespacesAndNewlines).count > 20
+        QA.record("Claude loop", "Live natural-language control with the real Claude API", liveKey ? "NOT TESTED" : "BLOCKED",
+                  liveKey ? "Not tested in this group: the loop, tools and error handling above use a scripted API. The live test with the real key ran in group 22 (\"Real Claude API\") of the same run; see those results."
+                          : "No Anthropic API key is available in the test environment. Add your key in the app to run the live commands; the loop, tools and error handling above are tested with a scripted API.")
         claude.urlSession = .shared
         claude.apiKeyOverride = nil
     }
