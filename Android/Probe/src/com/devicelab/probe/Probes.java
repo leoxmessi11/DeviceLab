@@ -865,6 +865,10 @@ final class Probes {
     static JSONObject clipboard(Activity a, String device) throws Exception {
         ClipboardManager cm = a.getSystemService(ClipboardManager.class);
         String text = "DeviceLab clipboard test " + device + " " + System.currentTimeMillis();
+        // Android 10+ lets an app read the clipboard only while its window has the focus: wait for it (up to 15 s)
+        long t0 = System.currentTimeMillis();
+        while (!a.hasWindowFocus() && System.currentTimeMillis() - t0 < 15000) Thread.sleep(250);
+        boolean focus = a.hasWindowFocus();
         CountDownLatch l = new CountDownLatch(1);
         String[] back = {null};
         a.runOnUiThread(() -> {
@@ -875,7 +879,8 @@ final class Probes {
         });
         l.await(5, TimeUnit.SECONDS);
         JSONObject o = J.o("permission", "none; Android shows a 'copied' notice and blocks reading in the background",
-                "wrote", text, "read_back", back[0]);
-        return verdict(o, text.equals(back[0]) ? "PASS" : "FAIL", text.equals(back[0]) ? null : "the clipboard text did not come back");
+                "wrote", text, "read_back", back[0], "app_had_focus", focus);
+        return verdict(o, text.equals(back[0]) ? "PASS" : "FAIL", text.equals(back[0]) ? null
+                : (focus ? "the clipboard text did not come back" : "the clipboard text did not come back; the app did not have the focus (Android blocks reading then)"));
     }
 }

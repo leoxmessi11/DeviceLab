@@ -111,6 +111,7 @@ public class MainActivity extends Activity {
         else if ("run".equals(step)) runAll();
         else if ("clear".equals(step)) pad.clear();
         else if ("net".equals(step)) netCheck(i.getStringExtra("target"));
+        else if ("job".equals(step)) say("Background job: " + Probes.background(this));
     }
 
     private void askPermissions(String[] wanted) {

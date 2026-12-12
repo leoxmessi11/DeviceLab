@@ -156,7 +156,7 @@ class Device:
         cfg = os.path.join(home, self.avd + ".avd", "config.ini")
         keep = [l for l in open(cfg).read().splitlines() if not l.split("=")[0].strip() in
                 ("hw.ramSize", "disk.dataPartition.size", "hw.camera.back", "hw.camera.front", "hw.gps", "hw.audioInput", "hw.keyboard")]
-        keep += ["hw.ramSize=1280", "disk.dataPartition.size=2G", "hw.camera.back=emulated", "hw.camera.front=none",
+        keep += ["hw.ramSize=%d" % self.lab.memory, "disk.dataPartition.size=2G", "hw.camera.back=emulated", "hw.camera.front=none",
                  "hw.gps=yes", "hw.audioInput=yes", "hw.keyboard=no"]
         open(cfg, "w").write("\n".join(keep) + "\n")
 
@@ -165,7 +165,7 @@ class Device:
         log = open(os.path.join(self.lab.out, "emulator-%s.log" % self.p["id"]), "w")
         self.proc = subprocess.Popen([emulator, "-avd", self.avd, "-port", str(self.port), "-no-window", "-no-audio",
                                       "-no-boot-anim", "-no-snapshot", "-no-metrics", "-gpu", "swiftshader_indirect",
-                                      "-memory", "1280", "-cores", "1"], stdout=log, stderr=subprocess.STDOUT)
+                                      "-memory", str(self.lab.memory), "-cores", str(self.lab.cores)], stdout=log, stderr=subprocess.STDOUT)
         t0 = time.time()
         while time.time() - t0 < self.lab.boot_seconds:
             if self.proc.poll() is not None:
@@ -200,6 +200,22 @@ class Device:
         self.adb("root", timeout=30)
         time.sleep(3)
         self.adb("wait-for-device", timeout=60)
+        # system language: Android's own persisted locale setting, then a restart of the Android framework so every
+        # app (Chrome too) starts in it; the per-app language setting is applied as well, at install
+        self.sh("setprop persist.sys.locale %s" % p["locale"])
+        self.sh("stop; sleep 2; setprop sys.boot_completed 0; start", timeout=60)
+        time.sleep(20)
+        t1 = time.time()
+        while time.time() - t1 < 300:
+            a = time.time()
+            if self.sh("getprop sys.boot_completed", timeout=15)[1].strip() == "1":
+                code, out = self.sh("cmd package list packages com.android.chrome", timeout=30)
+                if code == 0 and "chrome" in out and time.time() - a < 5:
+                    break
+            time.sleep(5)
+        time.sleep(15)
+        self.sh("input keyevent 82")
+        self.times["locale_restart_s"] = round(time.time() - t1 + 20)
         tz_cmd = self.sh("cmd time_zone_detector suggest_manual_time_zone --zone_id %s" % p["tz"])[1].strip()
         self.sh("setprop persist.sys.timezone %s" % p["tz"])
         self.adb("emu", "geo", "fix", str(p["lon"]), str(p["lat"]))
@@ -214,16 +230,37 @@ class Device:
         self.adb("emu", "power", "capacity", str(self.battery_set))
         img = os.path.join(self.lab.out, "devicelab-test-%s.png" % p["id"])
         open(img, "wb").write(png(64, 48, (40 * k % 256, 120, 200)))
-        self.adb("push", img, "/sdcard/Pictures/devicelab-test-%s.png" % p["id"])
-        self.sh("content call --uri content://media --method scan_volume --arg external_primary", timeout=60)
-        self.sh("am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Pictures/devicelab-test-%s.png" % p["id"])
+        self.photo_setup(img)
         self.adb("reverse", "tcp:8765", "tcp:8765")
         size = self.sh("wm size")[1]
         dens = self.sh("wm density")[1]
-        self.data["system"] = {"wm_size": size.strip(), "wm_density": dens.strip(), "timezone_prop": self.sh("getprop persist.sys.timezone")[1].strip(),
+        self.data["system"] = {"wm_size": size.strip(), "wm_density": dens.strip(), "timezone_prop": self.sh("getprop persist.sys.timezone")[1].strip(), "locale_prop": self.sh("getprop persist.sys.locale")[1].strip(),
                                "timezone_command": tz_cmd, "android": self.sh("getprop ro.build.version.release")[1].strip(),
                                "sdk": self.sh("getprop ro.build.version.sdk")[1].strip(), "model": self.sh("getprop ro.product.model")[1].strip(),
                                "manufacturer": self.sh("getprop ro.product.manufacturer")[1].strip(), "qemu": self.sh("getprop ro.kernel.qemu")[1].strip() or self.sh("getprop ro.boot.qemu")[1].strip()}
+
+    def photo_setup(self, img):
+        """Adds the lab's test photo to Android's media library the way an app would: an entry through the media
+        provider (content insert), then the picture's bytes written into it (content write)."""
+        name = "devicelab-test-%s.png" % self.p["id"]
+        self.adb("push", img, "/data/local/tmp/" + name)
+        steps = {}
+        steps["insert"] = self.sh("content insert --uri content://media/external_primary/images/media --bind _display_name:s:%s "
+                                  "--bind mime_type:s:image/png --bind relative_path:s:Pictures/" % name, timeout=60)[1].strip()
+        found = self.sh("content query --uri content://media/external_primary/images/media --projection _id:_display_name "
+                        "--where \"_display_name='%s'\"" % name, timeout=60)[1]
+        m = re.search(r"_id=(\d+)", found)
+        if m:
+            uri = "content://media/external_primary/images/media/" + m.group(1)
+            steps["write"] = self.sh("content write --uri %s < /data/local/tmp/%s" % (uri, name), timeout=60)[1].strip()
+            steps["uri"] = uri
+        else:
+            # fallback: copy into Pictures and ask the media scanner
+            self.sh("cp /data/local/tmp/%s /sdcard/Pictures/%s" % (name, name))
+            steps["scan"] = self.sh("content call --uri content://media --method scan_volume --arg external_primary", timeout=90)[1].strip()[:200]
+        steps["listed"] = self.sh("content query --uri content://media/external_primary/images/media --projection _display_name:_size "
+                                  "--where \"_display_name='%s'\"" % name, timeout=60)[1].strip()[:300]
+        self.data["photo_setup"] = steps
 
     # ---- 3. app and permissions
     def install(self):
@@ -473,6 +510,7 @@ class Device:
     def touch(self):
         self.start_app("--es step", "clear")
         time.sleep(2)
+        self.answer_not_responding()
         pad = json.loads(self.app_file("pad.json") or "{}")
         if not pad:
             raise RuntimeError("the touch pad position is unknown")
@@ -562,18 +600,26 @@ class Device:
     def lifecycle(self):
         before = len(self.app_jsonl("lifecycle.jsonl"))
         steps = []
+        jobs_before = len(self.app_jsonl("job.jsonl"))
+        self.start_app("--es step", "job"); steps.append("app schedules a background job (15 to 40 s)"); time.sleep(2)
         self.sh("input keyevent 3"); steps.append("home"); time.sleep(4)
         waited = 0
-        while waited < 45 and not self.app_jsonl("job.jsonl"):
+        while waited < 60 and len(self.app_jsonl("job.jsonl")) <= jobs_before:
             time.sleep(5); waited += 5
         self.start_app(); steps.append("open again"); time.sleep(4)
-        self.sh("settings put system user_rotation 1"); steps.append("rotate to landscape"); time.sleep(5)
+        self.answer_not_responding()
+        self.sh("settings put system user_rotation 1"); steps.append("rotate to landscape"); time.sleep(8)
         self.screenshot("landscape")
-        self.sh("settings put system user_rotation 0"); steps.append("rotate back"); time.sleep(5)
+        self.sh("settings put system user_rotation 0"); steps.append("rotate back"); time.sleep(8)
         self.sh("input keyevent 3"); steps.append("home"); time.sleep(3)
         pid_before = self.sh("pidof %s" % PKG)[1].strip()
         self.sh("am kill %s" % PKG); steps.append("Android ends the background process (am kill)"); time.sleep(3)
         pid_gone = self.sh("pidof %s" % PKG)[1].strip()
+        if pid_gone:
+            self.sh("kill -9 %s" % pid_gone)
+            steps.append("am kill left it running, so the lab ended it with a kill signal, as Android's low-memory killer does")
+            time.sleep(3)
+            pid_gone = self.sh("pidof %s" % PKG)[1].strip()
         self.start_app(); steps.append("open again"); time.sleep(5)
         pid_after = self.sh("pidof %s" % PKG)[1].strip()
         events = self.app_jsonl("lifecycle.jsonl")[before:]
@@ -600,6 +646,7 @@ class Device:
                    "PASS" if not bad else ("PARTIAL" if len(bad) < len(checks) else "FAIL"),
                    {"verified": [k for k, v in checks.items() if v], "not_seen": bad, "events": ["%s(%s)" % (e["event"], e["orientation"][0]) for e in events][:40],
                     "pids": self.data["lifecycle"]["pids"]}, row="Application lifecycle")
+        jobs = jobs[jobs_before:]
         bg = [j for j in jobs if not j.get("app_in_foreground")]
         self.check("Background job run by Android's scheduler while the app was in the background",
                    "PASS" if bg else ("PARTIAL" if jobs else "FAIL"),
@@ -744,6 +791,7 @@ class Device:
             self.data["logcat_crashes"] = self.sh("logcat -d -b crash", timeout=40)[1][-3000:]
             self.data["focus_at_error"] = self.sh("dumpsys window | grep -E 'mCurrentFocus|mFocusedApp'", timeout=30)[1]
             self.data["app_log_tail"] = self.sh("logcat -d -t 300 | grep -iE 'devicelab|AndroidRuntime|ANR'", timeout=40)[1][-4000:]
+            self.times["end"] = time.time()
             return
         for name, f in [("touch", self.touch), ("lifecycle", self.lifecycle), ("errors and session", self.errors_and_session), ("chrome", self.chrome)]:
             try:
@@ -753,6 +801,7 @@ class Device:
                 self.check("Step: " + name, "FAIL", "stopped: %s" % e)
                 self.screenshot("error-" + name.replace(" ", "-"))
         self.data["server_report"] = http(SITE + "/report?d=" + self.p["id"])
+        self.times["end"] = time.time()
         self.data["logcat_crashes"] = self.sh("logcat -d -b crash", timeout=40)[1][-3000:]
 
 
@@ -766,7 +815,18 @@ class Lab:
         profiles = [dict(p) for p in PROFILES]
         if a.device5:
             profiles[4].update(json.loads(a.device5))
-        self.devices = [Device(self, p, k) for k, p in enumerate(profiles[: a.count])]
+        self.memory, self.cores = a.memory, a.cores
+        if a.only:
+            # one phone on this machine (the other phones run on their own machines at the same time)
+            self.devices = [Device(self, p, k) for k, p in enumerate(profiles) if p["id"] == a.only]
+            if not self.devices:
+                raise SystemExit("no profile called %s" % a.only)
+            self.devices[0].port = 5554
+            self.devices[0].serial = "emulator-5554"
+            self.devices[0].data["serial"] = "emulator-5554"
+        else:
+            self.devices = [Device(self, p, k) for k, p in enumerate(profiles[: a.count])]
+        self.only = a.only
         self.barrier = threading.Barrier(len(self.devices))
         self.ui_slots = threading.Semaphore(2)
 
@@ -798,7 +858,7 @@ class Lab:
         conc = self.concurrency()
         conc["while_testing"] = mid
         ids = [d.data.get("session_id") for d in self.devices if d.data.get("session_id")]
-        for d in self.devices:
+        for d in ([] if self.only else self.devices):
             others = [x for x in ids if x != d.data.get("session_id")]
             d.check("Independent session: this phone's session id is its own", "PASS" if d.data.get("session_id") and d.data.get("session_id") not in others else "FAIL",
                     "this id %s; the other phones' ids %s" % (d.data.get("session_id"), others), row="Independent sessions")
@@ -809,7 +869,10 @@ class Lab:
                     "online at the same time while testing: %s; the in-app test runs of all %d phones overlapped for %s s" % (on, conc.get("test_runs"), ov),
                     row="Concurrent operation")
         result = {"started": started, "finished": time.time(), "image": IMAGE, "concurrency": conc,
-                  "machine": {"cores": os.cpu_count(), "load": os.getloadavg()},
+                  "machine": {"cores": os.cpu_count(), "load": os.getloadavg(), "host": os.uname().nodename,
+                              "runner": os.environ.get("RUNNER_NAME"), "job": os.environ.get("GITHUB_JOB"),
+                              "emulator_memory_mb": self.memory, "emulator_cores": self.cores},
+                  "mode": "one phone on this machine" if self.only else "all phones on this machine",
                   "devices": {d.p["id"]: dict(d.data, checks=d.checks, times=d.times) for d in self.devices}}
         totals = {}
         for d in self.devices:
@@ -824,6 +887,81 @@ class Lab:
         return 0 if not totals.get("FAIL") else 1
 
 
+def merge(paths, out):
+    """Combines the results of phones that ran on separate machines and adds the checks that need all of them:
+    independent sessions and concurrent operation (from each phone's own clock-stamped running times)."""
+    parts = []
+    for path in paths:
+        try:
+            parts.append(json.load(open(path)))
+        except Exception as e:  # noqa: BLE001
+            say("LAB merge: could not read %s: %s" % (path, e))
+    devices = {}
+    machines = {}
+    for part in parts:
+        for k, v in part.get("devices", {}).items():
+            devices[k] = v
+            machines[k] = part.get("machine")
+    order = [p["id"] for p in PROFILES]
+    missing = [k for k in order if k not in devices]
+    ids = {k: v.get("session_id") for k, v in devices.items()}
+    # each phone's running time: from the end of its boot to the end of its last step
+    spans = {}
+    for k, v in devices.items():
+        t = v.get("times", {})
+        a = t.get("configure_start")
+        b = t.get("end") or t.get("tests_end")
+        if a and b:
+            spans[k] = (a, b)
+    test_spans = {k: (v["times"]["tests_start"], v["times"]["tests_end"]) for k, v in devices.items()
+                  if v.get("times", {}).get("tests_start") and v.get("times", {}).get("tests_end")}
+    def overlap(sp):
+        if len(sp) < 2:
+            return 0.0
+        return round(max(0.0, min(e for s, e in sp.values()) - max(s for s, e in sp.values())), 1)
+    conc = {"phones": len(devices), "missing": missing, "running_spans": spans, "seconds_all_phones_running_together": overlap(spans),
+            "test_run_spans": test_spans, "seconds_all_in_app_test_runs_overlapped": overlap(test_spans),
+            "machines": {k: (m or {}).get("runner") or (m or {}).get("host") for k, m in machines.items()}}
+    for k in order:
+        if k not in devices:
+            continue
+        v = devices[k]
+        name = v.get("profile", {}).get("name", k)
+        checks = v.setdefault("checks", [])
+        mine = ids.get(k)
+        others = [x for kk, x in ids.items() if kk != k and x]
+        r = "PASS" if mine and mine not in others else "FAIL"
+        ev = "this phone's session id %s; the other phones' ids %s; each phone ran on its own machine (%s)" % (mine, others, conc["machines"].get(k))
+        checks.append({"check": "Independent session: this phone's session id is its own", "result": r, "evidence": ev, "row": "Independent sessions"})
+        say("LAB [%s] %s | Independent session | %s" % (r, name, ev))
+        together = conc["seconds_all_phones_running_together"]
+        if k in spans and len(spans) == len(order) and together > 0:
+            r = "PASS"
+        elif k in spans and together > 0:
+            r = "PARTIAL"
+        else:
+            r = "FAIL"
+        ev = ("%d phones were running at the same time for %s s (each on its own machine, times from each machine's clock); "
+              "the in-app test runs of %d phones overlapped for %s s; missing phones: %s") % (
+            len(spans), together, len(test_spans), conc["seconds_all_in_app_test_runs_overlapped"], missing or "none")
+        checks.append({"check": "Concurrent operation: this phone ran while the others ran", "result": r, "evidence": ev, "row": "Concurrent operation"})
+        say("LAB [%s] %s | Concurrent operation | %s" % (r, name, ev))
+    totals = {}
+    for v in devices.values():
+        for c in v.get("checks", []):
+            totals[c["result"]] = totals.get(c["result"], 0) + 1
+    if missing:
+        totals["FAIL"] = totals.get("FAIL", 0) + len(missing)
+    result = {"started": min([p.get("started", 0) for p in parts] or [0]), "finished": max([p.get("finished", 0) for p in parts] or [0]),
+              "image": IMAGE, "mode": "one phone per machine, all machines at the same time", "concurrency": conc,
+              "machine": machines, "devices": {k: devices[k] for k in order if k in devices}, "totals": totals}
+    os.makedirs(out, exist_ok=True)
+    json.dump(result, open(os.path.join(out, "native-lab.json"), "w"), indent=1, default=str)
+    say("LAB SUMMARY native (merged): %s" % json.dumps(totals))
+    open(os.path.join(out, "native-lab.log"), "w").write("\n".join(LOG) + "\n")
+    return 0 if not totals.get("FAIL") else 1
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--apk", required=True)
@@ -832,7 +970,13 @@ def main():
     ap.add_argument("--boot-seconds", type=int, default=600)
     ap.add_argument("--chromedriver", help="URL of a running ChromeDriver 113, e.g. http://127.0.0.1:9515")
     ap.add_argument("--device5", help="JSON to change device 5's profile")
+    ap.add_argument("--only", help="run just this profile id on this machine (one machine per phone)")
+    ap.add_argument("--memory", type=int, default=1280, help="memory per emulator in MB")
+    ap.add_argument("--cores", type=int, default=1, help="processor cores per emulator")
+    ap.add_argument("--merge", nargs="+", help="combine the native-lab.json files of phones that ran on separate machines")
     a = ap.parse_args()
+    if a.merge:
+        sys.exit(merge(a.merge, a.out))
     lab = Lab(a)
     code = lab.main()
     open(os.path.join(a.out, "native-lab.log"), "w").write("\n".join(LOG) + "\n")

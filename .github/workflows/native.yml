@@ -2,8 +2,10 @@ name: Native lab (five Android systems, native app)
 
 # Builds the native DeviceLab Probe app (Android/Probe) with Google's Android SDK tools only, then runs
 # Tests/NativeLab/native_lab.py: five genuine Android 14 systems (Google's Android Emulator) at the same time,
-# one per device profile (Samsung, Pixel, Xiaomi, vivo, configurable device 5), each with its own app copy,
-# Chrome, records and checks. These are emulators: the report never presents them as the makers' hardware.
+# one per device profile (Samsung, Pixel, Xiaomi, vivo, configurable device 5), each on its OWN GitHub machine
+# (five jobs at once; one machine could not hold five emulators: it ran out of memory and Android stopped
+# responding), each with its own app copy, Chrome, test website, records and checks. A last job combines them and
+# checks that the five sessions are independent and that the five phones really ran at the same time. These are emulators: the report never presents them as the makers' hardware.
 # Uses only software GitHub preinstalls, Google's Android SDK packages (installed with Google's sdkmanager),
 # Ubuntu's sound library and Google's ChromeDriver 113, all as in android.yml (each checked before it was added).
 # Results go to the `ci-results-native` branch. The job ends red when any check failed or could not run.
@@ -22,9 +24,13 @@ permissions:
   contents: write
 
 jobs:
-  native:
+  phone:
     runs-on: ubuntu-24.04
-    timeout-minutes: 110
+    timeout-minutes: 80
+    strategy:
+      fail-fast: false
+      matrix:
+        device: [samsung, pixel, xiaomi, vivo, device5]
     steps:
       - name: Get the code
         run: |
@@ -49,8 +55,8 @@ jobs:
             "system-images;android-34;google_apis;x86_64" 2>&1 | tr '\r' '\n' | grep -v '^\[' | tail -8
           sudo apt-get update 2>&1 | tail -1
           sudo apt-get install -y --no-install-recommends libpulse0 2>&1 | grep -E "newly installed|Setting up" | head
-          # extra swap space on the large second disk, so five emulators do not run the machine out of memory
-          sudo fallocate -l 8G /mnt/lab.swap && sudo chmod 600 /mnt/lab.swap && sudo mkswap /mnt/lab.swap && sudo swapon /mnt/lab.swap
+          # extra swap space on the large second disk, in case memory runs short
+          sudo fallocate -l 4G /mnt/lab.swap && sudo chmod 600 /mnt/lab.swap && sudo mkswap /mnt/lab.swap && sudo swapon /mnt/lab.swap
           java -version; df -h / /mnt | tail -2; free -m
           true
 
@@ -81,7 +87,7 @@ jobs:
           nohup cd113/chromedriver --port=9515 --log-path="$GITHUB_WORKSPACE/out/chromedriver.log" > /dev/null 2>&1 &
           true
 
-      - name: Five Android systems at once, the native app and Chrome on each
+      - name: This machine's Android system, the native app and Chrome
         run: |
           set +e
           if [ "$(cat out/apk-build-exit.txt)" != 0 ]; then echo "not run: the app did not build" > out/native-lab.log; exit 0; fi
@@ -90,7 +96,8 @@ jobs:
           # a record of memory and kernel messages every 20 s, to see what the machine went through
           ( while true; do { date -u +%T; free -m | sed -n 2,3p; uptime; sudo dmesg 2>/dev/null | tail -3; } >> out/machine-monitor.txt; sleep 20; done ) &
           echo $! > monitor.pid
-          timeout 5400 python3 app/Tests/NativeLab/native_lab.py --apk out/devicelab-probe.apk --out out --chromedriver http://127.0.0.1:9515 \
+          timeout 3900 python3 app/Tests/NativeLab/native_lab.py --apk out/devicelab-probe.apk --out out --chromedriver http://127.0.0.1:9515 \
+            --only "${{ matrix.device }}" --memory 4096 --cores 3 \
             > out/native-lab-console.txt 2>&1
           echo "$?" > out/native-lab-exit.txt
           kill "$(cat monitor.pid)" 2>/dev/null
@@ -99,7 +106,7 @@ jobs:
           curl -s http://127.0.0.1:8765/native/all > out/fixture-native-all.json
           true
 
-      - name: Publish results to the ci-results-native branch
+      - name: Publish this phone's results to the ci-results-native-${{ matrix.device }} branch
         if: always()
         run: |
           set +e
@@ -109,13 +116,14 @@ jobs:
           sudo dmesg 2>/dev/null | grep -iE "oom|killed process|out of memory" | tail -30 > kernel-memory-messages.txt
           for f in emulator-*.log chromedriver.log; do [ -f "$f" ] && { tail -c 150000 "$f" > "$f.txt"; rm "$f"; }; done
           rm -f devicelab-test-*.png
-          git init -q -b ci-results-native
+          B="ci-results-native-${{ matrix.device }}"
+          git init -q -b "$B"
           git config user.name "qa-bot"; git config user.email "qa-bot@users.noreply.github.com"
           echo "run ${{ github.run_id }} attempt ${{ github.run_attempt }}" > RUN.txt
-          git add -A && git commit -qm "Native lab results for $(cut -c1-12 commit.txt)"
-          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" ci-results-native
+          git add -A && git commit -qm "Native lab results ($B) for $(cut -c1-12 commit.txt)"
+          for i in 1 2 3 4; do git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" "$B" && break; sleep $((i * 5)); done
 
-      - name: Verdict (red when a check failed or could not run)
+      - name: Verdict for this phone (red when a check failed or could not run)
         if: always()
         run: |
           cd "$GITHUB_WORKSPACE/out"
@@ -124,3 +132,45 @@ jobs:
           [ "$(cat native-lab-exit.txt 2>/dev/null)" = 0 ] || { echo "FAILED: a native-lab check failed or did not run"; BAD=1; }
           [ "$BAD" = 0 ] && echo "All checks passed."
           exit $BAD
+
+  together:
+    needs: phone
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Combine the five phones and check independence and concurrency
+        run: |
+          set +e
+          git clone --depth 1 --branch "${GITHUB_REF_NAME}" "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" app
+          mkdir -p all
+          for d in samsung pixel xiaomi vivo device5; do
+            git clone -q --depth 1 --branch "ci-results-native-$d" "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" "all/$d" \
+              && rm -rf "all/$d/.git"
+            if grep -q "run ${{ github.run_id }} " "all/$d/RUN.txt" 2>/dev/null; then
+              cp all/$d/native-$d-* all/ 2>/dev/null
+            else
+              echo "$d: no results from this run" | tee -a all/missing.txt
+              mv "all/$d" "all/$d-older-run" 2>/dev/null
+            fi
+          done
+          ls all/*/native-lab.json
+          python3 app/Tests/NativeLab/native_lab.py --apk none --out all --merge $(ls all/*/native-lab.json | grep -v older-run) > all/native-lab-console.txt 2>&1
+          echo "$?" > all/native-lab-exit.txt
+          cat all/native-lab-console.txt | cut -c1-400
+          cd app && git log -1 --format='%H %s' > ../all/commit.txt
+
+      - name: Publish all five to the ci-results-native branch
+        run: |
+          set +e
+          cd all
+          git init -q -b ci-results-native
+          git config user.name "qa-bot"; git config user.email "qa-bot@users.noreply.github.com"
+          echo "run ${{ github.run_id }} attempt ${{ github.run_attempt }}" > RUN.txt
+          git add -A && git commit -qm "Native lab results (five machines) for $(cut -c1-12 commit.txt)"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" ci-results-native
+
+      - name: Verdict (red when a check failed or a phone is missing)
+        run: |
+          [ "$(cat all/native-lab-exit.txt)" = 0 ] && { echo "All checks passed."; exit 0; }
+          echo "FAILED: a check failed or a phone's results are missing"; exit 1
