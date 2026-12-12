@@ -74,9 +74,16 @@ class Proxy(BaseHTTPRequestHandler):
         host, _, port = self.path.partition(":")
         entry = {"started": started, "method": "CONNECT", "url": self.path, "via": "proxy (encrypted, contents not read)"}
         try:
-            upstream = socket.create_connection((NAMES.get(host, host), int(port or 443)), timeout=30)
             self.send_response_only(200, "Connection Established")
             self.end_headers()
+            self.wfile.flush()
+            first = self.rfile.peek(1)[:1]
+            if first and first != b"\x16":
+                # Plain HTTP inside the tunnel (Safari on iOS tunnels even plain HTTP): read it like a normal request.
+                entry["via"] = "proxy (tunnel with plain HTTP, read)"
+                write(dict(entry, ended=time.time()))
+                return self.plain_in_tunnel(host, int(port or 80))
+            upstream = socket.create_connection((NAMES.get(host, host), int(port or 443)), timeout=30)
             sockets = [self.connection, upstream]
             sent = 0
             while True:
@@ -95,6 +102,39 @@ class Proxy(BaseHTTPRequestHandler):
             entry["failure"] = repr(error)
         entry["ended"] = time.time()
         write(entry)
+
+
+    def plain_in_tunnel(self, host, port):
+        while True:
+            line = self.rfile.readline(65537)
+            if not line:
+                return
+            if not line.strip():
+                continue
+            started = time.time()
+            method, target, _ = (line.decode("latin1").split(" ", 2) + ["", ""])[:3]
+            headers = http.client.parse_headers(self.rfile)
+            length = int(headers.get("Content-Length") or 0)
+            body = self.rfile.read(length) if length else None
+            entry = {"started": started, "method": method, "url": "http://%s:%d%s" % (host, port, target), "via": "proxy (tunnel, plain HTTP)"}
+            try:
+                upstream = http.client.HTTPConnection(NAMES.get(host, host), port, timeout=60)
+                upstream.request(method, target, body, {k: v for k, v in headers.items() if k.lower() not in ("connection", "keep-alive", "proxy-connection")})
+                response = upstream.getresponse()
+                data = response.read()
+                entry.update(status=response.status, bytes=len(data), location=response.getheader("Location"))
+                out = ["HTTP/1.1 %d %s" % (response.status, response.reason)]
+                out += ["%s: %s" % (k, v) for k, v in response.getheaders() if k.lower() not in ("transfer-encoding", "connection", "keep-alive", "content-length")]
+                out += ["Content-Length: %d" % len(data), "Connection: keep-alive", "", ""]
+                self.wfile.write("\r\n".join(out).encode("latin1") + (data if method != "HEAD" else b""))
+                self.wfile.flush()
+            except Exception as error:  # noqa: BLE001
+                entry["failure"] = repr(error)
+                entry["ended"] = time.time()
+                write(entry)
+                return
+            entry["ended"] = time.time()
+            write(entry)
 
 
 ThreadingHTTPServer(("127.0.0.1", PORT), Proxy).serve_forever()

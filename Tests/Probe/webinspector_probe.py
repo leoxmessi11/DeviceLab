@@ -18,6 +18,7 @@ import struct
 import subprocess
 import sys
 import time
+import urllib.error
 import urllib.request
 import uuid
 
@@ -43,6 +44,7 @@ class Inspector:
         self.apps = {}
         self.listings = {}
         self.next_id = 0
+        self.seen = []
 
     def send(self, selector, argument):
         argument = dict(argument, WIRConnectionIdentifierKey=self.conn)
@@ -71,6 +73,7 @@ class Inspector:
                 return
             selector = message.get("__selector", "")
             argument = message.get("__argument", {})
+            self.seen.append({"selector": selector, "keys": sorted(argument)[:12]})
             if selector == "_rpc_reportConnectedApplicationList:":
                 self.apps.update(argument.get("WIRApplicationDictionaryKey", {}))
             elif selector in ("_rpc_applicationConnected:", "_rpc_applicationUpdated:"):
@@ -183,6 +186,7 @@ def round_(name, inspector, url, navigate):
     pages = inspector.pages()
     note(name + ": applications", {k: {x: v.get(x) for x in ("WIRApplicationBundleIdentifierKey", "WIRApplicationNameKey", "WIRIsApplicationProxyKey", "WIRIsApplicationActiveKey", "WIRHostApplicationIdentifierKey")} for k, v in inspector.apps.items()})
     note(name + ": pages", pages)
+    note(name + ": every message from webinspectord so far", inspector.seen[:40])
     web = [p for p in pages if "safari" in p["bundle"].lower() or "WebContent" in p["bundle"]] or pages
     web = [p for p in web if p["type"] != "WIRTypeAutomation"] + [p for p in web if p["type"] == "WIRTypeAutomation"]
     if not web:
@@ -215,6 +219,8 @@ def driver_call(method, path, body=None):
     try:
         with urllib.request.urlopen(req, timeout=240) as r:
             return json.loads(r.read() or b"{}")
+    except urllib.error.HTTPError as e:
+        return {"error": "HTTP %d" % e.code, "body": e.read()[:600].decode("utf-8", "replace")}
     except Exception as e:  # noqa: BLE001 - recorded as evidence
         return {"error": repr(e)}
 
@@ -233,6 +239,10 @@ if not sockets:
     json.dump(result, open(OUT, "w"), indent=1, default=str)
     sys.exit(0)
 
+for key in ("WebKitDeveloperExtrasEnabledPreferenceKey", "RemoteInspectorEnabled", "WebInspectorEnabled"):
+    subprocess.run(["xcrun", "simctl", "spawn", UDID, "defaults", "write", "com.apple.mobilesafari", key, "-bool", "true"], timeout=60)
+subprocess.run(["xcrun", "simctl", "spawn", UDID, "defaults", "write", "com.apple.webinspectord", "RemoteInspectorEnabled", "-bool", "true"], timeout=60)
+subprocess.run(["xcrun", "simctl", "terminate", UDID, "com.apple.mobilesafari"], timeout=60)
 target_url = SITE + "/redirect?d=wiprobe&to=%2Fnet-test%3Fd%3Dwiprobe"
 subprocess.run(["xcrun", "simctl", "openurl", UDID, SITE + "/page2?d=wiopen"], timeout=60)
 time.sleep(6)

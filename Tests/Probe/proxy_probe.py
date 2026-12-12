@@ -8,6 +8,7 @@ Python standard library only.
 import json
 import sys
 import time
+import urllib.error
 import urllib.request
 
 DRIVER, SITE, LOG, OUT = sys.argv[1].rstrip("/"), sys.argv[2].rstrip("/"), sys.argv[3], sys.argv[4]
@@ -21,6 +22,8 @@ def call(method, path, body=None):
     try:
         with urllib.request.urlopen(req, timeout=240) as r:
             return json.loads(r.read() or b"{}")
+    except urllib.error.HTTPError as e:
+        return {"error": "HTTP %d" % e.code, "body": e.read()[:600].decode("utf-8", "replace")}
     except Exception as e:  # noqa: BLE001 - recorded as evidence
         return {"error": repr(e)}
 
