@@ -69,6 +69,8 @@ jobs:
           TEST_RUNNER_DEVICELAB_ANTHROPIC_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
           cd app
+          # Write the test project again from the files that exist, so that no test file is ever left out.
+          (cd Tests/HostApp && python3 make_project.py)
           set +e
           xcodebuild test -project Tests/HostApp/DeviceLabHost.xcodeproj -scheme DeviceLabHost -destination "id=$UDID" \
             -resultBundlePath "$GITHUB_WORKSPACE/qa-out/result.xcresult" -skipMacroValidation 2>&1 | tee "$GITHUB_WORKSPACE/xcodebuild.log"
@@ -218,6 +220,11 @@ jobs:
           grep -E "Executed [0-9]+ tests" "$GITHUB_WORKSPACE/qa-out/xcodebuild-summary.txt" | tail -2 || true
           BAD=0
           [ "$CODE" = 0 ] || BAD=1
+          # Every test written must also have run (a test file missing from the test project once went unnoticed).
+          WRITTEN=$(grep -rhoE "func test[0-9A-Za-z_]+\(" "$GITHUB_WORKSPACE/app/Tests/DeviceLabTests" | sort -u | wc -l | tr -d ' ')
+          RAN=$(grep -oE "Executed [0-9]+ tests" "$GITHUB_WORKSPACE/qa-out/xcodebuild-summary.txt" | tail -1 | grep -oE "[0-9]+")
+          echo "tests written: $WRITTEN, tests run: ${RAN:-none}"
+          [ "$WRITTEN" = "${RAN:-0}" ] || { echo "FAILED: not every written test ran"; BAD=1; }
           for NAME in safari-mac safari-simulator safari-proxy-mac safari-proxy-simulator; do
             grep -h "LAB SUMMARY" "$GITHUB_WORKSPACE/qa-out/lab-$NAME.log" 2>/dev/null || echo "no summary for $NAME"
             [ "$(cat "$GITHUB_WORKSPACE/qa-out/lab-$NAME-exit.txt" 2>/dev/null)" = 0 ] || { echo "FAILED: the genuine Safari check ($NAME) failed or did not run"; BAD=1; }
