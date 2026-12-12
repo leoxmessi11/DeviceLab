@@ -1272,15 +1272,22 @@ final class Lab {
             expect(area, "A later POST by script, with method and status code", post?.method == "POST" && post?.status != nil, "collect: \(post?.method ?? "not listed") \(post?.status.map(String.init) ?? "")")
             let gone = fromProxy.last { $0.url.contains("via=late-fetch") }
             expect(area, "A later missing file is shown as 404", gone?.status == 404, "late missing.png: \(gone?.status.map(String.init) ?? "not listed")")
-            let nobody = fromProxy.last { $0.url.contains("late-refused") }
-            expect(area, "A request that could not be delivered is shown as failed, with the reason", nobody != nil && nobody?.status == nil && !(nobody?.failure ?? "").isEmpty,
-                   "late-refused: \(nobody?.failure ?? "not listed")")
+            let nobodyEarly = fromProxy.last { $0.url.contains("late-refused") }
             let slow = late.requests.last { $0.url.contains("/slow") }
             expect(area, "A request still under way is listed (from the page's recorder)", slow?.inProgress == true && slow?.seenBy != RealSession.proxySeenBy,
                    "slow request after 2.5 s: \(slow.map { $0.inProgress ? "under way, read from \($0.seenBy)" : "finished with \($0.status.map(String.init) ?? "?") from \($0.seenBy)" } ?? "not listed")")
             try? await Task.sleep(nanoseconds: 5_000_000_000)
             let after = try await session.network()
             let done = after.requests.last { $0.url.contains("/slow") }
+            // devicelab-nobody.test is mapped to a closed port (127.0.0.1:9) of this computer, so delivery is refused at once.
+            // Read twice (after 2.5 s and 7.5 s) because the proxy writes a line when the attempt has ended.
+            let nobody = nobodyEarly ?? after.requests.last { $0.url.contains("late-refused") && $0.seenBy == RealSession.proxySeenBy }
+            expect(area, "A request that could not be delivered is shown as failed, with the reason", nobody != nil && nobody?.status == nil && !(nobody?.failure ?? "").isEmpty,
+                   "late-refused: \(nobody?.failure ?? "not listed") (\(nobodyEarly != nil ? "listed after 2.5 s" : nobody != nil ? "listed after 7.5 s" : "not listed after 7.5 s"))")
+            if nobody == nil {
+                let raw = ((try? await bridge.traffic(since: 0))?.entries ?? []).filter { "\($0)".contains("nobody") }
+                print("LAB NOTE raw proxy lines for devicelab-nobody.test: \(raw)")
+            }
             expect(area, "The same request is later shown finished by the proxy, with status and duration", done?.seenBy == RealSession.proxySeenBy && done?.status == 200 && (done?.milliseconds ?? 0) >= 5000,
                    "slow request after 7.5 s: status \(done?.status.map(String.init) ?? "none"), \(done?.milliseconds.map { String(format: "%.0f ms", $0) } ?? "no time"), read from \(done?.seenBy ?? "?")")
         } catch {

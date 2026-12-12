@@ -146,8 +146,9 @@ Docs/                                     architecture, App Store compliance rep
 
 - [Docs/AUTOMATED_TRAFFIC.md](Docs/AUTOMATED_TRAFFIC.md): what automated traffic is legitimate, what needs the owner's permission, what is left out, and why
 - [Docs/GENUINE_TRAFFIC.md](Docs/GENUINE_TRAFFIC.md): emulated browser, genuine browser, physical phone: what each is, what was measured, what needs hardware
+- [Docs/DEVICE_IDENTITY.md](Docs/DEVICE_IDENTITY.md): device identity simulation: phone profiles, what is simulated, what is not, where it is allowed, and how to move to real Android
 - [Docs/BRIDGE.md](Docs/BRIDGE.md): the bridge program for real phones, emulators and the iOS Simulator on your computer: setup, step by step
-- [Docs/SAFARI_INSPECTION.md](Docs/SAFARI_INSPECTION.md): what Safari really shows of network, console and errors, and what it does not
+- [Docs/SAFARI_INSPECTION.md](Docs/SAFARI_INSPECTION.md): what Safari really shows of network, console and errors, what it does not, and the recording proxy that fills in status codes for http pages
 - [Docs/QA_RESULTS.md](Docs/QA_RESULTS.md): every test result (PASS, PARTLY, BLOCKED, FAIL, NOT TESTED) with its evidence, made from the saved result files
 - [Docs/DEVICE_HOST.md](Docs/DEVICE_HOST.md): setting up real Android phones, real Chrome and real Safari on your computer
 - [Docs/ARCHITECTURE.md](Docs/ARCHITECTURE.md): design, why native iOS, data flow, limits and scaling
