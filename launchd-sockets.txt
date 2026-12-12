@@ -1,0 +1,23 @@
+/private/tmp/com.apple.launchd.AA38QXMjUk/:
+total 0
+drwx------  3 runner  wheel   96 Dec 12 00:44 .
+drwxrwxrwt  8 root    wheel  256 Dec 12 00:46 ..
+srw-rw-rw-  1 runner  wheel    0 Dec 12 00:44 com.apple.testmanagerd.unix-domain.socket
+
+/private/tmp/com.apple.launchd.c9m53zaFNW/:
+total 0
+drwx------  3 runner  wheel   96 Dec 12 00:43 .
+drwxrwxrwt  8 root    wheel  256 Dec 12 00:46 ..
+srw-rw-rw-  1 runner  wheel    0 Dec 12 00:43 Listeners
+
+/private/tmp/com.apple.launchd.clMGe1OPMy/:
+total 0
+drwx------  3 runner  wheel   96 Dec 12 00:44 .
+drwxrwxrwt  8 root    wheel  256 Dec 12 00:46 ..
+srw-rw-rw-  1 runner  wheel    0 Dec 12 00:44 com.apple.testmanagerd.remote-automation.unix-domain.socket
+
+/private/tmp/com.apple.launchd.HKNPYMR4N0/:
+total 0
+drwx------  3 runner  wheel   96 Dec 12 00:44 .
+drwxrwxrwt  8 root    wheel  256 Dec 12 00:46 ..
+srw-rw-rw-  1 runner  wheel    0 Dec 12 00:44 com.apple.webinspectord_sim.socket

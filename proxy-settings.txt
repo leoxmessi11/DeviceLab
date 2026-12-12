@@ -1,0 +1,10 @@
+<dictionary> {
+  FTPPassive : 1
+  HTTPEnable : 1
+  HTTPPort : 8899
+  HTTPProxy : 127.0.0.1
+  HTTPSEnable : 1
+  HTTPSPort : 8899
+  HTTPSProxy : 127.0.0.1
+}
+curl through proxy: 200

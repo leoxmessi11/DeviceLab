@@ -1,0 +1,39 @@
+{"started": 1797036618.627423, "method": "GET", "url": "http://devicelab-site.test:8765/health", "via": "proxy", "status": 200, "bytes": 15, "location": null, "ended": 1797036618.646416}
+{"started": 1797036615.235103, "method": "CONNECT", "url": "updates.cdn-apple.com:443", "via": "proxy (encrypted, contents not read)", "ended": 1797036625.9780421}
+{"started": 1797036627.038731, "method": "CONNECT", "url": "updates.cdn-apple.com:443", "via": "proxy (encrypted, contents not read)", "ended": 1797036638.2625349}
+{"started": 1797036638.71225, "method": "CONNECT", "url": "ssl.gstatic.com:443", "via": "proxy (encrypted, contents not read)", "ended": 1797036640.765772}
+{"started": 1797036622.179393, "method": "POST", "url": "http://127.0.0.1:9516/session", "via": "proxy", "status": 200, "bytes": 592, "location": null, "ended": 1797036643.2897542}
+{"started": 1797036646.0810041, "method": "GET", "url": "http://devicelab-site.test:8765/redirect?d=proxyprobe&to=%2Fnet-test%3Fd%3Dproxyprobe", "via": "proxy", "status": 302, "bytes": 0, "location": "/net-test?d=proxyprobe", "ended": 1797036646.177697}
+{"started": 1797036646.422598, "method": "GET", "url": "http://devicelab-site.test:8765/net-test?d=proxyprobe", "via": "proxy", "status": 200, "bytes": 851, "location": null, "ended": 1797036646.423733}
+{"started": 1797036632.914457, "method": "CONNECT", "url": "api-safari.smoot.apple.com:443", "via": "proxy (encrypted, contents not read)", "ended": 1797036648.2701519}
+{"started": 1797036648.1561348, "method": "GET", "url": "http://devicelab-site.test:8765/missing.png?d=proxyprobe", "via": "proxy", "status": 404, "bytes": 335, "location": null, "ended": 1797036648.385579}
+{"started": 1797036648.287353, "method": "GET", "url": "http://devicelab-site.test:8765/img.png?d=proxyprobe&n=1", "via": "proxy", "status": 200, "bytes": 74, "location": null, "ended": 1797036648.536704}
+{"started": 1797036645.6777449, "method": "POST", "url": "http://127.0.0.1:9516/session/FFCB8549-258B-439B-AE1A-92168F926539/url", "via": "proxy", "status": 200, "bytes": 14, "location": null, "ended": 1797036648.689347}
+{"started": 1797036648.4651678, "method": "GET", "url": "http://devicelab-site.test:8765/img.png?d=proxyprobe&via=fetch", "via": "proxy", "status": 200, "bytes": 74, "location": null, "ended": 1797036648.708928}
+{"started": 1797036633.0223758, "method": "CONNECT", "url": "wps.apple.com:443", "via": "proxy (encrypted, contents not read)", "ended": 1797036649.437082}
+{"started": 1797036649.543463, "method": "CONNECT", "url": "wps.apple.com:443", "via": "proxy (encrypted, contents not read)", "ended": 1797036649.7315571}
+{"started": 1797036640.409857, "method": "CONNECT", "url": "updates.cdn-apple.com:443", "via": "proxy (encrypted, contents not read)", "ended": 1797036651.156909}
+{"started": 1797036651.650317, "method": "GET", "url": "http://devicelab-site.test:8765/favicon.ico", "via": "proxy", "status": 404, "bytes": 335, "location": null, "ended": 1797036651.868581}
+{"started": 1797036655.608423, "method": "GET", "url": "http://127.0.0.1:9516/session/FFCB8549-258B-439B-AE1A-92168F926539/url", "via": "proxy", "status": 200, "bytes": 65, "location": null, "ended": 1797036655.6989598}
+{"started": 1797036655.7232609, "method": "POST", "url": "http://127.0.0.1:9516/session/FFCB8549-258B-439B-AE1A-92168F926539/execute/sync", "via": "proxy", "status": 200, "bytes": 77, "location": null, "ended": 1797036655.846972}
+{"started": 1797036656.2588558, "method": "DELETE", "url": "http://127.0.0.1:9516/session/FFCB8549-258B-439B-AE1A-92168F926539", "via": "proxy", "status": 200, "bytes": 14, "location": null, "ended": 1797036656.509881}
+{"started": 1797036649.803395, "method": "CONNECT", "url": "wps.apple.com:443", "via": "proxy (encrypted, contents not read)", "ended": 1797036658.914314}
+{"started": 1797036643.295682, "method": "CONNECT", "url": "api-safari.smoot.apple.com:443", "via": "proxy (encrypted, contents not read)", "ended": 1797036660.6622348}
+{"started": 1797036658.9049668, "method": "CONNECT", "url": "wps.apple.com:443", "via": "proxy (encrypted, contents not read)", "ended": 1797036662.842135}
+{"started": 1797036648.565356, "method": "CONNECT", "url": "api-safari.smoot.apple.com:443", "via": "proxy (encrypted, contents not read)", "ended": 1797036664.243802}
+{"started": 1797036655.393951, "method": "CONNECT", "url": "updates.cdn-apple.com:443", "via": "proxy (encrypted, contents not read)", "ended": 1797036665.741348}
+{"started": 1797036664.389189, "method": "POST", "url": "http://127.0.0.1:9516/session", "via": "proxy", "status": 200, "bytes": 711, "location": null, "ended": 1797036670.543663}
+{"started": 1797036661.039555, "method": "CONNECT", "url": "api-safari.smoot.apple.com:443", "via": "proxy (encrypted, contents not read)", "ended": 1797036676.275542}
+{"started": 1797036674.152831, "method": "CONNECT", "url": "devicelab-site.test:8765", "via": "proxy (encrypted, contents not read)", "ended": 1797036678.1352599}
+{"started": 1797036678.153611, "method": "GET", "url": "http://devicelab-site.test:8765/redirect?d=proxyprobe&to=%2Fnet-test%3Fd%3Dproxyprobe", "via": "proxy", "status": 302, "bytes": 0, "location": "/net-test?d=proxyprobe", "ended": 1797036678.178569}
+{"started": 1797036678.2348979, "method": "GET", "url": "http://devicelab-site.test:8765/net-test?d=proxyprobe", "via": "proxy", "status": 200, "bytes": 851, "location": null, "ended": 1797036678.24471}
+{"started": 1797036678.9932318, "method": "GET", "url": "http://devicelab-site.test:8765/img.png?d=proxyprobe&n=1", "via": "proxy", "status": 200, "bytes": 74, "location": null, "ended": 1797036679.030807}
+{"started": 1797036679.000513, "method": "GET", "url": "http://devicelab-site.test:8765/missing.png?d=proxyprobe", "via": "proxy", "status": 404, "bytes": 335, "location": null, "ended": 1797036679.038843}
+{"started": 1797036679.0206358, "method": "GET", "url": "http://devicelab-site.test:8765/img.png?d=proxyprobe&via=fetch", "via": "proxy", "status": 200, "bytes": 74, "location": null, "ended": 1797036679.061028}
+{"started": 1797036670.71559, "method": "POST", "url": "http://127.0.0.1:9516/session/BE655DBB-AC34-480F-8865-BCFBD7A9BF0E/url", "via": "proxy", "status": 200, "bytes": 14, "location": null, "ended": 1797036679.614868}
+{"started": 1797036679.616698, "method": "GET", "url": "http://devicelab-site.test:8765/favicon.ico", "via": "proxy", "status": 404, "bytes": 335, "location": null, "ended": 1797036679.675209}
+{"started": 1797036674.541866, "method": "CONNECT", "url": "updates.cdn-apple.com:443", "via": "proxy (encrypted, contents not read)", "ended": 1797036684.513067}
+{"started": 1797036686.3004491, "method": "GET", "url": "http://127.0.0.1:9516/session/BE655DBB-AC34-480F-8865-BCFBD7A9BF0E/url", "via": "proxy", "status": 200, "bytes": 65, "location": null, "ended": 1797036686.336097}
+{"started": 1797036686.34177, "method": "POST", "url": "http://127.0.0.1:9516/session/BE655DBB-AC34-480F-8865-BCFBD7A9BF0E/execute/sync", "via": "proxy", "status": 200, "bytes": 75, "location": null, "ended": 1797036686.367615}
+{"started": 1797036686.371052, "method": "DELETE", "url": "http://127.0.0.1:9516/session/BE655DBB-AC34-480F-8865-BCFBD7A9BF0E", "via": "proxy", "status": 200, "bytes": 14, "location": null, "ended": 1797036686.376447}
+{"started": 1797036675.976714, "method": "CONNECT", "url": "mesu.apple.com:443", "via": "proxy (encrypted, contents not read)", "ended": 1797036687.292974}

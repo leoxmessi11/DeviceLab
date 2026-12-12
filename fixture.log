@@ -1,0 +1,2 @@
+proxies on 8766 (http), 8767 (socks5), 8768 (http, auth qa:qa-secret); upstream source default
+fixture listening on 8765

@@ -1,0 +1,287 @@
+[
+ {
+  "t": 1797036263.323,
+  "method": "GET",
+  "path": "/health",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "curl/8.7.1",
+   "Accept": "*/*"
+  }
+ },
+ {
+  "t": 1797036569.211159,
+  "method": "GET",
+  "path": "/page2",
+  "query": {
+   "d": "wiopen"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "127.0.0.1:8765",
+   "Sec-Fetch-Dest": "document",
+   "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.2 Mobile/15E148 Safari/604.1",
+   "Upgrade-Insecure-Requests": "1",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+   "Sec-Fetch-Site": "none",
+   "Sec-Fetch-Mode": "navigate",
+   "Accept-Language": "en-US,en;q=0.9",
+   "Priority": "u=0, i",
+   "Accept-Encoding": "gzip, deflate",
+   "Connection": "keep-alive"
+  }
+ },
+ {
+  "t": 1797036589.459946,
+  "method": "GET",
+  "path": "/favicon.ico",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "127.0.0.1:8765",
+   "Sec-Fetch-Dest": "image",
+   "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.2 Mobile/15E148 Safari/604.1",
+   "Accept": "*/*",
+   "Referer": "http://127.0.0.1:8765/page2?d=wiopen",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "no-cors",
+   "Accept-Language": "en-US,en;q=0.9",
+   "Priority": "u=3, i",
+   "Accept-Encoding": "gzip, deflate",
+   "Connection": "keep-alive"
+  }
+ },
+ {
+  "t": 1797036618.6387,
+  "method": "GET",
+  "path": "/health",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "devicelab-site.test:8765",
+   "User-Agent": "curl/8.7.1",
+   "Accept": "*/*"
+  }
+ },
+ {
+  "t": 1797036646.100171,
+  "method": "GET",
+  "path": "/redirect",
+  "query": {
+   "d": "proxyprobe",
+   "to": "/net-test?d=proxyprobe"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "devicelab-site.test:8765",
+   "Upgrade-Insecure-Requests": "1",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+   "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+   "Accept-Language": "en-US,en;q=0.9",
+   "Priority": "u=0, i",
+   "Accept-Encoding": "gzip, deflate"
+  }
+ },
+ {
+  "t": 1797036646.423166,
+  "method": "GET",
+  "path": "/net-test",
+  "query": {
+   "d": "proxyprobe"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "devicelab-site.test:8765",
+   "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+   "Upgrade-Insecure-Requests": "1",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+   "Accept-Language": "en-US,en;q=0.9",
+   "Priority": "u=0, i",
+   "Accept-Encoding": "gzip, deflate"
+  }
+ },
+ {
+  "t": 1797036648.372844,
+  "method": "GET",
+  "path": "/missing.png",
+  "query": {
+   "d": "proxyprobe"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "devicelab-site.test:8765",
+   "Referer": "http://devicelab-site.test:8765/net-test?d=proxyprobe",
+   "Accept": "image/webp,image/avif,image/jxl,image/heic,image/heic-sequence,video/*;q=0.8,image/png,image/svg+xml,image/*;q=0.8,*/*;q=0.5",
+   "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+   "Accept-Language": "en-US,en;q=0.9",
+   "Priority": "u=5, i",
+   "Accept-Encoding": "gzip, deflate"
+  }
+ },
+ {
+  "t": 1797036648.464519,
+  "method": "GET",
+  "path": "/img.png",
+  "query": {
+   "d": "proxyprobe",
+   "n": "1"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "devicelab-site.test:8765",
+   "Referer": "http://devicelab-site.test:8765/net-test?d=proxyprobe",
+   "Accept": "image/webp,image/avif,image/jxl,image/heic,image/heic-sequence,video/*;q=0.8,image/png,image/svg+xml,image/*;q=0.8,*/*;q=0.5",
+   "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+   "Accept-Language": "en-US,en;q=0.9",
+   "Priority": "u=5, i",
+   "Accept-Encoding": "gzip, deflate"
+  }
+ },
+ {
+  "t": 1797036648.560874,
+  "method": "GET",
+  "path": "/img.png",
+  "query": {
+   "d": "proxyprobe",
+   "via": "fetch"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "devicelab-site.test:8765",
+   "Referer": "http://devicelab-site.test:8765/net-test?d=proxyprobe",
+   "Accept": "*/*",
+   "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+   "Accept-Language": "en-US,en;q=0.9",
+   "Priority": "u=3, i",
+   "Accept-Encoding": "gzip, deflate"
+  }
+ },
+ {
+  "t": 1797036651.862373,
+  "method": "GET",
+  "path": "/favicon.ico",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "devicelab-site.test:8765",
+   "Referer": "http://devicelab-site.test:8765/net-test?d=proxyprobe",
+   "Accept": "*/*",
+   "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+   "Accept-Language": "en-US,en;q=0.9",
+   "Priority": "u=3, i",
+   "Accept-Encoding": "gzip, deflate"
+  }
+ },
+ {
+  "t": 1797036678.175385,
+  "method": "GET",
+  "path": "/redirect",
+  "query": {
+   "d": "proxyprobe",
+   "to": "/net-test?d=proxyprobe"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "devicelab-site.test:8765",
+   "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.2 Mobile/15E148 Safari/604.1",
+   "Upgrade-Insecure-Requests": "1",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+   "Accept-Language": "en-US,en;q=0.9",
+   "Priority": "u=0, i",
+   "Accept-Encoding": "gzip, deflate"
+  }
+ },
+ {
+  "t": 1797036678.2424982,
+  "method": "GET",
+  "path": "/net-test",
+  "query": {
+   "d": "proxyprobe"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "devicelab-site.test:8765",
+   "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.2 Mobile/15E148 Safari/604.1",
+   "Upgrade-Insecure-Requests": "1",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+   "Accept-Language": "en-US,en;q=0.9",
+   "Priority": "u=0, i",
+   "Accept-Encoding": "gzip, deflate"
+  }
+ },
+ {
+  "t": 1797036679.00146,
+  "method": "GET",
+  "path": "/img.png",
+  "query": {
+   "d": "proxyprobe",
+   "n": "1"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "devicelab-site.test:8765",
+   "Referer": "http://devicelab-site.test:8765/net-test?d=proxyprobe",
+   "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.2 Mobile/15E148 Safari/604.1",
+   "Accept": "image/webp,image/avif,image/jxl,image/heic,image/heic-sequence,video/*;q=0.8,image/png,image/svg+xml,image/*;q=0.8,*/*;q=0.5",
+   "Accept-Language": "en-US,en;q=0.9",
+   "Priority": "u=5, i",
+   "Accept-Encoding": "gzip, deflate"
+  }
+ },
+ {
+  "t": 1797036679.025354,
+  "method": "GET",
+  "path": "/missing.png",
+  "query": {
+   "d": "proxyprobe"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "devicelab-site.test:8765",
+   "Referer": "http://devicelab-site.test:8765/net-test?d=proxyprobe",
+   "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.2 Mobile/15E148 Safari/604.1",
+   "Accept": "image/webp,image/avif,image/jxl,image/heic,image/heic-sequence,video/*;q=0.8,image/png,image/svg+xml,image/*;q=0.8,*/*;q=0.5",
+   "Accept-Language": "en-US,en;q=0.9",
+   "Priority": "u=5, i",
+   "Accept-Encoding": "gzip, deflate"
+  }
+ },
+ {
+  "t": 1797036679.027828,
+  "method": "GET",
+  "path": "/img.png",
+  "query": {
+   "d": "proxyprobe",
+   "via": "fetch"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "devicelab-site.test:8765",
+   "Referer": "http://devicelab-site.test:8765/net-test?d=proxyprobe",
+   "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.2 Mobile/15E148 Safari/604.1",
+   "Accept": "*/*",
+   "Accept-Language": "en-US,en;q=0.9",
+   "Priority": "u=3, i",
+   "Accept-Encoding": "gzip, deflate"
+  }
+ },
+ {
+  "t": 1797036679.642869,
+  "method": "GET",
+  "path": "/favicon.ico",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "devicelab-site.test:8765",
+   "Referer": "http://devicelab-site.test:8765/net-test?d=proxyprobe",
+   "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.2 Mobile/15E148 Safari/604.1",
+   "Accept": "*/*",
+   "Accept-Language": "en-US,en;q=0.9",
+   "Priority": "u=3, i",
+   "Accept-Encoding": "gzip, deflate"
+  }
+ }
+]

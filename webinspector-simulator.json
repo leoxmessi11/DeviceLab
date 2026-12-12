@@ -1,0 +1,12 @@
+{
+ "steps": {
+  "simulator inspector sockets": [
+   "/private/tmp/com.apple.launchd.HKNPYMR4N0/com.apple.webinspectord_sim.socket"
+  ],
+  "A. no driver, page opened with simctl, navigated by the inspector: applications": {},
+  "A. no driver, page opened with simctl, navigated by the inspector: pages": [],
+  "A. no driver, page opened with simctl, navigated by the inspector: every message from webinspectord so far": [],
+  "A. no driver, page opened with simctl, navigated by the inspector: attach": "no inspectable page",
+  "B. driver session": "{'error': 'HTTP 500', 'body': '{\"value\":{\"error\":\"session not created\",\"message\":\"Could not create a session: The host application never became ready, unable to create a WebDriver session.\",\"stacktrace\":\"\"}}'}"
+ }
+}

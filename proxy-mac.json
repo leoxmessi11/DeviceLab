@@ -1,0 +1,130 @@
+{
+ "capabilities": {
+  "browserName": "safari"
+ },
+ "site": "http://devicelab-site.test:8765",
+ "session": "FFCB8549-258B-439B-AE1A-92168F926539",
+ "open": "{'value': None}",
+ "page_url": "http://devicelab-site.test:8765/net-test?d=proxyprobe",
+ "page_text": "Net test proxyprobe\n\n\nContinue to page two\n\nPress me\n\nidle",
+ "proxy_saw": [
+  {
+   "method": "GET",
+   "url": "http://devicelab-site.test:8765/redirect?d=proxyprobe&to=%2Fnet-test%3Fd%3Dproxyprobe",
+   "status": 302,
+   "location": "/net-test?d=proxyprobe",
+   "failure": null,
+   "bytes": 0,
+   "ms": 97
+  },
+  {
+   "method": "GET",
+   "url": "http://devicelab-site.test:8765/net-test?d=proxyprobe",
+   "status": 200,
+   "location": null,
+   "failure": null,
+   "bytes": 851,
+   "ms": 1
+  },
+  {
+   "method": "CONNECT",
+   "url": "api-safari.smoot.apple.com:443",
+   "status": null,
+   "location": null,
+   "failure": null,
+   "bytes": null,
+   "ms": 15356
+  },
+  {
+   "method": "GET",
+   "url": "http://devicelab-site.test:8765/missing.png?d=proxyprobe",
+   "status": 404,
+   "location": null,
+   "failure": null,
+   "bytes": 335,
+   "ms": 229
+  },
+  {
+   "method": "GET",
+   "url": "http://devicelab-site.test:8765/img.png?d=proxyprobe&n=1",
+   "status": 200,
+   "location": null,
+   "failure": null,
+   "bytes": 74,
+   "ms": 249
+  },
+  {
+   "method": "POST",
+   "url": "http://127.0.0.1:9516/session/FFCB8549-258B-439B-AE1A-92168F926539/url",
+   "status": 200,
+   "location": null,
+   "failure": null,
+   "bytes": 14,
+   "ms": 3012
+  },
+  {
+   "method": "GET",
+   "url": "http://devicelab-site.test:8765/img.png?d=proxyprobe&via=fetch",
+   "status": 200,
+   "location": null,
+   "failure": null,
+   "bytes": 74,
+   "ms": 244
+  },
+  {
+   "method": "CONNECT",
+   "url": "wps.apple.com:443",
+   "status": null,
+   "location": null,
+   "failure": null,
+   "bytes": null,
+   "ms": 16415
+  },
+  {
+   "method": "CONNECT",
+   "url": "wps.apple.com:443",
+   "status": null,
+   "location": null,
+   "failure": null,
+   "bytes": null,
+   "ms": 188
+  },
+  {
+   "method": "CONNECT",
+   "url": "updates.cdn-apple.com:443",
+   "status": null,
+   "location": null,
+   "failure": null,
+   "bytes": null,
+   "ms": 10747
+  },
+  {
+   "method": "GET",
+   "url": "http://devicelab-site.test:8765/favicon.ico",
+   "status": 404,
+   "location": null,
+   "failure": null,
+   "bytes": 335,
+   "ms": 218
+  },
+  {
+   "method": "GET",
+   "url": "http://127.0.0.1:9516/session/FFCB8549-258B-439B-AE1A-92168F926539/url",
+   "status": 200,
+   "location": null,
+   "failure": null,
+   "bytes": 65,
+   "ms": 91
+  },
+  {
+   "method": "POST",
+   "url": "http://127.0.0.1:9516/session/FFCB8549-258B-439B-AE1A-92168F926539/execute/sync",
+   "status": 200,
+   "location": null,
+   "failure": null,
+   "bytes": 77,
+   "ms": 124
+  }
+ ],
+ "proxy_saw_count": 13
+}
