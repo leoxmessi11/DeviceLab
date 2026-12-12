@@ -1,0 +1,3592 @@
+[
+ {
+  "t": 1797102592.309394,
+  "method": "GET",
+  "path": "/health",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "curl/8.5.0",
+   "Accept": "*/*"
+  }
+ },
+ {
+  "t": 1797102999.1591647,
+  "method": "GET",
+  "path": "/native/hello",
+  "query": {
+   "d": "vivo",
+   "n": "0"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "X-DeviceLab-Test": "native-probe",
+   "User-Agent": "Dalvik/2.1.0 (Linux; U; Android 14; sdk_gphone64_x86_64 Build/UE1A.230829.050)",
+   "Host": "localhost:8765",
+   "Connection": "Keep-Alive",
+   "Accept-Encoding": "gzip"
+  }
+ },
+ {
+  "t": 1797102999.1636157,
+  "method": "GET",
+  "path": "/native/hello",
+  "query": {
+   "d": "vivo",
+   "n": "1"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "X-DeviceLab-Test": "native-probe",
+   "User-Agent": "Dalvik/2.1.0 (Linux; U; Android 14; sdk_gphone64_x86_64 Build/UE1A.230829.050)",
+   "Host": "localhost:8765",
+   "Connection": "Keep-Alive",
+   "Accept-Encoding": "gzip"
+  }
+ },
+ {
+  "t": 1797102999.1678698,
+  "method": "GET",
+  "path": "/native/hello",
+  "query": {
+   "d": "vivo",
+   "n": "2"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "X-DeviceLab-Test": "native-probe",
+   "User-Agent": "Dalvik/2.1.0 (Linux; U; Android 14; sdk_gphone64_x86_64 Build/UE1A.230829.050)",
+   "Host": "localhost:8765",
+   "Connection": "Keep-Alive",
+   "Accept-Encoding": "gzip"
+  }
+ },
+ {
+  "t": 1797102999.1845527,
+  "method": "GET",
+  "path": "/native/hello",
+  "query": {
+   "d": "vivo",
+   "n": "3"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "X-DeviceLab-Test": "native-probe",
+   "User-Agent": "Dalvik/2.1.0 (Linux; U; Android 14; sdk_gphone64_x86_64 Build/UE1A.230829.050)",
+   "Host": "localhost:8765",
+   "Connection": "Keep-Alive",
+   "Accept-Encoding": "gzip"
+  }
+ },
+ {
+  "t": 1797102999.2015016,
+  "method": "GET",
+  "path": "/native/hello",
+  "query": {
+   "d": "vivo",
+   "n": "4"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "X-DeviceLab-Test": "native-probe",
+   "User-Agent": "Dalvik/2.1.0 (Linux; U; Android 14; sdk_gphone64_x86_64 Build/UE1A.230829.050)",
+   "Host": "localhost:8765",
+   "Connection": "Keep-Alive",
+   "Accept-Encoding": "gzip"
+  }
+ },
+ {
+  "t": 1797103013.7757306,
+  "method": "POST",
+  "path": "/native/report",
+  "query": {
+   "d": "vivo"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Content-Type": "application/json",
+   "X-DeviceLab-Test": "native-probe",
+   "User-Agent": "Dalvik/2.1.0 (Linux; U; Android 14; sdk_gphone64_x86_64 Build/UE1A.230829.050)",
+   "Host": "localhost:8765",
+   "Connection": "Keep-Alive",
+   "Accept-Encoding": "gzip",
+   "Content-Length": "12001"
+  }
+ },
+ {
+  "t": 1797103327.822134,
+  "method": "GET",
+  "path": "/inspect",
+  "query": {
+   "d": "vivo-chrome"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "none",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "hi-IN,hi;q=0.9,en-US;q=0.8,en;q=0.7"
+  }
+ },
+ {
+  "t": 1797103327.9632916,
+  "method": "POST",
+  "path": "/collect",
+  "query": {
+   "d": "vivo-chrome",
+   "kind": "lifecycle"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "94",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/inspect?d=vivo-chrome",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "hi-IN,hi;q=0.9,en-US;q=0.8,en;q=0.7"
+  },
+  "body": "{\"d\":\"vivo-chrome\",\"kind\":\"lifecycle\",\"at\":1797103327720,\"event\":\"pageshow\",\"persisted\":false}"
+ },
+ {
+  "t": 1797103327.9650545,
+  "method": "POST",
+  "path": "/collect",
+  "query": {
+   "d": "vivo-chrome",
+   "kind": "lifecycle"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "73",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/inspect?d=vivo-chrome",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "hi-IN,hi;q=0.9,en-US;q=0.8,en;q=0.7"
+  },
+  "body": "{\"d\":\"vivo-chrome\",\"kind\":\"lifecycle\",\"at\":1797103327724,\"event\":\"focus\"}"
+ },
+ {
+  "t": 1797103327.9655094,
+  "method": "POST",
+  "path": "/collect",
+  "query": {
+   "d": "vivo-chrome",
+   "kind": "lifecycle"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "73",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/inspect?d=vivo-chrome",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "hi-IN,hi;q=0.9,en-US;q=0.8,en;q=0.7"
+  },
+  "body": "{\"d\":\"vivo-chrome\",\"kind\":\"lifecycle\",\"at\":1797103327723,\"event\":\"focus\"}"
+ },
+ {
+  "t": 1797103329.477909,
+  "method": "GET",
+  "path": "/favicon.ico",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Accept": "image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "no-cors",
+   "Sec-Fetch-Dest": "image",
+   "Referer": "http://localhost:8765/inspect?d=vivo-chrome",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "hi-IN,hi;q=0.9,en-US;q=0.8,en;q=0.7"
+  }
+ },
+ {
+  "t": 1797103329.5104487,
+  "method": "GET",
+  "path": "/sw.js",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Cache-Control": "max-age=0",
+   "Accept": "*/*",
+   "Service-Worker": "script",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "same-origin",
+   "Sec-Fetch-Dest": "serviceworker",
+   "Referer": "http://localhost:8765/inspect?d=vivo-chrome",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "hi-IN,hi;q=0.9,en-US;q=0.8,en;q=0.7",
+   "Cookie": "inspect_vivo-chrome=v1797103329252"
+  }
+ },
+ {
+  "t": 1797103332.2161112,
+  "method": "POST",
+  "path": "/collect",
+  "query": {
+   "d": "vivo-chrome",
+   "kind": "lifecycle"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "72",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/inspect?d=vivo-chrome",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "hi-IN,hi;q=0.9,en-US;q=0.8,en;q=0.7",
+   "Cookie": "inspect_vivo-chrome=v1797103329252; inspect_first=1797103329295"
+  },
+  "body": "{\"d\":\"vivo-chrome\",\"kind\":\"lifecycle\",\"at\":1797103331984,\"event\":\"blur\"}"
+ },
+ {
+  "t": 1797103337.217966,
+  "method": "POST",
+  "path": "/collect",
+  "query": {
+   "d": "vivo-chrome",
+   "kind": "inspect"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "4615",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/inspect?d=vivo-chrome",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "hi-IN,hi;q=0.9,en-US;q=0.8,en;q=0.7",
+   "Cookie": "inspect_vivo-chrome=v1797103329252; inspect_first=1797103329295"
+  }
+ },
+ {
+  "t": 1797103338.9405043,
+  "method": "POST",
+  "path": "/collect",
+  "query": {
+   "d": "vivo-chrome",
+   "kind": "lifecycle"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "73",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/inspect?d=vivo-chrome",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "hi-IN,hi;q=0.9,en-US;q=0.8,en;q=0.7",
+   "Cookie": "inspect_vivo-chrome=v1797103329252; inspect_first=1797103329295"
+  },
+  "body": "{\"d\":\"vivo-chrome\",\"kind\":\"lifecycle\",\"at\":1797103338708,\"event\":\"focus\"}"
+ },
+ {
+  "t": 1797103339.5083008,
+  "method": "POST",
+  "path": "/collect",
+  "query": {
+   "d": "vivo-chrome",
+   "kind": "interaction"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "296",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/inspect?d=vivo-chrome",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "hi-IN,hi;q=0.9,en-US;q=0.8,en;q=0.7",
+   "Cookie": "inspect_vivo-chrome=v1797103329252; inspect_first=1797103329295"
+  },
+  "body": "{\"d\":\"vivo-chrome\",\"kind\":\"interaction\",\"at\":1797103339275,\"gesture\":{\"n\":1,\"type\":\"touch\",\"isTrusted\":true,\"origin\":\"automation\",\"webdriver\":true,\"points\":[[46,412,0,0.5],[374,432,43000,0.5]],\"durationMs\":567000,\"kind\":\"swipe right\",\"pathPx\":329,\"straightPx\":329,\"speedPxPerS\":1,\"pointCount\":2}}"
+ },
+ {
+  "t": 1797103341.0248804,
+  "method": "POST",
+  "path": "/collect",
+  "query": {
+   "d": "vivo-chrome",
+   "kind": "interaction"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "399",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/inspect?d=vivo-chrome",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "hi-IN,hi;q=0.9,en-US;q=0.8,en;q=0.7",
+   "Cookie": "inspect_vivo-chrome=v1797103329252; inspect_first=1797103329295"
+  },
+  "body": "{\"d\":\"vivo-chrome\",\"kind\":\"interaction\",\"at\":1797103340792,\"gesture\":{\"n\":2,\"type\":\"touch\",\"isTrusted\":false,\"origin\":\"simulated\",\"webdriver\":true,\"points\":[[36,413,0,0.5],[56,413,0,0.5],[76,413,0,0.5],[96,413,0,0.5],[116,413,0,0.5],[136,413,0,0.5],[156,413,0,0.5],[176,413,0,0.5],[196,413,0,0.5]],\"durationMs\":0,\"kind\":\"swipe right\",\"pathPx\":160,\"straightPx\":160,\"speedPxPerS\":null,\"pointCount\":9}}"
+ },
+ {
+  "t": 1797103345.4931085,
+  "method": "POST",
+  "path": "/collect",
+  "query": {
+   "d": "vivo-chrome",
+   "kind": "typing"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "135",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/inspect?d=vivo-chrome",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "hi-IN,hi;q=0.9,en-US;q=0.8,en;q=0.7",
+   "Cookie": "inspect_vivo-chrome=v1797103329252; inspect_first=1797103329295"
+  },
+  "body": "{\"d\":\"vivo-chrome\",\"kind\":\"typing\",\"at\":1797103345242,\"keys\":9,\"trusted\":9,\"gapsMs\":[0,1,19,9,0,1,8,14],\"meanGapMs\":7,\"webdriver\":true}"
+ },
+ {
+  "t": 1797103345.946552,
+  "method": "POST",
+  "path": "/collect",
+  "query": {
+   "d": "vivo-chrome",
+   "kind": "scroll"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "131",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/inspect?d=vivo-chrome",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "hi-IN,hi;q=0.9,en-US;q=0.8,en;q=0.7",
+   "Cookie": "inspect_vivo-chrome=v1797103329252; inspect_first=1797103329295"
+  },
+  "body": "{\"d\":\"vivo-chrome\",\"kind\":\"scroll\",\"at\":1797103345692,\"events\":1,\"distancePx\":93.33333587646484,\"direction\":\"down\",\"speedPxPerS\":5}"
+ },
+ {
+  "t": 1797103348.1871283,
+  "method": "POST",
+  "path": "/collect",
+  "query": {
+   "d": "vivo-chrome",
+   "kind": "lifecycle"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "85",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/inspect?d=vivo-chrome",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "hi-IN,hi;q=0.9,en-US;q=0.8,en;q=0.7",
+   "Cookie": "inspect_vivo-chrome=v1797103329252; inspect_first=1797103329295"
+  },
+  "body": "{\"d\":\"vivo-chrome\",\"kind\":\"lifecycle\",\"at\":1797103347916,\"event\":\"visibility hidden\"}"
+ },
+ {
+  "t": 1797103349.5969143,
+  "method": "POST",
+  "path": "/collect",
+  "query": {
+   "d": "vivo-chrome",
+   "kind": "lifecycle"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "86",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/inspect?d=vivo-chrome",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "hi-IN,hi;q=0.9,en-US;q=0.8,en;q=0.7",
+   "Cookie": "inspect_vivo-chrome=v1797103329252; inspect_first=1797103329295"
+  },
+  "body": "{\"d\":\"vivo-chrome\",\"kind\":\"lifecycle\",\"at\":1797103349354,\"event\":\"visibility visible\"}"
+ },
+ {
+  "t": 1797103352.5615046,
+  "method": "GET",
+  "path": "/report",
+  "query": {
+   "d": "vivo-chrome"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103355.9891708,
+  "method": "GET",
+  "path": "/register",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "none",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "hi-IN,hi;q=0.9,en-US;q=0.8,en;q=0.7"
+  }
+ },
+ {
+  "t": 1797103356.2517965,
+  "method": "GET",
+  "path": "/favicon.ico",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Accept": "image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "no-cors",
+   "Sec-Fetch-Dest": "image",
+   "Referer": "http://localhost:8765/register",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "hi-IN,hi;q=0.9,en-US;q=0.8,en;q=0.7"
+  }
+ },
+ {
+  "t": 1797103357.6639376,
+  "method": "POST",
+  "path": "/register",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "34",
+   "Cache-Control": "max-age=0",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "Origin": "http://localhost:8765",
+   "Content-Type": "application/x-www-form-urlencoded",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Referer": "http://localhost:8765/register",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "hi-IN,hi;q=0.9,en-US;q=0.8,en;q=0.7"
+  },
+  "body": "username=lab-vivo&password=pw-vivo"
+ },
+ {
+  "t": 1797103359.3292015,
+  "method": "GET",
+  "path": "/login",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "none",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "hi-IN,hi;q=0.9,en-US;q=0.8,en;q=0.7",
+   "Cookie": "sid=2dd1fe791b215606fa016132"
+  }
+ },
+ {
+  "t": 1797103360.942168,
+  "method": "POST",
+  "path": "/login",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "32",
+   "Cache-Control": "max-age=0",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "Origin": "http://localhost:8765",
+   "Content-Type": "application/x-www-form-urlencoded",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Referer": "http://localhost:8765/login",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "hi-IN,hi;q=0.9,en-US;q=0.8,en;q=0.7",
+   "Cookie": "sid=2dd1fe791b215606fa016132"
+  },
+  "body": "username=lab-vivo&password=wrong"
+ },
+ {
+  "t": 1797103362.542824,
+  "method": "GET",
+  "path": "/login",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "none",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "hi-IN,hi;q=0.9,en-US;q=0.8,en;q=0.7",
+   "Cookie": "sid=2dd1fe791b215606fa016132"
+  }
+ },
+ {
+  "t": 1797103364.106616,
+  "method": "POST",
+  "path": "/login",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "34",
+   "Cache-Control": "max-age=0",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "Origin": "http://localhost:8765",
+   "Content-Type": "application/x-www-form-urlencoded",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Referer": "http://localhost:8765/login",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "hi-IN,hi;q=0.9,en-US;q=0.8,en;q=0.7",
+   "Cookie": "sid=2dd1fe791b215606fa016132"
+  },
+  "body": "username=lab-vivo&password=pw-vivo"
+ },
+ {
+  "t": 1797103365.8610094,
+  "method": "GET",
+  "path": "/page2",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "none",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "hi-IN,hi;q=0.9,en-US;q=0.8,en;q=0.7",
+   "Cookie": "sid=5945388b807ff264c736a671"
+  }
+ },
+ {
+  "t": 1797103366.9696856,
+  "method": "GET",
+  "path": "/account",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "none",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "hi-IN,hi;q=0.9,en-US;q=0.8,en;q=0.7",
+   "Cookie": "sid=5945388b807ff264c736a671"
+  }
+ },
+ {
+  "t": 1797103368.2906282,
+  "method": "GET",
+  "path": "/account",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Cache-Control": "max-age=0",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "none",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "hi-IN,hi;q=0.9,en-US;q=0.8,en;q=0.7",
+   "Cookie": "sid=5945388b807ff264c736a671"
+  }
+ },
+ {
+  "t": 1797103369.7600384,
+  "method": "POST",
+  "path": "/account",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "20",
+   "Cache-Control": "max-age=0",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "Origin": "http://localhost:8765",
+   "Content-Type": "application/x-www-form-urlencoded",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Referer": "http://localhost:8765/account",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "hi-IN,hi;q=0.9,en-US;q=0.8,en;q=0.7",
+   "Cookie": "sid=5945388b807ff264c736a671"
+  },
+  "body": "display=Display+vivo"
+ },
+ {
+  "t": 1797103371.4282951,
+  "method": "GET",
+  "path": "/account",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "none",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "hi-IN,hi;q=0.9,en-US;q=0.8,en;q=0.7",
+   "Cookie": "sid=5945388b807ff264c736a671"
+  }
+ },
+ {
+  "t": 1797103372.8627071,
+  "method": "POST",
+  "path": "/logout",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "0",
+   "Cache-Control": "max-age=0",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "Origin": "http://localhost:8765",
+   "Content-Type": "application/x-www-form-urlencoded",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Referer": "http://localhost:8765/account",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "hi-IN,hi;q=0.9,en-US;q=0.8,en;q=0.7",
+   "Cookie": "sid=5945388b807ff264c736a671"
+  },
+  "body": ""
+ },
+ {
+  "t": 1797103374.444294,
+  "method": "GET",
+  "path": "/account",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "none",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "hi-IN,hi;q=0.9,en-US;q=0.8,en;q=0.7"
+  }
+ },
+ {
+  "t": 1797103375.5854905,
+  "method": "GET",
+  "path": "/links",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "none",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "hi-IN,hi;q=0.9,en-US;q=0.8,en;q=0.7"
+  }
+ },
+ {
+  "t": 1797103376.879221,
+  "method": "GET",
+  "path": "/page2",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Referer": "http://localhost:8765/links",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "hi-IN,hi;q=0.9,en-US;q=0.8,en;q=0.7"
+  }
+ },
+ {
+  "t": 1797103378.5406952,
+  "method": "GET",
+  "path": "/links",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "none",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "hi-IN,hi;q=0.9,en-US;q=0.8,en;q=0.7"
+  }
+ },
+ {
+  "t": 1797103380.1851873,
+  "method": "GET",
+  "path": "/page2",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-Dest": "document",
+   "Referer": "http://localhost:8765/links",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "hi-IN,hi;q=0.9,en-US;q=0.8,en;q=0.7"
+  }
+ },
+ {
+  "t": 1797103381.8992145,
+  "method": "GET",
+  "path": "/page2",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Cache-Control": "max-age=0",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Referer": "http://localhost:8765/links",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "hi-IN,hi;q=0.9,en-US;q=0.8,en;q=0.7"
+  }
+ },
+ {
+  "t": 1797103383.5916996,
+  "method": "GET",
+  "path": "/compat/long",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "none",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "hi-IN,hi;q=0.9,en-US;q=0.8,en;q=0.7"
+  }
+ },
+ {
+  "t": 1797103390.3792567,
+  "method": "GET",
+  "path": "/compat/video",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "none",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "hi-IN,hi;q=0.9,en-US;q=0.8,en;q=0.7"
+  }
+ },
+ {
+  "t": 1797103390.6567097,
+  "method": "GET",
+  "path": "/media/clip.mp4",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "Accept-Encoding": "identity;q=1, *;q=0",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Accept": "*/*",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "no-cors",
+   "Sec-Fetch-Dest": "video",
+   "Referer": "http://localhost:8765/compat/video",
+   "Accept-Language": "hi-IN,hi;q=0.9,en-US;q=0.8,en;q=0.7",
+   "Range": "bytes=0-"
+  }
+ },
+ {
+  "t": 1797103396.6776125,
+  "method": "GET",
+  "path": "/health",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Accept": "*/*",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/compat/video",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "hi-IN,hi;q=0.9,en-US;q=0.8,en;q=0.7"
+  }
+ },
+ {
+  "t": 1797103396.695534,
+  "method": "POST",
+  "path": "/collect",
+  "query": {
+   "d": "vivo-compat"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "12",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/compat/video",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "hi-IN,hi;q=0.9,en-US;q=0.8,en;q=0.7"
+  },
+  "body": "{\"compat\":1}"
+ },
+ {
+  "t": 1797103396.7835464,
+  "method": "GET",
+  "path": "/compat/long",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "none",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "hi-IN,hi;q=0.9,en-US;q=0.8,en;q=0.7"
+  }
+ },
+ {
+  "t": 1797103410.6135745,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "vivo",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103411.8121035,
+  "method": "GET",
+  "path": "/research",
+  "query": {
+   "d": "vivo",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "cross-site",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-Dest": "document",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "hi-IN,hi;q=0.9,en-US;q=0.8,en;q=0.7"
+  }
+ },
+ {
+  "t": 1797103412.0268915,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "vivo",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "48",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=vivo&mode=scripted",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "hi-IN,hi;q=0.9,en-US;q=0.8,en;q=0.7"
+  },
+  "body": "{\"kind\":\"step\",\"t\":48.7,\"data\":{\"step\":\"intro\"}}"
+ },
+ {
+  "t": 1797103412.322563,
+  "method": "GET",
+  "path": "/favicon.ico",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Accept": "image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "no-cors",
+   "Sec-Fetch-Dest": "image",
+   "Referer": "http://localhost:8765/research?d=vivo&mode=scripted",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "hi-IN,hi;q=0.9,en-US;q=0.8,en;q=0.7"
+  }
+ },
+ {
+  "t": 1797103417.7584968,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "vivo",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103419.7784853,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "vivo",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "80",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=vivo&mode=scripted",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "hi-IN,hi;q=0.9,en-US;q=0.8,en;q=0.7"
+  },
+  "body": "{\"kind\":\"calib\",\"t\":7800.9,\"data\":{\"x\":210,\"y\":386.7,\"dpr\":3,\"vw\":420,\"vh\":830}}"
+ },
+ {
+  "t": 1797103419.779632,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "vivo",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103419.7806003,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "vivo",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103419.7811258,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "vivo",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "49",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=vivo&mode=scripted",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "hi-IN,hi;q=0.9,en-US;q=0.8,en;q=0.7"
+  },
+  "body": "{\"kind\":\"step\",\"t\":7802.8,\"data\":{\"step\":\"taps\"}}"
+ },
+ {
+  "t": 1797103424.1323273,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "vivo",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "52",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=vivo&mode=scripted",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "hi-IN,hi;q=0.9,en-US;q=0.8,en;q=0.7"
+  },
+  "body": "{\"kind\":\"step\",\"t\":12154.5,\"data\":{\"step\":\"swipes\"}}"
+ },
+ {
+  "t": 1797103424.7321932,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "vivo",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103424.7329957,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "vivo",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103428.683299,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "vivo",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "50",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=vivo&mode=scripted",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "hi-IN,hi;q=0.9,en-US;q=0.8,en;q=0.7"
+  },
+  "body": "{\"kind\":\"step\",\"t\":16704.9,\"data\":{\"step\":\"feed\"}}"
+ },
+ {
+  "t": 1797103429.23724,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "vivo",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103429.2379541,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "vivo",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103429.238534,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "vivo",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103430.7285638,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "vivo",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103432.2819304,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "vivo",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103433.8158386,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "vivo",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103434.0116394,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "vivo",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "52",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=vivo&mode=scripted",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "hi-IN,hi;q=0.9,en-US;q=0.8,en;q=0.7"
+  },
+  "body": "{\"kind\":\"step\",\"t\":22033.1,\"data\":{\"step\":\"typing\"}}"
+ },
+ {
+  "t": 1797103434.0182261,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "vivo",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "70",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=vivo&mode=scripted",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "hi-IN,hi;q=0.9,en-US;q=0.8,en;q=0.7"
+  },
+  "body": "{\"kind\":\"layout\",\"t\":22039.3,\"data\":{\"input\":[210,419.0677089691162]}}"
+ },
+ {
+  "t": 1797103435.320182,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "vivo",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103435.3208733,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "vivo",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103435.3213966,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "vivo",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103441.554101,
+  "method": "POST",
+  "path": "/research/save",
+  "query": {
+   "d": "vivo",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "12123",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=vivo&mode=scripted",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "hi-IN,hi;q=0.9,en-US;q=0.8,en;q=0.7"
+  }
+ },
+ {
+  "t": 1797103441.562022,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "vivo",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "50",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=vivo&mode=scripted",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "hi-IN,hi;q=0.9,en-US;q=0.8,en;q=0.7"
+  },
+  "body": "{\"kind\":\"step\",\"t\":29436.6,\"data\":{\"step\":\"done\"}}"
+ },
+ {
+  "t": 1797103441.7776713,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "vivo",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "57",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=vivo&mode=scripted",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "hi-IN,hi;q=0.9,en-US;q=0.8,en;q=0.7"
+  },
+  "body": "{\"kind\":\"saved\",\"t\":29665.2,\"data\":{\"id\":\"e82f2645-284\"}}"
+ },
+ {
+  "t": 1797103442.4581163,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "vivo",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103442.4591315,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "vivo",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103446.0944238,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "vivo",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103447.4085524,
+  "method": "GET",
+  "path": "/research",
+  "query": {
+   "d": "vivo",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "cross-site",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-Dest": "document",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "hi-IN,hi;q=0.9,en-US;q=0.8,en;q=0.7"
+  }
+ },
+ {
+  "t": 1797103447.5735788,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "vivo",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "48",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=vivo&mode=simulated",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "hi-IN,hi;q=0.9,en-US;q=0.8,en;q=0.7"
+  },
+  "body": "{\"kind\":\"step\",\"t\":27.8,\"data\":{\"step\":\"intro\"}}"
+ },
+ {
+  "t": 1797103447.7462795,
+  "method": "GET",
+  "path": "/favicon.ico",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Accept": "image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "no-cors",
+   "Sec-Fetch-Dest": "image",
+   "Referer": "http://localhost:8765/research?d=vivo&mode=simulated",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "hi-IN,hi;q=0.9,en-US;q=0.8,en;q=0.7"
+  }
+ },
+ {
+  "t": 1797103453.627632,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "vivo",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103455.6491199,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "vivo",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103455.6499407,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "vivo",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "80",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=vivo&mode=simulated",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "hi-IN,hi;q=0.9,en-US;q=0.8,en;q=0.7"
+  },
+  "body": "{\"kind\":\"calib\",\"t\":8109.9,\"data\":{\"x\":210,\"y\":386.7,\"dpr\":3,\"vw\":420,\"vh\":830}}"
+ },
+ {
+  "t": 1797103455.6512506,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "vivo",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "49",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=vivo&mode=simulated",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "hi-IN,hi;q=0.9,en-US;q=0.8,en;q=0.7"
+  },
+  "body": "{\"kind\":\"step\",\"t\":8112.6,\"data\":{\"step\":\"taps\"}}"
+ },
+ {
+  "t": 1797103456.6504529,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "vivo",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103456.6510854,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "vivo",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103456.6515968,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "vivo",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103457.1525836,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "vivo",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103457.6536858,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "vivo",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103458.1549408,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "vivo",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103458.656109,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "vivo",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103459.157298,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "vivo",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103459.6584573,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "vivo",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103459.8194387,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "vivo",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "52",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=vivo&mode=simulated",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "hi-IN,hi;q=0.9,en-US;q=0.8,en;q=0.7"
+  },
+  "body": "{\"kind\":\"step\",\"t\":12280.4,\"data\":{\"step\":\"swipes\"}}"
+ },
+ {
+  "t": 1797103460.1615818,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "vivo",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103460.6669135,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "vivo",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103461.1682749,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "vivo",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103461.6725614,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "vivo",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103462.1739194,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "vivo",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103462.6750338,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "vivo",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103463.1761987,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "vivo",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103463.2834253,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "vivo",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "50",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=vivo&mode=simulated",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "hi-IN,hi;q=0.9,en-US;q=0.8,en;q=0.7"
+  },
+  "body": "{\"kind\":\"step\",\"t\":15744.2,\"data\":{\"step\":\"feed\"}}"
+ },
+ {
+  "t": 1797103463.6782596,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "vivo",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103464.1866145,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "vivo",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103464.6915522,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "vivo",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103465.1986222,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "vivo",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103465.3385503,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "vivo",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "52",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=vivo&mode=simulated",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "hi-IN,hi;q=0.9,en-US;q=0.8,en;q=0.7"
+  },
+  "body": "{\"kind\":\"step\",\"t\":17782.3,\"data\":{\"step\":\"typing\"}}"
+ },
+ {
+  "t": 1797103465.359567,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "vivo",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "70",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=vivo&mode=simulated",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "hi-IN,hi;q=0.9,en-US;q=0.8,en;q=0.7"
+  },
+  "body": "{\"kind\":\"layout\",\"t\":17798.5,\"data\":{\"input\":[210,391.0677089691162]}}"
+ },
+ {
+  "t": 1797103465.7020817,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "vivo",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103466.2065952,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "vivo",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103466.7146564,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "vivo",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103467.2187684,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "vivo",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103467.722544,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "vivo",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103467.9662526,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "vivo",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "50",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=vivo&mode=simulated",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "hi-IN,hi;q=0.9,en-US;q=0.8,en;q=0.7"
+  },
+  "body": "{\"kind\":\"step\",\"t\":20427.3,\"data\":{\"step\":\"done\"}}"
+ },
+ {
+  "t": 1797103467.9681218,
+  "method": "POST",
+  "path": "/research/save",
+  "query": {
+   "d": "vivo",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "5546",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=vivo&mode=simulated",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "hi-IN,hi;q=0.9,en-US;q=0.8,en;q=0.7"
+  }
+ },
+ {
+  "t": 1797103467.973116,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "vivo",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "57",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=vivo&mode=simulated",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "hi-IN,hi;q=0.9,en-US;q=0.8,en;q=0.7"
+  },
+  "body": "{\"kind\":\"saved\",\"t\":20434.6,\"data\":{\"id\":\"f8d3275c-3b3\"}}"
+ },
+ {
+  "t": 1797103468.2293272,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "vivo",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103468.235536,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "vivo",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103471.5690854,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "vivo",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103473.0740912,
+  "method": "GET",
+  "path": "/research",
+  "query": {
+   "d": "vivo",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "cross-site",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-Dest": "document",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "hi-IN,hi;q=0.9,en-US;q=0.8,en;q=0.7"
+  }
+ },
+ {
+  "t": 1797103473.278631,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "vivo",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "48",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=vivo&mode=replay",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "hi-IN,hi;q=0.9,en-US;q=0.8,en;q=0.7"
+  },
+  "body": "{\"kind\":\"step\",\"t\":18.6,\"data\":{\"step\":\"intro\"}}"
+ },
+ {
+  "t": 1797103473.4952934,
+  "method": "GET",
+  "path": "/favicon.ico",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Accept": "image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "no-cors",
+   "Sec-Fetch-Dest": "image",
+   "Referer": "http://localhost:8765/research?d=vivo&mode=replay",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "hi-IN,hi;q=0.9,en-US;q=0.8,en;q=0.7"
+  }
+ },
+ {
+  "t": 1797103479.3911815,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "vivo",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103481.4118814,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "vivo",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103481.4146335,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "vivo",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "80",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=vivo&mode=replay",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "hi-IN,hi;q=0.9,en-US;q=0.8,en;q=0.7"
+  },
+  "body": "{\"kind\":\"calib\",\"t\":8184.1,\"data\":{\"x\":210,\"y\":386.7,\"dpr\":3,\"vw\":420,\"vh\":830}}"
+ },
+ {
+  "t": 1797103481.4150019,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "vivo",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "47",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=vivo&mode=replay",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "hi-IN,hi;q=0.9,en-US;q=0.8,en;q=0.7"
+  },
+  "body": "{\"kind\":\"step\",\"t\":8186,\"data\":{\"step\":\"taps\"}}"
+ },
+ {
+  "t": 1797103482.4129982,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "vivo",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103482.4136264,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "vivo",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103482.6500125,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "vivo",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103483.543783,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "vivo",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103484.3843265,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "vivo",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103485.1569479,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "vivo",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103486.0468886,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "vivo",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103486.9755805,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "vivo",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103487.832848,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "vivo",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103488.6974492,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "vivo",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103489.128074,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "vivo",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "52",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=vivo&mode=replay",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "hi-IN,hi;q=0.9,en-US;q=0.8,en;q=0.7"
+  },
+  "body": "{\"kind\":\"step\",\"t\":15898.7,\"data\":{\"step\":\"swipes\"}}"
+ },
+ {
+  "t": 1797103489.6489844,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "vivo",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103489.6496787,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "vivo",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103489.650188,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "vivo",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103491.0332637,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "vivo",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103492.3112755,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "vivo",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103493.540564,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "vivo",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103494.7892127,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "vivo",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "50",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=vivo&mode=replay",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "hi-IN,hi;q=0.9,en-US;q=0.8,en;q=0.7"
+  },
+  "body": "{\"kind\":\"step\",\"t\":21559.3,\"data\":{\"step\":\"feed\"}}"
+ },
+ {
+  "t": 1797103495.0516164,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "vivo",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103495.052295,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "vivo",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103495.05282,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "vivo",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103496.5695143,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "vivo",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103498.0563009,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "vivo",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103499.541342,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "vivo",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103500.2816129,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "vivo",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "52",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=vivo&mode=replay",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "hi-IN,hi;q=0.9,en-US;q=0.8,en;q=0.7"
+  },
+  "body": "{\"kind\":\"step\",\"t\":27010.6,\"data\":{\"step\":\"typing\"}}"
+ },
+ {
+  "t": 1797103500.282445,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "vivo",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "70",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=vivo&mode=replay",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "hi-IN,hi;q=0.9,en-US;q=0.8,en;q=0.7"
+  },
+  "body": "{\"kind\":\"layout\",\"t\":27021.4,\"data\":{\"input\":[210,419.0677089691162]}}"
+ },
+ {
+  "t": 1797103501.0256617,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "vivo",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103501.029766,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "vivo",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103501.0326314,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "vivo",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103516.2085545,
+  "method": "POST",
+  "path": "/research/save",
+  "query": {
+   "d": "vivo",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "10024",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=vivo&mode=replay",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "hi-IN,hi;q=0.9,en-US;q=0.8,en;q=0.7"
+  }
+ },
+ {
+  "t": 1797103516.2125323,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "vivo",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "50",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=vivo&mode=replay",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "hi-IN,hi;q=0.9,en-US;q=0.8,en;q=0.7"
+  },
+  "body": "{\"kind\":\"step\",\"t\":42962.3,\"data\":{\"step\":\"done\"}}"
+ },
+ {
+  "t": 1797103516.3229775,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "vivo",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "57",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=vivo&mode=replay",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "hi-IN,hi;q=0.9,en-US;q=0.8,en;q=0.7"
+  },
+  "body": "{\"kind\":\"saved\",\"t\":43018.2,\"data\":{\"id\":\"b58fc0fd-847\"}}"
+ },
+ {
+  "t": 1797103517.2369153,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "vivo",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103517.2380445,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "vivo",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103520.5732841,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "vivo",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103520.574178,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "vivo",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103520.5749402,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "vivo",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103520.575753,
+  "method": "GET",
+  "path": "/research/sessions",
+  "query": {
+   "d": "vivo"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103520.581836,
+  "method": "GET",
+  "path": "/report",
+  "query": {
+   "d": "vivo"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103523.654864,
+  "method": "GET",
+  "path": "/native/all",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "curl/8.5.0",
+   "Accept": "*/*"
+  }
+ }
+]

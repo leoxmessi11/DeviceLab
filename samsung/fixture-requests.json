@@ -1,0 +1,4090 @@
+[
+ {
+  "t": 1797102545.2463136,
+  "method": "GET",
+  "path": "/health",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "curl/8.5.0",
+   "Accept": "*/*"
+  }
+ },
+ {
+  "t": 1797102999.2395864,
+  "method": "GET",
+  "path": "/native/hello",
+  "query": {
+   "d": "samsung",
+   "n": "0"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "X-DeviceLab-Test": "native-probe",
+   "User-Agent": "Dalvik/2.1.0 (Linux; U; Android 14; sdk_gphone64_x86_64 Build/UE1A.230829.050)",
+   "Host": "localhost:8765",
+   "Connection": "Keep-Alive",
+   "Accept-Encoding": "gzip"
+  }
+ },
+ {
+  "t": 1797102999.2448692,
+  "method": "GET",
+  "path": "/native/hello",
+  "query": {
+   "d": "samsung",
+   "n": "1"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "X-DeviceLab-Test": "native-probe",
+   "User-Agent": "Dalvik/2.1.0 (Linux; U; Android 14; sdk_gphone64_x86_64 Build/UE1A.230829.050)",
+   "Host": "localhost:8765",
+   "Connection": "Keep-Alive",
+   "Accept-Encoding": "gzip"
+  }
+ },
+ {
+  "t": 1797102999.2523549,
+  "method": "GET",
+  "path": "/native/hello",
+  "query": {
+   "d": "samsung",
+   "n": "2"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "X-DeviceLab-Test": "native-probe",
+   "User-Agent": "Dalvik/2.1.0 (Linux; U; Android 14; sdk_gphone64_x86_64 Build/UE1A.230829.050)",
+   "Host": "localhost:8765",
+   "Connection": "Keep-Alive",
+   "Accept-Encoding": "gzip"
+  }
+ },
+ {
+  "t": 1797102999.2696505,
+  "method": "GET",
+  "path": "/native/hello",
+  "query": {
+   "d": "samsung",
+   "n": "3"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "X-DeviceLab-Test": "native-probe",
+   "User-Agent": "Dalvik/2.1.0 (Linux; U; Android 14; sdk_gphone64_x86_64 Build/UE1A.230829.050)",
+   "Host": "localhost:8765",
+   "Connection": "Keep-Alive",
+   "Accept-Encoding": "gzip"
+  }
+ },
+ {
+  "t": 1797102999.2753892,
+  "method": "GET",
+  "path": "/native/hello",
+  "query": {
+   "d": "samsung",
+   "n": "4"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "X-DeviceLab-Test": "native-probe",
+   "User-Agent": "Dalvik/2.1.0 (Linux; U; Android 14; sdk_gphone64_x86_64 Build/UE1A.230829.050)",
+   "Host": "localhost:8765",
+   "Connection": "Keep-Alive",
+   "Accept-Encoding": "gzip"
+  }
+ },
+ {
+  "t": 1797103013.895634,
+  "method": "POST",
+  "path": "/native/report",
+  "query": {
+   "d": "samsung"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Content-Type": "application/json",
+   "X-DeviceLab-Test": "native-probe",
+   "User-Agent": "Dalvik/2.1.0 (Linux; U; Android 14; sdk_gphone64_x86_64 Build/UE1A.230829.050)",
+   "Host": "localhost:8765",
+   "Connection": "Keep-Alive",
+   "Accept-Encoding": "gzip",
+   "Content-Length": "12051"
+  }
+ },
+ {
+  "t": 1797103304.1407225,
+  "method": "GET",
+  "path": "/inspect",
+  "query": {
+   "d": "samsung-chrome"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "none",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7"
+  }
+ },
+ {
+  "t": 1797103304.4734697,
+  "method": "POST",
+  "path": "/collect",
+  "query": {
+   "d": "samsung-chrome",
+   "kind": "lifecycle"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "97",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/inspect?d=samsung-chrome",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7"
+  },
+  "body": "{\"d\":\"samsung-chrome\",\"kind\":\"lifecycle\",\"at\":1797103304280,\"event\":\"pageshow\",\"persisted\":false}"
+ },
+ {
+  "t": 1797103305.8059952,
+  "method": "GET",
+  "path": "/favicon.ico",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Accept": "image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "no-cors",
+   "Sec-Fetch-Dest": "image",
+   "Referer": "http://localhost:8765/inspect?d=samsung-chrome",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7"
+  }
+ },
+ {
+  "t": 1797103306.1543067,
+  "method": "GET",
+  "path": "/sw.js",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Cache-Control": "max-age=0",
+   "Accept": "*/*",
+   "Service-Worker": "script",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "same-origin",
+   "Sec-Fetch-Dest": "serviceworker",
+   "Referer": "http://localhost:8765/inspect?d=samsung-chrome",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7",
+   "Cookie": "inspect_samsung-chrome=v1797103305773"
+  }
+ },
+ {
+  "t": 1797103309.0629978,
+  "method": "POST",
+  "path": "/collect",
+  "query": {
+   "d": "samsung-chrome",
+   "kind": "lifecycle"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "75",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/inspect?d=samsung-chrome",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7",
+   "Cookie": "inspect_samsung-chrome=v1797103305773; inspect_first=1797103305996"
+  },
+  "body": "{\"d\":\"samsung-chrome\",\"kind\":\"lifecycle\",\"at\":1797103308881,\"event\":\"blur\"}"
+ },
+ {
+  "t": 1797103314.0641184,
+  "method": "POST",
+  "path": "/collect",
+  "query": {
+   "d": "samsung-chrome",
+   "kind": "inspect"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "4588",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/inspect?d=samsung-chrome",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7",
+   "Cookie": "inspect_samsung-chrome=v1797103305773; inspect_first=1797103305996"
+  }
+ },
+ {
+  "t": 1797103314.926666,
+  "method": "POST",
+  "path": "/collect",
+  "query": {
+   "d": "samsung-chrome",
+   "kind": "scroll"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "136",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/inspect?d=samsung-chrome",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7",
+   "Cookie": "inspect_samsung-chrome=v1797103305773; inspect_first=1797103305996"
+  },
+  "body": "{\"d\":\"samsung-chrome\",\"kind\":\"scroll\",\"at\":1797103314745,\"events\":1,\"distancePx\":104.26667022705078,\"direction\":\"down\",\"speedPxPerS\":11}"
+ },
+ {
+  "t": 1797103315.4300168,
+  "method": "POST",
+  "path": "/collect",
+  "query": {
+   "d": "samsung-chrome",
+   "kind": "lifecycle"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "76",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/inspect?d=samsung-chrome",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7",
+   "Cookie": "inspect_samsung-chrome=v1797103305773; inspect_first=1797103305996"
+  },
+  "body": "{\"d\":\"samsung-chrome\",\"kind\":\"lifecycle\",\"at\":1797103315247,\"event\":\"focus\"}"
+ },
+ {
+  "t": 1797103315.9966671,
+  "method": "POST",
+  "path": "/collect",
+  "query": {
+   "d": "samsung-chrome",
+   "kind": "interaction"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "299",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/inspect?d=samsung-chrome",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7",
+   "Cookie": "inspect_samsung-chrome=v1797103305773; inspect_first=1797103305996"
+  },
+  "body": "{\"d\":\"samsung-chrome\",\"kind\":\"interaction\",\"at\":1797103315814,\"gesture\":{\"n\":1,\"type\":\"touch\",\"isTrusted\":true,\"origin\":\"automation\",\"webdriver\":true,\"points\":[[46,364,0,0.5],[338,384,42000,0.5]],\"durationMs\":564000,\"kind\":\"swipe right\",\"pathPx\":293,\"straightPx\":293,\"speedPxPerS\":1,\"pointCount\":2}}"
+ },
+ {
+  "t": 1797103317.5196512,
+  "method": "POST",
+  "path": "/collect",
+  "query": {
+   "d": "samsung-chrome",
+   "kind": "interaction"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "402",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/inspect?d=samsung-chrome",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7",
+   "Cookie": "inspect_samsung-chrome=v1797103305773; inspect_first=1797103305996"
+  },
+  "body": "{\"d\":\"samsung-chrome\",\"kind\":\"interaction\",\"at\":1797103317334,\"gesture\":{\"n\":2,\"type\":\"touch\",\"isTrusted\":false,\"origin\":\"simulated\",\"webdriver\":true,\"points\":[[36,364,0,0.5],[56,364,0,0.5],[76,364,0,0.5],[96,364,0,0.5],[116,364,0,0.5],[136,364,0,0.5],[156,364,0,0.5],[176,364,0,0.5],[196,364,0,0.5]],\"durationMs\":0,\"kind\":\"swipe right\",\"pathPx\":160,\"straightPx\":160,\"speedPxPerS\":null,\"pointCount\":9}}"
+ },
+ {
+  "t": 1797103322.1844213,
+  "method": "POST",
+  "path": "/collect",
+  "query": {
+   "d": "samsung-chrome",
+   "kind": "typing"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "136",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/inspect?d=samsung-chrome",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7",
+   "Cookie": "inspect_samsung-chrome=v1797103305773; inspect_first=1797103305996"
+  },
+  "body": "{\"d\":\"samsung-chrome\",\"kind\":\"typing\",\"at\":1797103321979,\"keys\":9,\"trusted\":9,\"gapsMs\":[0,5,0,0,0,1,0,0],\"meanGapMs\":1,\"webdriver\":true}"
+ },
+ {
+  "t": 1797103322.4920712,
+  "method": "POST",
+  "path": "/collect",
+  "query": {
+   "d": "samsung-chrome",
+   "kind": "scroll"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "136",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/inspect?d=samsung-chrome",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7",
+   "Cookie": "inspect_samsung-chrome=v1797103305773; inspect_first=1797103305996"
+  },
+  "body": "{\"d\":\"samsung-chrome\",\"kind\":\"scroll\",\"at\":1797103322261,\"events\":1,\"distancePx\":112.79999542236328,\"direction\":\"down\",\"speedPxPerS\":14}"
+ },
+ {
+  "t": 1797103325.0513363,
+  "method": "POST",
+  "path": "/collect",
+  "query": {
+   "d": "samsung-chrome",
+   "kind": "lifecycle"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "88",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/inspect?d=samsung-chrome",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7",
+   "Cookie": "inspect_samsung-chrome=v1797103305773; inspect_first=1797103305996"
+  },
+  "body": "{\"d\":\"samsung-chrome\",\"kind\":\"lifecycle\",\"at\":1797103324856,\"event\":\"visibility hidden\"}"
+ },
+ {
+  "t": 1797103326.2323837,
+  "method": "POST",
+  "path": "/collect",
+  "query": {
+   "d": "samsung-chrome",
+   "kind": "lifecycle"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "89",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/inspect?d=samsung-chrome",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7",
+   "Cookie": "inspect_samsung-chrome=v1797103305773; inspect_first=1797103305996"
+  },
+  "body": "{\"d\":\"samsung-chrome\",\"kind\":\"lifecycle\",\"at\":1797103326040,\"event\":\"visibility visible\"}"
+ },
+ {
+  "t": 1797103329.152474,
+  "method": "GET",
+  "path": "/report",
+  "query": {
+   "d": "samsung-chrome"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103333.0100675,
+  "method": "GET",
+  "path": "/register",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "none",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7"
+  }
+ },
+ {
+  "t": 1797103333.1834452,
+  "method": "GET",
+  "path": "/favicon.ico",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Accept": "image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "no-cors",
+   "Sec-Fetch-Dest": "image",
+   "Referer": "http://localhost:8765/register",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7"
+  }
+ },
+ {
+  "t": 1797103334.7726429,
+  "method": "POST",
+  "path": "/register",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "40",
+   "Cache-Control": "max-age=0",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "Origin": "http://localhost:8765",
+   "Content-Type": "application/x-www-form-urlencoded",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Referer": "http://localhost:8765/register",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7"
+  },
+  "body": "username=lab-samsung&password=pw-samsung"
+ },
+ {
+  "t": 1797103336.498321,
+  "method": "GET",
+  "path": "/login",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "none",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7",
+   "Cookie": "sid=d88cd1f4c74e5c1d53246e29"
+  }
+ },
+ {
+  "t": 1797103338.0724244,
+  "method": "POST",
+  "path": "/login",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "35",
+   "Cache-Control": "max-age=0",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "Origin": "http://localhost:8765",
+   "Content-Type": "application/x-www-form-urlencoded",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Referer": "http://localhost:8765/login",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7",
+   "Cookie": "sid=d88cd1f4c74e5c1d53246e29"
+  },
+  "body": "username=lab-samsung&password=wrong"
+ },
+ {
+  "t": 1797103339.668216,
+  "method": "GET",
+  "path": "/login",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "none",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7",
+   "Cookie": "sid=d88cd1f4c74e5c1d53246e29"
+  }
+ },
+ {
+  "t": 1797103341.394686,
+  "method": "POST",
+  "path": "/login",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "40",
+   "Cache-Control": "max-age=0",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "Origin": "http://localhost:8765",
+   "Content-Type": "application/x-www-form-urlencoded",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Referer": "http://localhost:8765/login",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7",
+   "Cookie": "sid=d88cd1f4c74e5c1d53246e29"
+  },
+  "body": "username=lab-samsung&password=pw-samsung"
+ },
+ {
+  "t": 1797103343.3978066,
+  "method": "GET",
+  "path": "/page2",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "none",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7",
+   "Cookie": "sid=17d2c9415d57342b4b59e5c8"
+  }
+ },
+ {
+  "t": 1797103344.5815737,
+  "method": "GET",
+  "path": "/account",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "none",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7",
+   "Cookie": "sid=17d2c9415d57342b4b59e5c8"
+  }
+ },
+ {
+  "t": 1797103345.914436,
+  "method": "GET",
+  "path": "/account",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Cache-Control": "max-age=0",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "none",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7",
+   "Cookie": "sid=17d2c9415d57342b4b59e5c8"
+  }
+ },
+ {
+  "t": 1797103347.4988704,
+  "method": "POST",
+  "path": "/account",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "23",
+   "Cache-Control": "max-age=0",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "Origin": "http://localhost:8765",
+   "Content-Type": "application/x-www-form-urlencoded",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Referer": "http://localhost:8765/account",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7",
+   "Cookie": "sid=17d2c9415d57342b4b59e5c8"
+  },
+  "body": "display=Display+samsung"
+ },
+ {
+  "t": 1797103349.2339997,
+  "method": "GET",
+  "path": "/account",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "none",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7",
+   "Cookie": "sid=17d2c9415d57342b4b59e5c8"
+  }
+ },
+ {
+  "t": 1797103350.7346401,
+  "method": "POST",
+  "path": "/logout",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "0",
+   "Cache-Control": "max-age=0",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "Origin": "http://localhost:8765",
+   "Content-Type": "application/x-www-form-urlencoded",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Referer": "http://localhost:8765/account",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7",
+   "Cookie": "sid=17d2c9415d57342b4b59e5c8"
+  },
+  "body": ""
+ },
+ {
+  "t": 1797103352.4014297,
+  "method": "GET",
+  "path": "/account",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "none",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7"
+  }
+ },
+ {
+  "t": 1797103353.6339664,
+  "method": "GET",
+  "path": "/links",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "none",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7"
+  }
+ },
+ {
+  "t": 1797103355.1597087,
+  "method": "GET",
+  "path": "/page2",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Referer": "http://localhost:8765/links",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7"
+  }
+ },
+ {
+  "t": 1797103356.9112446,
+  "method": "GET",
+  "path": "/links",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "none",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7"
+  }
+ },
+ {
+  "t": 1797103358.761551,
+  "method": "GET",
+  "path": "/page2",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-Dest": "document",
+   "Referer": "http://localhost:8765/links",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7"
+  }
+ },
+ {
+  "t": 1797103360.5788112,
+  "method": "GET",
+  "path": "/page2",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Cache-Control": "max-age=0",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Referer": "http://localhost:8765/links",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7"
+  }
+ },
+ {
+  "t": 1797103362.3267074,
+  "method": "GET",
+  "path": "/compat/long",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "none",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7"
+  }
+ },
+ {
+  "t": 1797103369.321067,
+  "method": "GET",
+  "path": "/compat/video",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "none",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7"
+  }
+ },
+ {
+  "t": 1797103369.5560377,
+  "method": "GET",
+  "path": "/media/clip.mp4",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "Accept-Encoding": "identity;q=1, *;q=0",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Accept": "*/*",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "no-cors",
+   "Sec-Fetch-Dest": "video",
+   "Referer": "http://localhost:8765/compat/video",
+   "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7",
+   "Range": "bytes=0-"
+  }
+ },
+ {
+  "t": 1797103376.0825093,
+  "method": "GET",
+  "path": "/health",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Accept": "*/*",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/compat/video",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7"
+  }
+ },
+ {
+  "t": 1797103376.0965834,
+  "method": "POST",
+  "path": "/collect",
+  "query": {
+   "d": "samsung-compat"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "12",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/compat/video",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7"
+  },
+  "body": "{\"compat\":1}"
+ },
+ {
+  "t": 1797103376.2129164,
+  "method": "GET",
+  "path": "/compat/long",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "none",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7"
+  }
+ },
+ {
+  "t": 1797103387.3726258,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103388.7791047,
+  "method": "GET",
+  "path": "/research",
+  "query": {
+   "d": "samsung",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "cross-site",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-Dest": "document",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7"
+  }
+ },
+ {
+  "t": 1797103389.3005216,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "samsung",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "48",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=samsung&mode=scripted",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7"
+  },
+  "body": "{\"kind\":\"step\",\"t\":45.5,\"data\":{\"step\":\"intro\"}}"
+ },
+ {
+  "t": 1797103389.3695166,
+  "method": "GET",
+  "path": "/favicon.ico",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Accept": "image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "no-cors",
+   "Sec-Fetch-Dest": "image",
+   "Referer": "http://localhost:8765/research?d=samsung&mode=scripted",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7"
+  }
+ },
+ {
+  "t": 1797103395.2191558,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103397.2441976,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "samsung",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "81",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=samsung&mode=scripted",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7"
+  },
+  "body": "{\"kind\":\"calib\",\"t\":7986.1,\"data\":{\"x\":192,\"y\":336,\"dpr\":3.75,\"vw\":384,\"vh\":728}}"
+ },
+ {
+  "t": 1797103397.244921,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103397.2459583,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103397.249142,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "samsung",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "49",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=samsung&mode=scripted",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7"
+  },
+  "body": "{\"kind\":\"step\",\"t\":7991.6,\"data\":{\"step\":\"taps\"}}"
+ },
+ {
+  "t": 1797103401.6425104,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "samsung",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "52",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=samsung&mode=scripted",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7"
+  },
+  "body": "{\"kind\":\"step\",\"t\":12385.2,\"data\":{\"step\":\"swipes\"}}"
+ },
+ {
+  "t": 1797103402.2425613,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103402.2433097,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103406.1914458,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "samsung",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "50",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=samsung&mode=scripted",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7"
+  },
+  "body": "{\"kind\":\"step\",\"t\":16934.7,\"data\":{\"step\":\"feed\"}}"
+ },
+ {
+  "t": 1797103406.7312706,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103406.7322278,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103406.7329109,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103408.2184145,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103409.7564352,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103411.275499,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103412.8574297,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103413.0507102,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "samsung",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "52",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=samsung&mode=scripted",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7"
+  },
+  "body": "{\"kind\":\"step\",\"t\":23782.3,\"data\":{\"step\":\"typing\"}}"
+ },
+ {
+  "t": 1797103413.0924306,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "samsung",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "85",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=samsung&mode=scripted",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7"
+  },
+  "body": "{\"kind\":\"layout\",\"t\":23801.2,\"data\":{\"input\":[192.00001525878906,373.5583438873291]}}"
+ },
+ {
+  "t": 1797103414.443813,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103414.4446845,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103414.445376,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103420.3939805,
+  "method": "POST",
+  "path": "/research/save",
+  "query": {
+   "d": "samsung",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "12240",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=samsung&mode=scripted",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7"
+  }
+ },
+ {
+  "t": 1797103420.394832,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "samsung",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "50",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=samsung&mode=scripted",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7"
+  },
+  "body": "{\"kind\":\"step\",\"t\":31119.3,\"data\":{\"step\":\"done\"}}"
+ },
+ {
+  "t": 1797103420.6367855,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "samsung",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "57",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=samsung&mode=scripted",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7"
+  },
+  "body": "{\"kind\":\"saved\",\"t\":31263.4,\"data\":{\"id\":\"1479c050-812\"}}"
+ },
+ {
+  "t": 1797103421.4200633,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103421.421448,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103425.3574393,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103427.0992894,
+  "method": "GET",
+  "path": "/research",
+  "query": {
+   "d": "samsung",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "cross-site",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-Dest": "document",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7"
+  }
+ },
+ {
+  "t": 1797103427.240824,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "samsung",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "48",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=samsung&mode=simulated",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7"
+  },
+  "body": "{\"kind\":\"step\",\"t\":34.6,\"data\":{\"step\":\"intro\"}}"
+ },
+ {
+  "t": 1797103427.4104707,
+  "method": "GET",
+  "path": "/favicon.ico",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Accept": "image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "no-cors",
+   "Sec-Fetch-Dest": "image",
+   "Referer": "http://localhost:8765/research?d=samsung&mode=simulated",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7"
+  }
+ },
+ {
+  "t": 1797103432.9848619,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103435.0108864,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "samsung",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "79",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=samsung&mode=simulated",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7"
+  },
+  "body": "{\"kind\":\"calib\",\"t\":7808,\"data\":{\"x\":192,\"y\":336,\"dpr\":3.75,\"vw\":384,\"vh\":728}}"
+ },
+ {
+  "t": 1797103435.0113237,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "samsung",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "49",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=samsung&mode=simulated",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7"
+  },
+  "body": "{\"kind\":\"step\",\"t\":7809.1,\"data\":{\"step\":\"taps\"}}"
+ },
+ {
+  "t": 1797103435.0158632,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103435.0165582,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103435.0171967,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103435.5181825,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103436.019542,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103436.5207868,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103437.0219684,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103437.5231454,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103438.0244288,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103438.5255375,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103439.0267658,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103439.1766899,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "samsung",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "52",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=samsung&mode=simulated",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7"
+  },
+  "body": "{\"kind\":\"step\",\"t\":11974.3,\"data\":{\"step\":\"swipes\"}}"
+ },
+ {
+  "t": 1797103439.5313895,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103440.0338228,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103440.5382419,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103441.0401378,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103441.542099,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103442.0433447,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103442.5445943,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103442.6642053,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "samsung",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "48",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=samsung&mode=simulated",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7"
+  },
+  "body": "{\"kind\":\"step\",\"t\":15462,\"data\":{\"step\":\"feed\"}}"
+ },
+ {
+  "t": 1797103443.0488472,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103443.5576391,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103444.061799,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103444.5647237,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103444.7084956,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "samsung",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "85",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=samsung&mode=simulated",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7"
+  },
+  "body": "{\"kind\":\"layout\",\"t\":17500.8,\"data\":{\"input\":[192.00001525878906,345.5583438873291]}}"
+ },
+ {
+  "t": 1797103444.7089753,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "samsung",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "52",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=samsung&mode=simulated",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7"
+  },
+  "body": "{\"kind\":\"step\",\"t\":17497.1,\"data\":{\"step\":\"typing\"}}"
+ },
+ {
+  "t": 1797103445.0690916,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103445.5744216,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103446.0784218,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103446.5875118,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103447.0927782,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103447.2976289,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "samsung",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "50",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=samsung&mode=simulated",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7"
+  },
+  "body": "{\"kind\":\"step\",\"t\":20087.6,\"data\":{\"step\":\"done\"}}"
+ },
+ {
+  "t": 1797103447.3158162,
+  "method": "POST",
+  "path": "/research/save",
+  "query": {
+   "d": "samsung",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "5559",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=samsung&mode=simulated",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7"
+  }
+ },
+ {
+  "t": 1797103447.4937446,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "samsung",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "57",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=samsung&mode=simulated",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7"
+  },
+  "body": "{\"kind\":\"saved\",\"t\":20165.9,\"data\":{\"id\":\"74f21f83-98e\"}}"
+ },
+ {
+  "t": 1797103447.595453,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103447.5974784,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103450.8864667,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103452.336527,
+  "method": "GET",
+  "path": "/research",
+  "query": {
+   "d": "samsung",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "cross-site",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-Dest": "document",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7"
+  }
+ },
+ {
+  "t": 1797103452.5697045,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "samsung",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "48",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=samsung&mode=replay",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7"
+  },
+  "body": "{\"kind\":\"step\",\"t\":91.5,\"data\":{\"step\":\"intro\"}}"
+ },
+ {
+  "t": 1797103452.8230755,
+  "method": "GET",
+  "path": "/favicon.ico",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Accept": "image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "no-cors",
+   "Sec-Fetch-Dest": "image",
+   "Referer": "http://localhost:8765/research?d=samsung&mode=replay",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7"
+  }
+ },
+ {
+  "t": 1797103458.7216487,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103460.7488837,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "samsung",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "81",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=samsung&mode=replay",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7"
+  },
+  "body": "{\"kind\":\"calib\",\"t\":8275.6,\"data\":{\"x\":192,\"y\":336,\"dpr\":3.75,\"vw\":384,\"vh\":728}}"
+ },
+ {
+  "t": 1797103460.74945,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "samsung",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "49",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=samsung&mode=replay",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7"
+  },
+  "body": "{\"kind\":\"step\",\"t\":8276.9,\"data\":{\"step\":\"taps\"}}"
+ },
+ {
+  "t": 1797103460.750301,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103460.7515397,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103461.0217872,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103464.5412703,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103465.4733746,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103466.3234425,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103467.2521117,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103468.1055284,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103469.0213654,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103469.8602948,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103470.2698479,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "samsung",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "52",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=samsung&mode=replay",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7"
+  },
+  "body": "{\"kind\":\"step\",\"t\":17800.8,\"data\":{\"step\":\"swipes\"}}"
+ },
+ {
+  "t": 1797103470.786447,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103470.7912903,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103470.7928007,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103472.4511328,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103476.1231234,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103477.7550266,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103479.224041,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103480.7560594,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103482.4129453,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103484.2753031,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103485.8755426,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103487.2392294,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "samsung",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "50",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=samsung&mode=replay",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7"
+  },
+  "body": "{\"kind\":\"step\",\"t\":34769.8,\"data\":{\"step\":\"feed\"}}"
+ },
+ {
+  "t": 1797103487.495283,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103487.496042,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103487.4968421,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103488.9941416,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103490.480223,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103492.0100746,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103493.5724092,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103494.296346,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "samsung",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "52",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=samsung&mode=replay",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7"
+  },
+  "body": "{\"kind\":\"step\",\"t\":41781.5,\"data\":{\"step\":\"typing\"}}"
+ },
+ {
+  "t": 1797103494.3088472,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "samsung",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "85",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=samsung&mode=replay",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7"
+  },
+  "body": "{\"kind\":\"layout\",\"t\":41785.4,\"data\":{\"input\":[192.00001525878906,373.5583438873291]}}"
+ },
+ {
+  "t": 1797103495.0894547,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103495.0938344,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103495.0983324,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103501.7528496,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103502.254268,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103502.7555,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103503.256696,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103503.7578633,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103504.2590904,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103504.7603884,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103505.2616453,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103505.7628546,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103506.2641437,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103506.7653747,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103507.2666097,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103507.7678556,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103508.2691817,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103508.770412,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103509.2715936,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103509.772865,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103510.2741525,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103510.7755346,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103511.2768335,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103511.778209,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103512.279699,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103512.7812274,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103513.2825234,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103513.7837985,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103514.2853582,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103514.7869446,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103515.2882037,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103515.7895277,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103516.2907956,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103516.7920177,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103520.185752,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103520.1870646,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103520.1880612,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "samsung",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103520.189088,
+  "method": "GET",
+  "path": "/research/sessions",
+  "query": {
+   "d": "samsung"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103520.1957777,
+  "method": "GET",
+  "path": "/report",
+  "query": {
+   "d": "samsung"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103526.5625463,
+  "method": "GET",
+  "path": "/native/all",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "curl/8.5.0",
+   "Accept": "*/*"
+  }
+ }
+]

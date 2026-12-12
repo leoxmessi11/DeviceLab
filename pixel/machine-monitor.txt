@@ -1,0 +1,336 @@
+19:09:38
+Mem:           15701         988        8290          43        6802       14712
+Swap:           7167           0        7167
+ 19:09:38 up 2 min,  0 user,  load average: 1.38, 0.66, 0.26
+[   31.466164] systemd-fstab-generator[1913]: Checking was requested for "ephemeral0", but it is not a device.
+[   31.466176] systemd-fstab-generator[1913]: x-systemd.device-timeout ignored for ephemeral0
+[  136.517878] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:3 across:4456444k SS
+19:09:58
+Mem:           15701        3397        5385          43        7299       12304
+Swap:           7167           0        7167
+ 19:09:58 up 2 min,  0 user,  load average: 1.52, 0.73, 0.29
+[   31.466164] systemd-fstab-generator[1913]: Checking was requested for "ephemeral0", but it is not a device.
+[   31.466176] systemd-fstab-generator[1913]: x-systemd.device-timeout ignored for ephemeral0
+[  136.517878] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:3 across:4456444k SS
+19:10:18
+Mem:           15701        5819        2627          43        7635        9882
+Swap:           7167           0        7167
+ 19:10:18 up 3 min,  0 user,  load average: 2.11, 0.91, 0.36
+[   31.466164] systemd-fstab-generator[1913]: Checking was requested for "ephemeral0", but it is not a device.
+[   31.466176] systemd-fstab-generator[1913]: x-systemd.device-timeout ignored for ephemeral0
+[  136.517878] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:3 across:4456444k SS
+19:10:38
+Mem:           15701        5937        2423          43        7720        9763
+Swap:           7167           0        7167
+ 19:10:38 up 3 min,  0 user,  load average: 3.16, 1.23, 0.47
+[   31.466164] systemd-fstab-generator[1913]: Checking was requested for "ephemeral0", but it is not a device.
+[   31.466176] systemd-fstab-generator[1913]: x-systemd.device-timeout ignored for ephemeral0
+[  136.517878] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:3 across:4456444k SS
+19:10:58
+Mem:           15701        6030        2160          43        7891        9670
+Swap:           7167           0        7167
+ 19:10:58 up 3 min,  0 user,  load average: 3.45, 1.44, 0.56
+[   31.466164] systemd-fstab-generator[1913]: Checking was requested for "ephemeral0", but it is not a device.
+[   31.466176] systemd-fstab-generator[1913]: x-systemd.device-timeout ignored for ephemeral0
+[  136.517878] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:3 across:4456444k SS
+19:11:18
+Mem:           15701        6084        1981          43        8016        9616
+Swap:           7167           0        7167
+ 19:11:18 up 4 min,  0 user,  load average: 4.03, 1.70, 0.67
+[   31.466164] systemd-fstab-generator[1913]: Checking was requested for "ephemeral0", but it is not a device.
+[   31.466176] systemd-fstab-generator[1913]: x-systemd.device-timeout ignored for ephemeral0
+[  136.517878] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:3 across:4456444k SS
+19:11:38
+Mem:           15701        6117        1890          44        8074        9583
+Swap:           7167           0        7167
+ 19:11:38 up 4 min,  0 user,  load average: 3.68, 1.77, 0.71
+[   31.466164] systemd-fstab-generator[1913]: Checking was requested for "ephemeral0", but it is not a device.
+[   31.466176] systemd-fstab-generator[1913]: x-systemd.device-timeout ignored for ephemeral0
+[  136.517878] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:3 across:4456444k SS
+19:11:58
+Mem:           15701        6270        1628          44        8183        9430
+Swap:           7167           0        7167
+ 19:11:58 up 4 min,  0 user,  load average: 4.18, 2.01, 0.81
+[   31.466164] systemd-fstab-generator[1913]: Checking was requested for "ephemeral0", but it is not a device.
+[   31.466176] systemd-fstab-generator[1913]: x-systemd.device-timeout ignored for ephemeral0
+[  136.517878] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:3 across:4456444k SS
+19:12:18
+Mem:           15701        6362        1521          44        8198        9338
+Swap:           7167           0        7167
+ 19:12:18 up 5 min,  0 user,  load average: 5.56, 2.47, 0.99
+[   31.466164] systemd-fstab-generator[1913]: Checking was requested for "ephemeral0", but it is not a device.
+[   31.466176] systemd-fstab-generator[1913]: x-systemd.device-timeout ignored for ephemeral0
+[  136.517878] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:3 across:4456444k SS
+19:12:38
+Mem:           15701        6371        1402          44        8309        9330
+Swap:           7167           0        7167
+ 19:12:38 up 5 min,  0 user,  load average: 4.54, 2.45, 1.02
+[   31.466164] systemd-fstab-generator[1913]: Checking was requested for "ephemeral0", but it is not a device.
+[   31.466176] systemd-fstab-generator[1913]: x-systemd.device-timeout ignored for ephemeral0
+[  136.517878] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:3 across:4456444k SS
+19:12:58
+Mem:           15701        6380        1323          44        8379        9321
+Swap:           7167           0        7167
+ 19:12:58 up 5 min,  0 user,  load average: 3.53, 2.35, 1.02
+[   31.466164] systemd-fstab-generator[1913]: Checking was requested for "ephemeral0", but it is not a device.
+[   31.466176] systemd-fstab-generator[1913]: x-systemd.device-timeout ignored for ephemeral0
+[  136.517878] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:3 across:4456444k SS
+19:13:18
+Mem:           15701        6524        1178          44        8379        9176
+Swap:           7167           0        7167
+ 19:13:18 up 6 min,  0 user,  load average: 3.07, 2.32, 1.03
+[   31.466164] systemd-fstab-generator[1913]: Checking was requested for "ephemeral0", but it is not a device.
+[   31.466176] systemd-fstab-generator[1913]: x-systemd.device-timeout ignored for ephemeral0
+[  136.517878] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:3 across:4456444k SS
+19:13:38
+Mem:           15701        6509        1193          44        8380        9192
+Swap:           7167           0        7167
+ 19:13:38 up 6 min,  0 user,  load average: 2.39, 2.21, 1.02
+[   31.466164] systemd-fstab-generator[1913]: Checking was requested for "ephemeral0", but it is not a device.
+[   31.466176] systemd-fstab-generator[1913]: x-systemd.device-timeout ignored for ephemeral0
+[  136.517878] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:3 across:4456444k SS
+19:13:58
+Mem:           15701        6512        1189          44        8380        9188
+Swap:           7167           0        7167
+ 19:13:58 up 6 min,  0 user,  load average: 1.71, 2.07, 1.00
+[   31.466164] systemd-fstab-generator[1913]: Checking was requested for "ephemeral0", but it is not a device.
+[   31.466176] systemd-fstab-generator[1913]: x-systemd.device-timeout ignored for ephemeral0
+[  136.517878] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:3 across:4456444k SS
+19:14:18
+Mem:           15701        6513        1188          44        8380        9187
+Swap:           7167           0        7167
+ 19:14:18 up 7 min,  0 user,  load average: 1.23, 1.93, 0.98
+[   31.466164] systemd-fstab-generator[1913]: Checking was requested for "ephemeral0", but it is not a device.
+[   31.466176] systemd-fstab-generator[1913]: x-systemd.device-timeout ignored for ephemeral0
+[  136.517878] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:3 across:4456444k SS
+19:14:38
+Mem:           15701        6511        1190          44        8381        9189
+Swap:           7167           0        7167
+ 19:14:38 up 7 min,  0 user,  load average: 0.88, 1.81, 0.96
+[   31.466164] systemd-fstab-generator[1913]: Checking was requested for "ephemeral0", but it is not a device.
+[   31.466176] systemd-fstab-generator[1913]: x-systemd.device-timeout ignored for ephemeral0
+[  136.517878] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:3 across:4456444k SS
+19:14:58
+Mem:           15701        6512        1190          44        8381        9189
+Swap:           7167           0        7167
+ 19:14:58 up 7 min,  0 user,  load average: 0.71, 1.71, 0.94
+[   31.466164] systemd-fstab-generator[1913]: Checking was requested for "ephemeral0", but it is not a device.
+[   31.466176] systemd-fstab-generator[1913]: x-systemd.device-timeout ignored for ephemeral0
+[  136.517878] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:3 across:4456444k SS
+19:15:18
+Mem:           15701        6512        1189          44        8381        9188
+Swap:           7167           0        7167
+ 19:15:18 up 8 min,  0 user,  load average: 0.51, 1.59, 0.92
+[   31.466164] systemd-fstab-generator[1913]: Checking was requested for "ephemeral0", but it is not a device.
+[   31.466176] systemd-fstab-generator[1913]: x-systemd.device-timeout ignored for ephemeral0
+[  136.517878] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:3 across:4456444k SS
+19:15:38
+Mem:           15701        6512        1188          44        8382        9188
+Swap:           7167           0        7167
+ 19:15:38 up 8 min,  0 user,  load average: 0.43, 1.51, 0.90
+[   31.466164] systemd-fstab-generator[1913]: Checking was requested for "ephemeral0", but it is not a device.
+[   31.466176] systemd-fstab-generator[1913]: x-systemd.device-timeout ignored for ephemeral0
+[  136.517878] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:3 across:4456444k SS
+19:15:58
+Mem:           15701        6513        1188          44        8382        9188
+Swap:           7167           0        7167
+ 19:15:58 up 8 min,  0 user,  load average: 0.31, 1.41, 0.88
+[   31.466164] systemd-fstab-generator[1913]: Checking was requested for "ephemeral0", but it is not a device.
+[   31.466176] systemd-fstab-generator[1913]: x-systemd.device-timeout ignored for ephemeral0
+[  136.517878] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:3 across:4456444k SS
+19:16:18
+Mem:           15701        6513        1187          44        8382        9188
+Swap:           7167           0        7167
+ 19:16:18 up 9 min,  0 user,  load average: 0.22, 1.31, 0.86
+[   31.466164] systemd-fstab-generator[1913]: Checking was requested for "ephemeral0", but it is not a device.
+[   31.466176] systemd-fstab-generator[1913]: x-systemd.device-timeout ignored for ephemeral0
+[  136.517878] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:3 across:4456444k SS
+19:16:38
+Mem:           15701        6513        1187          44        8382        9187
+Swap:           7167           0        7167
+ 19:16:38 up 9 min,  0 user,  load average: 0.22, 1.24, 0.85
+[   31.466164] systemd-fstab-generator[1913]: Checking was requested for "ephemeral0", but it is not a device.
+[   31.466176] systemd-fstab-generator[1913]: x-systemd.device-timeout ignored for ephemeral0
+[  136.517878] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:3 across:4456444k SS
+19:16:58
+Mem:           15701        6513        1186          44        8383        9188
+Swap:           7167           0        7167
+ 19:16:58 up 9 min,  0 user,  load average: 1.04, 1.35, 0.89
+[   31.466164] systemd-fstab-generator[1913]: Checking was requested for "ephemeral0", but it is not a device.
+[   31.466176] systemd-fstab-generator[1913]: x-systemd.device-timeout ignored for ephemeral0
+[  136.517878] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:3 across:4456444k SS
+19:17:18
+Mem:           15701        6513        1185          44        8384        9187
+Swap:           7167           0        7167
+ 19:17:18 up 10 min,  0 user,  load average: 0.82, 1.27, 0.88
+[   31.466164] systemd-fstab-generator[1913]: Checking was requested for "ephemeral0", but it is not a device.
+[   31.466176] systemd-fstab-generator[1913]: x-systemd.device-timeout ignored for ephemeral0
+[  136.517878] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:3 across:4456444k SS
+19:17:38
+Mem:           15701        6514        1183          44        8385        9187
+Swap:           7167           0        7167
+ 19:17:38 up 10 min,  0 user,  load average: 0.58, 1.19, 0.86
+[   31.466164] systemd-fstab-generator[1913]: Checking was requested for "ephemeral0", but it is not a device.
+[   31.466176] systemd-fstab-generator[1913]: x-systemd.device-timeout ignored for ephemeral0
+[  136.517878] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:3 across:4456444k SS
+19:17:58
+Mem:           15701        6515        1182          44        8386        9186
+Swap:           7167           0        7167
+ 19:17:58 up 10 min,  0 user,  load average: 0.42, 1.11, 0.84
+[   31.466164] systemd-fstab-generator[1913]: Checking was requested for "ephemeral0", but it is not a device.
+[   31.466176] systemd-fstab-generator[1913]: x-systemd.device-timeout ignored for ephemeral0
+[  136.517878] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:3 across:4456444k SS
+19:18:18
+Mem:           15701        6516        1180          44        8386        9185
+Swap:           7167           0        7167
+ 19:18:18 up 11 min,  0 user,  load average: 0.30, 1.04, 0.82
+[   31.466164] systemd-fstab-generator[1913]: Checking was requested for "ephemeral0", but it is not a device.
+[   31.466176] systemd-fstab-generator[1913]: x-systemd.device-timeout ignored for ephemeral0
+[  136.517878] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:3 across:4456444k SS
+19:18:38
+Mem:           15701        6517        1180          44        8386        9184
+Swap:           7167           0        7167
+ 19:18:38 up 11 min,  0 user,  load average: 0.21, 0.97, 0.80
+[   31.466164] systemd-fstab-generator[1913]: Checking was requested for "ephemeral0", but it is not a device.
+[   31.466176] systemd-fstab-generator[1913]: x-systemd.device-timeout ignored for ephemeral0
+[  136.517878] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:3 across:4456444k SS
+19:18:58
+Mem:           15701        6518        1179          44        8386        9183
+Swap:           7167           0        7167
+ 19:18:58 up 11 min,  0 user,  load average: 0.39, 0.96, 0.80
+[   31.466164] systemd-fstab-generator[1913]: Checking was requested for "ephemeral0", but it is not a device.
+[   31.466176] systemd-fstab-generator[1913]: x-systemd.device-timeout ignored for ephemeral0
+[  136.517878] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:3 across:4456444k SS
+19:19:18
+Mem:           15701        6518        1178          44        8386        9183
+Swap:           7167           0        7167
+ 19:19:18 up 12 min,  0 user,  load average: 0.41, 0.93, 0.79
+[   31.466164] systemd-fstab-generator[1913]: Checking was requested for "ephemeral0", but it is not a device.
+[   31.466176] systemd-fstab-generator[1913]: x-systemd.device-timeout ignored for ephemeral0
+[  136.517878] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:3 across:4456444k SS
+19:19:38
+Mem:           15701        6519        1177          44        8386        9182
+Swap:           7167           0        7167
+ 19:19:38 up 12 min,  0 user,  load average: 0.29, 0.87, 0.78
+[   31.466164] systemd-fstab-generator[1913]: Checking was requested for "ephemeral0", but it is not a device.
+[   31.466176] systemd-fstab-generator[1913]: x-systemd.device-timeout ignored for ephemeral0
+[  136.517878] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:3 across:4456444k SS
+19:19:58
+Mem:           15701        6520        1176          44        8386        9181
+Swap:           7167           0        7167
+ 19:19:58 up 12 min,  0 user,  load average: 0.21, 0.81, 0.76
+[   31.466164] systemd-fstab-generator[1913]: Checking was requested for "ephemeral0", but it is not a device.
+[   31.466176] systemd-fstab-generator[1913]: x-systemd.device-timeout ignored for ephemeral0
+[  136.517878] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:3 across:4456444k SS
+19:20:18
+Mem:           15701        6519        1177          44        8386        9182
+Swap:           7167           0        7167
+ 19:20:18 up 13 min,  0 user,  load average: 0.22, 0.77, 0.75
+[   31.466164] systemd-fstab-generator[1913]: Checking was requested for "ephemeral0", but it is not a device.
+[   31.466176] systemd-fstab-generator[1913]: x-systemd.device-timeout ignored for ephemeral0
+[  136.517878] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:3 across:4456444k SS
+19:20:38
+Mem:           15701        6517        1179          44        8386        9184
+Swap:           7167           0        7167
+ 19:20:38 up 13 min,  0 user,  load average: 0.15, 0.72, 0.73
+[   31.466164] systemd-fstab-generator[1913]: Checking was requested for "ephemeral0", but it is not a device.
+[   31.466176] systemd-fstab-generator[1913]: x-systemd.device-timeout ignored for ephemeral0
+[  136.517878] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:3 across:4456444k SS
+19:20:58
+Mem:           15701        6517        1179          44        8387        9184
+Swap:           7167           0        7167
+ 19:20:58 up 13 min,  0 user,  load average: 0.70, 0.81, 0.76
+[   31.466164] systemd-fstab-generator[1913]: Checking was requested for "ephemeral0", but it is not a device.
+[   31.466176] systemd-fstab-generator[1913]: x-systemd.device-timeout ignored for ephemeral0
+[  136.517878] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:3 across:4456444k SS
+19:21:18
+Mem:           15701        6515        1180          44        8387        9185
+Swap:           7167           0        7167
+ 19:21:18 up 14 min,  0 user,  load average: 0.50, 0.75, 0.74
+[   31.466164] systemd-fstab-generator[1913]: Checking was requested for "ephemeral0", but it is not a device.
+[   31.466176] systemd-fstab-generator[1913]: x-systemd.device-timeout ignored for ephemeral0
+[  136.517878] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:3 across:4456444k SS
+19:21:38
+Mem:           15701        6515        1180          44        8388        9186
+Swap:           7167           0        7167
+ 19:21:38 up 14 min,  0 user,  load average: 0.50, 0.74, 0.73
+[   31.466164] systemd-fstab-generator[1913]: Checking was requested for "ephemeral0", but it is not a device.
+[   31.466176] systemd-fstab-generator[1913]: x-systemd.device-timeout ignored for ephemeral0
+[  136.517878] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:3 across:4456444k SS
+19:21:58
+Mem:           15701        6719         971          84        8433        8982
+Swap:           7167           0        7167
+ 19:21:58 up 14 min,  0 user,  load average: 0.97, 0.83, 0.76
+[   31.466164] systemd-fstab-generator[1913]: Checking was requested for "ephemeral0", but it is not a device.
+[   31.466176] systemd-fstab-generator[1913]: x-systemd.device-timeout ignored for ephemeral0
+[  136.517878] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:3 across:4456444k SS
+19:22:18
+Mem:           15701        6887         766          84        8469        8814
+Swap:           7167           0        7167
+ 19:22:18 up 15 min,  0 user,  load average: 2.19, 1.11, 0.86
+[   31.466164] systemd-fstab-generator[1913]: Checking was requested for "ephemeral0", but it is not a device.
+[   31.466176] systemd-fstab-generator[1913]: x-systemd.device-timeout ignored for ephemeral0
+[  136.517878] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:3 across:4456444k SS
+19:22:38
+Mem:           15701        6866         776          84        8480        8834
+Swap:           7167           0        7167
+ 19:22:38 up 15 min,  0 user,  load average: 1.70, 1.06, 0.85
+[   31.466164] systemd-fstab-generator[1913]: Checking was requested for "ephemeral0", but it is not a device.
+[   31.466176] systemd-fstab-generator[1913]: x-systemd.device-timeout ignored for ephemeral0
+[  136.517878] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:3 across:4456444k SS
+19:22:58
+Mem:           15701        6871         766          85        8486        8830
+Swap:           7167           0        7167
+ 19:22:58 up 15 min,  0 user,  load average: 1.80, 1.13, 0.87
+[   31.466164] systemd-fstab-generator[1913]: Checking was requested for "ephemeral0", but it is not a device.
+[   31.466176] systemd-fstab-generator[1913]: x-systemd.device-timeout ignored for ephemeral0
+[  136.517878] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:3 across:4456444k SS
+19:23:18
+Mem:           15701        6876         760          85        8487        8825
+Swap:           7167           0        7167
+ 19:23:19 up 16 min,  0 user,  load average: 2.39, 1.30, 0.93
+[   31.466164] systemd-fstab-generator[1913]: Checking was requested for "ephemeral0", but it is not a device.
+[   31.466176] systemd-fstab-generator[1913]: x-systemd.device-timeout ignored for ephemeral0
+[  136.517878] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:3 across:4456444k SS
+19:23:39
+Mem:           15701        6870         765          85        8488        8830
+Swap:           7167           0        7167
+ 19:23:39 up 16 min,  0 user,  load average: 2.30, 1.34, 0.96
+[   31.466164] systemd-fstab-generator[1913]: Checking was requested for "ephemeral0", but it is not a device.
+[   31.466176] systemd-fstab-generator[1913]: x-systemd.device-timeout ignored for ephemeral0
+[  136.517878] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:3 across:4456444k SS
+19:23:59
+Mem:           15701        6870         760          85        8492        8830
+Swap:           7167           0        7167
+ 19:23:59 up 16 min,  0 user,  load average: 2.02, 1.35, 0.97
+[   31.466164] systemd-fstab-generator[1913]: Checking was requested for "ephemeral0", but it is not a device.
+[   31.466176] systemd-fstab-generator[1913]: x-systemd.device-timeout ignored for ephemeral0
+[  136.517878] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:3 across:4456444k SS
+19:24:19
+Mem:           15701        6868         761          85        8493        8832
+Swap:           7167           0        7167
+ 19:24:19 up 17 min,  0 user,  load average: 2.44, 1.49, 1.02
+[   31.466164] systemd-fstab-generator[1913]: Checking was requested for "ephemeral0", but it is not a device.
+[   31.466176] systemd-fstab-generator[1913]: x-systemd.device-timeout ignored for ephemeral0
+[  136.517878] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:3 across:4456444k SS
+19:24:39
+Mem:           15701        6873         756          85        8494        8828
+Swap:           7167           0        7167
+ 19:24:39 up 17 min,  0 user,  load average: 2.87, 1.66, 1.09
+[   31.466164] systemd-fstab-generator[1913]: Checking was requested for "ephemeral0", but it is not a device.
+[   31.466176] systemd-fstab-generator[1913]: x-systemd.device-timeout ignored for ephemeral0
+[  136.517878] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:3 across:4456444k SS
+19:24:59
+Mem:           15701        6870         754          85        8498        8830
+Swap:           7167           0        7167
+ 19:24:59 up 17 min,  0 user,  load average: 3.68, 1.92, 1.18
+[   31.466164] systemd-fstab-generator[1913]: Checking was requested for "ephemeral0", but it is not a device.
+[   31.466176] systemd-fstab-generator[1913]: x-systemd.device-timeout ignored for ephemeral0
+[  136.517878] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:3 across:4456444k SS
+19:25:19
+Mem:           15701        6872         752          85        8499        8828
+Swap:           7167           0        7167
+ 19:25:19 up 18 min,  0 user,  load average: 3.13, 1.92, 1.20
+[   31.466164] systemd-fstab-generator[1913]: Checking was requested for "ephemeral0", but it is not a device.
+[   31.466176] systemd-fstab-generator[1913]: x-systemd.device-timeout ignored for ephemeral0
+[  136.517878] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:3 across:4456444k SS

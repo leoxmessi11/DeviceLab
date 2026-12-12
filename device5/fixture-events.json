@@ -1,0 +1,20 @@
+[
+ {
+  "event": "register",
+  "user": "lab-device5",
+  "ua": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36"
+ },
+ {
+  "event": "login",
+  "user": "lab-device5"
+ },
+ {
+  "event": "settings",
+  "user": "lab-device5",
+  "display": "Display device5"
+ },
+ {
+  "event": "logout",
+  "user": "lab-device5"
+ }
+]
