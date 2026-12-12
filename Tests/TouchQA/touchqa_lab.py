@@ -1,0 +1,628 @@
+"""Touch QA: touchscreen functionality tests on each emulated phone, driven by the lab and measured by the page.
+
+Every gesture is sent by the lab and carries a source label (the lab's own ground truth):
+  os-input/adb      Android's `input` command: events injected through InputManager (Android flags them as injected)
+  os-input/driver   Linux touchscreen events written with `sendevent` into the emulator's virtual touchscreen
+                    (path written by this file's fixed, documented formulas: "model-generated")
+  replay/driver     a recorded human gesture from the research dataset, scaled to the pad and written the same way
+None of them is a person. The page only reports what it saw; the lab compares that with what it sent.
+
+Plans are a pure function of the seed (recorded in the results), so any run can be repeated with --touchqa-seed.
+The gesture formulas and parameter ranges below are fixed in code. Nothing here reads the human-vs-generated
+comparison (Tests/TouchQA/compare.py) or tunes any parameter toward human statistics.
+"""
+import hashlib
+import json
+import math
+import random
+import statistics
+import time
+import zlib
+
+SITE = "http://127.0.0.1:8765"
+LOCAL = "http://localhost:8765"
+
+# Each phone's own accessibility and display settings (Settings > Accessibility > touch & hold delay; font size).
+DEVICE_CONFIG = {
+    "samsung": {"font_scale": 1.1, "long_press_timeout": 500},
+    "pixel": {"font_scale": 1.0, "long_press_timeout": 400},
+    "xiaomi": {"font_scale": 1.3, "long_press_timeout": 1000},
+    "vivo": {"font_scale": 0.9, "long_press_timeout": 600},
+    "device5": {"font_scale": 1.15, "long_press_timeout": 1500},
+}
+SHUFFLED = ["targets", "longpress", "fling", "hswipe", "typing", "nav", "pad"]
+
+
+def device_seed(base, device_id):
+    return zlib.crc32(("%s/%s" % (base, device_id)).encode()) & 0x7FFFFFFF
+
+
+def min_jerk(t):
+    return 10 * t ** 3 - 15 * t ** 4 + 6 * t ** 5
+
+
+def model_path(spec):
+    """A specified test movement in pad fractions: minimum-jerk timing along a straight line bent by `bend`
+    (a fixed textbook motion profile, not fitted to anyone's data). Returns [(t_ms, fx, fy)]."""
+    (x0, y0), (x1, y1), ms, step, bend = spec["from"], spec["to"], spec["ms"], spec["step_ms"], spec["bend"]
+    n = max(2, int(ms / step))
+    dx, dy = x1 - x0, y1 - y0
+    nx, ny = -dy, dx
+    out = []
+    for k in range(n + 1):
+        u = k / n
+        s = min_jerk(u)
+        b = bend * math.sin(math.pi * s)
+        out.append((round(u * ms, 1), x0 + dx * s + nx * b, y0 + dy * s + ny * b))
+    return out
+
+
+def plan(seed, profile_id, human_swipes):
+    """The whole test plan for one phone. Same seed -> same plan."""
+    rnd = random.Random(seed)
+    order = SHUFFLED[:]
+    rnd.shuffle(order)
+    order.append("rotate")   # last: the page reflows when the screen turns
+    cfg = DEVICE_CONFIG.get(profile_id, {"font_scale": 1.0, "long_press_timeout": 500})
+    P = {"seed": seed, "order": order, "config": cfg}
+    # targets: 8 sizes (48 CSS px = Android's recommended minimum, down to 10 px), placed apart from each other
+    sizes = [48, 40, 32, 24, 20, 16, 12, 10]
+    rnd.shuffle(sizes)
+    spots = []
+    while len(spots) < len(sizes):
+        p = (round(rnd.uniform(.15, .85), 3), round(rnd.uniform(.22, .88), 3))
+        if all(abs(p[0] - q[0]) > .18 or abs(p[1] - q[1]) > .1 for q in spots):
+            spots.append(p)
+    targets = [[x, y, s] for (x, y), s in zip(spots, sizes)]
+    taps = []
+    for k, t in enumerate(targets):
+        src = rnd.choice(["os-input/adb", "os-input/driver"])
+        if k < 3:   # a deliberate near miss first: must NOT activate the target, then the tap that should
+            ang = rnd.uniform(0, 2 * math.pi)
+            off = t[2] / 2 + 10
+            taps.append({"target": k, "dx": round(off * math.cos(ang), 1), "dy": round(off * math.sin(ang), 1), "expect_click": False, "source": src})
+        taps.append({"target": k, "dx": 0, "dy": 0, "expect_click": True, "source": src})
+    P["targets"] = {"targets": targets, "taps": taps}
+    lpt = cfg["long_press_timeout"]
+    holds = [{"ms": 120, "expect_menu": False}, {"ms": max(lpt - 250, 150), "expect_menu": False},
+             {"ms": lpt + 600, "expect_menu": True}, {"ms": lpt + 1200, "expect_menu": True}]
+    for h in holds:
+        h["source"] = rnd.choice(["os-input/adb", "os-input/driver"])
+    rnd.shuffle(holds)
+    P["longpress"] = {"holds": holds, "long_press_timeout": lpt}
+    fl = [{"kind": "drag", "dist": round(rnd.uniform(.22, .35), 3), "ms": rnd.randint(700, 1000), "dir": 1} for _ in range(2)]
+    fl += [{"kind": "fling", "dist": round(rnd.uniform(.3, .45), 3), "ms": rnd.randint(60, 140), "dir": 1} for _ in range(3)]
+    rnd.shuffle(fl)
+    fl.append({"kind": "fling", "dist": .35, "ms": 100, "dir": -1})
+    for f in fl:
+        f["source"] = "os-input/adb"
+    P["fling"] = {"gestures": fl}
+    sw = []
+    for k in range(6):
+        d = rnd.choice([-1, 1])
+        css = rnd.randint(15, 35) if k == 2 else rnd.randint(80, 220)   # one below the page's 50 px threshold
+        sw.append({"dx_css": d * css, "ms": rnd.randint(150, 450), "y": round(rnd.uniform(.3, .7), 3), "source": rnd.choice(["os-input/adb", "os-input/driver"])})
+    P["hswipe"] = {"swipes": sw}
+    P["typing"] = {"steps": [["text", "tesr"], ["del", 1], ["text", "t case"]], "expect": "test case"}
+    P["nav"] = {"steps": ["go", "go", "back", "back"], "expect": [0, 1, 2, 1, 0]}
+    pads = []
+    for k in range(2):
+        a = (round(rnd.uniform(.15, .35), 3), round(rnd.uniform(.25, .75), 3))
+        b = (round(rnd.uniform(.65, .85), 3), round(rnd.uniform(.25, .75), 3))
+        spec = {"from": a, "to": b, "ms": rnd.randint(300, 700), "step_ms": rnd.choice([8, 12, 16]), "bend": round(rnd.uniform(-.25, .25), 3)}
+        pads.append({"id": "model-%d" % k, "source": "os-input/driver", "spec": spec, "repeat": 2})
+    pads.append({"id": "adb-line", "source": "os-input/adb", "spec": {"from": (.2, .4), "to": (.8, .6), "ms": 400}, "repeat": 2})
+    for k, h in enumerate(human_swipes[:3]):
+        pads.append({"id": "replay-%d" % k, "source": "replay/driver", "human": h, "repeat": 1})
+    P["pad"] = {"paths": pads}
+    P["rotate"] = {"taps_before": 3, "taps_after": 1}
+    P["hash"] = hashlib.sha256(json.dumps({k: v for k, v in P.items() if k != "seed"}, sort_keys=True, default=str).encode()).hexdigest()[:16]
+    return P
+
+
+def human_swipes(sessions):
+    """Swipe gestures from the human research dataset (read only). Each keeps its session id and its own points."""
+    out = []
+    for s in sessions:
+        vw, vh = (s.get("env") or {}).get("viewport") or [0, 0]
+        for g in s.get("gestures") or []:
+            pts = [p for p in g.get("pts") or [] if p[1] or p[2]]
+            if g.get("task") == "swipes" and len(pts) >= 4 and vw:
+                out.append({"session": s.get("id"), "pts": [[p[0], p[1], p[2]] for p in pts]})
+    return out
+
+
+# ---------------- measuring
+
+def pctl(v, q):
+    if not v:
+        return None
+    v = sorted(v)
+    return round(v[min(len(v) - 1, int(q * (len(v) - 1) + .5))], 1)
+
+
+def interp(path, t):
+    """path [(t, x, y)] sorted by t; position at time t."""
+    if t <= path[0][0]:
+        return path[0][1:]
+    for (ta, xa, ya), (tb, xb, yb) in zip(path, path[1:]):
+        if ta <= t <= tb:
+            u = 0 if tb == ta else (t - ta) / (tb - ta)
+            return xa + (xb - xa) * u, ya + (yb - ya) * u
+    return path[-1][1:]
+
+
+def seg_dist(p, a, b):
+    ax, ay = a; bx, by = b; px, py = p
+    dx, dy = bx - ax, by - ay
+    L = dx * dx + dy * dy
+    u = 0 if L == 0 else max(0, min(1, ((px - ax) * dx + (py - ay) * dy) / L))
+    return math.hypot(px - (ax + u * dx), py - (ay + u * dy))
+
+
+def fidelity(spec_css, seen):
+    """spec_css [(t, x, y)] what the lab meant to draw; seen [(t, x, y)] what the page recorded. CSS px and ms."""
+    if not seen:
+        return {"registered": False}
+    line = [p[1:] for p in spec_css]
+    spatial = [min(seg_dist(p[1:], a, b) for a, b in zip(line, line[1:])) for p in seen] if len(line) > 1 else [0]
+    T = max(1e-6, spec_css[-1][0]); D = max(1e-6, seen[-1][0])
+    timed = [math.hypot(p[1] - q[0], p[2] - q[1]) for p in seen for q in [interp(spec_css, p[0] * T / D)]]
+    gaps = [b[0] - a[0] for a, b in zip(seen, seen[1:]) if b[0] > a[0]]
+    sgaps = [b[0] - a[0] for a, b in zip(spec_css, spec_css[1:])]
+    return {"registered": True, "points_seen": len(seen), "points_specified": len(spec_css),
+            "start_error_px": round(math.hypot(seen[0][1] - spec_css[0][1], seen[0][2] - spec_css[0][2]), 1),
+            "end_error_px": round(math.hypot(seen[-1][1] - spec_css[-1][1], seen[-1][2] - spec_css[-1][2]), 1),
+            "path_dev_mean_px": round(statistics.mean(spatial), 2), "path_dev_max_px": round(max(spatial), 1),
+            "shape_error_mean_px": round(statistics.mean(timed), 2),
+            "duration_specified_ms": round(T, 1), "duration_seen_ms": round(D, 1), "duration_ratio": round(D / T, 3),
+            "sample_gap_specified_ms": pctl(sgaps, .5), "sample_gap_seen_ms": pctl(gaps, .5)}
+
+
+def path_between(a, b):
+    """Mean distance between two recorded paths at the same relative time (repeatability)."""
+    if not a or not b:
+        return None
+    Ta, Tb = max(1e-6, a[-1][0]), max(1e-6, b[-1][0])
+    d = [math.hypot(p[1] - q[0], p[2] - q[1]) for p in a for q in [interp(b, p[0] * Tb / Ta)]]
+    return {"mean_px": round(statistics.mean(d), 2), "max_px": round(max(d), 1), "duration_diff_ms": round(abs(Ta - Tb), 1)}
+
+
+# ---------------- running on one phone
+
+class TouchQA:
+    def __init__(self, dev, base_seed, humans):
+        self.d = dev
+        self.id = dev.p["id"]
+        self.seed = device_seed(base_seed, self.id)
+        self.humans = human_swipes(humans)
+        self.P = plan(self.seed, self.id, self.humans)
+        self.log = []        # what the lab sent, in order, with source labels
+        self.t_events = 0.0
+
+    # -- page plumbing
+    def events(self, kind):
+        from urllib.parse import quote
+        ev = _http(SITE + "/touchqa/events?d=%s&kind=%s" % (quote(self.id), kind)) or []
+        return ev if isinstance(ev, list) else []
+
+    def wait_event(self, kind, pred=lambda e: True, seconds=20):
+        t0 = time.time()
+        while time.time() - t0 < seconds:
+            got = [e for e in self.events(kind) if pred(e)]
+            if got:
+                return got[-1]
+            time.sleep(.4)
+        return None
+
+    def cmd(self, task, params=None):
+        r = _http(SITE + "/touchqa/cmd?d=" + self.id, {"task": task, "params": params or {}})
+        n = (r or {}).get("n")
+        lay = self.wait_event("layout", lambda e: (e.get("data") or {}).get("n") == n, 20) if task != "end" else None
+        if task != "end" and not lay:
+            raise RuntimeError("the page did not show task %s" % task)
+        return n, (lay or {}).get("data")
+
+    def to_screen(self, x, y):
+        m = self.m
+        return m["ox"] + x * m["dpr"], m["oy"] + y * m["dpr"]
+
+    # -- input
+    def tap(self, x, y, source, hold_ms=None):
+        sx, sy = self.to_screen(x, y)
+        self.log.append({"at": round(time.time(), 3), "what": "tap" if not hold_ms else "hold %d ms" % hold_ms, "css": [round(x, 1), round(y, 1)], "source": source})
+        if source == "os-input/adb":
+            if hold_ms:
+                self.d.sh("input swipe %d %d %d %d %d" % (sx, sy, sx, sy, hold_ms))
+            else:
+                self.d.sh("input tap %d %d" % (sx, sy))
+        else:
+            self.d.driver_stroke(self.dev, [(sx, sy, 0), (sx, sy, hold_ms or 60)])
+
+    def stroke(self, css_path, source, what):
+        """css_path [(t_ms, x, y)]."""
+        self.log.append({"at": round(time.time(), 3), "what": what, "from": [round(css_path[0][1], 1), round(css_path[0][2], 1)],
+                         "to": [round(css_path[-1][1], 1), round(css_path[-1][2], 1)], "ms": css_path[-1][0], "source": source})
+        if source == "os-input/adb":
+            a, b = self.to_screen(*css_path[0][1:]), self.to_screen(*css_path[-1][1:])
+            self.d.sh("input swipe %d %d %d %d %d" % (a[0], a[1], b[0], b[1], max(1, int(css_path[-1][0]))))
+        else:
+            pts, prev = [], 0
+            for t, x, y in css_path:
+                sx, sy = self.to_screen(x, y)
+                pts.append((sx, sy, max(0.0, t - prev))); prev = t
+            self.d.driver_stroke(self.dev, pts)
+
+    # -- tasks
+    def t_targets(self, p, lay):
+        rects = lay["rects"]
+        for tp in p["taps"]:
+            x, y, w, h = rects["t%d" % tp["target"]]
+            self.tap(x + w / 2 + tp["dx"], y + h / 2 + tp["dy"], tp["source"])
+            time.sleep(.7)
+
+    def t_longpress(self, p, lay):
+        x, y, w, h = lay["rects"]["lp"]
+        for hd in p["holds"]:
+            self.tap(x + w / 2, y + h / 2, hd["source"], hold_ms=hd["ms"])
+            time.sleep(1.2)
+
+    def t_fling(self, p, lay):
+        x, y, w, h = lay["rects"]["list"]
+        for g in p["gestures"]:
+            d = g["dist"] * h
+            y0, y1 = (y + h * .8, y + h * .8 - d) if g["dir"] > 0 else (y + h * .2, y + h * .2 + d)
+            self.stroke([(0, x + w / 2, y0), (g["ms"], x + w / 2, y1)], g["source"], "%s %d px in %d ms" % (g["kind"], d, g["ms"]))
+            time.sleep(3.5)   # long enough for a fling to come to rest
+
+    def t_hswipe(self, p, lay):
+        x, y, w, h = lay["rects"]["strip"]
+        for s in p["swipes"]:
+            cx, cy = x + w / 2, y + h * s["y"]
+            a, b = cx - s["dx_css"] / 2, cx + s["dx_css"] / 2
+            n = max(2, int(s["ms"] / 16))
+            self.stroke([(s["ms"] * k / n, a + (b - a) * k / n, cy) for k in range(n + 1)], s["source"], "swipe %+d px" % s["dx_css"])
+            time.sleep(1.0)
+
+    def t_typing(self, p, lay):
+        with self.d.no_keyboard():
+            x, y, w, h = lay["rects"]["box"]
+            self.tap(x + w / 2, y + h / 2, "os-input/adb"); time.sleep(1.2)
+            for kind, v in p["steps"]:
+                if kind == "text":
+                    self.d.sh("input text '%s'" % v.replace(" ", "%s"))
+                else:
+                    for _ in range(v):
+                        self.d.sh("input keyevent 67")
+                self.log.append({"at": round(time.time(), 3), "what": "%s %s" % (kind, v), "source": "os-input/adb (key events)"})
+                time.sleep(.8)
+
+    def t_nav(self, p, lay):
+        x, y, w, h = lay["rects"]["go"]
+        for s in p["steps"]:
+            if s == "go":
+                self.tap(x + w / 2, y + h / 2, "os-input/adb")
+            else:
+                self.d.sh("input keyevent 4")
+                self.log.append({"at": round(time.time(), 3), "what": "Android back key", "source": "os-input/adb (key event)"})
+            time.sleep(1.5)
+
+    def pad_css(self, item, rect):
+        x, y, w, h = rect
+        if "human" in item:   # the recorded swipe, moved and scaled into the pad, its own timing kept
+            pts = item["human"]["pts"]
+            xs, ys = [q[1] for q in pts], [q[2] for q in pts]
+            bw, bh = max(1, max(xs) - min(xs)), max(1, max(ys) - min(ys))
+            s = min(w * .7 / bw, h * .6 / bh)
+            cx, cy = (max(xs) + min(xs)) / 2, (max(ys) + min(ys)) / 2
+            t0 = pts[0][0]
+            return [(q[0] - t0, x + w / 2 + (q[1] - cx) * s, y + h / 2 + (q[2] - cy) * s) for q in pts]
+        sp = item["spec"]
+        if item["source"] == "os-input/adb":
+            return [(0, x + w * sp["from"][0], y + h * sp["from"][1]), (sp["ms"], x + w * sp["to"][0], y + h * sp["to"][1])]
+        return [(t, x + w * fx, y + h * fy) for t, fx, fy in model_path(sp)]
+
+    def t_pad(self, p, lay):
+        rect = lay["rects"]["pad"]
+        self.pad_sent = []
+        for item in p["paths"]:
+            css = self.pad_css(item, rect)
+            for r in range(item["repeat"]):
+                self.stroke(css, item["source"], "pad %s (run %d)" % (item["id"], r + 1))
+                self.pad_sent.append({"id": item["id"], "run": r + 1, "source": item["source"], "css": css,
+                                      "from_session": (item.get("human") or {}).get("session")})
+                time.sleep(1.0)
+
+    def t_rotate(self, p, lay):
+        x, y, w, h = lay["rects"]["plus"]
+        for _ in range(p["taps_before"]):
+            self.tap(x + w / 2, y + h / 2, "os-input/adb"); time.sleep(.6)
+        self.d.sh("settings put system accelerometer_rotation 0; settings put system user_rotation 1")
+        self.log.append({"at": round(time.time(), 3), "what": "screen turned to landscape (settings user_rotation 1)", "source": "os setting"})
+        self.wait_event("orient", lambda e: e["data"]["w"] > e["data"]["h"], 12)
+        time.sleep(1.5)
+        self.d.sh("settings put system user_rotation 0")
+        self.log.append({"at": round(time.time(), 3), "what": "screen turned back to portrait", "source": "os setting"})
+        self.wait_event("orient", lambda e: e["data"]["w"] < e["data"]["h"] and e["server_t"] > time.time() - 10, 12)
+        time.sleep(1.5)
+        for _ in range(p["taps_after"]):
+            self.tap(x + w / 2, y + h / 2, "os-input/adb"); time.sleep(.6)
+
+    # -- whole run
+    def open_page(self):
+        d = self.d
+        d.sh("am force-stop com.android.chrome")
+        d.sh("echo '_ --disable-fre --no-default-browser-check --no-first-run' > /data/local/tmp/chrome-command-line")
+        d.sh("am start -a android.intent.action.VIEW -n com.android.chrome/com.google.android.apps.chrome.Main -d '%s/touchqa?d=%s'" % (LOCAL, self.id))
+        t0 = time.time()
+        while time.time() - t0 < 40 and not self.events("ready"):
+            d.tap_ids(["signin_fre_dismiss_button", "terms_accept", "negative_button"], seconds=4)
+            time.sleep(2)
+        time.sleep(2)
+        W, H = d.p["width"], d.p["height"]
+        d.sh("input tap %d %d" % (W // 2, H // 2))
+        c = self.wait_event("calib", seconds=15)
+        if not c:
+            raise RuntimeError("the touch QA page did not see the start tap")
+        c = c["data"]
+        self.m = {"dpr": c["dpr"], "ox": W / 2 - c["x"] * c["dpr"], "oy": H / 2 - c["y"] * c["dpr"], "vw": c["vw"], "vh": c["vh"]}
+
+    def configure(self):
+        cfg = self.P["config"]
+        before = {"font_scale": self.d.sh("settings get system font_scale")[1].strip(),
+                  "long_press_timeout": self.d.sh("settings get secure long_press_timeout")[1].strip()}
+        self.d.sh("settings put system font_scale %s; settings put secure long_press_timeout %d" % (cfg["font_scale"], cfg["long_press_timeout"]))
+        after = {"font_scale": self.d.sh("settings get system font_scale")[1].strip(),
+                 "long_press_timeout": self.d.sh("settings get secure long_press_timeout")[1].strip()}
+        return {"before": before, "set": cfg, "read_back": after}
+
+    def run(self):
+        self.dev = self.d.touch_device()
+        conf = self.configure()
+        self.open_page()
+        timings, layouts = {}, {}
+        for task in self.P["order"]:
+            t0 = time.time()
+            n, lay = self.cmd(task, self.P[task] if task != "pad" else {})
+            layouts[task] = lay["rects"]
+            getattr(self, "t_" + task)(self.P[task], lay)
+            time.sleep(1)
+            timings[task] = round(time.time() - t0, 1)
+        self.cmd("end")
+        saved = self.wait_event("saved", seconds=20)
+        results = {e["data"]["task"]: e["data"] for e in self.events("result")}
+        self.d.sh("settings put system font_scale 1.0; settings put secure long_press_timeout 400; settings put system user_rotation 0")
+        self.d.sh("input keyevent 3")
+        return {"seed": self.seed, "plan_hash": self.P["hash"], "order": self.P["order"], "config": conf, "calib": self.m,
+                "sent": self.log, "results": results, "layouts": layouts, "pad_sent": getattr(self, "pad_sent", []), "task_seconds": timings,
+                "saved": bool(saved), "plan": {k: v for k, v in self.P.items() if k not in ("pad",)},
+                "pad_plan": [{k: v for k, v in it.items() if k != "human"} | ({"from_session": it["human"]["session"]} if "human" in it else {})
+                             for it in self.P["pad"]["paths"]]}
+
+
+def _http(url, data=None):
+    import urllib.request
+    body = None if data is None else json.dumps(data).encode()
+    req = urllib.request.Request(url, data=body, method="POST" if data is not None else "GET", headers={"Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return json.loads(r.read() or b"{}")
+    except Exception:  # noqa: BLE001
+        return None
+
+
+# ---------------- judging (thresholds fixed before any run; see Docs/TOUCH_QA.md)
+
+def judge(out):
+    """Returns [(check name, result, evidence)] from one phone's run."""
+    R = out["results"]
+    P = out["plan"]
+    checks = []
+
+    def trusted_touch(gs):
+        return all(g.get("trusted") and g.get("type") == "touch" for g in gs)
+
+    # targets: coordinate accuracy, near misses, activation
+    r = R.get("targets")
+    if r:
+        sent = P["targets"]["taps"]
+        gs = r["gestures"]
+        clicks = r.get("clicks", [])
+        rows, ok = [], len(gs) == len(sent)
+        for tp, g in zip(sent, gs):
+            rows.append({"target": tp["target"], "size_css": P["targets"]["targets"][tp["target"]][2], "expect_click": tp["expect_click"],
+                         "landed_on": g.get("on"), "source": tp["source"]})
+        # a click on target k between this tap and the next counts for this tap
+        hit_ids = [c["target"] for c in clicks]
+        want = [("t%d" % tp["target"]) for tp in sent if tp["expect_click"]]
+        unexpected = [h for h in hit_ids if h not in want]
+        acc = []
+        for tp, g in zip(sent, gs):
+            if tp["expect_click"]:
+                acc.append(g.get("on") == "t%d" % tp["target"])
+            else:
+                acc.append(g.get("on") != "t%d" % tp["target"])
+        for row, a in zip(rows, acc):
+            row["as_expected"] = a
+        coord = out.get("coord_errors", [])
+        ok = ok and all(acc) and sorted(set(hit_ids)) == sorted(set(want)) and not unexpected and trusted_touch(gs)
+        checks.append(("Tap accuracy: every intended target activated, every deliberate near miss ignored (8 sizes, 48 down to 10 CSS px)",
+                       "PASS" if ok else ("PARTIAL" if any(acc) else "FAIL"),
+                       {"taps": rows, "targets_clicked": hit_ids, "unexpected_clicks": unexpected,
+                        "coordinate_error_css_px": {"mean": round(statistics.mean(coord), 2) if coord else None, "max": max(coord) if coord else None}}))
+        if coord:
+            checks.append(("Touch-coordinate accuracy: where the page saw each tap vs where the lab aimed",
+                           "PASS" if max(coord) <= 2.0 else ("PARTIAL" if max(coord) <= 6 else "FAIL"),
+                           {"mean_css_px": round(statistics.mean(coord), 2), "max_css_px": max(coord), "taps": len(coord), "threshold": "max 2 CSS px for PASS"}))
+    else:
+        checks.append(("Tap accuracy", "FAIL", "the page sent no result for the targets task"))
+
+    r = R.get("longpress")
+    if r:
+        holds = P["longpress"]["holds"]
+        gs = r["gestures"]
+        rows = []
+        for h, g in zip(holds, gs):
+            rows.append({"held_ms": h["ms"], "source": h["source"], "expect_menu": h["expect_menu"], "menu": g.get("contextmenu"),
+                         "menu_after_ms": g.get("contextmenuAt"), "page_saw_ms": g.get("dur")})
+        lpt = P["longpress"]["long_press_timeout"]
+        good = len(gs) == len(holds) and all(x["menu"] == x["expect_menu"] for x in rows)
+        at = [x["menu_after_ms"] for x in rows if x["menu_after_ms"] is not None]
+        timing_ok = bool(at) and all(abs(a - lpt) <= 300 for a in at)
+        checks.append(("Press and hold: the hold menu opens only for long holds, after this phone's own touch & hold delay (%d ms)" % lpt,
+                       "PASS" if good and timing_ok else ("PARTIAL" if any(x["menu"] == x["expect_menu"] for x in rows) else "FAIL"),
+                       {"holds": rows, "setting_ms": lpt, "menu_opened_after_ms": at, "rule": "menu within 300 ms of the setting"}))
+
+    r = R.get("fling")
+    if r:
+        gl = P["fling"]["gestures"]
+        sc = r.get("scroll", [])
+        t0 = r["t0"]
+        gs = r["gestures"]
+        rows = []
+        for k, (g, pg) in enumerate(zip(gl, gs)):
+            start = pg["t0"] - t0
+            end = gs[k + 1]["t0"] - t0 if k + 1 < len(gs) else 1e9
+            seg = [s for s in sc if start - 50 <= s[0] < end]
+            before = [s for s in sc if s[0] < start]
+            base = before[-1][1] if before else 0
+            if not seg:
+                rows.append({"kind": g["kind"], "moved": 0}); continue
+            finger_css = g["dist"] * (r.get("listh") or 0)
+            during = [s for s in seg if s[0] <= start + g["ms"] + 20]
+            moved_contact = abs((during[-1][1] if during else base) - base)
+            total = abs(seg[-1][1] - base)
+            rest_at = seg[-1][0] - start
+            v = [(b[1] - a[1]) / max(1, b[0] - a[0]) for a, b in zip(seg, seg[1:]) if b[0] > start + g["ms"]]
+            dec = [abs(b) <= abs(a) + .05 for a, b in zip(v, v[1:])]
+            rows.append({"kind": g["kind"], "finger_ms": g["ms"], "dir": g["dir"], "moved_during_contact_css": round(moved_contact, 1),
+                         "moved_total_css": round(total, 1), "came_to_rest_after_ms": round(rest_at), "peak_speed_css_per_ms": round(max((abs(x) for x in v), default=0), 2),
+                         "slowing_share": round(sum(dec) / len(dec), 2) if dec else None})
+        r_list = out.get("list_h_css")
+        for row, g in zip(rows, gl):
+            fd = g["dist"] * (r_list or 0)
+            row["finger_css"] = round(fd, 1)
+            if g["kind"] == "drag":
+                row["ok"] = fd > 0 and .8 <= row.get("moved_total_css", 0) / fd <= 1.25
+            else:
+                row["ok"] = row.get("moved_total_css", 0) > 1.5 * fd and (row.get("slowing_share") or 0) >= .7 and row.get("came_to_rest_after_ms", 1e9) < 3400
+        good = len(rows) == len(gl) and all(x.get("ok") for x in rows)
+        checks.append(("Scrolling: slow drags follow the finger (0.8 to 1.25 x), flings carry on, slow down and stop",
+                       "PASS" if good else ("PARTIAL" if any(x.get("ok") for x in rows) else "FAIL"), {"gestures": rows}))
+
+    r = R.get("hswipe")
+    if r:
+        sw = P["hswipe"]["swipes"]
+        page, exp = 4, []
+        for s in sw:
+            if abs(s["dx_css"]) > 50:
+                page = max(0, min(8, page + (1 if s["dx_css"] < 0 else -1)))
+            exp.append(page)
+        got = [x["page"] for x in r.get("pages", [])]
+        checks.append(("Sideways swipes: each swipe moved the pages the right way; the short one (under 50 px) did not",
+                       "PASS" if got == exp else ("PARTIAL" if got else "FAIL"),
+                       {"expected_pages": exp, "page_after_each_swipe": got, "swipes": [{"dx_css": s["dx_css"], "ms": s["ms"], "source": s["source"]} for s in sw],
+                        "page_measured_dx": [x["dx"] for x in r.get("pages", [])]}))
+
+    r = R.get("typing")
+    if r:
+        checks.append(("Keyboard input with a correction (typed 'tesr', deleted one letter, typed 't case')",
+                       "PASS" if r.get("value") == P["typing"]["expect"] else "FAIL",
+                       {"expected": P["typing"]["expect"], "box_value": r.get("value"), "input_events": len(r.get("keys", []))}))
+
+    r = R.get("nav")
+    if r:
+        checks.append(("Navigation: two levels forward, then Android's back key twice",
+                       "PASS" if r.get("views") == P["nav"]["expect"] else "FAIL", {"expected_levels": P["nav"]["expect"], "levels_seen": r.get("views")}))
+
+    r = R.get("rotate")
+    if r:
+        o = r.get("orient", [])
+        land = [x for x in o if x["w"] > x["h"]]
+        back = [x for x in o if x["w"] < x["h"]]
+        kept = bool(land) and all(x["count"] == P["rotate"]["taps_before"] for x in land)
+        ok = kept and bool(back) and r.get("count") == P["rotate"]["taps_before"] + P["rotate"]["taps_after"]
+        checks.append(("Orientation: the page reflowed to landscape and back and kept its state (counter)",
+                       "PASS" if ok else ("PARTIAL" if land else "FAIL"),
+                       {"viewport_changes": o, "final_count": r.get("count"), "expected_count": P["rotate"]["taps_before"] + P["rotate"]["taps_after"]}))
+
+    # pad: replay and model-path fidelity, repeatability
+    r = R.get("pad")
+    fid = out.get("fidelity") or []
+    if r:
+        reg = [f for f in fid if f["fidelity"].get("registered")]
+        devs = [f["fidelity"]["path_dev_mean_px"] for f in reg]
+        ok = len(reg) == len(fid) and devs and max(devs) <= 2.0
+        checks.append(("Path fidelity: each specified path (model-generated, adb, recorded-human replay) arrived where the lab drew it",
+                       "PASS" if ok else ("PARTIAL" if reg else "FAIL"),
+                       {"paths": [{"id": f["id"], "run": f["run"], "source": f["source"], **{k: f["fidelity"].get(k) for k in
+                                   ("registered", "path_dev_mean_px", "path_dev_max_px", "shape_error_mean_px", "end_error_px", "duration_ratio",
+                                    "sample_gap_specified_ms", "sample_gap_seen_ms", "points_specified", "points_seen")}} for f in fid],
+                        "rule": "PASS needs every path registered and mean distance from the drawn line at most 2 CSS px; timing is reported, not graded"}))
+        rep = out.get("repeatability") or []
+        if rep:
+            okr = all(x["between"] and x["between"]["mean_px"] <= 2.0 for x in rep)
+            checks.append(("Repeatability: the same specified path sent twice arrived the same way both times",
+                           "PASS" if okr else "PARTIAL", {"pairs": rep, "rule": "mean gap between the two runs at most 2 CSS px"}))
+
+    # smoothness and input latency over the whole run
+    frames = [f for x in R.values() for f in x.get("frames", [])]
+    lat = [f for x in R.values() for f in x.get("latency", [])]
+    if frames:
+        p95 = pctl(frames, .95)
+        checks.append(("Smoothness: frame intervals while the lab was touching (emulator, software graphics)",
+                       "PASS" if p95 <= 34 else ("PARTIAL" if p95 <= 100 else "FAIL"),
+                       {"frames": len(frames), "p50_ms": pctl(frames, .5), "p95_ms": p95, "max_ms": max(frames), "over_50ms": sum(f > 50 for f in frames),
+                        "rule": "PASS: 95% of frames within 34 ms (30 fps or better)"}))
+    if lat:
+        checks.append(("Input-to-frame latency: touch event to the next drawn frame",
+                       "PASS" if pctl(lat, .95) <= 100 else "PARTIAL",
+                       {"touches": len(lat), "p50_ms": pctl(lat, .5), "p95_ms": pctl(lat, .95), "max_ms": max(lat), "rule": "PASS: 95% within 100 ms"}))
+    # sources: every gesture the page recorded is a trusted touch, and none is called human
+    allg = [g for x in R.values() for g in x.get("gestures", [])]
+    checks.append(("Input sources: every gesture is labelled with how the lab sent it; the page saw each as a trusted touch",
+                   "PASS" if allg and trusted_touch(allg) else "PARTIAL",
+                   {"gestures_seen": len(allg), "trusted": sum(1 for g in allg if g.get("trusted")), "types": sorted({g.get("type") for g in allg}),
+                    "sources_used": sorted({s["source"] for s in out["sent"]}),
+                    "note": "trusted means Android delivered it as touch input; it does not mean a person: every one was sent by the lab"}))
+    return checks
+
+
+def measure(out):
+    """Adds lab-side measurements (coordinate errors, path fidelity, repeatability) to one phone's run."""
+    R = out["results"]
+    r = R.get("targets")
+    if r:
+        lay = out.get("layouts", {}).get("targets") or {}
+        errs = []
+        for tp, g in zip(out["plan"]["targets"]["taps"], r["gestures"]):
+            x, y, w, h = lay.get("t%d" % tp["target"], [0, 0, 0, 0])
+            ax, ay = x + w / 2 + tp["dx"], y + h / 2 + tp["dy"]
+            errs.append(round(math.hypot(g["pts"][0][1] - ax, g["pts"][0][2] - ay), 2))
+        out["coord_errors"] = errs
+    lf = (out.get("layouts", {}).get("fling") or {}).get("list")
+    out["list_h_css"] = lf[3] if lf else None
+    if R.get("fling"):
+        R["fling"]["listh"] = out["list_h_css"]
+    r = R.get("pad")
+    if r:
+        sent = out.get("pad_sent", [])
+        gs = r["gestures"]
+        fid = []
+        for s, g in zip(sent, gs):
+            seen = [(p[0], p[1], p[2]) for p in g["pts"]]
+            fid.append({"id": s["id"], "run": s["run"], "source": s["source"], "from_session": s.get("from_session"),
+                        "fidelity": fidelity([tuple(c) for c in s["css"]], seen), "seen": seen})
+        if len(gs) != len(sent):
+            for s in sent[len(gs):]:
+                fid.append({"id": s["id"], "run": s["run"], "source": s["source"], "fidelity": {"registered": False}})
+        out["fidelity"] = fid
+        rep = []
+        by = {}
+        for f in fid:
+            by.setdefault(f["id"], []).append(f)
+        for k, fs in by.items():
+            if len(fs) >= 2 and fs[0].get("seen") and fs[1].get("seen"):
+                rep.append({"id": k, "source": fs[0]["source"], "between": path_between(fs[0]["seen"], fs[1]["seen"])})
+        out["repeatability"] = rep
+    return out

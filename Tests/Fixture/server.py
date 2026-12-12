@@ -25,6 +25,8 @@ EVENTS = []            # account / form / upload events
 RESEARCH = {"sessions": [], "events": []}   # touch research page: saved sessions and live progress events
 CLIP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "clip.mp4")   # 6 s test pattern + 440 Hz tone, made once with ffmpeg (make_clip)
 RESEARCH_PAGE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "Research", "research.html")
+TOUCHQA = {"cmds": {}, "events": [], "sessions": []}   # touch QA page: the lab's commands, the page's events, saved runs
+TOUCHQA_PAGE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "TouchQA", "touchqa.html")
 
 def make_clip():
     """A 6-second 480x270 test pattern with a tone, H.264 + AAC, made by ffmpeg if it is installed."""
@@ -255,6 +257,23 @@ class Handler(BaseHTTPRequestHandler):
         if p == "/research":
             with open(RESEARCH_PAGE, "rb") as f:
                 return self._send(200, f.read())
+        if p == "/touchqa":
+            with open(TOUCHQA_PAGE, "rb") as f:
+                return self._send(200, f.read())
+        if p == "/touchqa/cmd":
+            after = int(q.get("after") or 0)
+            with LOCK:
+                cmds = [c for c in TOUCHQA["cmds"].get(d, []) if c["n"] > after]
+            return self._json(cmds)
+        if p == "/touchqa/events":
+            after = float(q.get("after") or 0)
+            with LOCK:
+                ev = [e for e in TOUCHQA["events"] if e["d"] == d and e["server_t"] > after and (not q.get("kind") or e.get("kind") == q["kind"])]
+            return self._json(ev)
+        if p == "/touchqa/sessions":
+            with LOCK:
+                ss = [x for x in TOUCHQA["sessions"] if q.get("d") in (None, x.get("device"))]
+            return self._json(ss)
         if p == "/research/events":
             with LOCK:
                 ev = [e for e in RESEARCH["events"] if e["d"] == d and (not q.get("mode") or e["mode"] == q["mode"])]
@@ -509,6 +528,24 @@ class Handler(BaseHTTPRequestHandler):
             return fake_appium(self, "POST", urllib.parse.urlparse(self.path).path, data)
         parsed, q = self._record(body)
         p = parsed.path
+        if p in ("/touchqa/cmd", "/touchqa/event", "/touchqa/save"):
+            try: data = json.loads(body or b"{}")
+            except Exception: return self._json({"ok": False, "error": "not JSON"}, 400)
+            d = q.get("d", "?")
+            with LOCK:
+                if p == "/touchqa/cmd":
+                    lst = TOUCHQA["cmds"].setdefault(d, [])
+                    data["n"] = len(lst) + 1
+                    lst.append(data)
+                elif p == "/touchqa/event":
+                    TOUCHQA["events"].append({"d": d, "server_t": time.time(), **data})
+                else:
+                    data["_server"] = {"client_ip": self.client_address[0], "user_agent": self.headers.get("User-Agent"), "received": time.time()}
+                    TOUCHQA["sessions"].append(data)
+                    os.makedirs(os.path.join(RESULTS, "touchqa"), exist_ok=True)
+                    with open(os.path.join(RESULTS, "touchqa", "%s.json" % os.path.basename(d)), "w") as f:
+                        json.dump(data, f)
+            return self._json({"ok": True, "n": data.get("n")})
         if p in ("/research/save", "/research/event"):
             try: data = json.loads(body or b"{}")
             except Exception: return self._json({"ok": False, "error": "not JSON"}, 400)

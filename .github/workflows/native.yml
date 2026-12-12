@@ -16,6 +16,7 @@ on:
     paths:
       - "Android/**"
       - "Tests/NativeLab/**"
+      - "Tests/TouchQA/**"
       - "Tests/Fixture/**"
       - ".github/workflows/native.yml"
   workflow_dispatch:
@@ -166,6 +167,9 @@ jobs:
           # behaviour analysis: every research session of this run, plus the sessions a person recorded
           python3 -I app/Tests/Research/analyse.py --sessions app/Docs/qa/research/human-sessions.json all/native-lab.json \
             --out all/behaviour.json --markdown all/BEHAVIOUR_REPORT.md || echo "behaviour analysis did not run"
+          # recorded people vs generated input: measurements only (the lab never reads this output)
+          python3 -I app/Tests/TouchQA/compare.py --human app/Docs/qa/research/human-sessions.json --lab all/native-lab.json \
+            --out all/touch_compare.json --markdown all/TOUCH_COMPARE.md || echo "touch comparison did not run"
           cd app && git log -1 --format='%H %s' > ../all/commit.txt
 
       - name: Publish all five to the ci-results-native branch

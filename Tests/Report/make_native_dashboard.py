@@ -16,7 +16,23 @@ import sys
 ROWS = ["Genuine execution environment", "Correct operating system", "Browser engine", "Device information",
         "Network connectivity", "Server traffic logging", "Independent sessions", "Physical interaction",
         "Permission testing", "Sensor testing", "Application lifecycle", "Concurrent operation",
-        "Application compatibility", "Interaction research"]
+        "Application compatibility", "Touch QA", "Interaction research"]
+
+
+def slim_touchqa(t):
+    """What the Touch QA view needs: seed, order, settings, and the drawn vs seen paths on the pad."""
+    if not t:
+        return None
+    pad = (t.get("layouts") or {}).get("pad", {}).get("pad")
+    sent = {(s["id"], s["run"]): s for s in t.get("pad_sent", [])}
+    paths = []
+    for f in t.get("fidelity") or []:
+        s = sent.get((f["id"], f["run"])) or {}
+        paths.append({"id": f["id"], "run": f["run"], "source": f["source"], "from_session": f.get("from_session"),
+                      "drawn": [[round(p[1], 1), round(p[2], 1)] for p in s.get("css", [])],
+                      "seen": [[p[1], p[2]] for p in f.get("seen") or []], "fidelity": f.get("fidelity")})
+    return {"seed": t.get("seed"), "base_seed": t.get("base_seed"), "plan_hash": t.get("plan_hash"), "order": t.get("order"), "config": t.get("config"),
+            "task_seconds": t.get("task_seconds"), "sent": t.get("sent"), "pad": pad, "paths": paths, "repeatability": t.get("repeatability")}
 
 
 def row_status(results):
@@ -125,6 +141,7 @@ def main():
     ap.add_argument("--run", default="")
     ap.add_argument("--behaviour", help="report.json from Tests/Research/analyse.py")
     ap.add_argument("--human-sessions", help="sessions a person recorded on the touch research page")
+    ap.add_argument("--touch-compare", help="touch_compare.json from Tests/TouchQA/compare.py")
     ap.add_argument("--markdown", help="also write the acceptance report (Markdown) to this file")
     a = ap.parse_args()
     lab = json.load(open(os.path.join(a.results, "native-lab.json")))
@@ -132,7 +149,7 @@ def main():
     devices = []
     for did, d in lab["devices"].items():
         imgs = {}
-        for kind in ("after-tests", "touch", "chrome", "landscape", "health-prompt", "video", "research-scripted"):
+        for kind in ("after-tests", "touch", "chrome", "landscape", "health-prompt", "video", "research-scripted", "touchqa"):
             src = os.path.join(a.results, "native-%s-%s.png" % (did, kind))
             if os.path.exists(src) and os.path.getsize(src) > 1000:
                 name = "%s-%s.jpg" % (did, kind)
@@ -154,6 +171,7 @@ def main():
             "health_permission_path": d.get("health_permission_path"), "session_id": d.get("session_id"),
             "chrome": {k: ins.get(k) for k in ("browser", "screen", "time", "canvas", "webgl", "audio", "fonts", "storage", "permissions", "network", "sensors", "battery", "media", "apis", "css")} if ins else None,
             "chrome_server": d.get("chrome_server_report"), "server": d.get("server_report"), "images": imgs, "acceptance": acceptance,
+            "touchqa": slim_touchqa(d.get("touchqa")),
         })
     order = ["samsung", "pixel", "xiaomi", "vivo", "device5"]
     devices.sort(key=lambda x: order.index(x["id"]) if x["id"] in order else 9)
@@ -162,7 +180,8 @@ def main():
             "concurrency": lab.get("concurrency"), "mode": lab.get("mode"), "machine": lab.get("machine"), "totals": lab.get("totals"),
             "rows": ROWS, "devices": devices, "history": history,
             "behaviour": json.load(open(a.behaviour)) if a.behaviour and os.path.exists(a.behaviour) else None,
-            "traces": traces(lab, a.human_sessions)}
+            "traces": traces(lab, a.human_sessions),
+            "touch_compare": json.load(open(a.touch_compare)) if a.touch_compare and os.path.exists(a.touch_compare) else None}
     json.dump(data, open(os.path.join(a.out, "data.json"), "w"), default=str)
     here = os.path.dirname(os.path.abspath(__file__))
     shutil.copy(os.path.join(here, "native_dashboard.html"), os.path.join(a.out, "index.html"))

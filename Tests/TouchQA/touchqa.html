@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Touch QA</title>
+<style>
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font:16px/1.4 system-ui,sans-serif;background:#eef3f6;color:#10232c;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.v{position:fixed;inset:0;display:none}
+.v.on{display:block}
+h2{margin:0;padding:12px 16px 4px;font-size:20px}
+.note{padding:0 16px;font-size:13px;opacity:.7}
+#start{display:none;place-items:center;touch-action:manipulation}
+#start.on{display:grid}
+#start div{text-align:center}
+#start b{display:block;font-size:28px;margin-bottom:8px}
+#targets,#longpress,#pad{touch-action:none}
+.t{position:absolute;border-radius:50%;background:#e0245e;transform:translate(-50%,-50%);touch-action:manipulation}
+.t.hit{background:#1b8a5a}
+#lp{position:absolute;left:50%;top:50%;width:160px;height:160px;transform:translate(-50%,-50%);border-radius:24px;background:#3557d4;color:#fff;display:grid;place-items:center;font-weight:600}
+#list{position:absolute;left:0;right:0;top:56px;bottom:0;overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain}
+#list div{height:72px;margin:0 12px 8px;border-radius:12px;background:#fff;display:flex;align-items:center;padding:0 16px}
+#strip{position:absolute;left:0;right:0;top:80px;height:50%;overflow:hidden;touch-action:pan-y}
+#strip .in{display:flex;height:100%;transition:transform .2s}
+#strip .pg{flex:0 0 100%;display:grid;place-items:center;font:700 64px system-ui;color:#3557d4}
+#typing{touch-action:manipulation}
+#box{display:block;margin:40% 16px 0;width:calc(100% - 32px);font:18px system-ui;padding:14px;border-radius:12px;border:2px solid #9bb;-webkit-user-select:text;user-select:text}
+#nav{touch-action:manipulation}
+#nav button,#rotate button{margin:16px;min-height:56px;padding:0 24px;font:600 17px system-ui;border:0;border-radius:28px;background:#3557d4;color:#fff}
+#pad{background:repeating-linear-gradient(0deg,#eef3f6 0 39px,#dde6eb 39px 40px)}
+#rot{font:700 56px system-ui;padding:16px}
+</style>
+</head>
+<body>
+<div id="start" class="v on"><div><b>Touch QA</b>Waiting for the lab. Every touch on this page is sent by the test lab and is labelled with its source.</div></div>
+<div id="targets" class="v"><h2>Targets</h2></div>
+<div id="longpress" class="v"><h2>Press and hold</h2><div id="lp">hold</div></div>
+<div id="fling" class="v"><h2>Scroll</h2><div id="list"></div></div>
+<div id="hswipe" class="v"><h2>Swipe sideways</h2><div id="strip"><div class="in"></div></div></div>
+<div id="typing" class="v"><h2>Typing</h2><input id="box" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></div>
+<div id="nav" class="v"><h2 id="navTitle">List</h2><button id="navGo">Open next level</button></div>
+<div id="pad" class="v"></div>
+<div id="rotate" class="v"><h2>Rotate</h2><div id="rot">0</div><button id="plus">+1</button><div class="note" id="orient"></div></div>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const Q = new URLSearchParams(location.search);
+const DEV = Q.get('d') || 'unknown';
+const now = () => performance.now();
+const r1 = v => Math.round(v * 10) / 10;
+const S = {device: DEV, env: {ua: navigator.userAgent, dpr: devicePixelRatio, viewport: [innerWidth, innerHeight], webdriver: navigator.webdriver === true,
+  maxTouchPoints: navigator.maxTouchPoints, longPressSetting: null}, calib: null, results: [], frames: []};
+function tell(kind, data) {
+  return fetch('/touchqa/event?d=' + encodeURIComponent(DEV), {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify({kind, t: now(), data})}).catch(() => {});
+}
+function rect(el) { const r = el.getBoundingClientRect(); return [r1(r.left), r1(r.top), r1(r.width), r1(r.height)]; }
+
+// ---- frame timing (smoothness) and input-to-frame latency, for the task on screen
+let cur = null;          // {n, task, params, t0, ...}
+let lastFrame = 0, pendingInput = [];
+function frame(ts) {
+  if (lastFrame && cur) cur.frames.push(r1(ts - lastFrame));
+  if (cur && pendingInput.length) { for (const t of pendingInput) cur.latency.push(r1(ts - t)); pendingInput = []; }
+  if (cur && cur.onFrame) cur.onFrame(ts);
+  lastFrame = ts;
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+// ---- every pointer event is kept with its own flags (isTrusted, pointerType)
+const live = new Map();
+addEventListener('pointerdown', e => {
+  if (!S.calib) { S.calib = {x: r1(e.clientX), y: r1(e.clientY), dpr: devicePixelRatio, vw: innerWidth, vh: innerHeight}; tell('calib', S.calib); return; }
+  if (!cur) return;
+  pendingInput.push(e.timeStamp);
+  const el = document.elementFromPoint(e.clientX, e.clientY);
+  const g = {id: e.pointerId, type: e.pointerType, trusted: e.isTrusted, t0: r1(e.timeStamp), on: el && el.id || null,
+             pts: [[0, r1(e.clientX), r1(e.clientY)]], contextmenu: false, cancelled: false};
+  live.set(e.pointerId, g); cur.gestures.push(g);
+}, true);
+addEventListener('pointermove', e => {
+  const g = live.get(e.pointerId); if (!g) return;
+  // Chrome hands over one pointermove per frame; the samples in between are in getCoalescedEvents()
+  const all = e.getCoalescedEvents ? e.getCoalescedEvents() : [];
+  for (const c of (all.length ? all : [e])) g.pts.push([r1(c.timeStamp - g.t0), r1(c.clientX), r1(c.clientY)]);
+}, true);
+function up(e) {
+  const g = live.get(e.pointerId); if (!g) return;
+  if (e.type === 'pointercancel') g.cancelled = true; else g.pts.push([r1(e.timeStamp - g.t0), r1(e.clientX), r1(e.clientY)]);
+  g.dur = r1(e.timeStamp - g.t0); live.delete(e.pointerId);
+  if (cur && cur.onUp) cur.onUp(g, e);
+}
+addEventListener('pointerup', up, true); addEventListener('pointercancel', up, true);
+addEventListener('contextmenu', e => { e.preventDefault(); const g = cur && cur.gestures[cur.gestures.length - 1]; if (g) { g.contextmenu = true; g.contextmenuAt = r1(e.timeStamp - g.t0); } }, true);
+
+// ---- tasks: each shows one view and reports what the page saw
+const T = {};
+T.targets = p => {
+  const v = $('targets'); v.querySelectorAll('.t').forEach(x => x.remove());
+  p.targets.forEach((t, k) => {
+    const b = document.createElement('div'); b.className = 't'; b.id = 't' + k;
+    Object.assign(b.style, {left: t[0] * innerWidth + 'px', top: t[1] * innerHeight + 'px', width: t[2] + 'px', height: t[2] + 'px'});
+    b.addEventListener('click', () => { b.classList.add('hit'); cur.clicks.push({target: b.id, t: r1(now() - cur.t0)}); });
+    v.appendChild(b);
+  });
+  cur.clicks = [];
+  return () => Object.fromEntries([...v.querySelectorAll('.t')].map(b => [b.id, rect(b)]));
+};
+T.longpress = () => () => ({lp: rect($('lp'))});
+T.fling = () => {
+  const l = $('list');
+  if (!l.children.length) for (let k = 1; k <= 300; k++) { const d = document.createElement('div'); d.textContent = 'Row ' + k; l.appendChild(d); }
+  l.scrollTop = 0; cur.scroll = [];
+  cur.onFrame = ts => { const s = l.scrollTop; const a = cur.scroll; if (!a.length || a[a.length - 1][1] !== s) a.push([r1(ts - cur.t0), r1(s)]); };
+  return () => ({list: rect(l)});
+};
+T.hswipe = () => {
+  const st = $('strip'), inn = st.querySelector('.in');
+  if (!inn.children.length) for (let k = 0; k < 9; k++) { const d = document.createElement('div'); d.className = 'pg'; d.textContent = k; inn.appendChild(d); }
+  cur.page = 4; cur.pages = []; inn.style.transform = 'translateX(-400%)';
+  cur.onUp = g => {
+    const dx = g.pts[g.pts.length - 1][1] - g.pts[0][1];
+    if (Math.abs(dx) > 50) cur.page = Math.max(0, Math.min(8, cur.page + (dx < 0 ? 1 : -1)));
+    inn.style.transform = 'translateX(' + (-100 * cur.page) + '%)'; cur.pages.push({dx: r1(dx), page: cur.page});
+  };
+  return () => ({strip: rect(st)});
+};
+T.typing = () => {
+  const b = $('box'); b.value = ''; cur.keys = [];
+  b.oninput = e => cur.keys.push([r1(e.timeStamp), e.inputType, b.value.length]);
+  setTimeout(() => b.focus(), 50);
+  return () => ({box: rect(b)});
+};
+T.nav = () => {
+  cur.views = [];
+  const show = () => { const lv = (location.hash.match(/^#lv(\d)/) || [0, 0])[1] | 0; $('navTitle').textContent = lv ? 'Level ' + lv : 'List'; cur.views.push(lv); tell('nav', {level: lv}); };
+  history.replaceState(null, '', location.pathname + location.search);
+  onhashchange = show; show();
+  $('navGo').onclick = () => { const lv = (location.hash.match(/^#lv(\d)/) || [0, 0])[1] | 0; location.hash = '#lv' + (lv + 1); };
+  return () => ({go: rect($('navGo'))});
+};
+T.pad = () => () => ({pad: rect($('pad'))});
+T.rotate = () => {
+  cur.count = 0; $('rot').textContent = '0'; cur.orient = [];
+  $('plus').onclick = () => { cur.count++; $('rot').textContent = cur.count; };
+  const o = () => { const s = {w: innerWidth, h: innerHeight, angle: (screen.orientation || {}).angle, count: cur.count, shown: $('rot').textContent}; cur.orient.push(s); $('orient').textContent = JSON.stringify(s); tell('orient', s); };
+  onresize = o; o();
+  return () => ({plus: rect($('plus'))});
+};
+
+function finish() {
+  if (!cur) return;
+  const c = cur; cur = null;
+  onresize = null; onhashchange = null;
+  const out = {n: c.n, task: c.task, t0: r1(c.t0), params: c.params, gestures: c.gestures, frames: c.frames, latency: c.latency, duration: r1(now() - c.t0)};
+  for (const k of ['clicks', 'scroll', 'pages', 'keys', 'views', 'orient', 'count']) if (c[k] !== undefined) out[k] = c[k];
+  if (c.task === 'typing') out.value = $('box').value;
+  S.results.push(out);
+  return tell('result', out);
+}
+async function run(cmd) {
+  await finish();
+  if (cmd.task === 'end') {
+    await fetch('/touchqa/save?d=' + encodeURIComponent(DEV), {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify(S)}).catch(() => {});
+    tell('saved', {results: S.results.length}); return;
+  }
+  document.querySelectorAll('.v').forEach(v => v.classList.toggle('on', v.id === cmd.task));
+  cur = {n: cmd.n, task: cmd.task, params: cmd.params || {}, t0: now(), gestures: [], frames: [], latency: []};
+  const layout = T[cmd.task](cur.params);
+  await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+  tell('layout', {n: cmd.n, task: cmd.task, vw: innerWidth, vh: innerHeight, dpr: devicePixelRatio, rects: layout()});
+}
+// ---- the lab sends one command at a time through the test server
+let seen = 0;
+(async function poll() {
+  for (;;) {
+    try {
+      const r = await fetch('/touchqa/cmd?d=' + encodeURIComponent(DEV) + '&after=' + seen);
+      const cmds = await r.json();
+      for (const c of cmds) { seen = c.n; await run(c); }
+    } catch (e) {}
+    await new Promise(r => setTimeout(r, 250));
+  }
+})();
+tell('ready', {vw: innerWidth, vh: innerHeight, dpr: devicePixelRatio});
+</script>
+</body>
+</html>

@@ -772,6 +772,19 @@ class Device:
         def ay(y):
             return int((y * scale + oy) * dev["max_y"] / ph)
         e = dev["path"]
+        if self.lab.touchplay and self.touchplay_ready():
+            # one timed process on the phone: each sample is written at its specified time (Tests/TouchQA/touchplay.c)
+            t, pts = 0.0, []
+            for k, (x, y, ms) in enumerate(path):
+                t += ms if k else 0
+                pts.append("%.2f %d %d" % (t, ax(x), ay(y)))
+            self.data.setdefault("driver_writer", {})["touchplay"] = self.data.get("driver_writer", {}).get("touchplay", 0) + 1
+            code, out = self.sh("printf '%s\\n' | /data/local/tmp/touchplay %s %s" % ("\\n".join(pts), e, 60 if dev["pressure"] else -1),
+                                timeout=60 + int(t / 1000))
+            if code == 0:
+                return
+            self.data["driver_writer"]["touchplay_error"] = out[-300:]
+        self.data.setdefault("driver_writer", {})["sendevent"] = self.data.get("driver_writer", {}).get("sendevent", 0) + 1
         lines = []
         def ev(t, c, v):
             lines.append("sendevent %s %d %d %d" % (e, t, c, v))
@@ -785,6 +798,14 @@ class Device:
             ev(3, 53, ax(x)); ev(3, 54, ay(y)); ev(0, 0, 0)
         ev(3, 57, -1); ev(1, 330, 0); ev(0, 0, 0)
         self.sh("; ".join(lines), timeout=60)
+
+    def touchplay_ready(self):
+        if getattr(self, "_touchplay", None) is None:
+            self.adb("push", self.lab.touchplay, "/data/local/tmp/touchplay", timeout=60)
+            code, out = self.sh("chmod 755 /data/local/tmp/touchplay && /data/local/tmp/touchplay 2>&1; echo rc=$?")
+            self._touchplay = "usage" in out
+            self.data.setdefault("driver_writer", {})["touchplay_check"] = out.strip()[-200:]
+        return self._touchplay
 
     # ---- 6. lifecycle
     def lifecycle(self):
@@ -1293,6 +1314,23 @@ class Device:
                        {"finished": done.get(mode), "summary": sm, "declared": s.get("declared"),
                         "note": "trusted = the browser's own isTrusted flag; only the start tap of a simulated run is real input"}, row=R)
 
+    # ---- 9. touch QA: functional touchscreen tests with a seeded plan of its own on each phone (Tests/TouchQA)
+    def touchqa(self):
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "TouchQA"))
+        import touchqa_lab as TQ
+        q = TQ.TouchQA(self, self.lab.touchqa_seed, self.lab.human_sessions)
+        out = TQ.measure(q.run())
+        self.screenshot("touchqa")
+        checks = TQ.judge(out)
+        # keep the results file small: frame and latency lists are summarised by the checks
+        for r in out["results"].values():
+            r["frames_count"] = len(r.pop("frames", []) or [])
+            r["latency"] = r.get("latency", [])[:200]
+        out["base_seed"] = self.lab.touchqa_seed
+        self.data["touchqa"] = out
+        for name, res, ev in checks:
+            self.check(name, res, ev, row="Touch QA")
+
     # ---- whole device
     def enrol_safe(self):
         try:
@@ -1339,7 +1377,7 @@ class Device:
             return
         for name, f in [("touch", self.touch), ("fingerprint", self.fingerprint_test), ("physical activity", self.activity_test), ("lifecycle", self.lifecycle),
                         ("errors and session", self.errors_and_session), ("chrome", self.chrome),
-                        ("compatibility", self.compat), ("interaction research", self.research)]:
+                        ("compatibility", self.compat), ("touch QA", self.touchqa), ("interaction research", self.research)]:
             try:
                 self.answer_not_responding()
                 f()
@@ -1357,6 +1395,16 @@ class Lab:
         self.adb = os.path.join(self.sdk, "platform-tools", "adb")
         self.apk, self.out, self.boot_seconds = a.apk, a.out, a.boot_seconds
         self.chromedriver = a.chromedriver
+        # the timed touch writer: built here with the machine's own C compiler; without it the lab falls back to sendevent
+        self.touchplay = None
+        src = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "TouchQA", "touchplay.c")
+        dst = os.path.join(os.environ.get("RUNNER_TEMP") or "/tmp", "devicelab-touchplay")
+        code, out = run(["gcc", "-static", "-O2", "-o", dst, src], 120)
+        if code == 0 and os.path.exists(dst):
+            self.touchplay = dst
+        else:
+            say("LAB touchplay not built (%s); driver strokes use sendevent" % out[-200:])
+        self.touchqa_seed = a.touchqa_seed or os.environ.get("GITHUB_RUN_ID") or "local"
         self.human_sessions = []
         if a.human_sessions and os.path.exists(a.human_sessions):
             with open(a.human_sessions) as f:
@@ -1497,6 +1545,23 @@ def merge(paths, out):
             len(spans), together, len(test_spans), conc["seconds_all_in_app_test_runs_overlapped"], missing or "none")
         checks.append({"check": "Concurrent operation: this phone ran while the others ran", "result": r, "evidence": ev, "row": "Concurrent operation"})
         say("LAB [%s] %s | Concurrent operation | %s" % (r, name, ev))
+    # touch QA: each phone ran its own plan (own seed, own order, own settings)
+    plans = {k: (v.get("touchqa") or {}).get("plan_hash") for k, v in devices.items()}
+    for k in order:
+        if k not in devices or not plans.get(k):
+            continue
+        v = devices[k]
+        tq = v["touchqa"]
+        others = {kk: h for kk, h in plans.items() if kk != k and h}
+        cfg = (tq.get("config") or {})
+        read_back = cfg.get("read_back") or {}
+        set_ = cfg.get("set") or {}
+        cfg_ok = str(read_back.get("long_press_timeout")) == str(set_.get("long_press_timeout")) and abs(float(read_back.get("font_scale") or 0) - float(set_.get("font_scale") or -1)) < 1e-6
+        r = "PASS" if plans[k] not in others.values() and len(others) == len(order) - 1 and cfg_ok else ("PARTIAL" if plans[k] not in others.values() else "FAIL")
+        ev = {"seed": tq.get("seed"), "base_seed": tq.get("base_seed"), "plan": plans[k], "order": tq.get("order"), "other_phones_plans": others,
+              "settings_set": set_, "settings_read_back": read_back}
+        v.setdefault("checks", []).append({"check": "Device independence: own seeded plan, own task order, own font size and touch & hold delay", "result": r, "evidence": ev, "row": "Touch QA"})
+        say("LAB [%s] %s | Touch QA independence | %s" % (r, v.get("profile", {}).get("name", k), json.dumps(ev)[:400]))
     totals = {}
     for v in devices.values():
         for c in v.get("checks", []):
@@ -1526,6 +1591,7 @@ def main():
     ap.add_argument("--memory", type=int, default=1280, help="memory per emulator in MB")
     ap.add_argument("--cores", type=int, default=1, help="processor cores per emulator")
     ap.add_argument("--human-sessions", help="JSON list of sessions recorded by a person on the touch research page (for the replay test)")
+    ap.add_argument("--touchqa-seed", help="base seed for the touch QA plans (default: the GitHub run id); the same seed repeats the same plans")
     ap.add_argument("--merge", nargs="+", help="combine the native-lab.json files of phones that ran on separate machines")
     a = ap.parse_args()
     if a.merge:
