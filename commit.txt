@@ -1,0 +1,1 @@
+2afdc4bb12b8842ce7a0956f753f84ccbce30535 Lab: send Enter while the keyboard is still off, and wait for Chrome to reconnect the text box

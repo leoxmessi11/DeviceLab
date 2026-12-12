@@ -1,0 +1,732 @@
+{
+ "xiaomi-chrome": [
+  {
+   "d": "xiaomi-chrome",
+   "kind": "lifecycle",
+   "at": 1797103308127,
+   "event": "pageshow",
+   "persisted": false,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "localhost:8765",
+     "Connection": "keep-alive",
+     "Content-Length": "96",
+     "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+     "sec-ch-ua-platform": "\"Android\"",
+     "sec-ch-ua-mobile": "?1",
+     "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+     "content-type": "application/json",
+     "Accept": "*/*",
+     "Origin": "http://localhost:8765",
+     "Sec-Fetch-Site": "same-origin",
+     "Sec-Fetch-Mode": "cors",
+     "Sec-Fetch-Dest": "empty",
+     "Referer": "http://localhost:8765/inspect?d=xiaomi-chrome",
+     "Accept-Encoding": "gzip, deflate, br",
+     "Accept-Language": "zh-CN,zh;q=0.9"
+    }
+   }
+  },
+  {
+   "d": "xiaomi-chrome",
+   "kind": "lifecycle",
+   "at": 1797103312247,
+   "event": "blur",
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "localhost:8765",
+     "Connection": "keep-alive",
+     "Content-Length": "74",
+     "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+     "sec-ch-ua-platform": "\"Android\"",
+     "sec-ch-ua-mobile": "?1",
+     "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+     "content-type": "application/json",
+     "Accept": "*/*",
+     "Origin": "http://localhost:8765",
+     "Sec-Fetch-Site": "same-origin",
+     "Sec-Fetch-Mode": "cors",
+     "Sec-Fetch-Dest": "empty",
+     "Referer": "http://localhost:8765/inspect?d=xiaomi-chrome",
+     "Accept-Encoding": "gzip, deflate, br",
+     "Accept-Language": "zh-CN,zh;q=0.9",
+     "Cookie": "inspect_xiaomi-chrome=v1797103309518; inspect_first=1797103309555"
+    }
+   }
+  },
+  {
+   "d": "xiaomi-chrome",
+   "kind": "inspect",
+   "at": 1797103317247,
+   "inspect": {
+    "href": "http://localhost:8765/inspect?d=xiaomi-chrome",
+    "secureContext": true,
+    "browser": {
+     "userAgent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+     "appVersion": "5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+     "platform": "Linux x86_64",
+     "vendor": "Google Inc.",
+     "language": "zh-CN",
+     "languages": [
+      "zh-CN",
+      "zh"
+     ],
+     "cookieEnabled": true,
+     "doNotTrack": null,
+     "webdriver": true,
+     "pdfViewerEnabled": false,
+     "hardwareConcurrency": 3,
+     "deviceMemory": 4,
+     "maxTouchPoints": 5,
+     "onLine": true,
+     "globalPrivacyControl": null,
+     "clientHints": {
+      "brands": [
+       {
+        "brand": "Google Chrome",
+        "version": "113"
+       },
+       {
+        "brand": "Chromium",
+        "version": "113"
+       },
+       {
+        "brand": "Not-A.Brand",
+        "version": "24"
+       }
+      ],
+      "mobile": true,
+      "platform": "Android"
+     },
+     "clientHintsHigh": {
+      "architecture": "",
+      "bitness": "",
+      "brands": [
+       {
+        "brand": "Google Chrome",
+        "version": "113"
+       },
+       {
+        "brand": "Chromium",
+        "version": "113"
+       },
+       {
+        "brand": "Not-A.Brand",
+        "version": "24"
+       }
+      ],
+      "fullVersionList": [
+       {
+        "brand": "Google Chrome",
+        "version": "113.0.5672.136"
+       },
+       {
+        "brand": "Chromium",
+        "version": "113.0.5672.136"
+       },
+       {
+        "brand": "Not-A.Brand",
+        "version": "24.0.0.0"
+       }
+      ],
+      "mobile": true,
+      "model": "sdk_gphone64_x86_64",
+      "platform": "Android",
+      "platformVersion": "14.0.0",
+      "wow64": false
+     },
+     "engine": "Blink",
+     "engineEvidence": {
+      "chromeObject": true,
+      "webkitCSS": false,
+      "mozCSS": false
+     },
+     "os": "Android 14"
+    },
+    "screen": {
+     "width": 412,
+     "height": 915,
+     "availWidth": 412,
+     "availHeight": 915,
+     "colorDepth": 24,
+     "devicePixelRatio": 3.5,
+     "innerWidth": 412,
+     "innerHeight": 811,
+     "orientation": "portrait-primary",
+     "pointer": "fine",
+     "hover": false,
+     "touchEvents": true,
+     "prefersDark": false,
+     "reducedMotion": true
+    },
+    "time": {
+     "timeZone": "Asia/Shanghai",
+     "offsetMin": -480,
+     "locale": "zh-CN",
+     "date": "Sun Dec 13 2026 03:21:48 GMT+0800 (\u4e2d\u56fd\u6807\u51c6\u65f6\u95f4)"
+    },
+    "canvas": {
+     "hash": "d1984814f3d74b4072725205"
+    },
+    "webgl": {
+     "available": true,
+     "vendor": "WebKit",
+     "renderer": "WebKit WebGL",
+     "unmaskedVendor": "Google (Google Inc.)",
+     "unmaskedRenderer": "Android Emulator OpenGL ES Translator (Google SwiftShader)",
+     "version": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+     "extensions": 20,
+     "maxTexture": 4096
+    },
+    "audio": {
+     "available": true,
+     "sampleRate": 44100,
+     "sum": 172.671651,
+     "hash": "63e0ff3d499107a02f098bac"
+    },
+    "fonts": {
+     "found": [
+      "Arial",
+      "Helvetica",
+      "Times New Roman",
+      "Courier New",
+      "Georgia",
+      "Verdana"
+     ],
+     "tested": 14
+    },
+    "css": {
+     "grid": true,
+     "container": true,
+     "has": true,
+     "backdrop": true,
+     "subgrid": false,
+     "dvh": true,
+     "p3": false
+    },
+    "apis": {
+     "navigator": [
+      "serviceWorker",
+      "bluetooth",
+      "usb",
+      "xr",
+      "gpu",
+      "wakeLock",
+      "share",
+      "clipboard",
+      "credentials",
+      "storage",
+      "locks",
+      "mediaDevices",
+      "geolocation",
+      "permissions",
+      "getBattery",
+      "vibrate",
+      "connection",
+      "userActivation",
+      "virtualKeyboard",
+      "contacts"
+     ],
+     "missing": [
+      "serial",
+      "hid",
+      "nfc"
+     ],
+     "window": [
+      "PaymentRequest",
+      "Notification",
+      "DeviceMotionEvent",
+      "DeviceOrientationEvent",
+      "Accelerometer",
+      "Gyroscope",
+      "IdleDetector",
+      "BarcodeDetector",
+      "webkitSpeechRecognition",
+      "RTCPeerConnection",
+      "WebTransport",
+      "WebSocket"
+     ]
+    },
+    "storage": {
+     "cookieSet": true,
+     "allCookieNames": [
+      "inspect_xiaomi-chrome"
+     ],
+     "localStorage": true,
+     "sessionStorage": true,
+     "indexedDB": "round trip ok",
+     "cacheAPI": "round trip ok",
+     "serviceWorker": "registered (scope http://localhost:8765/)",
+     "quotaMB": 3564,
+     "persisted": false,
+     "earlierVisitCookie": null
+    },
+    "permissions": {
+     "geolocation": "prompt",
+     "notifications": "prompt",
+     "camera": "prompt",
+     "microphone": "prompt",
+     "accelerometer": "granted",
+     "gyroscope": "granted",
+     "magnetometer": "granted",
+     "clipboard-read": "prompt",
+     "clipboard-write": "granted",
+     "persistent-storage": "prompt",
+     "midi": "granted",
+     "background-sync": "granted"
+    },
+    "media": {
+     "h264": "supported, power-efficient",
+     "vp9": "supported, power-efficient",
+     "av1": "supported",
+     "devices": [
+      "audioinput:(label hidden until permission)",
+      "videoinput:(label hidden until permission)",
+      "audiooutput:(label hidden until permission)"
+     ]
+    },
+    "network": {
+     "connection": {
+      "effectiveType": "4g",
+      "rtt": 100,
+      "downlink": 2.85,
+      "saveData": false,
+      "type": "wifi"
+     },
+     "httpProtocol": "http/1.0",
+     "ttfbMs": 2,
+     "loadMs": 334,
+     "transferBytes": 19405,
+     "webrtc": {
+      "candidates": [
+       {
+        "type": "host",
+        "protocol": "udp",
+        "address": "10.0.2.16"
+       },
+       {
+        "type": "host",
+        "protocol": "udp",
+        "address": "fec0::bf97:fa32:eac8:fa55"
+       }
+      ],
+      "note": "no STUN server is used, so only this device's own (host) candidates appear"
+     }
+    },
+    "battery": {
+     "level": 0.43,
+     "charging": false
+    },
+    "sensors": {
+     "deviceMotion": {
+      "x": 0.30000000000000004,
+      "y": 9.5,
+      "z": 0.6000000000000001,
+      "interval": 16
+     },
+     "deviceOrientation": {
+      "alpha": 296.5,
+      "beta": 86,
+      "gamma": -26.6
+     }
+    },
+    "geolocation": {
+     "error": "no answer within 5 s (a permission prompt may be open)"
+    },
+    "timing": {
+     "inspectMs": 9292,
+     "historyLength": 2,
+     "referrer": null,
+     "visibility": "visible"
+    }
+   },
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "localhost:8765",
+     "Connection": "keep-alive",
+     "Content-Length": "4609",
+     "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+     "sec-ch-ua-platform": "\"Android\"",
+     "sec-ch-ua-mobile": "?1",
+     "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+     "content-type": "application/json",
+     "Accept": "*/*",
+     "Origin": "http://localhost:8765",
+     "Sec-Fetch-Site": "same-origin",
+     "Sec-Fetch-Mode": "cors",
+     "Sec-Fetch-Dest": "empty",
+     "Referer": "http://localhost:8765/inspect?d=xiaomi-chrome",
+     "Accept-Encoding": "gzip, deflate, br",
+     "Accept-Language": "zh-CN,zh;q=0.9",
+     "Cookie": "inspect_xiaomi-chrome=v1797103309518; inspect_first=1797103309555"
+    }
+   }
+  },
+  {
+   "d": "xiaomi-chrome",
+   "kind": "scroll",
+   "at": 1797103318615,
+   "events": 1,
+   "distancePx": 6.285714149475098,
+   "direction": "down",
+   "speedPxPerS": 1,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "localhost:8765",
+     "Connection": "keep-alive",
+     "Content-Length": "133",
+     "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+     "sec-ch-ua-platform": "\"Android\"",
+     "sec-ch-ua-mobile": "?1",
+     "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+     "content-type": "application/json",
+     "Accept": "*/*",
+     "Origin": "http://localhost:8765",
+     "Sec-Fetch-Site": "same-origin",
+     "Sec-Fetch-Mode": "cors",
+     "Sec-Fetch-Dest": "empty",
+     "Referer": "http://localhost:8765/inspect?d=xiaomi-chrome",
+     "Accept-Encoding": "gzip, deflate, br",
+     "Accept-Language": "zh-CN,zh;q=0.9",
+     "Cookie": "inspect_xiaomi-chrome=v1797103309518; inspect_first=1797103309555"
+    }
+   }
+  },
+  {
+   "d": "xiaomi-chrome",
+   "kind": "lifecycle",
+   "at": 1797103318902,
+   "event": "focus",
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "localhost:8765",
+     "Connection": "keep-alive",
+     "Content-Length": "75",
+     "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+     "sec-ch-ua-platform": "\"Android\"",
+     "sec-ch-ua-mobile": "?1",
+     "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+     "content-type": "application/json",
+     "Accept": "*/*",
+     "Origin": "http://localhost:8765",
+     "Sec-Fetch-Site": "same-origin",
+     "Sec-Fetch-Mode": "cors",
+     "Sec-Fetch-Dest": "empty",
+     "Referer": "http://localhost:8765/inspect?d=xiaomi-chrome",
+     "Accept-Encoding": "gzip, deflate, br",
+     "Accept-Language": "zh-CN,zh;q=0.9",
+     "Cookie": "inspect_xiaomi-chrome=v1797103309518; inspect_first=1797103309555"
+    }
+   }
+  },
+  {
+   "d": "xiaomi-chrome",
+   "kind": "interaction",
+   "at": 1797103319469,
+   "gesture": {
+    "n": 1,
+    "type": "touch",
+    "isTrusted": true,
+    "origin": "automation",
+    "webdriver": true,
+    "points": [
+     [
+      46,
+      405,
+      0,
+      0.5
+     ],
+     [
+      366,
+      425,
+      42000,
+      0.5
+     ]
+    ],
+    "durationMs": 566000,
+    "kind": "swipe right",
+    "pathPx": 321,
+    "straightPx": 321,
+    "speedPxPerS": 1,
+    "pointCount": 2
+   },
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "localhost:8765",
+     "Connection": "keep-alive",
+     "Content-Length": "298",
+     "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+     "sec-ch-ua-platform": "\"Android\"",
+     "sec-ch-ua-mobile": "?1",
+     "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+     "content-type": "application/json",
+     "Accept": "*/*",
+     "Origin": "http://localhost:8765",
+     "Sec-Fetch-Site": "same-origin",
+     "Sec-Fetch-Mode": "cors",
+     "Sec-Fetch-Dest": "empty",
+     "Referer": "http://localhost:8765/inspect?d=xiaomi-chrome",
+     "Accept-Encoding": "gzip, deflate, br",
+     "Accept-Language": "zh-CN,zh;q=0.9",
+     "Cookie": "inspect_xiaomi-chrome=v1797103309518; inspect_first=1797103309555"
+    }
+   }
+  },
+  {
+   "d": "xiaomi-chrome",
+   "kind": "interaction",
+   "at": 1797103320989,
+   "gesture": {
+    "n": 2,
+    "type": "touch",
+    "isTrusted": false,
+    "origin": "simulated",
+    "webdriver": true,
+    "points": [
+     [
+      36,
+      406,
+      0,
+      0.5
+     ],
+     [
+      56,
+      406,
+      0,
+      0.5
+     ],
+     [
+      76,
+      406,
+      0,
+      0.5
+     ],
+     [
+      96,
+      406,
+      0,
+      0.5
+     ],
+     [
+      116,
+      406,
+      0,
+      0.5
+     ],
+     [
+      136,
+      406,
+      0,
+      0.5
+     ],
+     [
+      156,
+      406,
+      0,
+      0.5
+     ],
+     [
+      176,
+      406,
+      0,
+      0.5
+     ],
+     [
+      196,
+      406,
+      0,
+      0.5
+     ]
+    ],
+    "durationMs": 0,
+    "kind": "swipe right",
+    "pathPx": 160,
+    "straightPx": 160,
+    "speedPxPerS": null,
+    "pointCount": 9
+   },
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "localhost:8765",
+     "Connection": "keep-alive",
+     "Content-Length": "401",
+     "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+     "sec-ch-ua-platform": "\"Android\"",
+     "sec-ch-ua-mobile": "?1",
+     "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+     "content-type": "application/json",
+     "Accept": "*/*",
+     "Origin": "http://localhost:8765",
+     "Sec-Fetch-Site": "same-origin",
+     "Sec-Fetch-Mode": "cors",
+     "Sec-Fetch-Dest": "empty",
+     "Referer": "http://localhost:8765/inspect?d=xiaomi-chrome",
+     "Accept-Encoding": "gzip, deflate, br",
+     "Accept-Language": "zh-CN,zh;q=0.9",
+     "Cookie": "inspect_xiaomi-chrome=v1797103309518; inspect_first=1797103309555"
+    }
+   }
+  },
+  {
+   "d": "xiaomi-chrome",
+   "kind": "typing",
+   "at": 1797103325584,
+   "keys": 9,
+   "trusted": 9,
+   "gapsMs": [
+    0,
+    2,
+    0,
+    0,
+    3,
+    0,
+    0,
+    3
+   ],
+   "meanGapMs": 1,
+   "webdriver": true,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "localhost:8765",
+     "Connection": "keep-alive",
+     "Content-Length": "135",
+     "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+     "sec-ch-ua-platform": "\"Android\"",
+     "sec-ch-ua-mobile": "?1",
+     "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+     "content-type": "application/json",
+     "Accept": "*/*",
+     "Origin": "http://localhost:8765",
+     "Sec-Fetch-Site": "same-origin",
+     "Sec-Fetch-Mode": "cors",
+     "Sec-Fetch-Dest": "empty",
+     "Referer": "http://localhost:8765/inspect?d=xiaomi-chrome",
+     "Accept-Encoding": "gzip, deflate, br",
+     "Accept-Language": "zh-CN,zh;q=0.9",
+     "Cookie": "inspect_xiaomi-chrome=v1797103309518; inspect_first=1797103309555"
+    }
+   }
+  },
+  {
+   "d": "xiaomi-chrome",
+   "kind": "scroll",
+   "at": 1797103326119,
+   "events": 1,
+   "distancePx": 95.99999904632568,
+   "direction": "down",
+   "speedPxPerS": 12,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "localhost:8765",
+     "Connection": "keep-alive",
+     "Content-Length": "134",
+     "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+     "sec-ch-ua-platform": "\"Android\"",
+     "sec-ch-ua-mobile": "?1",
+     "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+     "content-type": "application/json",
+     "Accept": "*/*",
+     "Origin": "http://localhost:8765",
+     "Sec-Fetch-Site": "same-origin",
+     "Sec-Fetch-Mode": "cors",
+     "Sec-Fetch-Dest": "empty",
+     "Referer": "http://localhost:8765/inspect?d=xiaomi-chrome",
+     "Accept-Encoding": "gzip, deflate, br",
+     "Accept-Language": "zh-CN,zh;q=0.9",
+     "Cookie": "inspect_xiaomi-chrome=v1797103309518; inspect_first=1797103309555"
+    }
+   }
+  },
+  {
+   "d": "xiaomi-chrome",
+   "kind": "lifecycle",
+   "at": 1797103327742,
+   "event": "visibility hidden",
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "localhost:8765",
+     "Connection": "keep-alive",
+     "Content-Length": "87",
+     "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+     "sec-ch-ua-platform": "\"Android\"",
+     "sec-ch-ua-mobile": "?1",
+     "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+     "content-type": "application/json",
+     "Accept": "*/*",
+     "Origin": "http://localhost:8765",
+     "Sec-Fetch-Site": "same-origin",
+     "Sec-Fetch-Mode": "cors",
+     "Sec-Fetch-Dest": "empty",
+     "Referer": "http://localhost:8765/inspect?d=xiaomi-chrome",
+     "Accept-Encoding": "gzip, deflate, br",
+     "Accept-Language": "zh-CN,zh;q=0.9",
+     "Cookie": "inspect_xiaomi-chrome=v1797103309518; inspect_first=1797103309555"
+    }
+   }
+  },
+  {
+   "d": "xiaomi-chrome",
+   "kind": "lifecycle",
+   "at": 1797103329275,
+   "event": "visibility visible",
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "localhost:8765",
+     "Connection": "keep-alive",
+     "Content-Length": "88",
+     "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+     "sec-ch-ua-platform": "\"Android\"",
+     "sec-ch-ua-mobile": "?1",
+     "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+     "content-type": "application/json",
+     "Accept": "*/*",
+     "Origin": "http://localhost:8765",
+     "Sec-Fetch-Site": "same-origin",
+     "Sec-Fetch-Mode": "cors",
+     "Sec-Fetch-Dest": "empty",
+     "Referer": "http://localhost:8765/inspect?d=xiaomi-chrome",
+     "Accept-Encoding": "gzip, deflate, br",
+     "Accept-Language": "zh-CN,zh;q=0.9",
+     "Cookie": "inspect_xiaomi-chrome=v1797103309518; inspect_first=1797103309555"
+    }
+   }
+  }
+ ],
+ "xiaomi-compat": [
+  {
+   "compat": 1,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "localhost:8765",
+     "Connection": "keep-alive",
+     "Content-Length": "12",
+     "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+     "sec-ch-ua-platform": "\"Android\"",
+     "sec-ch-ua-mobile": "?1",
+     "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+     "content-type": "application/json",
+     "Accept": "*/*",
+     "Origin": "http://localhost:8765",
+     "Sec-Fetch-Site": "same-origin",
+     "Sec-Fetch-Mode": "cors",
+     "Sec-Fetch-Dest": "empty",
+     "Referer": "http://localhost:8765/compat/video",
+     "Accept-Encoding": "gzip, deflate, br",
+     "Accept-Language": "zh-CN,zh;q=0.9"
+    }
+   }
+  }
+ ]
+}

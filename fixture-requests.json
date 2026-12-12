@@ -1,0 +1,3598 @@
+[
+ {
+  "t": 1797102577.640694,
+  "method": "GET",
+  "path": "/health",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "curl/8.5.0",
+   "Accept": "*/*"
+  }
+ },
+ {
+  "t": 1797102999.2288995,
+  "method": "GET",
+  "path": "/native/hello",
+  "query": {
+   "d": "xiaomi",
+   "n": "0"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "X-DeviceLab-Test": "native-probe",
+   "User-Agent": "Dalvik/2.1.0 (Linux; U; Android 14; sdk_gphone64_x86_64 Build/UE1A.230829.050)",
+   "Host": "localhost:8765",
+   "Connection": "Keep-Alive",
+   "Accept-Encoding": "gzip"
+  }
+ },
+ {
+  "t": 1797102999.2377863,
+  "method": "GET",
+  "path": "/native/hello",
+  "query": {
+   "d": "xiaomi",
+   "n": "1"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "X-DeviceLab-Test": "native-probe",
+   "User-Agent": "Dalvik/2.1.0 (Linux; U; Android 14; sdk_gphone64_x86_64 Build/UE1A.230829.050)",
+   "Host": "localhost:8765",
+   "Connection": "Keep-Alive",
+   "Accept-Encoding": "gzip"
+  }
+ },
+ {
+  "t": 1797102999.2441137,
+  "method": "GET",
+  "path": "/native/hello",
+  "query": {
+   "d": "xiaomi",
+   "n": "2"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "X-DeviceLab-Test": "native-probe",
+   "User-Agent": "Dalvik/2.1.0 (Linux; U; Android 14; sdk_gphone64_x86_64 Build/UE1A.230829.050)",
+   "Host": "localhost:8765",
+   "Connection": "Keep-Alive",
+   "Accept-Encoding": "gzip"
+  }
+ },
+ {
+  "t": 1797102999.2494657,
+  "method": "GET",
+  "path": "/native/hello",
+  "query": {
+   "d": "xiaomi",
+   "n": "3"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "X-DeviceLab-Test": "native-probe",
+   "User-Agent": "Dalvik/2.1.0 (Linux; U; Android 14; sdk_gphone64_x86_64 Build/UE1A.230829.050)",
+   "Host": "localhost:8765",
+   "Connection": "Keep-Alive",
+   "Accept-Encoding": "gzip"
+  }
+ },
+ {
+  "t": 1797102999.2566614,
+  "method": "GET",
+  "path": "/native/hello",
+  "query": {
+   "d": "xiaomi",
+   "n": "4"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "X-DeviceLab-Test": "native-probe",
+   "User-Agent": "Dalvik/2.1.0 (Linux; U; Android 14; sdk_gphone64_x86_64 Build/UE1A.230829.050)",
+   "Host": "localhost:8765",
+   "Connection": "Keep-Alive",
+   "Accept-Encoding": "gzip"
+  }
+ },
+ {
+  "t": 1797103013.4268773,
+  "method": "POST",
+  "path": "/native/report",
+  "query": {
+   "d": "xiaomi"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Content-Type": "application/json",
+   "X-DeviceLab-Test": "native-probe",
+   "User-Agent": "Dalvik/2.1.0 (Linux; U; Android 14; sdk_gphone64_x86_64 Build/UE1A.230829.050)",
+   "Host": "localhost:8765",
+   "Connection": "Keep-Alive",
+   "Accept-Encoding": "gzip",
+   "Content-Length": "12030"
+  }
+ },
+ {
+  "t": 1797103308.079232,
+  "method": "GET",
+  "path": "/inspect",
+  "query": {
+   "d": "xiaomi-chrome"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "none",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "zh-CN,zh;q=0.9"
+  }
+ },
+ {
+  "t": 1797103308.504689,
+  "method": "POST",
+  "path": "/collect",
+  "query": {
+   "d": "xiaomi-chrome",
+   "kind": "lifecycle"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "96",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/inspect?d=xiaomi-chrome",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "zh-CN,zh;q=0.9"
+  },
+  "body": "{\"d\":\"xiaomi-chrome\",\"kind\":\"lifecycle\",\"at\":1797103308127,\"event\":\"pageshow\",\"persisted\":false}"
+ },
+ {
+  "t": 1797103309.7676744,
+  "method": "GET",
+  "path": "/favicon.ico",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Accept": "image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "no-cors",
+   "Sec-Fetch-Dest": "image",
+   "Referer": "http://localhost:8765/inspect?d=xiaomi-chrome",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "zh-CN,zh;q=0.9"
+  }
+ },
+ {
+  "t": 1797103309.828743,
+  "method": "GET",
+  "path": "/sw.js",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Cache-Control": "max-age=0",
+   "Accept": "*/*",
+   "Service-Worker": "script",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "same-origin",
+   "Sec-Fetch-Dest": "serviceworker",
+   "Referer": "http://localhost:8765/inspect?d=xiaomi-chrome",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "zh-CN,zh;q=0.9",
+   "Cookie": "inspect_xiaomi-chrome=v1797103309518"
+  }
+ },
+ {
+  "t": 1797103312.5346205,
+  "method": "POST",
+  "path": "/collect",
+  "query": {
+   "d": "xiaomi-chrome",
+   "kind": "lifecycle"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "74",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/inspect?d=xiaomi-chrome",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "zh-CN,zh;q=0.9",
+   "Cookie": "inspect_xiaomi-chrome=v1797103309518; inspect_first=1797103309555"
+  },
+  "body": "{\"d\":\"xiaomi-chrome\",\"kind\":\"lifecycle\",\"at\":1797103312247,\"event\":\"blur\"}"
+ },
+ {
+  "t": 1797103317.5338655,
+  "method": "POST",
+  "path": "/collect",
+  "query": {
+   "d": "xiaomi-chrome",
+   "kind": "inspect"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "4609",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/inspect?d=xiaomi-chrome",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "zh-CN,zh;q=0.9",
+   "Cookie": "inspect_xiaomi-chrome=v1797103309518; inspect_first=1797103309555"
+  }
+ },
+ {
+  "t": 1797103318.9018722,
+  "method": "POST",
+  "path": "/collect",
+  "query": {
+   "d": "xiaomi-chrome",
+   "kind": "scroll"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "133",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/inspect?d=xiaomi-chrome",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "zh-CN,zh;q=0.9",
+   "Cookie": "inspect_xiaomi-chrome=v1797103309518; inspect_first=1797103309555"
+  },
+  "body": "{\"d\":\"xiaomi-chrome\",\"kind\":\"scroll\",\"at\":1797103318615,\"events\":1,\"distancePx\":6.285714149475098,\"direction\":\"down\",\"speedPxPerS\":1}"
+ },
+ {
+  "t": 1797103319.187199,
+  "method": "POST",
+  "path": "/collect",
+  "query": {
+   "d": "xiaomi-chrome",
+   "kind": "lifecycle"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "75",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/inspect?d=xiaomi-chrome",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "zh-CN,zh;q=0.9",
+   "Cookie": "inspect_xiaomi-chrome=v1797103309518; inspect_first=1797103309555"
+  },
+  "body": "{\"d\":\"xiaomi-chrome\",\"kind\":\"lifecycle\",\"at\":1797103318902,\"event\":\"focus\"}"
+ },
+ {
+  "t": 1797103319.7553802,
+  "method": "POST",
+  "path": "/collect",
+  "query": {
+   "d": "xiaomi-chrome",
+   "kind": "interaction"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "298",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/inspect?d=xiaomi-chrome",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "zh-CN,zh;q=0.9",
+   "Cookie": "inspect_xiaomi-chrome=v1797103309518; inspect_first=1797103309555"
+  },
+  "body": "{\"d\":\"xiaomi-chrome\",\"kind\":\"interaction\",\"at\":1797103319469,\"gesture\":{\"n\":1,\"type\":\"touch\",\"isTrusted\":true,\"origin\":\"automation\",\"webdriver\":true,\"points\":[[46,405,0,0.5],[366,425,42000,0.5]],\"durationMs\":566000,\"kind\":\"swipe right\",\"pathPx\":321,\"straightPx\":321,\"speedPxPerS\":1,\"pointCount\":2}}"
+ },
+ {
+  "t": 1797103321.2750242,
+  "method": "POST",
+  "path": "/collect",
+  "query": {
+   "d": "xiaomi-chrome",
+   "kind": "interaction"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "401",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/inspect?d=xiaomi-chrome",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "zh-CN,zh;q=0.9",
+   "Cookie": "inspect_xiaomi-chrome=v1797103309518; inspect_first=1797103309555"
+  },
+  "body": "{\"d\":\"xiaomi-chrome\",\"kind\":\"interaction\",\"at\":1797103320989,\"gesture\":{\"n\":2,\"type\":\"touch\",\"isTrusted\":false,\"origin\":\"simulated\",\"webdriver\":true,\"points\":[[36,406,0,0.5],[56,406,0,0.5],[76,406,0,0.5],[96,406,0,0.5],[116,406,0,0.5],[136,406,0,0.5],[156,406,0,0.5],[176,406,0,0.5],[196,406,0,0.5]],\"durationMs\":0,\"kind\":\"swipe right\",\"pathPx\":160,\"straightPx\":160,\"speedPxPerS\":null,\"pointCount\":9}}"
+ },
+ {
+  "t": 1797103325.8750074,
+  "method": "POST",
+  "path": "/collect",
+  "query": {
+   "d": "xiaomi-chrome",
+   "kind": "typing"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "135",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/inspect?d=xiaomi-chrome",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "zh-CN,zh;q=0.9",
+   "Cookie": "inspect_xiaomi-chrome=v1797103309518; inspect_first=1797103309555"
+  },
+  "body": "{\"d\":\"xiaomi-chrome\",\"kind\":\"typing\",\"at\":1797103325584,\"keys\":9,\"trusted\":9,\"gapsMs\":[0,2,0,0,3,0,0,3],\"meanGapMs\":1,\"webdriver\":true}"
+ },
+ {
+  "t": 1797103326.407898,
+  "method": "POST",
+  "path": "/collect",
+  "query": {
+   "d": "xiaomi-chrome",
+   "kind": "scroll"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "134",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/inspect?d=xiaomi-chrome",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "zh-CN,zh;q=0.9",
+   "Cookie": "inspect_xiaomi-chrome=v1797103309518; inspect_first=1797103309555"
+  },
+  "body": "{\"d\":\"xiaomi-chrome\",\"kind\":\"scroll\",\"at\":1797103326119,\"events\":1,\"distancePx\":95.99999904632568,\"direction\":\"down\",\"speedPxPerS\":12}"
+ },
+ {
+  "t": 1797103328.0501795,
+  "method": "POST",
+  "path": "/collect",
+  "query": {
+   "d": "xiaomi-chrome",
+   "kind": "lifecycle"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "87",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/inspect?d=xiaomi-chrome",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "zh-CN,zh;q=0.9",
+   "Cookie": "inspect_xiaomi-chrome=v1797103309518; inspect_first=1797103309555"
+  },
+  "body": "{\"d\":\"xiaomi-chrome\",\"kind\":\"lifecycle\",\"at\":1797103327742,\"event\":\"visibility hidden\"}"
+ },
+ {
+  "t": 1797103329.5668554,
+  "method": "POST",
+  "path": "/collect",
+  "query": {
+   "d": "xiaomi-chrome",
+   "kind": "lifecycle"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "88",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/inspect?d=xiaomi-chrome",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "zh-CN,zh;q=0.9",
+   "Cookie": "inspect_xiaomi-chrome=v1797103309518; inspect_first=1797103309555"
+  },
+  "body": "{\"d\":\"xiaomi-chrome\",\"kind\":\"lifecycle\",\"at\":1797103329275,\"event\":\"visibility visible\"}"
+ },
+ {
+  "t": 1797103332.5449476,
+  "method": "GET",
+  "path": "/report",
+  "query": {
+   "d": "xiaomi-chrome"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103335.9446619,
+  "method": "GET",
+  "path": "/register",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "none",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "zh-CN,zh;q=0.9"
+  }
+ },
+ {
+  "t": 1797103336.142943,
+  "method": "GET",
+  "path": "/favicon.ico",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Accept": "image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "no-cors",
+   "Sec-Fetch-Dest": "image",
+   "Referer": "http://localhost:8765/register",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "zh-CN,zh;q=0.9"
+  }
+ },
+ {
+  "t": 1797103337.5649264,
+  "method": "POST",
+  "path": "/register",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "38",
+   "Cache-Control": "max-age=0",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "Origin": "http://localhost:8765",
+   "Content-Type": "application/x-www-form-urlencoded",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Referer": "http://localhost:8765/register",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "zh-CN,zh;q=0.9"
+  },
+  "body": "username=lab-xiaomi&password=pw-xiaomi"
+ },
+ {
+  "t": 1797103339.2457793,
+  "method": "GET",
+  "path": "/login",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "none",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "zh-CN,zh;q=0.9",
+   "Cookie": "sid=0be4fa48106fd4d159978474"
+  }
+ },
+ {
+  "t": 1797103340.7992709,
+  "method": "POST",
+  "path": "/login",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "34",
+   "Cache-Control": "max-age=0",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "Origin": "http://localhost:8765",
+   "Content-Type": "application/x-www-form-urlencoded",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Referer": "http://localhost:8765/login",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "zh-CN,zh;q=0.9",
+   "Cookie": "sid=0be4fa48106fd4d159978474"
+  },
+  "body": "username=lab-xiaomi&password=wrong"
+ },
+ {
+  "t": 1797103342.5067954,
+  "method": "GET",
+  "path": "/login",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "none",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "zh-CN,zh;q=0.9",
+   "Cookie": "sid=0be4fa48106fd4d159978474"
+  }
+ },
+ {
+  "t": 1797103344.0115535,
+  "method": "POST",
+  "path": "/login",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "38",
+   "Cache-Control": "max-age=0",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "Origin": "http://localhost:8765",
+   "Content-Type": "application/x-www-form-urlencoded",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Referer": "http://localhost:8765/login",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "zh-CN,zh;q=0.9",
+   "Cookie": "sid=0be4fa48106fd4d159978474"
+  },
+  "body": "username=lab-xiaomi&password=pw-xiaomi"
+ },
+ {
+  "t": 1797103345.7322452,
+  "method": "GET",
+  "path": "/page2",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "none",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "zh-CN,zh;q=0.9",
+   "Cookie": "sid=794fb100d3ea64eb7c7a848d"
+  }
+ },
+ {
+  "t": 1797103346.9731562,
+  "method": "GET",
+  "path": "/account",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "none",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "zh-CN,zh;q=0.9",
+   "Cookie": "sid=794fb100d3ea64eb7c7a848d"
+  }
+ },
+ {
+  "t": 1797103348.2288167,
+  "method": "GET",
+  "path": "/account",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Cache-Control": "max-age=0",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "none",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "zh-CN,zh;q=0.9",
+   "Cookie": "sid=794fb100d3ea64eb7c7a848d"
+  }
+ },
+ {
+  "t": 1797103349.77635,
+  "method": "POST",
+  "path": "/account",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "22",
+   "Cache-Control": "max-age=0",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "Origin": "http://localhost:8765",
+   "Content-Type": "application/x-www-form-urlencoded",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Referer": "http://localhost:8765/account",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "zh-CN,zh;q=0.9",
+   "Cookie": "sid=794fb100d3ea64eb7c7a848d"
+  },
+  "body": "display=Display+xiaomi"
+ },
+ {
+  "t": 1797103351.385641,
+  "method": "GET",
+  "path": "/account",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "none",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "zh-CN,zh;q=0.9",
+   "Cookie": "sid=794fb100d3ea64eb7c7a848d"
+  }
+ },
+ {
+  "t": 1797103352.7078078,
+  "method": "POST",
+  "path": "/logout",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "0",
+   "Cache-Control": "max-age=0",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "Origin": "http://localhost:8765",
+   "Content-Type": "application/x-www-form-urlencoded",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Referer": "http://localhost:8765/account",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "zh-CN,zh;q=0.9",
+   "Cookie": "sid=794fb100d3ea64eb7c7a848d"
+  },
+  "body": ""
+ },
+ {
+  "t": 1797103354.2733917,
+  "method": "GET",
+  "path": "/account",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "none",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "zh-CN,zh;q=0.9"
+  }
+ },
+ {
+  "t": 1797103355.3936458,
+  "method": "GET",
+  "path": "/links",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "none",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "zh-CN,zh;q=0.9"
+  }
+ },
+ {
+  "t": 1797103356.7330732,
+  "method": "GET",
+  "path": "/page2",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Referer": "http://localhost:8765/links",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "zh-CN,zh;q=0.9"
+  }
+ },
+ {
+  "t": 1797103358.3963351,
+  "method": "GET",
+  "path": "/links",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "none",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "zh-CN,zh;q=0.9"
+  }
+ },
+ {
+  "t": 1797103360.0771496,
+  "method": "GET",
+  "path": "/page2",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-Dest": "document",
+   "Referer": "http://localhost:8765/links",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "zh-CN,zh;q=0.9"
+  }
+ },
+ {
+  "t": 1797103361.8038213,
+  "method": "GET",
+  "path": "/page2",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Cache-Control": "max-age=0",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Referer": "http://localhost:8765/links",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "zh-CN,zh;q=0.9"
+  }
+ },
+ {
+  "t": 1797103363.388463,
+  "method": "GET",
+  "path": "/compat/long",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "none",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "zh-CN,zh;q=0.9"
+  }
+ },
+ {
+  "t": 1797103370.1799095,
+  "method": "GET",
+  "path": "/compat/video",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "none",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "zh-CN,zh;q=0.9"
+  }
+ },
+ {
+  "t": 1797103370.3189778,
+  "method": "GET",
+  "path": "/media/clip.mp4",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "Accept-Encoding": "identity;q=1, *;q=0",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Accept": "*/*",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "no-cors",
+   "Sec-Fetch-Dest": "video",
+   "Referer": "http://localhost:8765/compat/video",
+   "Accept-Language": "zh-CN,zh;q=0.9",
+   "Range": "bytes=0-"
+  }
+ },
+ {
+  "t": 1797103378.0733001,
+  "method": "GET",
+  "path": "/health",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Accept": "*/*",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/compat/video",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "zh-CN,zh;q=0.9"
+  }
+ },
+ {
+  "t": 1797103378.0784235,
+  "method": "POST",
+  "path": "/collect",
+  "query": {
+   "d": "xiaomi-compat"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "12",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/compat/video",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "zh-CN,zh;q=0.9"
+  },
+  "body": "{\"compat\":1}"
+ },
+ {
+  "t": 1797103378.1702147,
+  "method": "GET",
+  "path": "/compat/long",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "none",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "zh-CN,zh;q=0.9"
+  }
+ },
+ {
+  "t": 1797103389.2665286,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "xiaomi",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103390.3916357,
+  "method": "GET",
+  "path": "/research",
+  "query": {
+   "d": "xiaomi",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "cross-site",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-Dest": "document",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "zh-CN,zh;q=0.9"
+  }
+ },
+ {
+  "t": 1797103390.6592135,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "xiaomi",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "48",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=xiaomi&mode=scripted",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "zh-CN,zh;q=0.9"
+  },
+  "body": "{\"kind\":\"step\",\"t\":14.5,\"data\":{\"step\":\"intro\"}}"
+ },
+ {
+  "t": 1797103390.8554387,
+  "method": "GET",
+  "path": "/favicon.ico",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Accept": "image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "no-cors",
+   "Sec-Fetch-Dest": "image",
+   "Referer": "http://localhost:8765/research?d=xiaomi&mode=scripted",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "zh-CN,zh;q=0.9"
+  }
+ },
+ {
+  "t": 1797103396.3414376,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "xiaomi",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103398.3642094,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "xiaomi",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "82",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=xiaomi&mode=scripted",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "zh-CN,zh;q=0.9"
+  },
+  "body": "{\"kind\":\"calib\",\"t\":7718,\"data\":{\"x\":205.7,\"y\":377.1,\"dpr\":3.5,\"vw\":412,\"vh\":811}}"
+ },
+ {
+  "t": 1797103398.36587,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "xiaomi",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103398.3668535,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "xiaomi",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103398.36976,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "xiaomi",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "49",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=xiaomi&mode=scripted",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "zh-CN,zh;q=0.9"
+  },
+  "body": "{\"kind\":\"step\",\"t\":7719.5,\"data\":{\"step\":\"taps\"}}"
+ },
+ {
+  "t": 1797103402.742178,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "xiaomi",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "52",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=xiaomi&mode=scripted",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "zh-CN,zh;q=0.9"
+  },
+  "body": "{\"kind\":\"step\",\"t\":12095.8,\"data\":{\"step\":\"swipes\"}}"
+ },
+ {
+  "t": 1797103403.3460498,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "xiaomi",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103403.346746,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "xiaomi",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103407.2873237,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "xiaomi",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "50",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=xiaomi&mode=scripted",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "zh-CN,zh;q=0.9"
+  },
+  "body": "{\"kind\":\"step\",\"t\":16639.7,\"data\":{\"step\":\"feed\"}}"
+ },
+ {
+  "t": 1797103407.8255677,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "xiaomi",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103407.8266659,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "xiaomi",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103407.8273811,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "xiaomi",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103409.336013,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "xiaomi",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103410.8638415,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "xiaomi",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103412.4008982,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "xiaomi",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103412.7413683,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "xiaomi",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "52",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=xiaomi&mode=scripted",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "zh-CN,zh;q=0.9"
+  },
+  "body": "{\"kind\":\"step\",\"t\":22090.3,\"data\":{\"step\":\"typing\"}}"
+ },
+ {
+  "t": 1797103412.752822,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "xiaomi",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "85",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=xiaomi&mode=scripted",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "zh-CN,zh;q=0.9"
+  },
+  "body": "{\"kind\":\"layout\",\"t\":22102.1,\"data\":{\"input\":[206.00001525878906,410.5178756713867]}}"
+ },
+ {
+  "t": 1797103413.9345303,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "xiaomi",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103413.935388,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "xiaomi",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103413.9359112,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "xiaomi",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103419.8838842,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "xiaomi",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "50",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=xiaomi&mode=scripted",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "zh-CN,zh;q=0.9"
+  },
+  "body": "{\"kind\":\"step\",\"t\":29229.7,\"data\":{\"step\":\"done\"}}"
+ },
+ {
+  "t": 1797103419.8953135,
+  "method": "POST",
+  "path": "/research/save",
+  "query": {
+   "d": "xiaomi",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "12130",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=xiaomi&mode=scripted",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "zh-CN,zh;q=0.9"
+  }
+ },
+ {
+  "t": 1797103419.942904,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "xiaomi",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "57",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=xiaomi&mode=scripted",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "zh-CN,zh;q=0.9"
+  },
+  "body": "{\"kind\":\"saved\",\"t\":29293.3,\"data\":{\"id\":\"7c594ae2-4a7\"}}"
+ },
+ {
+  "t": 1797103420.9180892,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "xiaomi",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103420.9194605,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "xiaomi",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103424.89492,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "xiaomi",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103426.2894497,
+  "method": "GET",
+  "path": "/research",
+  "query": {
+   "d": "xiaomi",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "cross-site",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-Dest": "document",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "zh-CN,zh;q=0.9"
+  }
+ },
+ {
+  "t": 1797103426.3847253,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "xiaomi",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "48",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=xiaomi&mode=simulated",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "zh-CN,zh;q=0.9"
+  },
+  "body": "{\"kind\":\"step\",\"t\":34.4,\"data\":{\"step\":\"intro\"}}"
+ },
+ {
+  "t": 1797103426.4530118,
+  "method": "GET",
+  "path": "/favicon.ico",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Accept": "image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "no-cors",
+   "Sec-Fetch-Dest": "image",
+   "Referer": "http://localhost:8765/research?d=xiaomi&mode=simulated",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "zh-CN,zh;q=0.9"
+  }
+ },
+ {
+  "t": 1797103432.2304556,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "xiaomi",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103434.2547019,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "xiaomi",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "84",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=xiaomi&mode=simulated",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "zh-CN,zh;q=0.9"
+  },
+  "body": "{\"kind\":\"calib\",\"t\":7902.4,\"data\":{\"x\":205.7,\"y\":377.1,\"dpr\":3.5,\"vw\":412,\"vh\":811}}"
+ },
+ {
+  "t": 1797103434.2569823,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "xiaomi",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103434.257946,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "xiaomi",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "49",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=xiaomi&mode=simulated",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "zh-CN,zh;q=0.9"
+  },
+  "body": "{\"kind\":\"step\",\"t\":7905.9,\"data\":{\"step\":\"taps\"}}"
+ },
+ {
+  "t": 1797103434.2583022,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "xiaomi",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103434.2592652,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "xiaomi",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103434.760632,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "xiaomi",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103435.2619648,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "xiaomi",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103435.7633352,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "xiaomi",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103436.2645783,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "xiaomi",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103436.7663612,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "xiaomi",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103437.2678502,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "xiaomi",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103437.7691894,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "xiaomi",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103438.2706695,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "xiaomi",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103438.4283848,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "xiaomi",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "52",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=xiaomi&mode=simulated",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "zh-CN,zh;q=0.9"
+  },
+  "body": "{\"kind\":\"step\",\"t\":12070.6,\"data\":{\"step\":\"swipes\"}}"
+ },
+ {
+  "t": 1797103438.7719548,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "xiaomi",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103439.2759924,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "xiaomi",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103439.7773783,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "xiaomi",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103440.2810514,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "xiaomi",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103440.7827575,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "xiaomi",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103441.2844265,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "xiaomi",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103441.785878,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "xiaomi",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103441.8865538,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "xiaomi",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "50",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=xiaomi&mode=simulated",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "zh-CN,zh;q=0.9"
+  },
+  "body": "{\"kind\":\"step\",\"t\":15534.4,\"data\":{\"step\":\"feed\"}}"
+ },
+ {
+  "t": 1797103442.2876046,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "xiaomi",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103442.792479,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "xiaomi",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103443.2951968,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "xiaomi",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103443.7998664,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "xiaomi",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103443.8684258,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "xiaomi",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "52",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=xiaomi&mode=simulated",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "zh-CN,zh;q=0.9"
+  },
+  "body": "{\"kind\":\"step\",\"t\":17491.8,\"data\":{\"step\":\"typing\"}}"
+ },
+ {
+  "t": 1797103443.8797922,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "xiaomi",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "85",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=xiaomi&mode=simulated",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "zh-CN,zh;q=0.9"
+  },
+  "body": "{\"kind\":\"layout\",\"t\":17496.1,\"data\":{\"input\":[206.00001525878906,382.5178756713867]}}"
+ },
+ {
+  "t": 1797103444.301923,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "xiaomi",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103444.8058817,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "xiaomi",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103445.3094535,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "xiaomi",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103445.8139668,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "xiaomi",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103446.3200948,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "xiaomi",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103446.3370051,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "xiaomi",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "50",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=xiaomi&mode=simulated",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "zh-CN,zh;q=0.9"
+  },
+  "body": "{\"kind\":\"step\",\"t\":19984.5,\"data\":{\"step\":\"done\"}}"
+ },
+ {
+  "t": 1797103446.3388956,
+  "method": "POST",
+  "path": "/research/save",
+  "query": {
+   "d": "xiaomi",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "5763",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=xiaomi&mode=simulated",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "zh-CN,zh;q=0.9"
+  }
+ },
+ {
+  "t": 1797103446.3699071,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "xiaomi",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "57",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=xiaomi&mode=simulated",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "zh-CN,zh;q=0.9"
+  },
+  "body": "{\"kind\":\"saved\",\"t\":19997.9,\"data\":{\"id\":\"73644874-d3f\"}}"
+ },
+ {
+  "t": 1797103446.8217702,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "xiaomi",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103446.8226235,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "xiaomi",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103450.1541505,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "xiaomi",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103451.3758574,
+  "method": "GET",
+  "path": "/research",
+  "query": {
+   "d": "xiaomi",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "cross-site",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-Dest": "document",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "zh-CN,zh;q=0.9"
+  }
+ },
+ {
+  "t": 1797103451.4662468,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "xiaomi",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "48",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=xiaomi&mode=replay",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "zh-CN,zh;q=0.9"
+  },
+  "body": "{\"kind\":\"step\",\"t\":27.4,\"data\":{\"step\":\"intro\"}}"
+ },
+ {
+  "t": 1797103451.6639514,
+  "method": "GET",
+  "path": "/favicon.ico",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Accept": "image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "no-cors",
+   "Sec-Fetch-Dest": "image",
+   "Referer": "http://localhost:8765/research?d=xiaomi&mode=replay",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "zh-CN,zh;q=0.9"
+  }
+ },
+ {
+  "t": 1797103457.3810966,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "xiaomi",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103459.4030561,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "xiaomi",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103459.406644,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "xiaomi",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "84",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=xiaomi&mode=replay",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "zh-CN,zh;q=0.9"
+  },
+  "body": "{\"kind\":\"calib\",\"t\":7969.9,\"data\":{\"x\":205.7,\"y\":377.1,\"dpr\":3.5,\"vw\":412,\"vh\":811}}"
+ },
+ {
+  "t": 1797103459.4069145,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "xiaomi",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "49",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=xiaomi&mode=replay",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "zh-CN,zh;q=0.9"
+  },
+  "body": "{\"kind\":\"step\",\"t\":7972.3,\"data\":{\"step\":\"taps\"}}"
+ },
+ {
+  "t": 1797103460.4044304,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "xiaomi",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103460.4052987,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "xiaomi",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103460.6404011,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "xiaomi",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103461.6626549,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "xiaomi",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103462.471619,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "xiaomi",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103463.2832289,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "xiaomi",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103464.1268177,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "xiaomi",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103465.0620182,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "xiaomi",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103465.9385114,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "xiaomi",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103466.8680165,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "xiaomi",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103467.253189,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "xiaomi",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "52",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=xiaomi&mode=replay",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "zh-CN,zh;q=0.9"
+  },
+  "body": "{\"kind\":\"step\",\"t\":15818.2,\"data\":{\"step\":\"swipes\"}}"
+ },
+ {
+  "t": 1797103467.7810571,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "xiaomi",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103467.7819726,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "xiaomi",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103467.7828171,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "xiaomi",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103468.984929,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "xiaomi",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103470.2815278,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "xiaomi",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103471.5561612,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "xiaomi",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103472.7953727,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "xiaomi",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103472.8080432,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "xiaomi",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "50",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=xiaomi&mode=replay",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "zh-CN,zh;q=0.9"
+  },
+  "body": "{\"kind\":\"step\",\"t\":21372.8,\"data\":{\"step\":\"feed\"}}"
+ },
+ {
+  "t": 1797103474.4443438,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "xiaomi",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103474.4451914,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "xiaomi",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103474.4456825,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "xiaomi",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103475.9338248,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "xiaomi",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103477.4328597,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "xiaomi",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103478.9362304,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "xiaomi",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103479.2407513,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "xiaomi",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "52",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=xiaomi&mode=replay",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "zh-CN,zh;q=0.9"
+  },
+  "body": "{\"kind\":\"step\",\"t\":27735.6,\"data\":{\"step\":\"typing\"}}"
+ },
+ {
+  "t": 1797103479.254737,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "xiaomi",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "85",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=xiaomi&mode=replay",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "zh-CN,zh;q=0.9"
+  },
+  "body": "{\"kind\":\"layout\",\"t\":27753.7,\"data\":{\"input\":[206.00001525878906,410.5178756713867]}}"
+ },
+ {
+  "t": 1797103480.4977245,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "xiaomi",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103480.4986322,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "xiaomi",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103480.499122,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "xiaomi",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103493.0453343,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "xiaomi",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "50",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=xiaomi&mode=replay",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "zh-CN,zh;q=0.9"
+  },
+  "body": "{\"kind\":\"step\",\"t\":41608.7,\"data\":{\"step\":\"done\"}}"
+ },
+ {
+  "t": 1797103493.046156,
+  "method": "POST",
+  "path": "/research/save",
+  "query": {
+   "d": "xiaomi",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "10679",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=xiaomi&mode=replay",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "zh-CN,zh;q=0.9"
+  }
+ },
+ {
+  "t": 1797103493.0879557,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "xiaomi",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "57",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=xiaomi&mode=replay",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "zh-CN,zh;q=0.9"
+  },
+  "body": "{\"kind\":\"saved\",\"t\":41639.7,\"data\":{\"id\":\"10a1bde3-b9f\"}}"
+ },
+ {
+  "t": 1797103494.080076,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "xiaomi",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103494.0811677,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "xiaomi",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103497.4778938,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "xiaomi",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103497.4787495,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "xiaomi",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103497.479572,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "xiaomi",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103497.4802394,
+  "method": "GET",
+  "path": "/research/sessions",
+  "query": {
+   "d": "xiaomi"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103497.4852195,
+  "method": "GET",
+  "path": "/report",
+  "query": {
+   "d": "xiaomi"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103501.339372,
+  "method": "GET",
+  "path": "/native/all",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "curl/8.5.0",
+   "Accept": "*/*"
+  }
+ }
+]
