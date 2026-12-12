@@ -134,7 +134,7 @@ jobs:
           KEY=$(python3 -c "import secrets; print(secrets.token_urlsafe(32))")
           echo; echo "::add-mask::$KEY"
           mkdir -p "$OUT/bridge-logs-mac"
-          nohup python3 Host/devicelab_bridge.py serve --port 7071 --bind 127.0.0.1 --tls --key "$KEY" --log-dir "$OUT/bridge-logs-mac" \
+          nohup python3 Host/devicelab_bridge.py serve --port 7071 --bind 127.0.0.1 --tls --key="$KEY" --log-dir "$OUT/bridge-logs-mac" \
             --ready-file "$GITHUB_WORKSPACE/bridge-ready.json" > "$OUT/bridge-mac.log" 2>&1 &
           BRIDGE_PID=$!
           for i in $(seq 1 40); do [ -f "$GITHUB_WORKSPACE/bridge-ready.json" ] && break; sleep 1; done
@@ -160,7 +160,7 @@ jobs:
           cd app
           KEY=$(python3 -c "import secrets; print(secrets.token_urlsafe(32))")
           echo; echo "::add-mask::$KEY"
-          nohup python3 Host/devicelab_bridge.py serve --port 7072 --bind 127.0.0.1 --key "$KEY" --record-proxy 8899 --proxy-name devicelab-site.test=127.0.0.1 --proxy-name devicelab-nobody.test=127.0.0.1 \
+          nohup python3 Host/devicelab_bridge.py serve --port 7072 --bind 127.0.0.1 --key="$KEY" --record-proxy 8899 --proxy-name devicelab-site.test=127.0.0.1 --proxy-name devicelab-nobody.test=127.0.0.1 \
             --log-dir "$OUT/bridge-logs-proxy" --ready-file "$GITHUB_WORKSPACE/bridge-proxy-ready.json" > "$OUT/bridge-proxy.log" 2>&1 &
           BRIDGE_PID=$!
           for i in $(seq 1 40); do [ -f "$GITHUB_WORKSPACE/bridge-proxy-ready.json" ] && break; sleep 1; done
