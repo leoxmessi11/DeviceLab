@@ -1091,7 +1091,7 @@ class Device:
         self.data.setdefault("keyboard_off_while_typing", []).append(ime)
         if ime and ime != "null":
             self.sh("ime disable %s" % ime)
-            time.sleep(1)
+            time.sleep(2.5)   # Chrome reconnects its text box without a keyboard
         try:
             yield
         finally:
@@ -1181,7 +1181,7 @@ class Device:
                 time.sleep(1.5)   # the page puts the cursor in the box itself in automated runs (a tap could land on the button)
                 with self.no_keyboard():
                     self.sh("input text 'the%squick%sbrown%sfox%sjumps'"); time.sleep(1)
-                self.sh("input keyevent 66")
+                    self.sh("input keyevent 66"); time.sleep(1)
             done[mode] = self.research_wait_step(mode, "done", 15)
         except Exception as e:  # noqa: BLE001
             done[mode] = "stopped: %s" % e
@@ -1249,8 +1249,8 @@ class Device:
                         cmds.append("sleep %.3f" % (max(0.0, min(2.0, (k[0] - prev) / 1000.0)))); prev = k[0]
                         cmds.append("input text '%s'" % ("%s" if ch == " " else ch))
                     with self.no_keyboard():
-                        self.sh("; ".join(cmds), timeout=120)
-                    self.sh("input keyevent 66")
+                        self.sh("; ".join(cmds), timeout=120); time.sleep(1)
+                        self.sh("input keyevent 66"); time.sleep(1)
                 done[mode] = self.research_wait_step(mode, "done", 15)
                 self.data["research_replay"] = {"source_session": src.get("id"), "gestures_played": played, "feed": feed_note or "replayed from the recorded touch paths",
                                                 "note": "a person's recorded gestures, scaled to this screen and replayed with their timing; typing timing is approximate (each key is a separate command)"}
