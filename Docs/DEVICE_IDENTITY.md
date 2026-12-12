@@ -123,6 +123,14 @@ the same code (`RealSession`, `PhoneSession`, the DeviceLab Bridge), and names e
 | Physical Android phone | the phone's own | **yes** | **yes** | the phone on USB with USB debugging, the bridge running, pick the phone under Bridge |
 | iOS Simulator / physical iPhone | genuine Safari | no | simulator: no; iPhone: yes | a Mac with Xcode and the bridge |
 
+**The profile's screen on an emulator.** When a device's real browser runs on an Android emulator through the
+bridge, the bridge first sets the emulator's own screen to the profile's pixels and density (`wm size`,
+`wm density`; for example Galaxy S25 Ultra: 1440 × 3120 px at density 600, which Chrome sees as a 384 × 832 screen
+at pixel ratio 3.75). Chrome then lays pages out at the profile's real size with its genuine engine. The app lists
+this under "applied", with Android's own read-back, and calls it a setting of the virtual phone, not a physical
+panel. The emulator's own screen comes back when the session ends. A physical phone is never changed: the bridge
+refuses (its screen is already genuine). Touch on Android is always Chrome's own (coarse pointer, touch events).
+
 An emulator reports itself as an emulator (`sdk_gphone`), never as the profile's phone. A physical phone counts
 as the profile's model only if the phone itself reports that model. Setup steps: [BRIDGE.md](BRIDGE.md).
 
@@ -140,6 +148,12 @@ automatically. **No physical phone has been connected yet**, so none is verified
 DeviceLab does not work around any of these. Where the real thing is needed, it connects to the real thing.
 
 ## Tests
+
+`Tests/AndroidLab` (Linux, Google's Android emulator, genuine Chrome for Android): for each of the four Android
+devices the profile, what Android reports and what Chrome itself measures (screen size, pixel ratio,
+`device-width` media query), Chrome's own touch features, and a real finger tap and swipe through Android's own
+input on a web page, with the website recording that the events were real touches (`isTrusted`, pointer type
+`touch`).
 
 `Tests/DeviceLabTests/QAIdentityTests.swift` (inside the real app on the iOS Simulator): the scope rule in the
 app and in the page script, the profile library, the plan, and on a real page what the test website **received**:

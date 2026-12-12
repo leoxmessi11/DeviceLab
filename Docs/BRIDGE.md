@@ -22,7 +22,7 @@ What it does:
 
 ## Honest status
 
-* Tested automatically: the bridge's own 49 tests, four Android emulators at once on a test machine with 4 processor
+* Tested automatically: the bridge's own 59 tests, four Android emulators at once on a test machine with 4 processor
   cores and 16 GB of memory (on a machine with 2 cores and 7.7 GB two ran, and the bridge refused a third for lack
   of memory, as designed; count about 2 GB of free memory and one core each), the iOS Simulator on a test Mac.
 * **Not tested: any physical phone.** No handset was ever connected to the test machines. The code paths are
@@ -92,6 +92,13 @@ The app (or Claude) can then start and stop them. Each emulator is a separate An
 storage, cookies and Chrome. How many run together depends on your computer: as a rule of thumb one emulator
 needs about 2 GB of memory and one processor core. `--max-emulators` sets your limit. The number that really
 ran together on the test machine is in `Docs/QA_REPORT.md`.
+
+### The profile's screen on an emulator
+
+`GET /bridge/devices/<serial>/display` returns the screen Android reports (`wm size`, `wm density`).
+`POST` with `{"width": 1440, "height": 3120, "density": 600}` sets it, `{"reset": true}` puts the emulator's own
+back. This works only on emulators; for a physical phone the bridge answers 409 and changes nothing. The app
+does this by itself when a device's real browser starts on an emulator, and resets it when the session ends.
 
 ## Real finger input on the iOS Simulator (Mac)
 
