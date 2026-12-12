@@ -1,0 +1,4399 @@
+[
+ {
+  "t": 1797102572.739723,
+  "method": "GET",
+  "path": "/health",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "curl/8.5.0",
+   "Accept": "*/*"
+  }
+ },
+ {
+  "t": 1797102999.4545784,
+  "method": "GET",
+  "path": "/native/hello",
+  "query": {
+   "d": "pixel",
+   "n": "0"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "X-DeviceLab-Test": "native-probe",
+   "User-Agent": "Dalvik/2.1.0 (Linux; U; Android 14; sdk_gphone64_x86_64 Build/UE1A.230829.050)",
+   "Host": "localhost:8765",
+   "Connection": "Keep-Alive",
+   "Accept-Encoding": "gzip"
+  }
+ },
+ {
+  "t": 1797102999.4675932,
+  "method": "GET",
+  "path": "/native/hello",
+  "query": {
+   "d": "pixel",
+   "n": "1"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "X-DeviceLab-Test": "native-probe",
+   "User-Agent": "Dalvik/2.1.0 (Linux; U; Android 14; sdk_gphone64_x86_64 Build/UE1A.230829.050)",
+   "Host": "localhost:8765",
+   "Connection": "Keep-Alive",
+   "Accept-Encoding": "gzip"
+  }
+ },
+ {
+  "t": 1797102999.4805255,
+  "method": "GET",
+  "path": "/native/hello",
+  "query": {
+   "d": "pixel",
+   "n": "2"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "X-DeviceLab-Test": "native-probe",
+   "User-Agent": "Dalvik/2.1.0 (Linux; U; Android 14; sdk_gphone64_x86_64 Build/UE1A.230829.050)",
+   "Host": "localhost:8765",
+   "Connection": "Keep-Alive",
+   "Accept-Encoding": "gzip"
+  }
+ },
+ {
+  "t": 1797102999.4935234,
+  "method": "GET",
+  "path": "/native/hello",
+  "query": {
+   "d": "pixel",
+   "n": "3"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "X-DeviceLab-Test": "native-probe",
+   "User-Agent": "Dalvik/2.1.0 (Linux; U; Android 14; sdk_gphone64_x86_64 Build/UE1A.230829.050)",
+   "Host": "localhost:8765",
+   "Connection": "Keep-Alive",
+   "Accept-Encoding": "gzip"
+  }
+ },
+ {
+  "t": 1797102999.5001037,
+  "method": "GET",
+  "path": "/native/hello",
+  "query": {
+   "d": "pixel",
+   "n": "4"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "X-DeviceLab-Test": "native-probe",
+   "User-Agent": "Dalvik/2.1.0 (Linux; U; Android 14; sdk_gphone64_x86_64 Build/UE1A.230829.050)",
+   "Host": "localhost:8765",
+   "Connection": "Keep-Alive",
+   "Accept-Encoding": "gzip"
+  }
+ },
+ {
+  "t": 1797103014.3086386,
+  "method": "POST",
+  "path": "/native/report",
+  "query": {
+   "d": "pixel"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Content-Type": "application/json",
+   "X-DeviceLab-Test": "native-probe",
+   "User-Agent": "Dalvik/2.1.0 (Linux; U; Android 14; sdk_gphone64_x86_64 Build/UE1A.230829.050)",
+   "Host": "localhost:8765",
+   "Connection": "Keep-Alive",
+   "Accept-Encoding": "gzip",
+   "Content-Length": "12036"
+  }
+ },
+ {
+  "t": 1797103307.211689,
+  "method": "GET",
+  "path": "/inspect",
+  "query": {
+   "d": "pixel-chrome"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "none",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "en-US,en;q=0.9"
+  }
+ },
+ {
+  "t": 1797103307.5846725,
+  "method": "POST",
+  "path": "/collect",
+  "query": {
+   "d": "pixel-chrome",
+   "kind": "lifecycle"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "95",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/inspect?d=pixel-chrome",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "en-US,en;q=0.9"
+  },
+  "body": "{\"d\":\"pixel-chrome\",\"kind\":\"lifecycle\",\"at\":1797103307211,\"event\":\"pageshow\",\"persisted\":false}"
+ },
+ {
+  "t": 1797103308.9498868,
+  "method": "GET",
+  "path": "/favicon.ico",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Accept": "image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "no-cors",
+   "Sec-Fetch-Dest": "image",
+   "Referer": "http://localhost:8765/inspect?d=pixel-chrome",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "en-US,en;q=0.9"
+  }
+ },
+ {
+  "t": 1797103308.979698,
+  "method": "GET",
+  "path": "/sw.js",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Cache-Control": "max-age=0",
+   "Accept": "*/*",
+   "Service-Worker": "script",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "same-origin",
+   "Sec-Fetch-Dest": "serviceworker",
+   "Referer": "http://localhost:8765/inspect?d=pixel-chrome",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "en-US,en;q=0.9",
+   "Cookie": "inspect_pixel-chrome=v1797103308669"
+  }
+ },
+ {
+  "t": 1797103311.7334898,
+  "method": "POST",
+  "path": "/collect",
+  "query": {
+   "d": "pixel-chrome",
+   "kind": "lifecycle"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "73",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/inspect?d=pixel-chrome",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "en-US,en;q=0.9",
+   "Cookie": "inspect_pixel-chrome=v1797103308669; inspect_first=1797103308702"
+  },
+  "body": "{\"d\":\"pixel-chrome\",\"kind\":\"lifecycle\",\"at\":1797103311407,\"event\":\"blur\"}"
+ },
+ {
+  "t": 1797103316.6888165,
+  "method": "POST",
+  "path": "/collect",
+  "query": {
+   "d": "pixel-chrome",
+   "kind": "inspect"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "4594",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/inspect?d=pixel-chrome",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "en-US,en;q=0.9",
+   "Cookie": "inspect_pixel-chrome=v1797103308669; inspect_first=1797103308702"
+  }
+ },
+ {
+  "t": 1797103318.2541978,
+  "method": "POST",
+  "path": "/collect",
+  "query": {
+   "d": "pixel-chrome",
+   "kind": "lifecycle"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "74",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/inspect?d=pixel-chrome",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "en-US,en;q=0.9",
+   "Cookie": "inspect_pixel-chrome=v1797103308669; inspect_first=1797103308702"
+  },
+  "body": "{\"d\":\"pixel-chrome\",\"kind\":\"lifecycle\",\"at\":1797103317964,\"event\":\"focus\"}"
+ },
+ {
+  "t": 1797103318.822669,
+  "method": "POST",
+  "path": "/collect",
+  "query": {
+   "d": "pixel-chrome",
+   "kind": "interaction"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "297",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/inspect?d=pixel-chrome",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "en-US,en;q=0.9",
+   "Cookie": "inspect_pixel-chrome=v1797103308669; inspect_first=1797103308702"
+  },
+  "body": "{\"d\":\"pixel-chrome\",\"kind\":\"interaction\",\"at\":1797103318532,\"gesture\":{\"n\":1,\"type\":\"touch\",\"isTrusted\":true,\"origin\":\"automation\",\"webdriver\":true,\"points\":[[46,412,0,0.5],[381,432,43000,0.5]],\"durationMs\":568000,\"kind\":\"swipe right\",\"pathPx\":336,\"straightPx\":336,\"speedPxPerS\":1,\"pointCount\":2}}"
+ },
+ {
+  "t": 1797103320.3723814,
+  "method": "POST",
+  "path": "/collect",
+  "query": {
+   "d": "pixel-chrome",
+   "kind": "interaction"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "400",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/inspect?d=pixel-chrome",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "en-US,en;q=0.9",
+   "Cookie": "inspect_pixel-chrome=v1797103308669; inspect_first=1797103308702"
+  },
+  "body": "{\"d\":\"pixel-chrome\",\"kind\":\"interaction\",\"at\":1797103320082,\"gesture\":{\"n\":2,\"type\":\"touch\",\"isTrusted\":false,\"origin\":\"simulated\",\"webdriver\":true,\"points\":[[36,413,0,0.5],[56,413,0,0.5],[76,413,0,0.5],[96,413,0,0.5],[116,413,0,0.5],[136,413,0,0.5],[156,413,0,0.5],[176,413,0,0.5],[196,413,0,0.5]],\"durationMs\":0,\"kind\":\"swipe right\",\"pathPx\":160,\"straightPx\":160,\"speedPxPerS\":null,\"pointCount\":9}}"
+ },
+ {
+  "t": 1797103325.0152938,
+  "method": "POST",
+  "path": "/collect",
+  "query": {
+   "d": "pixel-chrome",
+   "kind": "typing"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "135",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/inspect?d=pixel-chrome",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "en-US,en;q=0.9",
+   "Cookie": "inspect_pixel-chrome=v1797103308669; inspect_first=1797103308702"
+  },
+  "body": "{\"d\":\"pixel-chrome\",\"kind\":\"typing\",\"at\":1797103324718,\"keys\":9,\"trusted\":9,\"gapsMs\":[15,1,0,0,0,0,0,0],\"meanGapMs\":2,\"webdriver\":true}"
+ },
+ {
+  "t": 1797103325.509103,
+  "method": "POST",
+  "path": "/collect",
+  "query": {
+   "d": "pixel-chrome",
+   "kind": "scroll"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "132",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/inspect?d=pixel-chrome",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "en-US,en;q=0.9",
+   "Cookie": "inspect_pixel-chrome=v1797103308669; inspect_first=1797103308702"
+  },
+  "body": "{\"d\":\"pixel-chrome\",\"kind\":\"scroll\",\"at\":1797103325207,\"events\":1,\"distancePx\":84.33333587646484,\"direction\":\"down\",\"speedPxPerS\":5}"
+ },
+ {
+  "t": 1797103327.4657977,
+  "method": "POST",
+  "path": "/collect",
+  "query": {
+   "d": "pixel-chrome",
+   "kind": "lifecycle"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "86",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/inspect?d=pixel-chrome",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "en-US,en;q=0.9",
+   "Cookie": "inspect_pixel-chrome=v1797103308669; inspect_first=1797103308702"
+  },
+  "body": "{\"d\":\"pixel-chrome\",\"kind\":\"lifecycle\",\"at\":1797103327131,\"event\":\"visibility hidden\"}"
+ },
+ {
+  "t": 1797103328.9166067,
+  "method": "POST",
+  "path": "/collect",
+  "query": {
+   "d": "pixel-chrome",
+   "kind": "lifecycle"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "87",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/inspect?d=pixel-chrome",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "en-US,en;q=0.9",
+   "Cookie": "inspect_pixel-chrome=v1797103308669; inspect_first=1797103308702"
+  },
+  "body": "{\"d\":\"pixel-chrome\",\"kind\":\"lifecycle\",\"at\":1797103328624,\"event\":\"visibility visible\"}"
+ },
+ {
+  "t": 1797103331.8866675,
+  "method": "GET",
+  "path": "/report",
+  "query": {
+   "d": "pixel-chrome"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103335.2250712,
+  "method": "GET",
+  "path": "/register",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "none",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "en-US,en;q=0.9"
+  }
+ },
+ {
+  "t": 1797103335.289589,
+  "method": "GET",
+  "path": "/favicon.ico",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Accept": "image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "no-cors",
+   "Sec-Fetch-Dest": "image",
+   "Referer": "http://localhost:8765/register",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "en-US,en;q=0.9"
+  }
+ },
+ {
+  "t": 1797103336.7922592,
+  "method": "POST",
+  "path": "/register",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "36",
+   "Cache-Control": "max-age=0",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "Origin": "http://localhost:8765",
+   "Content-Type": "application/x-www-form-urlencoded",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Referer": "http://localhost:8765/register",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "en-US,en;q=0.9"
+  },
+  "body": "username=lab-pixel&password=pw-pixel"
+ },
+ {
+  "t": 1797103338.399813,
+  "method": "GET",
+  "path": "/login",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "none",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "en-US,en;q=0.9",
+   "Cookie": "sid=b99c237a54e60cbb3176e940"
+  }
+ },
+ {
+  "t": 1797103339.964924,
+  "method": "POST",
+  "path": "/login",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "33",
+   "Cache-Control": "max-age=0",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "Origin": "http://localhost:8765",
+   "Content-Type": "application/x-www-form-urlencoded",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Referer": "http://localhost:8765/login",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "en-US,en;q=0.9",
+   "Cookie": "sid=b99c237a54e60cbb3176e940"
+  },
+  "body": "username=lab-pixel&password=wrong"
+ },
+ {
+  "t": 1797103341.5244107,
+  "method": "GET",
+  "path": "/login",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "none",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "en-US,en;q=0.9",
+   "Cookie": "sid=b99c237a54e60cbb3176e940"
+  }
+ },
+ {
+  "t": 1797103342.9251328,
+  "method": "POST",
+  "path": "/login",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "36",
+   "Cache-Control": "max-age=0",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "Origin": "http://localhost:8765",
+   "Content-Type": "application/x-www-form-urlencoded",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Referer": "http://localhost:8765/login",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "en-US,en;q=0.9",
+   "Cookie": "sid=b99c237a54e60cbb3176e940"
+  },
+  "body": "username=lab-pixel&password=pw-pixel"
+ },
+ {
+  "t": 1797103344.664561,
+  "method": "GET",
+  "path": "/page2",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "none",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "en-US,en;q=0.9",
+   "Cookie": "sid=71888474c56d8f28a57da702"
+  }
+ },
+ {
+  "t": 1797103345.7868156,
+  "method": "GET",
+  "path": "/account",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "none",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "en-US,en;q=0.9",
+   "Cookie": "sid=71888474c56d8f28a57da702"
+  }
+ },
+ {
+  "t": 1797103346.9943907,
+  "method": "GET",
+  "path": "/account",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Cache-Control": "max-age=0",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "none",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "en-US,en;q=0.9",
+   "Cookie": "sid=71888474c56d8f28a57da702"
+  }
+ },
+ {
+  "t": 1797103348.2887676,
+  "method": "POST",
+  "path": "/account",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "21",
+   "Cache-Control": "max-age=0",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "Origin": "http://localhost:8765",
+   "Content-Type": "application/x-www-form-urlencoded",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Referer": "http://localhost:8765/account",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "en-US,en;q=0.9",
+   "Cookie": "sid=71888474c56d8f28a57da702"
+  },
+  "body": "display=Display+pixel"
+ },
+ {
+  "t": 1797103349.9278235,
+  "method": "GET",
+  "path": "/account",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "none",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "en-US,en;q=0.9",
+   "Cookie": "sid=71888474c56d8f28a57da702"
+  }
+ },
+ {
+  "t": 1797103351.3265193,
+  "method": "POST",
+  "path": "/logout",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "0",
+   "Cache-Control": "max-age=0",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "Origin": "http://localhost:8765",
+   "Content-Type": "application/x-www-form-urlencoded",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Referer": "http://localhost:8765/account",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "en-US,en;q=0.9",
+   "Cookie": "sid=71888474c56d8f28a57da702"
+  },
+  "body": ""
+ },
+ {
+  "t": 1797103352.948583,
+  "method": "GET",
+  "path": "/account",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "none",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "en-US,en;q=0.9"
+  }
+ },
+ {
+  "t": 1797103354.168001,
+  "method": "GET",
+  "path": "/links",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "none",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "en-US,en;q=0.9"
+  }
+ },
+ {
+  "t": 1797103355.5739887,
+  "method": "GET",
+  "path": "/page2",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Referer": "http://localhost:8765/links",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "en-US,en;q=0.9"
+  }
+ },
+ {
+  "t": 1797103357.214641,
+  "method": "GET",
+  "path": "/links",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "none",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "en-US,en;q=0.9"
+  }
+ },
+ {
+  "t": 1797103358.8750663,
+  "method": "GET",
+  "path": "/page2",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-Dest": "document",
+   "Referer": "http://localhost:8765/links",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "en-US,en;q=0.9"
+  }
+ },
+ {
+  "t": 1797103360.544145,
+  "method": "GET",
+  "path": "/page2",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Cache-Control": "max-age=0",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Referer": "http://localhost:8765/links",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "en-US,en;q=0.9"
+  }
+ },
+ {
+  "t": 1797103362.251062,
+  "method": "GET",
+  "path": "/compat/long",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "none",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "en-US,en;q=0.9"
+  }
+ },
+ {
+  "t": 1797103368.9281442,
+  "method": "GET",
+  "path": "/compat/video",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "none",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "en-US,en;q=0.9"
+  }
+ },
+ {
+  "t": 1797103369.0358255,
+  "method": "GET",
+  "path": "/media/clip.mp4",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "Accept-Encoding": "identity;q=1, *;q=0",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Accept": "*/*",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "no-cors",
+   "Sec-Fetch-Dest": "video",
+   "Referer": "http://localhost:8765/compat/video",
+   "Accept-Language": "en-US,en;q=0.9",
+   "Range": "bytes=0-"
+  }
+ },
+ {
+  "t": 1797103376.0835512,
+  "method": "GET",
+  "path": "/health",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Accept": "*/*",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/compat/video",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "en-US,en;q=0.9"
+  }
+ },
+ {
+  "t": 1797103376.115172,
+  "method": "POST",
+  "path": "/collect",
+  "query": {
+   "d": "pixel-compat"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "12",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/compat/video",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "en-US,en;q=0.9"
+  },
+  "body": "{\"compat\":1}"
+ },
+ {
+  "t": 1797103376.2556636,
+  "method": "GET",
+  "path": "/compat/long",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "none",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "en-US,en;q=0.9"
+  }
+ },
+ {
+  "t": 1797103390.0716565,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103391.3700707,
+  "method": "GET",
+  "path": "/research",
+  "query": {
+   "d": "pixel",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "cross-site",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-Dest": "document",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "en-US,en;q=0.9"
+  }
+ },
+ {
+  "t": 1797103391.674954,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "pixel",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "48",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=pixel&mode=scripted",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "en-US,en;q=0.9"
+  },
+  "body": "{\"kind\":\"step\",\"t\":52.7,\"data\":{\"step\":\"intro\"}}"
+ },
+ {
+  "t": 1797103391.8930814,
+  "method": "GET",
+  "path": "/favicon.ico",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Accept": "image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "no-cors",
+   "Sec-Fetch-Dest": "image",
+   "Referer": "http://localhost:8765/research?d=pixel&mode=scripted",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "en-US,en;q=0.9"
+  }
+ },
+ {
+  "t": 1797103397.1371012,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103399.159818,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103399.1633098,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "pixel",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "80",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=pixel&mode=scripted",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "en-US,en;q=0.9"
+  },
+  "body": "{\"kind\":\"calib\",\"t\":7562.1,\"data\":{\"x\":213.3,\"y\":396,\"dpr\":3,\"vw\":427,\"vh\":848}}"
+ },
+ {
+  "t": 1797103399.163841,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "pixel",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "49",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=pixel&mode=scripted",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "en-US,en;q=0.9"
+  },
+  "body": "{\"kind\":\"step\",\"t\":7565.1,\"data\":{\"step\":\"taps\"}}"
+ },
+ {
+  "t": 1797103400.1613228,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103400.1621253,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103404.5269961,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "pixel",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "50",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=pixel&mode=scripted",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "en-US,en;q=0.9"
+  },
+  "body": "{\"kind\":\"step\",\"t\":12929,\"data\":{\"step\":\"swipes\"}}"
+ },
+ {
+  "t": 1797103405.1280203,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103405.1287477,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103409.081599,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "pixel",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "50",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=pixel&mode=scripted",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "en-US,en;q=0.9"
+  },
+  "body": "{\"kind\":\"step\",\"t\":17482.4,\"data\":{\"step\":\"feed\"}}"
+ },
+ {
+  "t": 1797103409.6202972,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103409.6210723,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103409.621545,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103411.0999408,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103412.6217542,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103414.1935458,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103414.4179676,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "pixel",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "50",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=pixel&mode=scripted",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "en-US,en;q=0.9"
+  },
+  "body": "{\"kind\":\"step\",\"t\":22801,\"data\":{\"step\":\"typing\"}}"
+ },
+ {
+  "t": 1797103414.4363015,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "pixel",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "72",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=pixel&mode=scripted",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "en-US,en;q=0.9"
+  },
+  "body": "{\"kind\":\"layout\",\"t\":22811.8,\"data\":{\"input\":[213.5,427.2083339691162]}}"
+ },
+ {
+  "t": 1797103415.726123,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103415.726901,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103415.7273278,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103421.915227,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103422.4167094,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103422.9181142,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103423.419625,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103423.921036,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103424.4225597,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103424.92402,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103425.4254477,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103425.926837,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103426.4283547,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103426.9299378,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103427.4314857,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103427.9328053,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103428.4343352,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103428.9361124,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103429.4376168,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103429.9391406,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103430.4405708,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103430.9419854,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103431.4434302,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103431.9448378,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103432.4461687,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103432.9477258,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103433.449077,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103433.9505439,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103434.4518042,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103434.9532962,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103435.4547865,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103435.956162,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103436.4576402,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103436.958949,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103440.5368948,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103441.6465862,
+  "method": "GET",
+  "path": "/research",
+  "query": {
+   "d": "pixel",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "cross-site",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-Dest": "document",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "en-US,en;q=0.9"
+  }
+ },
+ {
+  "t": 1797103441.9137573,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "pixel",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "48",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=pixel&mode=simulated",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "en-US,en;q=0.9"
+  },
+  "body": "{\"kind\":\"step\",\"t\":65.3,\"data\":{\"step\":\"intro\"}}"
+ },
+ {
+  "t": 1797103442.084597,
+  "method": "GET",
+  "path": "/favicon.ico",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Accept": "image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "no-cors",
+   "Sec-Fetch-Dest": "image",
+   "Referer": "http://localhost:8765/research?d=pixel&mode=simulated",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "en-US,en;q=0.9"
+  }
+ },
+ {
+  "t": 1797103447.4921377,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103449.5186863,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "pixel",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "80",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=pixel&mode=simulated",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "en-US,en;q=0.9"
+  },
+  "body": "{\"kind\":\"calib\",\"t\":7668.8,\"data\":{\"x\":213.3,\"y\":396,\"dpr\":3,\"vw\":427,\"vh\":848}}"
+ },
+ {
+  "t": 1797103449.519184,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103449.5194745,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "pixel",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "49",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=pixel&mode=simulated",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "en-US,en;q=0.9"
+  },
+  "body": "{\"kind\":\"step\",\"t\":7670.2,\"data\":{\"step\":\"taps\"}}"
+ },
+ {
+  "t": 1797103449.5200279,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103449.5207782,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103450.0222912,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103450.523797,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103451.025239,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103451.526735,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103452.0279465,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103452.5292988,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103453.0308108,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103453.532199,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103453.6824887,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "pixel",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "50",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=pixel&mode=simulated",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "en-US,en;q=0.9"
+  },
+  "body": "{\"kind\":\"step\",\"t\":11835,\"data\":{\"step\":\"swipes\"}}"
+ },
+ {
+  "t": 1797103454.0334945,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103454.5349097,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103455.0363886,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103455.5403512,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103456.0435092,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103456.5449216,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103457.046656,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103457.1461854,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "pixel",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "50",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=pixel&mode=simulated",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "en-US,en;q=0.9"
+  },
+  "body": "{\"kind\":\"step\",\"t\":15298.8,\"data\":{\"step\":\"feed\"}}"
+ },
+ {
+  "t": 1797103457.5561004,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103458.058185,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103458.5596838,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103459.066632,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103459.1210697,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "pixel",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "72",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=pixel&mode=simulated",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "en-US,en;q=0.9"
+  },
+  "body": "{\"kind\":\"layout\",\"t\":17262.4,\"data\":{\"input\":[213.5,399.2083339691162]}}"
+ },
+ {
+  "t": 1797103459.1235728,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "pixel",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "52",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=pixel&mode=simulated",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "en-US,en;q=0.9"
+  },
+  "body": "{\"kind\":\"step\",\"t\":17254.4,\"data\":{\"step\":\"typing\"}}"
+ },
+ {
+  "t": 1797103459.569021,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103460.072631,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103460.5766327,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103461.0836737,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103461.588401,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103461.6378403,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "pixel",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "50",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=pixel&mode=simulated",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "en-US,en;q=0.9"
+  },
+  "body": "{\"kind\":\"step\",\"t\":19783.9,\"data\":{\"step\":\"done\"}}"
+ },
+ {
+  "t": 1797103461.6396668,
+  "method": "POST",
+  "path": "/research/save",
+  "query": {
+   "d": "pixel",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "5749",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=pixel&mode=simulated",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "en-US,en;q=0.9"
+  }
+ },
+ {
+  "t": 1797103461.7690592,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "pixel",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "57",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=pixel&mode=simulated",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "en-US,en;q=0.9"
+  },
+  "body": "{\"kind\":\"saved\",\"t\":19888.6,\"data\":{\"id\":\"9ed6f4fc-79a\"}}"
+ },
+ {
+  "t": 1797103462.0900114,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103462.0908613,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103465.393913,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103466.5725873,
+  "method": "GET",
+  "path": "/research",
+  "query": {
+   "d": "pixel",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "cross-site",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-Dest": "document",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "en-US,en;q=0.9"
+  }
+ },
+ {
+  "t": 1797103466.6748393,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "pixel",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "48",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=pixel&mode=replay",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "en-US,en;q=0.9"
+  },
+  "body": "{\"kind\":\"step\",\"t\":53.9,\"data\":{\"step\":\"intro\"}}"
+ },
+ {
+  "t": 1797103466.9140117,
+  "method": "GET",
+  "path": "/favicon.ico",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Accept": "image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "no-cors",
+   "Sec-Fetch-Dest": "image",
+   "Referer": "http://localhost:8765/research?d=pixel&mode=replay",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "en-US,en;q=0.9"
+  }
+ },
+ {
+  "t": 1797103472.426741,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103474.4506626,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103474.4522088,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "pixel",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "80",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=pixel&mode=replay",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "en-US,en;q=0.9"
+  },
+  "body": "{\"kind\":\"calib\",\"t\":7828.6,\"data\":{\"x\":213.3,\"y\":396,\"dpr\":3,\"vw\":427,\"vh\":848}}"
+ },
+ {
+  "t": 1797103474.4524884,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "pixel",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "49",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=pixel&mode=replay",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "en-US,en;q=0.9"
+  },
+  "body": "{\"kind\":\"step\",\"t\":7830.6,\"data\":{\"step\":\"taps\"}}"
+ },
+ {
+  "t": 1797103475.4522262,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103475.4529662,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103475.6982415,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103476.5564299,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103477.4109843,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103478.2671902,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103479.0523477,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103479.8892884,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103481.0663476,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103481.9837902,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103482.894621,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103483.2746108,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "pixel",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "52",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=pixel&mode=replay",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "en-US,en;q=0.9"
+  },
+  "body": "{\"kind\":\"step\",\"t\":16652.1,\"data\":{\"step\":\"swipes\"}}"
+ },
+ {
+  "t": 1797103483.7932215,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103483.7940223,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103483.7945752,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103484.8254457,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103486.1125245,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103487.3664408,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103488.594429,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "pixel",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "50",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=pixel&mode=replay",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "en-US,en;q=0.9"
+  },
+  "body": "{\"kind\":\"step\",\"t\":21972.6,\"data\":{\"step\":\"feed\"}}"
+ },
+ {
+  "t": 1797103488.8545444,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103488.8552358,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103488.8558261,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103490.357546,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103491.887358,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103493.4003778,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103493.6567247,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "pixel",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "52",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=pixel&mode=replay",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "en-US,en;q=0.9"
+  },
+  "body": "{\"kind\":\"step\",\"t\":26991.7,\"data\":{\"step\":\"typing\"}}"
+ },
+ {
+  "t": 1797103493.668648,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "pixel",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "72",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=pixel&mode=replay",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "en-US,en;q=0.9"
+  },
+  "body": "{\"kind\":\"layout\",\"t\":26994.4,\"data\":{\"input\":[213.5,427.2083339691162]}}"
+ },
+ {
+  "t": 1797103494.8874109,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103494.88819,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103494.8888645,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103501.4209502,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103501.9224243,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103502.4237726,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103502.9250383,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103503.4264846,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103503.9277449,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103504.4290025,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103504.9302745,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103505.4316287,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103505.9330997,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103506.4346454,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103506.9359913,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103507.4374993,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103507.9389179,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103508.4403436,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103508.9419613,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103509.443339,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103509.9448376,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103510.44621,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103510.947813,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103511.449339,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103511.9506574,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103512.452155,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103512.953564,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103513.4551291,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103513.9566712,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103514.4582577,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103514.9596632,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103515.4611683,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103515.9628134,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103516.4641664,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103519.8056817,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103519.8064995,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103519.807018,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "pixel",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103519.80777,
+  "method": "GET",
+  "path": "/research/sessions",
+  "query": {
+   "d": "pixel"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103519.8092673,
+  "method": "GET",
+  "path": "/report",
+  "query": {
+   "d": "pixel"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103525.223436,
+  "method": "GET",
+  "path": "/native/all",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "curl/8.5.0",
+   "Accept": "*/*"
+  }
+ }
+]
