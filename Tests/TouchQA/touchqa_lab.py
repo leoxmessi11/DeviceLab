@@ -299,7 +299,13 @@ class TouchQA:
                         self.d.sh("input keyevent 67")
                 self.log.append({"at": round(time.time(), 3), "what": "%s %s (attempt %d)" % (kind, v, attempt), "source": "os-input/adb (key events)"})
                 time.sleep(.8)
-            typed = [e["data"] for e in self.events("typed") if e["data"].get("n") == n]
+            # the page reports each input by a network message; wait up to 3 s for the last one (run 49026070921 checked too early)
+            t_end = time.time() + 3
+            while True:
+                typed = [e["data"] for e in self.events("typed") if e["data"].get("n") == n]
+                if (typed and typed[-1]["value"] == p["expect"]) or time.time() > t_end:
+                    break
+                time.sleep(.3)
             self.typing_attempts.append({"attempt": attempt, "page_saw_letters": typed[-1]["len"] if typed else 0, "value": typed[-1]["value"] if typed else ""})
             if typed and typed[-1]["value"] == p["expect"]:
                 break
@@ -489,7 +495,7 @@ def judge(out):
         good = len(gs) == len(holds) and all(x["menu"] == x["expect_menu"] for x in rows)
         at = [x["menu_after_ms"] for x in rows if x["menu_after_ms"] is not None]
         timing_ok = bool(at) and all(abs(a - lpt) <= 300 for a in at)
-        checks.append(("Press and hold: the hold menu opens only for long holds, after this phone's own touch & hold delay (%d ms)" % lpt,
+        checks.append(("Press and hold: the hold menu opens only for long holds, after this phone's own touch & hold delay",
                        "PASS" if good and timing_ok else ("PARTIAL" if any(x["menu"] == x["expect_menu"] for x in rows) else "FAIL"),
                        {"holds": rows, "setting_ms": lpt, "menu_opened_after_ms": at, "rule": "menu within 300 ms of the setting"}))
 

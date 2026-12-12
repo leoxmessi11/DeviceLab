@@ -166,5 +166,27 @@
   },
   "what_happened": "First run with Touch QA. Taps (8 sizes down to 10 px, near misses), coordinate accuracy (max 0.36 CSS px), sideways swipes, navigation, rotation, path fidelity, repeatability, smoothness and latency passed on all five; each phone ran its own seeded plan. The timed touch writer made replays keep their recorded timing (duration ratio 1.000; before: about 9x too slow through sendevent). PARTIAL on all five for press and hold: the menu opened only for holds longer than each phone's own setting, but its measured delay was 0 ms. PARTIAL on all five for scrolling: flings were judged as not stopping. FAIL on Xiaomi: typing, the page saw neither the tap on the box nor any key.",
   "fix": "Hold menu: Chrome stamps contextmenu with the finger-down time; the page now measures when the event is dispatched (rule unchanged). Scrolling: the judge took the last recorded frame instead of the last frame the list moved; the raw data show flings stopped about 1.3 s after release. Judge fixed, thresholds unchanged. Typing: the keyboard is now turned off before the box is shown; a miss saves a screenshot and the focused window, and a retry that works is PARTIAL, not PASS."
+ },
+ {
+  "run": "49023935124",
+  "result": "success",
+  "totals": {
+   "PASS": 308,
+   "PARTIAL": 2,
+   "NOT TESTED": 5
+  },
+  "what_happened": "Every Touch QA check passed on Samsung, Xiaomi and Device 5. The hold menu opened 100-110 ms after each phone's own delay (400, 500, 600, 1000, 1500 ms), never for shorter holds. Typing worked first time on all five. Flings stopped about 1.3 s after release. Pixel and vivo: repeatability PARTIAL. The first model stroke of the pad arrived on the right line (0.16 px), but its samples stalled for 134 ms (Pixel) and 65 ms (vivo) and then caught up; the repeat was even.",
+  "fix": "Not hidden and no warm-up stroke added: each stroke now reports its largest stall (stall_ms), to show how often stalls happen. The emulators already had 3 cores each, so it is not simply too few cores."
+ },
+ {
+  "run": "49026070921",
+  "result": "success",
+  "totals": {
+   "PASS": 306,
+   "PARTIAL": 4,
+   "NOT TESTED": 5
+  },
+  "what_happened": "Stalls measured on every stroke: 1 of 45 over 20 ms (62.5 ms, Device 5, first model stroke); repeatability PARTIAL there only. Pixel: 3 of 4 Android input-command flings were taken as plain drags by Chrome (no momentum), so scrolling PARTIAL. Device 5: one fling's measured speed rose for 300 ms after release before slowing (scrollTop read on the main thread lags the compositor). Device 5 typing: the first check saw 'test cas', the second attempt 'test case'. Detector 20/20; human dataset unchanged.",
+  "fix": "Typing: the lab now waits up to 3 s for the page's report of the last letter before calling a miss; expected text unchanged. The fling and stall findings are kept as they are: they come from the emulator and the input command, not from the test page."
  }
 ]
