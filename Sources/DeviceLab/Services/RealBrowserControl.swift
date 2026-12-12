@@ -43,12 +43,18 @@ enum RealNetworkSource: String {
     case devTools = "the browser's own DevTools network log (every request, redirect and failure)"
     case pageTiming = "the page's timing records (finished requests of this page; failed ones and redirect hops are not listed by this browser)"
     case pageRecords = "this browser's own page records: its timing list, plus a recorder DeviceLab places in the page after it has loaded (each line says which)"
+    case proxyRecords = "the recording proxy of the DeviceLab Bridge on the computer (every plain-http request with method, status code, redirect and failure), plus this browser's own page records for the rest (each line says which)"
 
     /// What this source cannot show. Measured on Safari 26.2 (iOS Simulator) and Safari 27.2 (Mac); see Docs/SAFARI_INSPECTION.md.
     var limits: [String] {
         switch self {
         case .devTools: return []
         case .pageTiming: return ["Only finished requests of this page, without method or failure reason."]
+        case .proxyRecords:
+            return ["Encrypted (https) requests pass through the proxy unread: for those only the host, the start and the end are known from the proxy; the rest comes from the browser's own page records, with their limits (no status code for the page load).",
+                    "The proxy lists a request when it has finished. A request still under way is shown from the page's recorder.",
+                    "The proxy sees what the computer's web proxy setting sends to it. A browser never sends requests for its own computer (localhost, 127.0.0.1) through a proxy.",
+                    "The computer's other programs use the same proxy setting. Only requests for the hosts of the tested page are listed here."]
         case .pageRecords:
             return ["Requests of the page load itself are known from the browser's timing list only: address, type, start, duration and size. Safari leaves the status code and the method out of that list.",
                     "The status code of the page itself is not given by Safari.",
@@ -71,6 +77,9 @@ extension RealSession {
         networkEvents.removeAll()
         consoleEvents.removeAll()
         eventStream?.clear()
+        if let trafficBridge, !browserName.contains("chrome"), let newest = try? await trafficBridge.traffic(since: Int(Int32.max)) {
+            trafficMark = newest.next
+        }
         guard devToolsLogAvailable else { return }
         do {
             _ = try await client.log("performance")
@@ -96,7 +105,64 @@ extension RealSession {
         guard let text = try await client.execute(PageRecorder.read) as? String, let reading = PageRecorder.reading(from: text, opened: lastOpened) else {
             throw LabError("This browser gave no network information for the page.", recoverable: true)
         }
+        if let trafficBridge, let traffic = try? await trafficBridge.traffic(since: trafficMark), traffic.recording {
+            let merged = Self.merge(proxy: traffic.entries, page: reading.requests, opened: lastOpened)
+            if merged.fromProxy > 0 { return (merged.requests, .proxyRecords) }
+        }
         return (reading.requests, reading.recorderPresent ? .pageRecords : .pageTiming)
+    }
+
+    static let proxySeenBy = "the recording proxy on the computer"
+
+    /// Puts the proxy's records and the browser's own page records into one list.
+    /// Proxy lines are kept only for the hosts of the tested page (the computer's other programs use the same proxy).
+    /// A page-record line is kept when the proxy has no finished line for the same address.
+    static func merge(proxy: [[String: Any]], page: [RealRequest], opened: String?) -> (requests: [RealRequest], fromProxy: Int) {
+        func host(_ address: String) -> String? { URLComponents(string: address)?.host?.lowercased() }
+        var hosts = Set(page.compactMap { host($0.url) })
+        if let opened, let h = host(opened) { hosts.insert(h) }
+        var lines: [RealRequest] = []
+        var changed = true
+        var kept = Set<Int>()
+        // A redirect can lead to another host: take those in too, until nothing new turns up.
+        while changed {
+            changed = false
+            for (index, entry) in proxy.enumerated() where !kept.contains(index) {
+                guard let address = entry["url"] as? String, let method = entry["method"] as? String else { continue }
+                let tunnel = method == "CONNECT"
+                let entryHost = tunnel ? address.split(separator: ":").first.map { String($0).lowercased() } : host(address)
+                guard let entryHost, hosts.contains(entryHost) else { continue }
+                kept.insert(index)
+                if let location = entry["location"] as? String, let base = URL(string: address),
+                   let target = URL(string: location, relativeTo: base)?.absoluteURL.host?.lowercased(), hosts.insert(target).inserted { changed = true }
+            }
+        }
+        for index in kept.sorted() {
+            let entry = proxy[index]
+            let address = entry["url"] as? String ?? "", method = entry["method"] as? String ?? "GET"
+            let tunnel = method == "CONNECT"
+            var line = RealRequest(url: tunnel ? "https://\(address.hasSuffix(":443") ? String(address.dropLast(4)) : address)" : address, method: tunnel ? "" : method)
+            line.status = JSONValue.double(entry["status"]).map { Int($0) }
+            line.failure = entry["failure"] as? String
+            line.bytes = JSONValue.double(entry["bytes"]).map { Int($0) }
+            if let started = JSONValue.double(entry["started"]) {
+                line.startedAt = started * 1000
+                if let ended = JSONValue.double(entry["ended"]) { line.milliseconds = (ended - started) * 1000 }
+            }
+            if let location = entry["location"] as? String, let base = URL(string: address) {
+                line.redirectedTo = URL(string: location, relativeTo: base)?.absoluteString ?? location
+            }
+            let type = (entry["content_type"] as? String ?? "").lowercased()
+            line.kind = tunnel ? "encrypted connection" : type.contains("html") ? "document" : type.contains("image") ? "image" : type.contains("javascript") ? "script"
+                : type.contains("css") ? "stylesheet" : type.contains("json") ? "fetch" : ""
+            line.seenBy = proxySeenBy
+            if tunnel { line.note = "Encrypted: the proxy passed it on unread. Only the host, start and end are known from the proxy." }
+            lines.append(line)
+        }
+        let fromProxy = lines.count
+        let finished = Set(lines.filter { $0.method != "" }.map(\.url))
+        for line in page where !finished.contains(line.url) { lines.append(line) }
+        return (lines, fromProxy)
     }
 
     /// Places the recorder in the current page (once per page; a new page needs it again).

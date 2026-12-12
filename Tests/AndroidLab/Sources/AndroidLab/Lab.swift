@@ -1172,6 +1172,130 @@ final class Lab {
         }
     }
 
+    // MARK: Safari's network through the bridge's recording proxy
+
+    /// Safari keeps no network log a driver can read. Here the Mac's web proxy points at the bridge's recorder,
+    /// so every plain-http request of Safari is written down outside the browser, and compared with the website's own record.
+    private func checkSafariProxy() async {
+        let env = ProcessInfo.processInfo.environment
+        let label = env["LAB_LABEL"] ?? "Safari"
+        let capabilityText = env["LAB_CAPS"] ?? #"{"browserName":"safari"}"#
+        let simulator = capabilityText.contains("useSimulator")
+        let area = "\(label): network through the bridge's recording proxy"
+        describe(area, on: "\(label), genuine Safari under Apple's safaridriver on a GitHub Mac (\(system))\(simulator ? "; the iPhone is Apple's iOS Simulator (virtual), not a handset" : "")",
+                 how: "The Mac's web proxy setting pointed at the recorder of Host/devicelab_bridge.py (--record-proxy); the app's real-browser code read the records through the bridge with its key",
+                 files: "ci-results: lab-\(env["LAB_REPORT"] ?? mode).json and .log, bridge-proxy.log", verified: "yes: the test website's own request record")
+        let link = BridgeLink(address: env["LAB_BRIDGE"] ?? "http://127.0.0.1:7072", key: env["LAB_BRIDGE_KEY"] ?? "", certificatePin: "")
+        let bridge = DeviceBridgeClient(link: link)
+        do {
+            let state = try await bridge.traffic(since: 0)
+            guard state.recording, state.systemProxy == "on" else {
+                record(area, "The recorder runs and the Mac's web proxy points at it", "BLOCKED", "recording: \(state.recording); the Mac's web proxy: \(state.systemProxy). Without it Safari's requests do not pass the recorder.")
+                return
+            }
+            record(area, "The recorder runs and the Mac's web proxy points at it", "PASS", "recording: true; the Mac's web proxy (scutil --proxy): \(state.systemProxy)")
+        } catch {
+            record(area, "The recorder runs and the Mac's web proxy points at it", "BLOCKED", error.localizedDescription)
+            return
+        }
+        var config = EnvironmentConfig.makeDefaults()[0]
+        config.realEngine = RealEngine(kind: .custom, hubURL: hub, customCapabilities: capabilityText)
+        var started: RealSession?
+        for attempt in 1...2 where started == nil {
+            do { started = try await RealSession.start(config: config) } catch {
+                if attempt == 2 {
+                    record(area, "Safari starts under Apple's safaridriver", "BLOCKED", "safaridriver did not start a session with \(capabilityText): \(error.localizedDescription)")
+                    return
+                }
+                try? await Task.sleep(nanoseconds: 8_000_000_000)
+            }
+        }
+        guard let session = started else { return }
+        session.trafficBridge = bridge
+        let tag = "proxy\(simulator ? "sim" : "mac")"
+        guard let start = URL(string: "\(site)/redirect?d=\(tag)&to=%2Fnet-test%3Fd%3D\(tag)") else { return }
+        do { _ = try await session.open(start, timeout: 60) } catch {
+            expect(area, "The page with a redirect loads through the proxy", false, error.localizedDescription)
+            await session.end()
+            return
+        }
+        try? await Task.sleep(nanoseconds: 3_000_000_000)
+        do {
+            let net = try await session.network()
+            let proxied = net.requests.filter { $0.seenBy == RealSession.proxySeenBy }
+            func short(_ r: RealRequest) -> String { "\(r.method) \(r.url.replacingOccurrences(of: site, with: "").prefix(50)) → \(r.status.map(String.init) ?? (r.failure ?? (r.inProgress ? "under way" : "?")))\(r.redirectedTo != nil ? " (redirect)" : "")" }
+            let lines = proxied.prefix(12).map(short).joined(separator: " · ")
+            expect(area, "The network list names the proxy as its source", net.source == .proxyRecords && !proxied.isEmpty, "\(proxied.count) of \(net.requests.count) lines from the proxy. Source: \(net.source.rawValue)")
+            let hop = proxied.first { $0.url.contains("/redirect") }
+            expect(area, "The redirect of the page load, with its status code and where it led", hop?.status == 302 && (hop?.redirectedTo ?? "").contains("/net-test"),
+                   "redirect line: status \(hop?.status.map(String.init) ?? "none") → \(hop?.redirectedTo?.replacingOccurrences(of: site, with: "") ?? "nothing")")
+            let document = proxied.first { $0.url.contains("/net-test") }
+            expect(area, "The status code of the page itself", document?.status == 200 && document?.method == "GET", "page line: \(document.map(short) ?? "not listed"), kind \(document?.kind ?? "?")")
+            expect(area, "Start time, duration and size of the page load", (document?.startedAt ?? 0) > 1_600_000_000_000 && (document?.milliseconds ?? -1) >= 0 && (document?.bytes ?? 0) > 100,
+                   "started \(document?.startedAt.map { String(format: "%.0f", $0) } ?? "?") ms since 1970, took \(document?.milliseconds.map { String(format: "%.0f ms", $0) } ?? "?"), \(document?.bytes.map(String.init) ?? "?") bytes")
+            let missing = proxied.first { $0.url.contains("/missing.png") }
+            expect(area, "A missing file during the page load is shown as 404", missing?.status == 404, "missing.png: \(missing.map(short) ?? "not listed")")
+            let script = proxied.first { $0.url.contains("via=fetch") }
+            expect(area, "A request made by the page's script during the load", script?.status == 200, "fetch line: \(script.map(short) ?? "not listed")")
+            let received = (await siteResults(tag, wait: 1)).requests
+            let paths = Set(received.compactMap { $0["path"] as? String })
+            let notListed = paths.filter { path in !proxied.contains { $0.url.contains(path) } }
+            expect(area, "The proxy's list and the website's own record agree", paths.count >= 4 && notListed.isEmpty,
+                   "website received \(paths.sorted().joined(separator: ", ")); not in the proxy's list: \(notListed.isEmpty ? "none" : notListed.sorted().joined(separator: ", ")). Proxy: \(lines)")
+            let own = session.ownUserAgent
+            let arrived = received.first { ($0["path"] as? String) == "/net-test" }
+            let agent = header(arrived, "User-Agent")
+            expect(area, "The proxy passes Safari's request on unchanged", !own.isEmpty && agent == own && header(arrived, "Via").isEmpty && header(arrived, "X-Forwarded-For").isEmpty,
+                   "website received User-Agent: \(agent); Safari's own: \(own); Via header: '\(header(arrived, "Via"))'; X-Forwarded-For: '\(header(arrived, "X-Forwarded-For"))'")
+            let refused = net.requests.first { $0.url.contains("refused.png") }
+            record(area, "A request to this computer itself (127.0.0.1)", "PARTLY",
+                   "Safari never sends requests for its own computer through a proxy, so the proxy cannot list them. In this page that was the image at 127.0.0.1:9; listed from: \(refused.map { $0.seenBy.isEmpty ? "the page records" : $0.seenBy } ?? "nowhere").")
+        } catch {
+            expect(area, "The network list is read", false, error.localizedDescription)
+        }
+        // Requests made later by script: a POST, a failure the proxy itself sees, and one that is still under way.
+        let script = """
+        var d = arguments[0], base = arguments[1];
+        var x = new XMLHttpRequest(); x.open('POST', base + '/collect?d=' + d + '-late'); x.send('{"kind":"late-xhr"}');
+        fetch(base + '/missing.png?d=' + d + '&via=late-fetch').catch(function () {});
+        fetch('http://devicelab-nobody.test:9/late-refused').catch(function () {});
+        fetch(base + '/slow?d=' + d + '&ms=6000').catch(function () {});
+        return true;
+        """
+        do {
+            _ = await session.placeRecorder()
+            _ = try await session.evaluate(script, args: [tag, site])
+            try? await Task.sleep(nanoseconds: 2_500_000_000)
+            let late = try await session.network()
+            let fromProxy = late.requests.filter { $0.seenBy == RealSession.proxySeenBy }
+            let post = fromProxy.last { $0.url.contains("/collect") }
+            expect(area, "A later POST by script, with method and status code", post?.method == "POST" && post?.status != nil, "collect: \(post?.method ?? "not listed") \(post?.status.map(String.init) ?? "")")
+            let gone = fromProxy.last { $0.url.contains("via=late-fetch") }
+            expect(area, "A later missing file is shown as 404", gone?.status == 404, "late missing.png: \(gone?.status.map(String.init) ?? "not listed")")
+            let nobody = fromProxy.last { $0.url.contains("late-refused") }
+            expect(area, "A request that could not be delivered is shown as failed, with the reason", nobody != nil && nobody?.status == nil && !(nobody?.failure ?? "").isEmpty,
+                   "late-refused: \(nobody?.failure ?? "not listed")")
+            let slow = late.requests.last { $0.url.contains("/slow") }
+            expect(area, "A request still under way is listed (from the page's recorder)", slow?.inProgress == true && slow?.seenBy != RealSession.proxySeenBy,
+                   "slow request after 2.5 s: \(slow.map { $0.inProgress ? "under way, read from \($0.seenBy)" : "finished with \($0.status.map(String.init) ?? "?") from \($0.seenBy)" } ?? "not listed")")
+            try? await Task.sleep(nanoseconds: 5_000_000_000)
+            let after = try await session.network()
+            let done = after.requests.last { $0.url.contains("/slow") }
+            expect(area, "The same request is later shown finished by the proxy, with status and duration", done?.seenBy == RealSession.proxySeenBy && done?.status == 200 && (done?.milliseconds ?? 0) >= 5000,
+                   "slow request after 7.5 s: status \(done?.status.map(String.init) ?? "none"), \(done?.milliseconds.map { String(format: "%.0f ms", $0) } ?? "no time"), read from \(done?.seenBy ?? "?")")
+        } catch {
+            expect(area, "Later requests by script", false, error.localizedDescription)
+        }
+        // What stays closed: encrypted connections.
+        let all = (try? await bridge.traffic(since: 0))?.entries ?? []
+        let tunnels = all.filter { ($0["method"] as? String) == "CONNECT" && JSONValue.bool($0["encrypted"]) }
+        let hosts = Set(tunnels.compactMap { ($0["url"] as? String)?.split(separator: ":").first.map(String.init) }).sorted().prefix(6).joined(separator: ", ")
+        let leaked = tunnels.contains { $0["status"] != nil }
+        record(area, "Status codes of encrypted (https) requests", leaked ? "FAIL" : "PARTLY",
+               "The proxy passes https on unread, so it knows only the host, start and end: no address path, no status code. In this run \(tunnels.count) encrypted connection(s) of the Mac passed (hosts: \(hosts.isEmpty ? "none" : hosts)); none has a status code in the record. For https pages the list falls back to Safari's own page records, with their limits. The test website here is plain http.")
+        await session.end()
+    }
+
     // MARK: Android phone with apps (Appium)
 
     /// Drives the whole Android system (not only Chrome) through Appium, with the app's own PhoneSession code.
@@ -1339,7 +1463,7 @@ final class Lab {
                 return 0
             }
         } else if !JSONValue.bool(status?["ready"]) {
-            record("Setup", "\(mode == "safari" ? "safaridriver" : "ChromeDriver") answers", "BLOCKED", "No browser driver answered at \(hub), so no real-browser check could run.")
+            record("Setup", "\(mode.hasPrefix("safari") ? "safaridriver" : "ChromeDriver") answers", "BLOCKED", "No browser driver answered at \(hub), so no real-browser check could run.")
             writeReport()
             return 0
         }
@@ -1352,6 +1476,8 @@ final class Lab {
             await checkPhone(deviceID: 4)
         } else if mode == "safari" {
             await checkSafari()
+        } else if mode == "safari-proxy" {
+            await checkSafariProxy()
         } else if android {
             for id in 2...5 {
                 await checkOwnBrowser(deviceID: id, capabilities: ["browserName": "chrome", "goog:chromeOptions": ["androidPackage": "com.android.chrome"]], interact: id == 2)

@@ -257,6 +257,26 @@ final class DeviceBridgeClient {
         _ = try await object("POST", "/bridge/emulators/\(name)/stop")
     }
 
+    // MARK: What Safari sent, from the bridge's recording proxy
+
+    /// The proxy's records after number `since`. `recording` is false when the bridge was started without --record-proxy.
+    /// `systemProxy` says whether the Mac's web proxy setting points at the recorder: "on", "off" or "unknown".
+    func traffic(since: Int) async throws -> (entries: [[String: Any]], next: Int, recording: Bool, systemProxy: String) {
+        let json = try await object("GET", "/bridge/traffic?since=\(max(0, since))")
+        return (json["entries"] as? [[String: Any]] ?? [], (json["next"] as? NSNumber)?.intValue ?? 0,
+                (json["recording"] as? Bool) ?? false, json["system_proxy"] as? String ?? "unknown")
+    }
+
+    /// The bridge behind a real-browser link made by `browserLink` (address …/d/<phone>/<route> with the bridge key), if it is one.
+    static func link(behind engine: RealEngine) -> BridgeLink? {
+        let text = engine.hubURL.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard engine.username == "devicelab", engine.accessKey.count >= 16, let marker = text.range(of: "/d/", options: .backwards) else { return nil }
+        let rest = text[marker.upperBound...].split(separator: "/")
+        guard rest.count == 2, ["safari", "chrome", "desktop"].contains(String(rest[1])) else { return nil }
+        let link = BridgeLink(address: String(text[..<marker.lowerBound]), key: engine.accessKey, certificatePin: engine.certificatePin ?? "")
+        return link.isValid ? link : nil
+    }
+
     func events() async throws -> [[String: Any]] {
         (try await object("GET", "/bridge/events"))["events"] as? [[String: Any]] ?? []
     }

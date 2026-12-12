@@ -148,6 +148,46 @@ jobs:
           tail -50 "$OUT/lab-simulator-bridge.log"
           true
 
+      - name: Safari's network through the bridge's recording proxy (Mac and iOS Simulator)
+        run: |
+          # Only Apple's tools (networksetup, scutil, safaridriver) and Python's standard library.
+          set +e
+          OUT="$GITHUB_WORKSPACE/qa-out"
+          LAB="$GITHUB_WORKSPACE/app/Tests/AndroidLab/.build/debug/AndroidLab"
+          if [ ! -x "$LAB" ]; then echo "the lab program was not built for the Mac" > "$OUT/lab-safari-proxy-mac.log"; exit 0; fi
+          cd app
+          KEY=$(python3 -c "import secrets; print(secrets.token_urlsafe(32))")
+          echo; echo "::add-mask::$KEY"
+          nohup python3 Host/devicelab_bridge.py serve --port 7072 --bind 127.0.0.1 --key "$KEY" --record-proxy 8899 --proxy-name devicelab-site.test=127.0.0.1 \
+            --log-dir "$OUT/bridge-logs-proxy" --ready-file "$GITHUB_WORKSPACE/bridge-proxy-ready.json" > "$OUT/bridge-proxy.log" 2>&1 &
+          BRIDGE_PID=$!
+          for i in $(seq 1 40); do [ -f "$GITHUB_WORKSPACE/bridge-proxy-ready.json" ] && break; sleep 1; done
+          { sudo python3 Host/devicelab_bridge.py system-proxy on --record-proxy 8899; scutil --proxy; } > "$OUT/system-proxy.txt" 2>&1
+          nohup /usr/bin/safaridriver -p 9517 > "$OUT/safaridriver-proxy.log" 2>&1 &
+          DRIVER_PID=$!
+          for i in $(seq 1 15); do curl -sf --noproxy '*' http://127.0.0.1:9517/status > /dev/null && break; sleep 1; done
+          run_lab() { # name, label, capabilities
+            LAB_MODE=safari-proxy LAB_REPORT="$1" LAB_LABEL="$2" LAB_CAPS="$3" LAB_HUB=http://127.0.0.1:9517 LAB_OUT="$OUT" \
+              LAB_BRIDGE=http://127.0.0.1:7072 LAB_BRIDGE_KEY="$KEY" LAB_SITE=http://devicelab-site.test:8765 LAB_FIXTURE=http://127.0.0.1:8765 \
+              LAB_SYSTEM="$(sw_vers -productName) $(sw_vers -productVersion)" \
+              perl -e 'alarm shift; exec @ARGV' 420 "$LAB" > "$OUT/lab-$1.log" 2>&1
+            echo "$?" > "$OUT/lab-$1-exit.txt"
+            tail -30 "$OUT/lab-$1.log"
+          }
+          run_lab safari-proxy-mac "Safari on a Mac" '{"browserName":"safari"}'
+          run_lab safari-proxy-simulator "Safari on the iOS Simulator" "{\"browserName\":\"safari\",\"platformName\":\"iOS\",\"safari:useSimulator\":true,\"safari:deviceUDID\":\"$UDID\"}"
+          kill "$DRIVER_PID" 2>/dev/null
+          sudo python3 Host/devicelab_bridge.py system-proxy off >> "$OUT/system-proxy.txt" 2>&1
+          kill "$BRIDGE_PID" 2>/dev/null
+          for f in "$OUT"/bridge-logs-proxy/*; do [ -f "$f" ] && { tail -c 100000 "$f" > "$f.txt"; rm "$f"; }; done
+          grep -rl "$KEY" "$OUT" 2>/dev/null | while read -r f; do sed -i '' "s/$KEY/<key>/g" "$f"; done
+          true
+
+      - name: Switch the Mac's web proxy off again (also when the step above was cut short)
+        if: always()
+        run: |
+          cd app && sudo python3 Host/devicelab_bridge.py system-proxy off || true
+
       - name: Collect results
         if: always()
         run: |
@@ -178,7 +218,7 @@ jobs:
           grep -E "Executed [0-9]+ tests" "$GITHUB_WORKSPACE/qa-out/xcodebuild-summary.txt" | tail -2 || true
           BAD=0
           [ "$CODE" = 0 ] || BAD=1
-          for NAME in safari-mac safari-simulator; do
+          for NAME in safari-mac safari-simulator safari-proxy-mac safari-proxy-simulator; do
             grep -h "LAB SUMMARY" "$GITHUB_WORKSPACE/qa-out/lab-$NAME.log" 2>/dev/null || echo "no summary for $NAME"
             [ "$(cat "$GITHUB_WORKSPACE/qa-out/lab-$NAME-exit.txt" 2>/dev/null)" = 0 ] || { echo "FAILED: the genuine Safari check ($NAME) failed or did not run"; BAD=1; }
           done

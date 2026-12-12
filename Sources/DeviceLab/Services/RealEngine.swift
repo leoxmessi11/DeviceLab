@@ -207,6 +207,12 @@ final class RealBrowser: ObservableObject {
         try await work { try await $0.network() }
     }
 
+    /// Lets a Safari that is not reached through the bridge still use the bridge's recording proxy on the same Mac.
+    func useTrafficBridge(_ link: BridgeLink?) {
+        guard let session, session.trafficBridge == nil, session.browserName.contains("safari"), let link, link.isValid else { return }
+        session.trafficBridge = DeviceBridgeClient(link: link)
+    }
+
     func console() async throws -> [(level: String, text: String)] {
         try await work { try await $0.console() }
     }

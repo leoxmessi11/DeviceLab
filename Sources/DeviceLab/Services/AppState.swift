@@ -233,6 +233,7 @@ final class AppState: ObservableObject {
         let r = try requireRuntime(id)
         do {
             try await r.real.connect(config: r.config)
+            r.real.useTrafficBridge(data.settings.bridge)
             r.touch("Real browser connected: \(r.real.engineSummary)")
             log(actor, "Real browser", device: id, "Connected \(r.config.realEngine?.displayText ?? ""): \(r.real.engineSummary)")
             saveNow()

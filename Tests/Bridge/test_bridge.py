@@ -879,5 +879,154 @@ class EmulatorCapacity(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             self.make(free_mb=64000).start("somebody-elses-avd", 1536)
 
+
+class FakeSite(BaseHTTPRequestHandler):
+    """A tiny website: /ok, /redirect (302 to /ok), anything else 404."""
+    protocol_version = "HTTP/1.1"
+
+    def log_message(self, *args):
+        pass
+
+    def do_GET(self):
+        if self.path.startswith("/redirect"):
+            self.send_response(302)
+            self.send_header("Location", "/ok?after=redirect")
+            self.send_header("Content-Length", "0")
+            return self.end_headers()
+        body = b"hello" if self.path.startswith("/ok") else b"nothing here"
+        self.send_response(200 if self.path.startswith("/ok") else 404)
+        self.send_header("Content-Type", "text/plain")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def do_POST(self):
+        sent = self.rfile.read(int(self.headers.get("Content-Length") or 0))
+        self.send_response(201)
+        self.send_header("Content-Length", str(len(sent)))
+        self.end_headers()
+        self.wfile.write(sent)
+
+
+class RecordingWhatSafariSends(unittest.TestCase):
+    """The recording proxy: a real local website, real sockets. No Safari here; that is checked on a Mac."""
+
+    def setUp(self):
+        self.site = ThreadingHTTPServer(("127.0.0.1", 0), FakeSite)
+        threading.Thread(target=self.site.serve_forever, daemon=True).start()
+        self.site_port = self.site.server_address[1]
+        self.recorder = B.TrafficRecorder({"my-site.test": "127.0.0.1"})
+        self.proxy_port = self.recorder.start(0)
+        self.addCleanup(self.recorder.stop)
+        self.addCleanup(self.site.server_close)
+        self.addCleanup(self.site.shutdown)
+
+    def through_proxy(self, method, path, body=None):
+        connection = http.client.HTTPConnection("127.0.0.1", self.proxy_port, timeout=10)
+        connection.request(method, "http://my-site.test:%d%s" % (self.site_port, path), body=body)
+        answer = connection.getresponse()
+        data = answer.read()
+        connection.close()
+        return answer.status, data
+
+    def test_status_codes_redirects_and_methods_are_written_down(self):
+        self.assertEqual(self.through_proxy("GET", "/ok?x=1"), (200, b"hello"))
+        self.assertEqual(self.through_proxy("GET", "/redirect")[0], 302)
+        self.assertEqual(self.through_proxy("GET", "/missing.png")[0], 404)
+        self.assertEqual(self.through_proxy("POST", "/collect", b"abc"), (201, b"abc"))
+        entries, newest = self.recorder.since(0)
+        self.assertEqual([(e["method"], e["status"]) for e in entries], [("GET", 200), ("GET", 302), ("GET", 404), ("POST", 201)])
+        self.assertEqual(entries[1]["location"], "/ok?after=redirect")
+        self.assertTrue(entries[0]["url"].endswith("/ok?x=1"))
+        self.assertEqual(entries[0]["bytes"], 5)
+        self.assertGreaterEqual(entries[0]["ended"], entries[0]["started"])
+        self.assertEqual(newest, 4)
+        self.assertEqual([e["seq"] for e in self.recorder.since(2)[0]], [3, 4])
+
+    def test_a_request_nobody_answers_is_written_down_as_failed(self):
+        dead = socket.socket()
+        dead.bind(("127.0.0.1", 0))
+        port = dead.getsockname()[1]
+        dead.close()
+        connection = http.client.HTTPConnection("127.0.0.1", self.proxy_port, timeout=10)
+        connection.request("GET", "http://127.0.0.1:%d/refused" % port)
+        self.assertEqual(connection.getresponse().status, 502)
+        connection.close()
+        entry = self.recorder.since(0)[0][-1]
+        self.assertEqual(entry["failure"], "connection refused")
+        self.assertNotIn("status", entry)
+
+    def test_plain_http_inside_a_tunnel_is_read_as_the_simulator_sends_it(self):
+        raw = socket.create_connection(("127.0.0.1", self.proxy_port), timeout=10)
+        raw.sendall(("CONNECT my-site.test:%d HTTP/1.1\r\nHost: my-site.test\r\n\r\n" % self.site_port).encode())
+        self.assertIn(b"200", raw.recv(4096))
+        raw.sendall(b"GET /redirect HTTP/1.1\r\nHost: my-site.test\r\n\r\n")
+        first = raw.recv(4096)
+        self.assertIn(b"302", first)
+        raw.sendall(b"GET /nope HTTP/1.1\r\nHost: my-site.test\r\n\r\n")
+        self.assertIn(b"404", raw.recv(4096))
+        raw.close()
+        time.sleep(0.2)
+        entries = self.recorder.since(0)[0]
+        self.assertEqual([(e["method"], e.get("status"), e["via"]) for e in entries],
+                         [("GET", 302, "proxy tunnel, plain http"), ("GET", 404, "proxy tunnel, plain http")])
+        self.assertEqual(entries[0]["url"], "http://my-site.test:%d/redirect" % self.site_port)
+
+    def test_an_encrypted_tunnel_is_passed_on_unread(self):
+        echo = socket.socket()
+        echo.bind(("127.0.0.1", 0))
+        echo.listen(1)
+        got = []
+
+        def serve():
+            peer, _ = echo.accept()
+            got.append(peer.recv(4096))
+            peer.sendall(b"\x16answer")
+            peer.close()
+        threading.Thread(target=serve, daemon=True).start()
+        raw = socket.create_connection(("127.0.0.1", self.proxy_port), timeout=10)
+        raw.sendall(("CONNECT 127.0.0.1:%d HTTP/1.1\r\n\r\n" % echo.getsockname()[1]).encode())
+        self.assertIn(b"200", raw.recv(4096))
+        raw.sendall(b"\x16\x03\x01 secret hello")
+        self.assertEqual(raw.recv(4096), b"\x16answer")
+        raw.close()
+        echo.close()
+        time.sleep(0.3)
+        entry = self.recorder.since(0)[0][-1]
+        self.assertEqual(got, [b"\x16\x03\x01 secret hello"])
+        self.assertEqual((entry["method"], entry["encrypted"]), ("CONNECT", True))
+        self.assertNotIn("status", entry)
+        self.assertNotIn("secret", json.dumps(entry))
+
+    def test_the_mac_proxy_setting_is_read_and_the_commands_are_apples_own(self):
+        on = "<dictionary> {\n  HTTPEnable : 1\n  HTTPPort : 8899\n  HTTPProxy : 127.0.0.1\n}\n"
+        self.assertTrue(B.proxy_points_here(on, 8899))
+        self.assertFalse(B.proxy_points_here(on, 9000))
+        self.assertFalse(B.proxy_points_here("<dictionary> {\n  HTTPEnable : 0\n}\n", 8899))
+        self.recorder.port = 8899
+        self.assertEqual(self.recorder.system_proxy(lambda command, timeout: (0, on.encode())), "on")
+        self.assertEqual(self.recorder.system_proxy(lambda command, timeout: (1, b"")), "unknown")
+        services = B.network_services(lambda command, timeout: (0, b"An asterisk (*) denotes that a network service is disabled.\nWi-Fi\n*Old\nEthernet\n"))
+        self.assertEqual(services, ["Wi-Fi", "Ethernet"])
+        self.assertEqual(B.system_proxy_commands("on", 8899, ["Wi-Fi"]),
+                         [["networksetup", "-setwebproxy", "Wi-Fi", "127.0.0.1", "8899"], ["networksetup", "-setsecurewebproxy", "Wi-Fi", "127.0.0.1", "8899"]])
+        self.assertEqual(B.system_proxy_commands("off", 8899, ["Wi-Fi"]),
+                         [["networksetup", "-setwebproxystate", "Wi-Fi", "off"], ["networksetup", "-setsecurewebproxystate", "Wi-Fi", "off"]])
+
+    def test_the_records_are_only_given_out_with_the_bridge_key(self):
+        rig = Rig()
+        self.addCleanup(rig.close)
+        self.assertEqual(rig.call("GET", "/bridge/traffic")[1]["recording"], False)
+        rig.bridge.recorder = self.recorder
+        self.through_proxy("GET", "/ok")
+        self.through_proxy("GET", "/missing.png")
+        self.assertEqual(rig.call("GET", "/bridge/traffic", key=None)[0], 401)
+        status, answer = rig.call("GET", "/bridge/traffic?since=1")
+        self.assertEqual(status, 200)
+        self.assertEqual((answer["recording"], answer["next"], [e["status"] for e in answer["entries"]]), (True, 2, [404]))
+        self.assertIn(answer["system_proxy"], ("on", "off", "unknown"))
+        self.assertEqual(rig.call("GET", "/bridge/info")[1]["traffic_recorder"]["port"], self.proxy_port)
+        self.assertEqual(rig.call("DELETE", "/bridge/traffic")[1]["entries"], [])
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

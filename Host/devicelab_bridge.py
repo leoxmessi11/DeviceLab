@@ -27,6 +27,7 @@ import json
 import os
 import re
 import secrets
+import select
 import shutil
 import socket
 import ssl
@@ -35,7 +36,7 @@ import sys
 import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from urllib.parse import urlparse
+from urllib.parse import parse_qs, urlparse, urlsplit
 
 VERSION = "1.0"
 ID_PATTERN = re.compile(r"^[A-Za-z0-9._:-]{1,80}$")
@@ -677,12 +678,254 @@ class Emulators:
 
 # ---------------------------------------------------------------- the bridge itself
 
+class TrafficRecorder:
+    """A recording proxy on this computer, for browsers that keep no network log of their own (Safari).
+
+    When the Mac's web proxy points here, every request Safari sends (on the Mac and in the iOS Simulator)
+    passes through and is written down: method, address, status code, size, redirect target, start and end.
+    Encrypted (https) connections are passed on unread: only their host, port and timing are known.
+    It listens on this computer only (127.0.0.1) and its records are given out only with the bridge key.
+    """
+    HOP_HEADERS = ("proxy-connection", "connection", "keep-alive", "proxy-authorization")
+
+    def __init__(self, names=None, limit=4000, clock=time.time):
+        self.names = dict(names or {})   # name -> address, for a test website on this computer
+        self.limit, self.clock = limit, clock
+        self.lock = threading.Lock()
+        self.entries = []                # newest last; each has a "seq"
+        self.next_seq = 1
+        self.port = 0
+        self.server = None
+
+    def add(self, entry):
+        with self.lock:
+            entry["seq"] = self.next_seq
+            self.next_seq += 1
+            self.entries.append(entry)
+            if len(self.entries) > self.limit:
+                del self.entries[:len(self.entries) - self.limit]
+        return entry
+
+    def since(self, seq):
+        with self.lock:
+            return [dict(e) for e in self.entries if e["seq"] > seq], self.next_seq - 1
+
+    def clear(self):
+        with self.lock:
+            self.entries = []
+
+    def start(self, port):
+        recorder = self
+
+        class Proxy(BaseHTTPRequestHandler):
+            protocol_version = "HTTP/1.1"
+
+            def log_message(self, fmt, *args):
+                pass
+
+            def relay(self):
+                parts = urlsplit(self.path)
+                if not parts.hostname:
+                    return self.send_error(400, "This is a proxy: it needs a full address.")
+                length = int(self.headers.get("Content-Length") or 0)
+                body = self.rfile.read(length) if length else None
+                entry = {"started": recorder.clock(), "method": self.command, "url": self.path[:2000], "via": "proxy"}
+                try:
+                    status, reason, headers, data = recorder.fetch(parts.hostname, parts.port or 80, self.command,
+                                                                   (parts.path or "/") + ("?" + parts.query if parts.query else ""), body, self.headers, entry)
+                    self.send_response_only(status, reason)
+                    for key, value in headers:
+                        self.send_header(key, value)
+                    self.send_header("Content-Length", str(len(data)))
+                    self.end_headers()
+                    if self.command != "HEAD":
+                        self.wfile.write(data)
+                except Exception as error:  # noqa: BLE001 - the failure is the record
+                    entry["failure"] = failure_text(error)
+                    try:
+                        self.send_error(502, "DeviceLab recording proxy: " + entry["failure"][:100])
+                    except OSError:
+                        pass
+                entry["ended"] = recorder.clock()
+                recorder.add(entry)
+
+            do_GET = do_POST = do_HEAD = do_PUT = do_DELETE = do_OPTIONS = do_PATCH = relay
+
+            def do_CONNECT(self):
+                host, _, port = self.path.rpartition(":")
+                host = host.strip("[]")
+                entry = {"started": recorder.clock(), "method": "CONNECT", "url": self.path[:300], "via": "proxy tunnel", "encrypted": True}
+                try:
+                    port = int(port)
+                    self.send_response_only(200, "Connection Established")
+                    self.end_headers()
+                    self.wfile.flush()
+                    first = self.rfile.peek(1)[:1]
+                    if first and first != b"\x16":
+                        # Plain HTTP inside the tunnel (Safari on iOS tunnels even plain http): read like a normal request.
+                        return self.plain_in_tunnel(host, port)
+                    upstream = socket.create_connection((recorder.names.get(host, host), port), timeout=30)
+                    try:
+                        passed = 0
+                        pending = self.rfile.read1(65536) if first else b""
+                        if pending:
+                            upstream.sendall(pending)
+                        while True:
+                            ready, _, _ = select.select([self.connection, upstream], [], [], 120)
+                            if not ready:
+                                break
+                            done = False
+                            for s in ready:
+                                data = s.recv(65536)
+                                if not data:
+                                    done = True
+                                    break
+                                (upstream if s is self.connection else self.connection).sendall(data)
+                                passed += len(data)
+                            if done:
+                                break
+                        entry["bytes"] = passed
+                    finally:
+                        upstream.close()
+                except Exception as error:  # noqa: BLE001
+                    entry["failure"] = failure_text(error)
+                entry["ended"] = recorder.clock()
+                recorder.add(entry)
+                self.close_connection = True
+
+            def plain_in_tunnel(self, host, port):
+                self.close_connection = True
+                while True:
+                    line = self.rfile.readline(65537)
+                    if not line:
+                        return
+                    if not line.strip():
+                        continue
+                    method, target, _ = (line.decode("latin1").split(" ", 2) + ["", ""])[:3]
+                    headers = http.client.parse_headers(self.rfile)
+                    length = int(headers.get("Content-Length") or 0)
+                    body = self.rfile.read(length) if length else None
+                    shown = host if port == 80 else "%s:%d" % (host, port)
+                    entry = {"started": recorder.clock(), "method": method, "url": ("http://%s%s" % (shown, target))[:2000], "via": "proxy tunnel, plain http"}
+                    try:
+                        status, reason, out_headers, data = recorder.fetch(host, port, method, target, body, headers, entry)
+                        out = ["HTTP/1.1 %d %s" % (status, reason)] + ["%s: %s" % pair for pair in out_headers]
+                        out += ["Content-Length: %d" % len(data), "Connection: keep-alive", "", ""]
+                        self.wfile.write("\r\n".join(out).encode("latin1") + (data if method != "HEAD" else b""))
+                        self.wfile.flush()
+                    except Exception as error:  # noqa: BLE001
+                        entry["failure"] = failure_text(error)
+                        entry["ended"] = recorder.clock()
+                        recorder.add(entry)
+                        return
+                    entry["ended"] = recorder.clock()
+                    recorder.add(entry)
+
+        self.server = ThreadingHTTPServer(("127.0.0.1", port), Proxy)
+        self.server.daemon_threads = True
+        self.port = self.server.server_address[1]
+        threading.Thread(target=self.server.serve_forever, daemon=True).start()
+        return self.port
+
+    def fetch(self, host, port, method, target, body, headers, entry):
+        """Sends one request on, unchanged, and notes what came back."""
+        upstream = http.client.HTTPConnection(self.names.get(host, host), port, timeout=120)
+        try:
+            passed = {k: v for k, v in headers.items() if k.lower() not in self.HOP_HEADERS}
+            upstream.request(method, target, body, passed)
+            response = upstream.getresponse()
+            data = response.read()
+            entry.update(status=response.status, bytes=len(data))
+            if response.getheader("Location"):
+                entry["location"] = response.getheader("Location")[:2000]
+            if response.getheader("Content-Type"):
+                entry["content_type"] = response.getheader("Content-Type")[:120]
+            kept = [(k, v) for k, v in response.getheaders() if k.lower() not in ("transfer-encoding", "connection", "keep-alive", "content-length")]
+            return response.status, response.reason, kept, data
+        finally:
+            upstream.close()
+
+    def stop(self):
+        if self.server:
+            self.server.shutdown()
+            self.server.server_close()
+            self.server = None
+
+    def system_proxy(self, runner=None):
+        """Whether this Mac sends its web traffic here: "on", "off", or "unknown" (not a Mac)."""
+        if sys.platform != "darwin" and runner is None:
+            return "unknown"
+        try:
+            code, out = (runner or run)(["scutil", "--proxy"], 10)
+        except Exception:  # noqa: BLE001
+            return "unknown"
+        if code != 0:
+            return "unknown"
+        return "on" if proxy_points_here(text_of(out), self.port) else "off"
+
+
+def failure_text(error):
+    if isinstance(error, ConnectionRefusedError):
+        return "connection refused"
+    if isinstance(error, socket.gaierror):
+        return "the name was not found"
+    if isinstance(error, (socket.timeout, TimeoutError)):
+        return "no answer in time"
+    return ("%s: %s" % (type(error).__name__, error))[:200]
+
+
+def proxy_points_here(scutil_text, port):
+    """Reads `scutil --proxy`: is the plain-http web proxy switched on and set to 127.0.0.1:<port>?"""
+    values = {}
+    for line in scutil_text.splitlines():
+        key, _, value = line.partition(" : ")
+        values[key.strip()] = value.strip()
+    return values.get("HTTPEnable") == "1" and values.get("HTTPProxy") in ("127.0.0.1", "localhost") and values.get("HTTPPort") == str(port)
+
+
+def network_services(runner=run):
+    code, out = runner(["networksetup", "-listallnetworkservices"], 20)
+    if code != 0:
+        return []
+    return [line.strip() for line in text_of(out).splitlines()[1:] if line.strip() and not line.startswith("*")]
+
+
+def system_proxy_commands(state, port, services):
+    """The exact Apple networksetup commands that switch the Mac's web proxy to the recorder, or off again."""
+    commands = []
+    for service in services:
+        if state == "on":
+            commands.append(["networksetup", "-setwebproxy", service, "127.0.0.1", str(port)])
+            commands.append(["networksetup", "-setsecurewebproxy", service, "127.0.0.1", str(port)])
+        else:
+            commands.append(["networksetup", "-setwebproxystate", service, "off"])
+            commands.append(["networksetup", "-setsecurewebproxystate", service, "off"])
+    return commands
+
+
+def system_proxy(args):
+    """`system-proxy on|off`: points this Mac's web proxy at the recorder, or switches it off again."""
+    if sys.platform != "darwin":
+        sys.exit("This only works on a Mac (it uses Apple's networksetup).")
+    state = args.state or "on"
+    services = network_services()
+    if not services:
+        sys.exit("No network service was found (networksetup -listallnetworkservices).")
+    for command in system_proxy_commands(state, args.record_proxy or 8899, services):
+        code, out = run(command, 20)
+        print("%s  ->  %s" % (" ".join(command), "done" if code == 0 else "FAILED: " + text_of(out)[-200:]))
+        if code != 0:
+            sys.exit("macOS refused. Start this command with sudo.")
+    print("The Mac's web proxy is now %s. %s" % (state, "Switch it off again with: system-proxy off" if state == "on" else ""))
+
+
 class Bridge:
     def __init__(self, key, inventory, drivers, emulators, tls=False, allow_any_address=False, clock=time.time):
         self.key_digest = hashlib.sha256(key.encode()).digest()
         self.inventory, self.drivers, self.emulators = inventory, drivers, emulators
         self.tls, self.allow_any_address, self.clock = tls, allow_any_address, clock
         self.touch = None  # TouchAgents, on a Mac with Xcode
+        self.recorder = None  # TrafficRecorder, when started with --record-proxy
         self.lock = threading.Lock()
         self.sessions = {}   # session id -> {"device", "route", "since", "upstream"}
         self.failures = {}   # client address -> [times of wrong keys]
@@ -750,6 +993,7 @@ class Bridge:
                 "chromedriver_versions": self.drivers.versions(), "appium": bool(self.drivers.appium_url),
                 "safari": bool(self.drivers.tools.get("safaridriver")), "adb": bool(self.inventory.tools.get("adb")),
                 "native_touch": bool(self.touch and self.touch.available()),
+                "traffic_recorder": {"port": self.recorder.port, "system_proxy": self.recorder.system_proxy()} if self.recorder else None,
                 "online": {"android_physical": sum(1 for d in devices if d["platform"] == "android" and d["kind"] == "physical" and d["state"] == "online"),
                            "android_emulators": sum(1 for d in devices if d["kind"] == "emulator" and d["state"] == "online"),
                            "ios_physical": sum(1 for d in devices if d["platform"] == "ios" and d["kind"] == "physical" and d["state"] == "online"),
@@ -840,6 +1084,22 @@ def make_handler(bridge):
                         if warning:
                             device["driver_note"] = warning
                 return self.reply(200, {"devices": devices, "no_longer_connected": gone, "scanned_at": round(bridge.inventory.last_scan, 1)})
+            if parts == ["traffic"]:
+                if not bridge.recorder:
+                    return self.reply(200, {"recording": False, "entries": [], "next": 0,
+                                            "how": "Start the bridge with --record-proxy, then point the Mac's web proxy at it (system-proxy on)."})
+                query = parse_qs(urlparse(self.path).query)
+                if self.command == "DELETE":
+                    bridge.recorder.clear()
+                try:
+                    since = int((query.get("since") or ["0"])[0])
+                except ValueError:
+                    since = 0
+                entries, newest = bridge.recorder.since(since)
+                return self.reply(200, {"recording": True, "port": bridge.recorder.port, "system_proxy": bridge.recorder.system_proxy(),
+                                        "entries": entries[-1500:], "next": newest,
+                                        "limits": ["Encrypted (https) requests pass through unread: only host, port, start and end are known.",
+                                                   "Everything this computer sends through its web proxy is listed, not only the tested page."]})
             if parts == ["events"]:
                 with bridge.inventory.lock:
                     return self.reply(200, {"events": bridge.inventory.events[-200:]})
@@ -1168,6 +1428,10 @@ def build(args, key):
     emulators = Emulators(tools, args.max_emulators, args.headless_emulators, log_dir, reserve_mb=args.emulator_reserve_mb)
     bridge = Bridge(key, inventory, drivers, emulators, tls=args.tls, allow_any_address=args.allow_any_address)
     agent_project = getattr(args, "touch_agent", None) or os.path.join(os.path.dirname(os.path.abspath(__file__)), "TouchAgent")
+    if getattr(args, "record_proxy", None) is not None:
+        names = dict(pair.split("=", 1) for pair in (getattr(args, "proxy_name", None) or []) if "=" in pair)
+        bridge.recorder = TrafficRecorder(names)
+        bridge.recorder.start(args.record_proxy)
     bridge.touch = TouchAgents(tools, agent_project, os.path.join(folder, "touch-agent-build"), log_dir)
     return bridge, tools
 
@@ -1226,6 +1490,9 @@ def serve(args):
     print("  adb: %s | chromedriver versions: %s | Appium: %s | Safari: %s" % (
         tools["adb"] or "NOT FOUND", ", ".join(map(str, bridge.drivers.versions())) or "none given", args.appium or "not given",
         "yes" if tools["safaridriver"] else "only on a Mac"))
+    if bridge.recorder:
+        print("  Recording proxy:      127.0.0.1:%d (this Mac's web proxy is %s; switch with: sudo python3 %s system-proxy on --record-proxy %d)" % (
+            bridge.recorder.port, bridge.recorder.system_proxy(), os.path.basename(__file__), bridge.recorder.port))
     print("Connected now:")
     print_devices(*bridge.inventory.listing())
     sys.stdout.flush()
@@ -1281,7 +1548,10 @@ def setup_emulators(args):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description="DeviceLab Bridge: phones on this computer, for the DeviceLab app.")
-    parser.add_argument("command", nargs="?", default="serve", choices=["serve", "list", "setup-emulators"])
+    parser.add_argument("command", nargs="?", default="serve", choices=["serve", "list", "setup-emulators", "system-proxy"])
+    parser.add_argument("state", nargs="?", choices=["on", "off"], help="system-proxy: on or off")
+    parser.add_argument("--record-proxy", type=int, nargs="?", const=8899, help="record what Safari sends: a proxy on 127.0.0.1 at this port (default 8899)")
+    parser.add_argument("--proxy-name", action="append", help="name=address: a name the recording proxy reaches at that address (a test website on this computer)")
     parser.add_argument("--port", type=int, default=7070)
     parser.add_argument("--bind", help="this computer's address to listen on (default: all, shown address is the Wi-Fi one)")
     parser.add_argument("--key", help="use this key instead of the saved one (at least 16 characters)")
@@ -1313,6 +1583,8 @@ def main(argv=None):
         return
     if args.command == "setup-emulators":
         return setup_emulators(args)
+    if args.command == "system-proxy":
+        return system_proxy(args)
     serve(args)
 
 

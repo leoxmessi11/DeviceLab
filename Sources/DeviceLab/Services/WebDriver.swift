@@ -380,6 +380,10 @@ final class RealSession {
     var lastOpened: String?
     /// How the last click or typing reached the page: by the driver's real input, or by a script as a fallback.
     var lastInput = ""
+    /// The DeviceLab Bridge whose recording proxy lists this browser's requests (Safari keeps no network log of its own).
+    var trafficBridge: DeviceBridgeClient?
+    /// The newest proxy record before the last page load: later ones belong to that load.
+    var trafficMark = 0
     /// What the service says it started (browser name, version, platform).
     private(set) var reported: [String: Any] = [:]
     /// Settings of the device profile that were applied in the real browser.
@@ -412,6 +416,8 @@ final class RealSession {
     private init(engine: RealEngine, client: WebDriverClient) {
         self.engine = engine
         self.client = client
+        // A browser reached through the bridge can use the bridge's recording proxy, when that is switched on.
+        if let link = DeviceBridgeClient.link(behind: engine) { trafficBridge = DeviceBridgeClient(link: link) }
     }
 
     /// Starts the device's real browser and applies the device profile to it.
