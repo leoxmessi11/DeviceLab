@@ -113,6 +113,8 @@ public class MainActivity extends Activity {
         else if ("clear".equals(step)) pad.clear();
         else if ("net".equals(step)) netCheck(i.getStringExtra("target"));
         else if ("bio".equals(step)) fingerprint();
+        else if ("ar".equals(step)) activityRecognition(true);
+        else if ("ar-stop".equals(step)) activityRecognition(false);
         else if ("job".equals(step)) say("Background job: " + Probes.background(this));
     }
 
@@ -157,6 +159,49 @@ public class MainActivity extends Activity {
                         bio("succeeded", r.getAuthenticationType(), r.getAuthenticationType() == 2 ? "biometric" : "type " + r.getAuthenticationType());
                     }
                 });
+    }
+
+    /**
+     * Physical activity: asks Google Play services for activity updates (every 3 s) and activity transitions
+     * (still / walking / running / on foot, enter and exit). Android only allows this with the ACTIVITY_RECOGNITION
+     * permission. Every outcome, including a refusal, goes to activity-request.jsonl; answers arrive in
+     * ActivityReceiver and go to activity.jsonl.
+     */
+    void activityRecognition(boolean start) {
+        android.app.PendingIntent pi = android.app.PendingIntent.getBroadcast(this, 7, new Intent(this, ActivityReceiver.class),
+                android.app.PendingIntent.FLAG_UPDATE_CURRENT | android.app.PendingIntent.FLAG_MUTABLE);
+        boolean permitted = checkSelfPermission("android.permission.ACTIVITY_RECOGNITION") == PackageManager.PERMISSION_GRANTED;
+        try {
+            com.google.android.gms.location.ActivityRecognitionClient client = com.google.android.gms.location.ActivityRecognition.getClient(getApplicationContext());
+            if (!start) {
+                client.removeActivityUpdates(pi);
+                client.removeActivityTransitionUpdates(pi);
+                arLog("stop", permitted, true, null);
+                return;
+            }
+            int availability = com.google.android.gms.common.GoogleApiAvailability.getInstance().isGooglePlayServicesAvailable(this);
+            J.append(this, "activity-request.jsonl", J.o("t", System.currentTimeMillis(), "request", "play services check",
+                    "play_services_status", availability, "play_services_ok", availability == 0));
+            client.requestActivityUpdates(3000, pi)
+                    .addOnSuccessListener(v -> arLog("activity updates", permitted, true, null))
+                    .addOnFailureListener(e -> arLog("activity updates", permitted, false, e.toString()));
+            java.util.List<com.google.android.gms.location.ActivityTransition> list = new java.util.ArrayList<>();
+            int[] types = {com.google.android.gms.location.DetectedActivity.STILL, com.google.android.gms.location.DetectedActivity.WALKING,
+                    com.google.android.gms.location.DetectedActivity.RUNNING, com.google.android.gms.location.DetectedActivity.ON_FOOT};
+            for (int t : types) for (int k = 0; k < 2; k++)
+                list.add(new com.google.android.gms.location.ActivityTransition.Builder().setActivityType(t).setActivityTransition(k).build());
+            client.requestActivityTransitionUpdates(new com.google.android.gms.location.ActivityTransitionRequest(list), pi)
+                    .addOnSuccessListener(v -> arLog("activity transitions", permitted, true, null))
+                    .addOnFailureListener(e -> arLog("activity transitions", permitted, false, e.toString()));
+        } catch (Throwable t) {
+            arLog(start ? "activity updates" : "stop", permitted, false, t.toString());
+        }
+    }
+
+    private void arLog(String request, boolean permitted, boolean accepted, String error) {
+        J.append(this, "activity-request.jsonl", J.o("t", System.currentTimeMillis(), "request", request,
+                "permission_granted", permitted, "accepted_by_play_services", accepted, "error", error));
+        say("Activity recognition: " + request + (accepted ? " accepted" : " refused: " + error));
     }
 
     private void bio(String event, int code, String text) {

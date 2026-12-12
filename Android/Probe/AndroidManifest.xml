@@ -49,5 +49,12 @@
         </activity>
         <service android:name=".BackgroundJob" android:exported="false"
             android:permission="android.permission.BIND_JOB_SERVICE" />
+        <!-- Google Play services delivers activity-recognition results to this receiver (not exported: only
+             the app's own PendingIntent reaches it). -->
+        <receiver android:name=".ActivityReceiver" android:exported="false" />
+        <!-- Required by Google Play services' client library: the library version the app was built with. -->
+        <meta-data android:name="com.google.android.gms.version" android:value="@integer/google_play_services_version" />
+        <activity android:name="com.google.android.gms.common.api.GoogleApiActivity"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" android:exported="false" />
     </application>
 </manifest>

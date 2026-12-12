@@ -26,6 +26,7 @@ port 8765, and (for Chrome) ChromeDriver 113 at --chromedriver.
 """
 import argparse
 import json
+import math
 import os
 import re
 import subprocess
@@ -366,6 +367,71 @@ class Device:
                     "sensor": "the emulator's virtual fingerprint sensor, pressed by the lab (adb emu finger touch); no person, no real finger"},
                    row="Permission testing")
 
+    # ---- 2c. physical activity (ACTIVITY_RECOGNITION) through Google Play services
+    def activity_test(self):
+        """1) Without the permission, Google Play services must refuse activity recognition. 2) With it, it must accept
+        and send answers. 3) The lab then feeds a walking-like rhythm into the emulator's accelerometer (simulated
+        motion, labelled as such) and records what Play services reports."""
+        app = self.data.get("motion_in_app") or {}
+        perm = "android.permission.ACTIVITY_RECOGNITION"
+        def requests():
+            return self.app_jsonl("activity-request.jsonl")
+        def answers():
+            return self.app_jsonl("activity.jsonl")
+        r0 = len(requests())
+        # 1. permission taken away (Android ends the app when a permission is revoked)
+        self.sh("pm revoke %s %s" % (PKG, perm)); time.sleep(2)
+        self.start_app("--es step", "ar"); time.sleep(12)
+        without = requests()[r0:]
+        self.start_app("--es step", "ar-stop"); time.sleep(2)
+        # 2. permission back (originally granted through Android's prompt; restored here with pm grant)
+        self.sh("pm grant %s %s" % (PKG, perm)); time.sleep(2)
+        r1, a1 = len(requests()), len(answers())
+        self.start_app("--es step", "ar"); time.sleep(10)
+        with_perm = requests()[r1:]
+        t_still = time.time()
+        waited = 0
+        while waited < 90 and len(answers()) <= a1:
+            time.sleep(5); waited += 5
+        time.sleep(30)
+        still_answers = answers()[a1:]
+        # 3. walking-like rhythm into the virtual accelerometer: about 2 steps a second for 90 s
+        a2 = len(answers())
+        base = self.sensor_set.get("acceleration", [0.0, 9.5, 0.0])
+        t0 = time.time()
+        while time.time() - t0 < 90:
+            t = time.time() - t0
+            y = 9.8 + 3.2 * math.sin(2 * math.pi * 2.0 * t)
+            x = 0.9 * math.sin(2 * math.pi * 1.0 * t)
+            z = 1.2 * math.cos(2 * math.pi * 2.0 * t)
+            self.adb("emu", "sensor", "set", "acceleration", "%.2f:%.2f:%.2f" % (x, y, z), timeout=10)
+            time.sleep(0.08)
+        self.adb("emu", "sensor", "set", "acceleration", ":".join(str(v) for v in base))
+        time.sleep(20)
+        walk_answers = answers()[a2:]
+        self.start_app("--es step", "ar-stop"); time.sleep(2)
+        refused = bool(without) and not any(x.get("accepted_by_play_services") for x in without if x.get("request") != "play services check")
+        accepted = any(x.get("accepted_by_play_services") for x in with_perm if x.get("request") == "activity updates")
+        got = still_answers + walk_answers
+        tops = lambda xs: sorted({x.get("most_probable") or ("%s %s" % (x.get("activity"), x.get("transition"))) for x in xs})
+        self.data["activity_recognition"] = {"without_permission": without, "with_permission": with_perm,
+                                             "answers_while_still": still_answers, "answers_while_walking_rhythm": walk_answers}
+        ok = refused and accepted and bool(got)
+        ev = {"accelerometer": app.get("accelerometer"), "gyroscope": app.get("gyroscope"),
+              "step_counter": "not on this device (Google's Android Emulator has no step counter)",
+              "without_permission": [("%s: %s" % (x.get("request"), "accepted" if x.get("accepted_by_play_services") else (x.get("error") or "refused")))
+                                     for x in without if x.get("request") != "play services check"],
+              "with_permission": [("%s: %s" % (x.get("request"), "accepted" if x.get("accepted_by_play_services") else x.get("error")))
+                                  for x in with_perm if x.get("request") != "play services check"],
+              "play_services_status": next((x.get("play_services_status") for x in with_perm if x.get("request") == "play services check"), None),
+              "answers_while_still": "%d: %s" % (len(still_answers), tops(still_answers)),
+              "answers_during_walking_rhythm": "%d: %s" % (len(walk_answers), tops(walk_answers)),
+              "how": "Google Play services' activity recognition (needs ACTIVITY_RECOGNITION). The walking rhythm is simulated "
+                     "accelerometer input fed by the lab into the emulator, not a person walking.",
+              "how_granted": {"ACTIVITY_RECOGNITION": (self.data.get("runtime_granted_by") or {}).get("ACTIVITY_RECOGNITION", "?")
+                              + "; revoked and restored with pm revoke / pm grant for this check"}}
+        self.check("Permission: motion sensors", "PASS" if ok else ("PARTIAL" if accepted or got else "FAIL"), ev, row="Permission testing")
+
     # ---- 3. app and permissions
     def install(self):
         code, out = self.adb("install", "-r", self.lab.apk, timeout=240)
@@ -596,6 +662,10 @@ class Device:
         by = self.data.get("runtime_granted_by", {})
         health_by = (self.data.get("health_permission_path") or {}).get("granted_by")
         for name, o in perms.items():
+            if name == "motion_sensors":
+                # the app reads the motion sensors; the physical-activity permission is tried by the lab (activity step)
+                self.data["motion_in_app"] = o
+                continue
             if name == "biometric":
                 # the app can only read whether a fingerprint is set up; the lab tries Android's prompt itself
                 self.data["biometric_in_app"] = o
@@ -930,7 +1000,7 @@ class Device:
             self.data["app_log_tail"] = self.sh("logcat -d -t 300 | grep -iE 'devicelab|AndroidRuntime|ANR'", timeout=40)[1][-4000:]
             self.times["end"] = time.time()
             return
-        for name, f in [("touch", self.touch), ("fingerprint", self.fingerprint_test), ("lifecycle", self.lifecycle),
+        for name, f in [("touch", self.touch), ("fingerprint", self.fingerprint_test), ("physical activity", self.activity_test), ("lifecycle", self.lifecycle),
                         ("errors and session", self.errors_and_session), ("chrome", self.chrome)]:
             try:
                 self.answer_not_responding()
