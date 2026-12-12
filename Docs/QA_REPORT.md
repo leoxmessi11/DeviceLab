@@ -1,6 +1,8 @@
 # QA report: DeviceLab
 
-Date: 11 December 2026. Tested code: branch `main`, GitHub runs 48897264510 (Mac) and 48891731117 (Linux).
+Date: 12 December 2026. Tested code: branch `main`, GitHub runs 48921043720 (Mac) and 48921043744 (Linux).
+
+**Final acceptance test of the device identity mode, requirement by requirement: [ACCEPTANCE.md](ACCEPTANCE.md).**
 
 ## How it was tested
 
@@ -15,11 +17,11 @@ Date: 11 December 2026. Tested code: branch `main`, GitHub runs 48897264510 (Mac
   - Screenshots.
 - The JavaScript checks (`Tests/WebScripts`, 32 checks) also pass in Chromium.
 
-**Latest run (GitHub run 48897264510, 11 December 2026):** 25 of 25 test groups passed (0 test failures). 513 checks in the app:
+**Latest run (GitHub run 48921043720, 12 December 2026):** 26 of 26 test groups passed (0 test failures; the workflow now also checks that every written test ran). 536 checks in the app:
 
 | Result | Count |
 |---|---|
-| PASS | 493 |
+| PASS | 516 |
 | PARTLY | 10 (works with a stated limit of the built-in browser; before, these were called "platform limitation") |
 | BLOCKED | 9 (need a person, a real iPhone, or real Android phones) |
 | NOT TESTED | 1 |
@@ -27,8 +29,8 @@ Date: 11 December 2026. Tested code: branch `main`, GitHub runs 48897264510 (Mac
 
 Every result now uses one of five words (PASS, PARTLY, BLOCKED, FAIL, NOT TESTED) and says what was tested, on which
 browser or device, how, where the evidence is, its limits, and whether something other than the tested program
-confirmed it. **The full list for all test runs together is [QA_RESULTS.md](QA_RESULTS.md)** (786 results:
-740 PASS, 18 PARTLY, 25 BLOCKED, 0 FAIL, 3 NOT TESTED). That page is made by a program from the saved result
+confirmed it. **The full list for all test runs together is [QA_RESULTS.md](QA_RESULTS.md)** (848 results:
+797 PASS, 23 PARTLY, 25 BLOCKED, 0 FAIL, 3 NOT TESTED, from runs 48921043720 and 48921043744). That page is made by a program from the saved result
 files.
 
 ### The work of 11 December: Safari inspection, native touch, bridge, several emulators

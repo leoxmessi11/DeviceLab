@@ -16,20 +16,20 @@ This page is written by `Tests/Report/make_report.py` from the files in `Docs/qa
 
 | Result | Count |
 |---|---|
-| PASS | 740 |
-| PARTLY | 18 |
+| PASS | 797 |
+| PARTLY | 23 |
 | BLOCKED | 25 |
 | FAIL | 0 |
 | NOT TESTED | 3 |
-| all | 786 |
+| all | 848 |
 
 ## Which test runs these files come from
 
 | Files | Test run | Machine |
 |---|---|---|
-| `qa-report.json`, `genuine/lab-safari-mac.json`, `genuine/lab-safari-simulator.json`, `genuine/lab-simulator-bridge.json`, `genuine/app-tests-mac.txt`, `genuine/bridge-tests-mac.txt` | GitHub run 48904216746 (12 December 2026), finished with success, with the repository secret `ANTHROPIC_API_KEY` set (the live Claude API test first passed in run 48897264510 and again with a new key in 48900187672). App tests: 25 test groups, 0 failures; the live Claude API test ran against the real service for the first time (7 PASS). | GitHub cloud Mac, Xcode, iOS Simulator (Safari 26.2), Safari 27.2 |
-| `genuine/lab-desktop.json`, `genuine/lab-android.json`, `genuine/lab-phone.json` | GitHub run 48891731117 (11 December 2026), job "android", finished with success | GitHub Linux machine, 4 processor cores, 16 GB memory; Google's Android Emulator, Android 14 |
-| `genuine/lab-fleet.json`, `genuine/bridge-tests-linux.txt`, `genuine/fleet-D2..D5-browser.png` | GitHub run 48891731117, job "fleet", finished with success. Bridge tests: 49 of 49. | Same kind of Linux machine |
+| `qa-report.json`, `detection-report.json`, `genuine/lab-safari-mac.json`, `genuine/lab-safari-simulator.json`, `genuine/lab-safari-proxy-mac.json`, `genuine/lab-safari-proxy-simulator.json`, `genuine/lab-simulator-bridge.json`, `genuine/app-tests-mac.txt`, `genuine/bridge-tests-mac.txt` | GitHub run 48921043720 (12 December 2026), finished with success, with the repository secret `ANTHROPIC_API_KEY` set. App tests: 26 of 26 test groups ran (the identity test included), 0 failures; the live Claude API test passed again (7 PASS). Safari through the recording proxy: 14 PASS, 2 PARTLY on the Mac and on the simulator. Bridge tests: 59 of 59. | GitHub cloud Mac, Xcode, iOS Simulator (Safari 26.2), Safari 27.2 |
+| `genuine/lab-desktop.json`, `genuine/lab-android.json`, `genuine/lab-phone.json`, `genuine/phone-screen-touch.png` | GitHub run 48921043744 (12 December 2026), job "android", finished with success | GitHub Linux machine, 4 processor cores, 16 GB memory; Google's Android Emulator, Android 14 |
+| `genuine/lab-fleet.json`, `genuine/bridge-tests-linux.txt`, `genuine/fleet-D2..D5-layout.png`, `genuine/fleet-D2-screen.png` | GitHub run 48921043744, job "fleet", finished with success. Bridge tests: 59 of 59. | Same kind of Linux machine |
 
 History of the several-emulators test, nothing left out:
 
@@ -53,20 +53,38 @@ now allow a touch command up to four minutes. Run 48904216746: the same check pa
 The Linux run with the same code, 48904214710, also finished with success.
 
 
+History of the work of 12 December (device identity, Safari proxy, profile screens on emulators), nothing left out:
+
+1. Run 48911550389 (Mac): 25 of 25 app tests passed, but the new identity test (test 25) was not among them: the
+   test project did not list its file. The Safari proxy check failed once on the Mac and once on the simulator:
+   a request to a name that does not exist was not in the proxy's list after 2.5 s.
+2. Run 48915296426 (Linux): the four-phone check expected Chrome on the emulator to report a coarse pointer and
+   failed: it reports "fine" (touch events work, 5 touch points). That check now records the real value as PARTLY.
+3. Run 48915456892 (Mac): 26 of 26 app tests ran and passed (identity test: 23 of 23). The proxy check still failed;
+   its new diagnostic line showed no proxy record at all: port 9 is on the browsers' list of unsafe ports, so
+   Safari never sent the request. Changed to port 59999.
+4. Run 48918335152 (Mac): the proxy check passed (14 PASS, 2 PARTLY, both machines). One app check, "Open a new
+   tab", failed once (it had passed in run 48915456892 with the same app code). Its evidence was made more
+   detailed; the check itself was not changed.
+5. Run 48921043720 (Mac) and 48921043744 (Linux): everything passed; "Open a new tab" passed (new tab at /page3,
+   loaded, in front). These are the saved results.
+
 ## By result file
 
 | File | PASS | PARTLY | BLOCKED | FAIL | NOT TESTED |
 |---|---|---|---|---|---|
 | `genuine/lab-android.json` | 63 | 0 | 4 | 0 | 0 |
 | `genuine/lab-desktop.json` | 61 | 0 | 0 | 0 | 0 |
-| `genuine/lab-fleet.json` | 14 | 0 | 1 | 0 | 1 |
-| `genuine/lab-phone.json` | 17 | 0 | 0 | 0 | 0 |
+| `genuine/lab-fleet.json` | 17 | 1 | 1 | 0 | 1 |
+| `genuine/lab-phone.json` | 20 | 0 | 0 | 0 | 0 |
 | `genuine/lab-safari-mac.json` | 36 | 4 | 5 | 0 | 0 |
+| `genuine/lab-safari-proxy-mac.json` | 14 | 2 | 0 | 0 | 0 |
+| `genuine/lab-safari-proxy-simulator.json` | 14 | 2 | 0 | 0 | 0 |
 | `genuine/lab-safari-simulator.json` | 38 | 4 | 4 | 0 | 0 |
 | `genuine/lab-simulator-bridge.json` | 18 | 0 | 2 | 0 | 1 |
-| `qa-report.json` | 493 | 10 | 9 | 0 | 1 |
+| `qa-report.json` | 516 | 10 | 9 | 0 | 1 |
 
-Of the 740 PASS results, 50 were confirmed by something other than the tested program (the test website's own record). The rest were read from the app, browser or device under test.
+Of the 797 PASS results, 80 were confirmed by something other than the tested program (the test website's own record). The rest were read from the app, browser or device under test.
 
 ## FAIL (0)
 
@@ -374,7 +392,19 @@ None.
 | Limitations | This run used five genuine Chrome browsers on the test Mac, each showing one device's profile. No physical handset was connected to the test machine. Physical-phone traffic needs the phones themselves (or a real-device service) linked in the device settings. |
 | Independently verified | no: read from the app or browser under test |
 
-## PARTLY (18)
+## PARTLY (23)
+
+### Several Android systems at the same time: The pointer kind a website reads (pointer media query)
+
+| | |
+|---|---|
+| Result | **PARTLY** |
+| Browser / device | Google's Android Emulator (virtual phones, not handsets) with Chrome for Android, on a GitHub Linux machine () |
+| How it was tested | The app's own bridge client and real-browser code, through Host/devicelab_bridge.py with real adb, emulator and ChromeDriver |
+| Evidence | Genuine Chrome on the emulator reports: D2: touch events true, maxTouchPoints 5, hover none true, pointer fine, any-pointer coarse false \| D3: touch events true, maxTouchPoints 5, hover none true, pointer fine, any-pointer coarse false \| D4: touch events true, maxTouchPoints 5, hover none true, pointer fine, any-pointer coarse false \| D5: touch events true, maxTouchPoints 5, hover none true, pointer fine, any-pointer coarse false. A physical phone's touchscreen is normally reported as a coarse pointer; the emulator's input device is not. Websites that choose their layout by (pointer: coarse) may behave differently here than on a handset. Verifying the handset value needs a physical phone. |
+| Where the evidence is | ci-results-fleet: lab-fleet.json, lab-fleet.log, fleet-*-browser.png, fleet-*-screen.png, fleet-*-logcat.txt, bridge.log (`genuine/lab-fleet.json`) |
+| Limitations | Genuine Chrome on the emulator reports: D2: touch events true, maxTouchPoints 5, hover none true, pointer fine, any-pointer coarse false \| D3: touch events true, maxTouchPoints 5, hover none true, pointer fine, any-pointer coarse false \| D4: touch events true, maxTouchPoints 5, hover none true, pointer fine, any-pointer coarse false \| D5: touch events true, maxTouchPoints 5, hover none true, pointer fine, any-pointer coarse false. A physical phone's touchscreen is normally reported as a coarse pointer; the emulator's input device is not. Websites that choose their layout by (pointer: coarse) may behave differently here than on a handset. Verifying the handset value needs a physical phone. |
+| Independently verified | yes: the test website's own record of what each system sent |
 
 ### Genuine Safari on a Mac D1: Network: the redirect of the page load
 
@@ -423,6 +453,54 @@ None.
 | Where the evidence is | lab-safari-mac.json and .log on the results branch (`genuine/lab-safari-mac.json`) |
 | Limitations | Sources: the browser's own event stream (WebDriver BiDi); a recorder DeviceLab placed in the page after it loaded. Limits: The browser's event stream gives the message, level and time of every console call and uncaught error, also during the page load, but no file, line or stack. The recorder adds file, line, column and stack, but only for messages after it was placed in the page. |
 | Independently verified | no: read from the browser or device under test |
+
+### Safari on a Mac: network through the bridge's recording proxy: A request to this computer itself (127.0.0.1)
+
+| | |
+|---|---|
+| Result | **PARTLY** |
+| Browser / device | Safari on a Mac, genuine Safari under Apple's safaridriver on a GitHub Mac (macOS 15.8.3) |
+| How it was tested | The Mac's web proxy setting pointed at the recorder of Host/devicelab_bridge.py (--record-proxy); the app's real-browser code read the records through the bridge with its key |
+| Evidence | Safari never sends requests for its own computer through a proxy, so the proxy cannot list them. In this page that was the image at 127.0.0.1:9; listed from: nowhere. |
+| Where the evidence is | ci-results: lab-safari-proxy-mac.json and .log, bridge-proxy.log (`genuine/lab-safari-proxy-mac.json`) |
+| Limitations | Safari never sends requests for its own computer through a proxy, so the proxy cannot list them. In this page that was the image at 127.0.0.1:9; listed from: nowhere. |
+| Independently verified | yes: the test website's own request record |
+
+### Safari on a Mac: network through the bridge's recording proxy: Status codes of encrypted (https) requests
+
+| | |
+|---|---|
+| Result | **PARTLY** |
+| Browser / device | Safari on a Mac, genuine Safari under Apple's safaridriver on a GitHub Mac (macOS 15.8.3) |
+| How it was tested | The Mac's web proxy setting pointed at the recorder of Host/devicelab_bridge.py (--record-proxy); the app's real-browser code read the records through the bridge with its key |
+| Evidence | The proxy passes https on unread, so it knows only the host, start and end: no address path, no status code. In this run 5 encrypted connection(s) of the Mac passed (hosts: devicelab-site.test, updates.cdn-apple.com); none has a status code in the record. For https pages the list falls back to Safari's own page records, with their limits. The test website here is plain http. |
+| Where the evidence is | ci-results: lab-safari-proxy-mac.json and .log, bridge-proxy.log (`genuine/lab-safari-proxy-mac.json`) |
+| Limitations | The proxy passes https on unread, so it knows only the host, start and end: no address path, no status code. In this run 5 encrypted connection(s) of the Mac passed (hosts: devicelab-site.test, updates.cdn-apple.com); none has a status code in the record. For https pages the list falls back to Safari's own page records, with their limits. The test website here is plain http. |
+| Independently verified | yes: the test website's own request record |
+
+### Safari on the iOS Simulator: network through the bridge's recording proxy: A request to this computer itself (127.0.0.1)
+
+| | |
+|---|---|
+| Result | **PARTLY** |
+| Browser / device | Safari on the iOS Simulator, genuine Safari under Apple's safaridriver on a GitHub Mac (macOS 15.8.3); the iPhone is Apple's iOS Simulator (virtual), not a handset |
+| How it was tested | The Mac's web proxy setting pointed at the recorder of Host/devicelab_bridge.py (--record-proxy); the app's real-browser code read the records through the bridge with its key |
+| Evidence | Safari never sends requests for its own computer through a proxy, so the proxy cannot list them. In this page that was the image at 127.0.0.1:9; listed from: nowhere. |
+| Where the evidence is | ci-results: lab-safari-proxy-simulator.json and .log, bridge-proxy.log (`genuine/lab-safari-proxy-simulator.json`) |
+| Limitations | Safari never sends requests for its own computer through a proxy, so the proxy cannot list them. In this page that was the image at 127.0.0.1:9; listed from: nowhere. |
+| Independently verified | yes: the test website's own request record |
+
+### Safari on the iOS Simulator: network through the bridge's recording proxy: Status codes of encrypted (https) requests
+
+| | |
+|---|---|
+| Result | **PARTLY** |
+| Browser / device | Safari on the iOS Simulator, genuine Safari under Apple's safaridriver on a GitHub Mac (macOS 15.8.3); the iPhone is Apple's iOS Simulator (virtual), not a handset |
+| How it was tested | The Mac's web proxy setting pointed at the recorder of Host/devicelab_bridge.py (--record-proxy); the app's real-browser code read the records through the bridge with its key |
+| Evidence | The proxy passes https on unread, so it knows only the host, start and end: no address path, no status code. In this run 19 encrypted connection(s) of the Mac passed (hosts: devicelab-site.test, updates.cdn-apple.com); none has a status code in the record. For https pages the list falls back to Safari's own page records, with their limits. The test website here is plain http. |
+| Where the evidence is | ci-results: lab-safari-proxy-simulator.json and .log, bridge-proxy.log (`genuine/lab-safari-proxy-simulator.json`) |
+| Limitations | The proxy passes https on unread, so it knows only the host, start and end: no address path, no status code. In this run 19 encrypted connection(s) of the Mac passed (hosts: devicelab-site.test, updates.cdn-apple.com); none has a status code in the record. For https pages the list falls back to Safari's own page records, with their limits. The test website here is plain http. |
+| Independently verified | yes: the test website's own request record |
 
 ### Genuine Safari on the iOS Simulator D1: Network: the redirect of the page load
 
@@ -641,9 +719,11 @@ None.
 | Desktop Chrome, device profile D2 (`genuine/lab-desktop.json`) | desktop check on the test machine | 25 | 5 |
 | Desktop Chrome, own identity D4 (`genuine/lab-desktop.json`) | desktop check on the test machine | 32 | 5 |
 | Five genuine browsers at the same time (`genuine/lab-desktop.json`) | desktop check on the test machine | 4 | 0 |
-| Several Android systems at the same time (`genuine/lab-fleet.json`) | Google's Android Emulator (virtual phones, not handsets) with Chrome for Android, on a GitHub Linux machine () | 14 | 5 |
-| Android phone with apps (Appium), D4 (`genuine/lab-phone.json`) | phone check on Android 14 (API 34), device model sdk_gphone64_x86_64, Chrome versionName=113.0.5672.136 | 17 | 0 |
+| Several Android systems at the same time (`genuine/lab-fleet.json`) | Google's Android Emulator (virtual phones, not handsets) with Chrome for Android, on a GitHub Linux machine () | 17 | 5 |
+| Android phone with apps (Appium), D4 (`genuine/lab-phone.json`) | phone check on Android 14 (API 34), device model sdk_gphone64_x86_64, Chrome versionName=113.0.5672.136 | 20 | 0 |
 | Genuine Safari on a Mac D1 (`genuine/lab-safari-mac.json`) | safari check on macOS 15.8.3 | 36 | 6 |
+| Safari on a Mac: network through the bridge's recording proxy (`genuine/lab-safari-proxy-mac.json`) | Safari on a Mac, genuine Safari under Apple's safaridriver on a GitHub Mac (macOS 15.8.3) | 14 | 14 |
+| Safari on the iOS Simulator: network through the bridge's recording proxy (`genuine/lab-safari-proxy-simulator.json`) | Safari on the iOS Simulator, genuine Safari under Apple's safaridriver on a GitHub Mac (macOS 15.8.3); the iPhone is Apple's iOS Simulator (virtual), not a han… | 14 | 14 |
 | Genuine Safari on the iOS Simulator D1 (`genuine/lab-safari-simulator.json`) | safari check on macOS 15.8.3 | 38 | 7 |
 | Bridge on a Mac: encrypted link to the iOS Simulator (`genuine/lab-simulator-bridge.json`) | Apple's iOS Simulator (a virtual iPhone, not a handset) with its own Safari, on a GitHub Mac (macOS 15.8.3) | 5 | 0 |
 | iOS Simulator Safari through the bridge: event stream (`genuine/lab-simulator-bridge.json`) | Apple's iOS Simulator (a virtual iPhone, not a handset) with its own Safari, on a GitHub Mac (macOS 15.8.3) | 3 | 0 |
@@ -670,6 +750,8 @@ None.
 | Detection D3 (`qa-report.json`) | DeviceLab's built-in device (WKWebView emulation, not a handset) inside the app, running in Apple's iOS Simulator on a GitHub Mac | 18 | 0 |
 | Detection D4 (`qa-report.json`) | DeviceLab's built-in device (WKWebView emulation, not a handset) inside the app, running in Apple's iOS Simulator on a GitHub Mac | 18 | 0 |
 | Detection D5 (`qa-report.json`) | DeviceLab's built-in device (WKWebView emulation, not a handset) inside the app, running in Apple's iOS Simulator on a GitHub Mac | 18 | 0 |
+| Device identity: rules (`qa-report.json`) | DeviceLab's built-in device (WKWebView emulation, not a handset) inside the app, running in Apple's iOS Simulator on a GitHub Mac | 9 | 0 |
+| Device identity: simulation on a real page (`qa-report.json`) | DeviceLab's built-in device (WKWebView emulation, not a handset) inside the app, running in Apple's iOS Simulator on a GitHub Mac | 14 | 2 |
 | Devices (`qa-report.json`) | DeviceLab's built-in device (WKWebView emulation, not a handset) inside the app, running in Apple's iOS Simulator on a GitHub Mac | 2 | 0 |
 | Dialogs (`qa-report.json`) | DeviceLab's built-in device (WKWebView emulation, not a handset) inside the app, running in Apple's iOS Simulator on a GitHub Mac | 7 | 0 |
 | Domains (`qa-report.json`) | DeviceLab's built-in device (WKWebView emulation, not a handset) inside the app, running in Apple's iOS Simulator on a GitHub Mac | 1 | 0 |

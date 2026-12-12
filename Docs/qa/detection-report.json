@@ -18,7 +18,7 @@
           "Accept-Encoding" : "gzip, deflate",
           "Accept-Language" : "en-US,en;q=0.9",
           "Connection" : "keep-alive",
-          "Content-Length" : "1201",
+          "Content-Length" : "1272",
           "Content-Type" : "application\/json",
           "Cookie" : "probe_seen_det1=1",
           "Host" : "127.0.0.1:8765",
@@ -38,10 +38,12 @@
       },
       "cssStylesheetDppx3" : true,
       "d" : "det1",
-      "dateString" : "Fri Dec 11 2026 11:59:53 GMT-0800 (Pacific Standard Time)",
+      "dateString" : "Fri Dec 11 2026 18:49:54 GMT-0800 (Pacific Standard Time)",
       "deviceLabFlag" : {
         "device" : "Apple iPhone 8",
         "emulated" : true,
+        "engine" : "Apple WebKit (not Android Chrome)",
+        "identitySimulation" : true,
         "note" : "DeviceLab emulated test environment, not a physical device",
         "simulatedLocation" : true
       },
@@ -66,7 +68,7 @@
         "en-US",
         "en"
       ],
-      "localHour" : 11,
+      "localHour" : 18,
       "localStorageKeys" : [
 
       ],
@@ -109,7 +111,7 @@
           "Accept-Encoding" : "gzip, deflate",
           "Accept-Language" : "en-GB,en;q=0.9",
           "Connection" : "keep-alive",
-          "Content-Length" : "1195",
+          "Content-Length" : "1265",
           "Content-Type" : "application\/json",
           "Cookie" : "probe_seen_det2=1",
           "Host" : "127.0.0.1:8765",
@@ -129,10 +131,12 @@
       },
       "cssStylesheetDppx3" : true,
       "d" : "det2",
-      "dateString" : "Fri Dec 11 2026 19:59:53 GMT+0000 (GMT)",
+      "dateString" : "Sat Dec 12 2026 02:49:55 GMT+0000 (GMT)",
       "deviceLabFlag" : {
         "device" : "Samsung Galaxy S25 Ultra",
         "emulated" : true,
+        "engine" : "Apple WebKit (not Android Chrome)",
+        "identitySimulation" : true,
         "note" : "DeviceLab emulated test environment, not a physical device",
         "simulatedLocation" : true
       },
@@ -157,7 +161,7 @@
         "en-GB",
         "en"
       ],
-      "localHour" : 19,
+      "localHour" : 2,
       "localStorageKeys" : [
 
       ],
@@ -200,7 +204,7 @@
           "Accept-Encoding" : "gzip, deflate",
           "Accept-Language" : "hi-IN,hi;q=0.9",
           "Connection" : "keep-alive",
-          "Content-Length" : "1159",
+          "Content-Length" : "1230",
           "Content-Type" : "application\/json",
           "Cookie" : "probe_seen_det3=1",
           "Host" : "127.0.0.1:8765",
@@ -220,10 +224,12 @@
       },
       "cssStylesheetDppx3" : true,
       "d" : "det3",
-      "dateString" : "Sat Dec 12 2026 01:29:54 GMT+0530 (India Standard Time)",
+      "dateString" : "Sat Dec 12 2026 08:19:56 GMT+0530 (India Standard Time)",
       "deviceLabFlag" : {
         "device" : "vivo X200 Pro",
         "emulated" : true,
+        "engine" : "Apple WebKit (not Android Chrome)",
+        "identitySimulation" : true,
         "note" : "DeviceLab emulated test environment, not a physical device",
         "simulatedLocation" : true
       },
@@ -248,7 +254,7 @@
         "hi-IN",
         "hi"
       ],
-      "localHour" : 1,
+      "localHour" : 8,
       "localStorageKeys" : [
 
       ],
@@ -291,7 +297,7 @@
           "Accept-Encoding" : "gzip, deflate",
           "Accept-Language" : "de-DE,de;q=0.9",
           "Connection" : "keep-alive",
-          "Content-Length" : "1179",
+          "Content-Length" : "1249",
           "Content-Type" : "application\/json",
           "Cookie" : "probe_seen_det4=1",
           "Host" : "127.0.0.1:8765",
@@ -311,10 +317,12 @@
       },
       "cssStylesheetDppx3" : true,
       "d" : "det4",
-      "dateString" : "Fri Dec 11 2026 20:59:55 GMT+0100 (Central European Standard Time)",
+      "dateString" : "Sat Dec 12 2026 03:49:57 GMT+0100 (Central European Standard Time)",
       "deviceLabFlag" : {
         "device" : "Google Pixel 9 Pro",
         "emulated" : true,
+        "engine" : "Apple WebKit (not Android Chrome)",
+        "identitySimulation" : true,
         "note" : "DeviceLab emulated test environment, not a physical device",
         "simulatedLocation" : true
       },
@@ -339,7 +347,7 @@
         "de-DE",
         "de"
       ],
-      "localHour" : 20,
+      "localHour" : 3,
       "localStorageKeys" : [
 
       ],
@@ -382,7 +390,7 @@
           "Accept-Encoding" : "gzip, deflate",
           "Accept-Language" : "zh-CN,zh;q=0.9",
           "Connection" : "keep-alive",
-          "Content-Length" : "1168",
+          "Content-Length" : "1240",
           "Content-Type" : "application\/json",
           "Cookie" : "probe_seen_det5=1",
           "Host" : "127.0.0.1:8765",
@@ -402,10 +410,12 @@
       },
       "cssStylesheetDppx3" : true,
       "d" : "det5",
-      "dateString" : "Sat Dec 12 2026 03:59:56 GMT+0800 (China Standard Time)",
+      "dateString" : "Sat Dec 12 2026 10:49:58 GMT+0800 (China Standard Time)",
       "deviceLabFlag" : {
         "device" : "Xiaomi 15 Ultra",
         "emulated" : true,
+        "engine" : "Apple WebKit (not Android Chrome)",
+        "identitySimulation" : true,
         "note" : "DeviceLab emulated test environment, not a physical device",
         "simulatedLocation" : true
       },
@@ -430,7 +440,7 @@
         "zh-CN",
         "zh"
       ],
-      "localHour" : 3,
+      "localHour" : 10,
       "localStorageKeys" : [
 
       ],
