@@ -1,0 +1,49 @@
+name: Sensor probe (which sensors Google's Android Emulator can offer)
+
+# A short investigation: lists the sensors Google's Android Emulator knows about (its own settings file and its
+# console), then boots one Android 14 emulator and prints Android's own sensor list. Nothing is changed or published.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/sensor-probe.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Emulator and system image (Google's sdkmanager)
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install emulator platform-tools "system-images;android-34;google_apis;x86_64" > /dev/null 2>&1
+          sudo apt-get install -y --no-install-recommends libpulse0 > /dev/null 2>&1
+          "$ANDROID_HOME/emulator/emulator" -version | head -1
+      - name: Sensors the emulator knows about
+        run: |
+          E="$ANDROID_HOME/emulator"
+          echo "== hardware-properties.ini (sensor lines)"; grep -n -i -A3 "sensor\|step\|pedometer\|heart\|tilt" "$E/lib/hardware-properties.ini" | grep -E "name|default|abstract" | head -80
+          echo "== words in the emulator programs"; for f in "$E"/qemu/linux-x86_64/qemu-system-x86_64 "$E"/lib64/*.so; do strings "$f" 2>/dev/null | grep -i -E "step.?count|step.?detect|pedometer|significant.?motion" | sort -u | sed "s|^|$(basename $f): |" | head -20; done
+          echo "== system image sensor files"; ls "$ANDROID_HOME/system-images/android-34/google_apis/x86_64/"
+      - name: One Android 14 emulator, all optional sensors on
+        run: |
+          export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
+          echo no | "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" create avd -n p -k "system-images;android-34;google_apis;x86_64" -d pixel_6 > /dev/null
+          CFG=~/.android/avd/p.avd/config.ini
+          grep -o "^hw\.sensors\.[a-z_]*" "$ANDROID_HOME/emulator/lib/hardware-properties.ini" 2>/dev/null
+          for k in $(grep -E "^name\s*=\s*hw\.sensors?\." "$ANDROID_HOME/emulator/lib/hardware-properties.ini" | sed 's/.*=\s*//'); do echo "$k=yes" >> "$CFG"; done
+          grep "sensor" "$CFG"
+          emulator -avd p -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 3072 -cores 3 > emu.log 2>&1 &
+          adb wait-for-device
+          for i in $(seq 1 90); do [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ] && break; sleep 5; done
+          echo "== emulator console: sensor status"; adb emu sensor status
+          echo "== Android's sensor list"; adb shell dumpsys sensorservice | sed -n '1,/^$/p' | head -60
+          adb shell dumpsys sensorservice | grep -i -E "step|heart|tilt|motion" | head -20
+          echo "== features"; adb shell pm list features | grep -i sensor
+          grep -i -E "sensor|warning" emu.log | head -20
