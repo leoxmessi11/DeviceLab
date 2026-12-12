@@ -1301,7 +1301,7 @@ final class Lab {
         var d = arguments[0], base = arguments[1];
         var x = new XMLHttpRequest(); x.open('POST', base + '/collect?d=' + d + '-late'); x.send('{"kind":"late-xhr"}');
         fetch(base + '/missing.png?d=' + d + '&via=late-fetch').catch(function () {});
-        fetch('http://devicelab-nobody.test:9/late-refused').catch(function () {});
+        fetch('http://devicelab-nobody.test:59999/late-refused').catch(function () {});
         fetch(base + '/slow?d=' + d + '&ms=6000').catch(function () {});
         return true;
         """
@@ -1322,7 +1322,8 @@ final class Lab {
             try? await Task.sleep(nanoseconds: 5_000_000_000)
             let after = try await session.network()
             let done = after.requests.last { $0.url.contains("/slow") }
-            // devicelab-nobody.test is mapped to a closed port (127.0.0.1:9) of this computer, so delivery is refused at once.
+            // devicelab-nobody.test is mapped to this computer (127.0.0.1) and nothing listens on port 59999, so delivery is refused
+            // at once. (Port 9, used first, is on the browsers' list of unsafe ports: Safari never sent that request at all.)
             // Read twice (after 2.5 s and 7.5 s) because the proxy writes a line when the attempt has ended.
             let nobody = nobodyEarly ?? after.requests.last { $0.url.contains("late-refused") && $0.seenBy == RealSession.proxySeenBy }
             expect(area, "A request that could not be delivered is shown as failed, with the reason", nobody != nil && nobody?.status == nil && !(nobody?.failure ?? "").isEmpty,
