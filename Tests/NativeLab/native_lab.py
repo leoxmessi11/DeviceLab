@@ -165,7 +165,7 @@ class Device:
         log = open(os.path.join(self.lab.out, "emulator-%s.log" % self.p["id"]), "w")
         self.proc = subprocess.Popen([emulator, "-avd", self.avd, "-port", str(self.port), "-no-window", "-no-audio",
                                       "-no-boot-anim", "-no-snapshot", "-no-metrics", "-gpu", "swiftshader_indirect",
-                                      "-memory", "1536", "-cores", "2"], stdout=log, stderr=subprocess.STDOUT)
+                                      "-memory", "1536", "-cores", "1"], stdout=log, stderr=subprocess.STDOUT)
         t0 = time.time()
         while time.time() - t0 < self.lab.boot_seconds:
             if self.proc.poll() is not None:
@@ -173,6 +173,16 @@ class Device:
             code, out = self.sh("getprop sys.boot_completed", timeout=15)
             if out.strip() == "1":
                 self.times["booted_s"] = round(time.time() - t0)
+                # let the new system settle: wait until the package service answers quickly, then a little more
+                t1 = time.time()
+                while time.time() - t1 < 240:
+                    a = time.time()
+                    code, out = self.sh("cmd package list packages com.android.chrome", timeout=30)
+                    if code == 0 and "chrome" in out and time.time() - a < 5:
+                        break
+                    time.sleep(10)
+                time.sleep(30)
+                self.times["settled_s"] = round(time.time() - t0)
                 return
             time.sleep(5)
         raise RuntimeError("not booted after %d s" % self.lab.boot_seconds)
@@ -226,8 +236,9 @@ class Device:
         time.sleep(4)
 
     def ui(self):
-        self.sh("uiautomator dump /sdcard/ui.xml", timeout=40)
-        code, out = self.adb("exec-out", "cat", "/sdcard/ui.xml", timeout=20)
+        with self.lab.ui_slots:
+            self.sh("uiautomator dump /sdcard/ui.xml", timeout=60)
+            code, out = self.adb("exec-out", "cat", "/sdcard/ui.xml", timeout=20)
         try:
             return ET.fromstring(out[out.find("<?xml"):] if "<?xml" in out else out)
         except Exception:  # noqa: BLE001
@@ -251,6 +262,10 @@ class Device:
                 time.sleep(2)
                 continue
             nodes = list(root.iter("node"))
+            if self.answer_not_responding(nodes):
+                answered.append({"prompt": "Android: a process isn't responding", "tapped": "Wait"})
+                time.sleep(3)
+                continue
             mine = [n for n in nodes if any(pk in (n.get("package") or "") for pk in packages)]
             if not mine:
                 quiet += 1
@@ -283,6 +298,25 @@ class Device:
             time.sleep(1.5)
         return answered
 
+    def answer_not_responding(self, nodes=None):
+        """Android shows "<process> isn't responding" when a slow system falls behind; the lab answers Wait
+        (never "Close app") and records it."""
+        if nodes is None:
+            focus = self.sh("dumpsys window | grep -E 'mCurrentFocus|mFocusedApp'", timeout=30)[1]
+            if "Not Responding" not in focus:
+                return False
+            root = self.ui()
+            nodes = list(root.iter("node")) if root is not None else []
+        if not any("isn't responding" in (n.get("text") or "") or "not responding" in (n.get("text") or "").lower() for n in nodes):
+            return False
+        wait = next((n for n in nodes if (n.get("resource-id") or "").endswith("aerr_wait") or (n.get("text") or "") == "Wait"), None)
+        if wait is None:
+            return False
+        self.sh("input tap %d %d" % self.center(wait))
+        self.data.setdefault("not_responding_answered", 0)
+        self.data["not_responding_answered"] += 1
+        return True
+
     def granted(self):
         out = self.sh("dumpsys package %s" % PKG, timeout=40)[1]
         g = {}
@@ -302,6 +336,13 @@ class Device:
                                "ACTIVITY_RECOGNITION", "BODY_SENSORS"]]
         via_prompt = [p for p in runtime if g.get("android.permission." + p)]
         self.data["permission_prompts"] = prompts
+        granted_by = {p: "Android's prompt, tapped by the lab's script" for p in via_prompt}
+        for p in runtime:
+            if p not in via_prompt:
+                self.sh("pm grant %s android.permission.%s" % (PKG, p))
+                granted_by[p] = "the lab's 'pm grant' command (the prompt was not completed)"
+        self.data["runtime_granted_by"] = granted_by
+        self.sh("input keyevent 4")
         self.check("Android's own permission prompts appear and are answered (by script)",
                    "PASS" if len(via_prompt) == len(runtime) else ("PARTIAL" if via_prompt else "FAIL"),
                    "%d prompts shown by Android and tapped by the lab's script; granted through them: %d of %d (%s)%s" % (
@@ -333,8 +374,9 @@ class Device:
         self.start_app("--es step", "run")
         t0 = time.time()
         report = None
-        while time.time() - t0 < 300:
+        while time.time() - t0 < 600:
             time.sleep(6)
+            self.answer_not_responding()
             text = self.app_file("report.json")
             if text.strip():
                 try:
@@ -347,7 +389,9 @@ class Device:
         self.times["tests_s"] = round(time.time() - t0)
         self.screenshot("after-tests")
         if report is None:
-            raise RuntimeError("the app's test run did not finish in 300 s: " + self.app_file("report-error.txt")[:300])
+            self.data["app_progress"] = self.app_jsonl("progress.jsonl")[-40:]
+            raise RuntimeError("the app's test run did not finish in 600 s; last app lines: %s %s" % (
+                [x.get("line") for x in self.data["app_progress"][-4:]], self.app_file("report-error.txt")[:300]))
         self.data["report"] = report
         self.camera_jpeg()
         return report
@@ -408,9 +452,13 @@ class Device:
         bat = r.get("memory_storage_battery", {}).get("battery_percent")
         self.check("Battery level set on this phone reaches the app", "PASS" if bat == self.battery_set else "FAIL",
                    "set %d%% through the emulator; app read %s%%" % (self.battery_set, bat), row="Sensor testing")
+        by = self.data.get("runtime_granted_by", {})
+        health_by = (self.data.get("health_permission_path") or {}).get("granted_by")
         for name, o in perms.items():
-            self.check("Permission: %s" % name.replace("_", " "), o.get("result", "FAIL"),
-                       {k: v for k, v in o.items() if k not in ("result", "ms")}, row="Permission testing")
+            ev = {k: v for k, v in o.items() if k not in ("result", "ms")}
+            asked = list((o.get("permission") or {}).keys()) if isinstance(o.get("permission"), dict) else []
+            ev["how_granted"] = {a.split(".")[-1]: (health_by if ".health." in a else by.get(a.split(".")[-1], "not asked")) for a in asked}
+            self.check("Permission: %s" % name.replace("_", " "), o.get("result", "FAIL"), ev, row="Permission testing")
         net = r.get("network", {})
         seen = net.get("server_saw") or {}
         self.check("Native networking reaches the test website", net.get("result", "FAIL"),
@@ -454,7 +502,7 @@ class Device:
                 sent.append({"label": "replay of recorded gesture 1 (timing and path), through the driver", "expect": "touchscreen"})
                 time.sleep(1.5)
         gestures = self.app_jsonl("touch.jsonl")
-        self.data["touch"] = {"sent": sent, "recorded": gestures, "touch_device": dev}
+        self.data["touch"] = {"sent": sent, "recorded": gestures, "touch_device": dev, "pad": pad}
         shot = self.screenshot("touch")
         pairs = []
         for k, s in enumerate(sent):
@@ -693,9 +741,13 @@ class Device:
             self.lab.barrier.abort()
             self.check("Device set-up and test run", "FAIL", "stopped at %s" % e, row="Genuine execution environment")
             self.screenshot("error")
+            self.data["logcat_crashes"] = self.sh("logcat -d -b crash", timeout=40)[1][-3000:]
+            self.data["focus_at_error"] = self.sh("dumpsys window | grep -E 'mCurrentFocus|mFocusedApp'", timeout=30)[1]
+            self.data["app_log_tail"] = self.sh("logcat -d -t 300 | grep -iE 'devicelab|AndroidRuntime|ANR'", timeout=40)[1][-4000:]
             return
         for name, f in [("touch", self.touch), ("lifecycle", self.lifecycle), ("errors and session", self.errors_and_session), ("chrome", self.chrome)]:
             try:
+                self.answer_not_responding()
                 f()
             except Exception as e:  # noqa: BLE001
                 self.check("Step: " + name, "FAIL", "stopped: %s" % e)
@@ -716,6 +768,7 @@ class Lab:
             profiles[4].update(json.loads(a.device5))
         self.devices = [Device(self, p, k) for k, p in enumerate(profiles[: a.count])]
         self.barrier = threading.Barrier(len(self.devices))
+        self.ui_slots = threading.Semaphore(2)
 
     def server_mark(self, d):
         pass

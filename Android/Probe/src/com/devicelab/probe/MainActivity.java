@@ -92,6 +92,7 @@ public class MainActivity extends Activity {
     }
 
     void say(String s) {
+        J.append(this, "progress.jsonl", J.o("t", System.currentTimeMillis(), "line", s));
         runOnUiThread(() -> log.append(s + "\n"));
     }
 

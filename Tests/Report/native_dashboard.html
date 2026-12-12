@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Five-device Android lab</title>
+<meta name="claude:search" content="A dashboard of a five-device Android testing lab: five Android emulators with Samsung, Pixel, Xiaomi, vivo and a configurable profile ran a native test app and Chrome at the same time. Shows each device side by side, what the profile claimed against what Android reported, permissions, sensors, touch trajectories, network traffic, test history, errors and a pass/partial/fail acceptance table. Like a device-farm or QA results console.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--card:light-dark(#fff,#1d1f22);--ink:light-dark(#111214,#e9eaec);--mute:light-dark(#5b5f66,#9aa0a8);--line:light-dark(#cfd1d5,#33363b);--acc:#ff4f00;--pass:light-dark(#1d7a4b,#43b37a);--part:light-dark(#a86c00,#e0a93a);--fail:light-dark(#c62a14,#ff6a52);--nt:light-dark(#7a7f87,#8a9099)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-inline:max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-weight:500;font-size:clamp(28px,4vw,46px);line-height:1.05;margin:0 0 10px}
+h2{font-weight:500;font-size:26px;line-height:1.1;margin:0 0 12px}
+h3{font-weight:500;font-size:18px;margin:18px 0 8px}
+p{max-width:70ch;margin:6px 0}
+.mute{color:var(--mute)}
+.figs{display:flex;flex-wrap:wrap;gap:28px;margin:18px 0 6px}
+.fig b{display:block;font-size:40px;font-weight:500;line-height:1}
+.fig span{color:var(--mute);font-size:14px}
+.phones{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:22px}
+@media(max-width:980px){.phones{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.phones{grid-template-columns:minmax(0,1fr)}}
+.phone{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:12px;cursor:pointer;text-align:left;color:inherit;font:inherit;display:flex;flex-direction:column;gap:6px}
+.phone:hover,.phone:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.screen{background:#000;border-radius:14px;aspect-ratio:9/19;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#888;font-size:13px}
+.screen img{width:100%;height:100%;object-fit:cover;object-position:top}
+.phone .n{font-weight:500;font-size:16px;line-height:1.2}
+.phone .k{font-size:13px;color:var(--mute);line-height:1.35}
+.bar{display:flex;height:8px;border-radius:4px;overflow:hidden;background:var(--line)}
+.bar i{display:block}
+.chip{display:inline-block;padding:1px 9px;border-radius:999px;font-size:13px;font-weight:500;color:#fff;white-space:nowrap}
+.PASS{background:var(--pass)}.PARTIAL{background:var(--part)}.FAIL{background:var(--fail)}.NT{background:var(--nt)}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:6px;padding:8px max(4vw,16px);max-width:1240px;margin:0 auto}
+nav a{flex:none;padding:10px 14px;border-radius:10px;color:var(--ink);text-decoration:none;font-size:15px}
+nav a[aria-current=page]{background:var(--ink);color:var(--bg)}
+nav a:focus-visible{outline:2px solid var(--acc)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;background:var(--card)}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{font-weight:500;color:var(--mute)}
+td.diff{box-shadow:inset 3px 0 0 var(--acc)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+@media(max-width:800px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+pre{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:12.5px;overflow-x:auto;white-space:pre-wrap;word-break:break-word;max-height:320px}
+.pads{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+@media(max-width:980px){.pads{grid-template-columns:repeat(2,minmax(0,1fr))}}
+svg text{font:12px Geist,system-ui,sans-serif}
+.btn{font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.btn:focus-visible{outline:2px solid var(--acc)}
+select{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.imgs{display:flex;gap:10px;flex-wrap:wrap}.imgs figure{margin:0;width:150px}.imgs img{width:150px;border-radius:10px;border:1px solid var(--line)}.imgs figcaption{font-size:13px;color:var(--mute)}
+.steps{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px}
+.steps li{font-size:13px;padding:3px 8px;border-radius:8px;background:var(--card);border:1px solid var(--line)}
+.note{border-left:3px solid var(--acc);padding:6px 12px;background:var(--card)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1 id="title">Five-device Android lab</h1>
+<p id="lead" class="mute">Loading the lab's results…</p>
+<div class="figs" id="figs"></div>
+<div class="phones" id="phones"></div>
+</div></header>
+<nav aria-label="Views"><div class="scroll" id="nav"></div></nav>
+<main class="band"><div class="wrap" id="view"></div></main>
+<footer class="band mute"><div class="wrap"><p>Every value on this page comes from the lab's own result file (native-lab.json) of the run named above.
+These are Android emulators with makers' screen profiles: genuine Android and genuine Chrome, not the makers' hardware.
+Nothing here was typed in by hand.</p></div></footer>
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cls = r => r === 'NOT TESTED' ? 'NT' : r;
+const chip = r => `<span class="chip ${cls(r)}">${esc(r)}</span>`;
+const fmt = v => v === null || v === undefined ? '—' : (typeof v === 'object' ? JSON.stringify(v) : String(v));
+const views = [['overview','Overview'],['compare','Compare'],['acceptance','Acceptance'],['permissions','Permissions'],['interaction','Interaction'],['network','Network'],['lifecycle','Lifecycle'],['history','History'],['errors','Errors']];
+let D = null;
+
+function counts(checks) { const c = {PASS:0, PARTIAL:0, FAIL:0, 'NOT TESTED':0}; for (const k of checks) c[k.result] = (c[k.result] || 0) + 1; return c; }
+function bar(c) { const t = Object.values(c).reduce((a,b)=>a+b,0) || 1; return `<div class="bar" aria-hidden="true">${['PASS','PARTIAL','FAIL','NOT TESTED'].map(k => `<i class="${cls(k)}" style="width:${100*c[k]/t}%"></i>`).join('')}</div>`; }
+const R = d => d.report || {};
+const perm = (d, k) => ((R(d).permissions || {})[k]) || {};
+
+function header() {
+  const t = D.totals || {}; const all = Object.values(t).reduce((a,b)=>a+b,0);
+  const on = ((D.concurrency || {}).while_testing || {}).online_at_once || [];
+  $('#title').textContent = `${on.length} Android systems ran at once: ${t.PASS || 0} of ${all} checks passed`;
+  $('#lead').textContent = `Run ${D.run || '(local)'} · ${new Date((D.started||0)*1000).toLocaleString()} · Google's Android Emulator, ${D.image || ''} · each phone ran the native DeviceLab Probe app and Chrome.`;
+  $('#figs').innerHTML = [[on.length, 'online at the same time'], [(D.concurrency||{}).seconds_all_test_runs_overlapped ?? '—', 'seconds all test runs overlapped'],
+    [t.PASS||0,'passed'], [t.PARTIAL||0,'partial'], [t.FAIL||0,'failed'], [t['NOT TESTED']||0,'not tested']].map(([v,l]) => `<div class="fig"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('');
+  $('#phones').innerHTML = D.devices.map(d => {
+    const c = counts(d.checks); const dev = R(d).device || {}; const env = R(d).environment || {};
+    const ps = Object.values(R(d).permissions || {}); const pp = ps.filter(p => p.result === 'PASS').length;
+    const br = (d.chrome || {}).browser || {};
+    const img = d.images.touch || d.images['after-tests'];
+    return `<button class="phone" data-go="device-${esc(d.id)}" aria-label="Open ${esc(d.profile.name)}">
+      <div class="screen">${img ? `<img src="${esc(img)}" alt="Screen of the ${esc(d.profile.name)} emulator">` : 'no screenshot'}</div>
+      <div class="n">${esc(d.profile.name)}</div>
+      <div class="k">${esc(env.is_emulator ? 'Android emulator' : (env.kind || 'not started'))} · Android ${esc(dev.android_version ?? '?')}<br>reports ${esc(dev.manufacturer ?? '?')} ${esc(dev.model ?? '')}</div>
+      <div class="k">${esc(br.engine ? 'Chrome ' + ((br.userAgent||'').match(/Chrome\/([\d.]+)/)||[])[1] + ' · ' + br.engine : 'Chrome: no result')}<br>network ${esc((R(d).network||{}).result || '—')} · permissions ${pp}/${ps.length} pass</div>
+      ${bar(c)}<div class="k">${c.PASS} pass · ${c.PARTIAL} partial · ${c.FAIL} fail · ${c['NOT TESTED']} not tested</div></button>`;
+  }).join('');
+  $('#nav').innerHTML = views.map(([k,l]) => `<a href="#${k}" data-v="${k}">${l}</a>`).concat(D.devices.map(d => `<a href="#device-${esc(d.id)}" data-v="device-${esc(d.id)}">${esc(d.profile.maker === '(configurable)' ? 'Device 5' : d.profile.maker)}</a>`)).join('');
+}
+
+function overview() {
+  return `<h2>All five devices</h2><div class="scroll"><table class="stack"><thead><tr><th>Device profile</th><th>Runs on</th><th>Browser</th><th>Network</th><th>Permissions</th><th>Interaction</th><th>Progress</th></tr></thead><tbody>${D.devices.map(d => {
+    const c = counts(d.checks); const env = R(d).environment || {}; const br = (d.chrome || {}).browser || {};
+    const ps = Object.values(R(d).permissions || {});
+    const touch = d.checks.find(k => k.check.startsWith('Touch recording')) || {};
+    return `<tr><td><a href="#device-${esc(d.id)}">${esc(d.profile.name)}</a></td><td>${esc(env.kind || '—')}</td><td>${esc(br.engine ? 'Chrome, ' + br.engine : '—')}</td>
+      <td>${chip((R(d).network||{}).result || 'NOT TESTED')}</td><td>${ps.filter(p=>p.result==='PASS').length} pass, ${ps.filter(p=>p.result==='PARTIAL').length} partial, ${ps.filter(p=>p.result==='FAIL').length} fail</td>
+      <td>${touch.result ? chip(touch.result) + ' scripted' : '—'} · human: ${chip('NOT TESTED')}</td><td>${c.PASS + c.PARTIAL + c.FAIL + c['NOT TESTED']} checks: ${c.PASS} pass, ${c.FAIL} fail</td></tr>`; }).join('')}</tbody></table></div>
+  <p class="note">"Runs on" is what Android itself reports. These systems are Google's Android Emulator with each maker's screen, language, time zone and test location applied. They are genuine Android and genuine Chrome, but not the makers' phones; the maker and model Android reports stay visible on every page.</p>`;
+}
+
+function compareRows() {
+  const g = (d, f) => { try { return f(d); } catch (e) { return null; } };
+  return [
+    ['Profile asks for', d => `${d.profile.name}, ${d.profile.width}×${d.profile.height} px, ${d.profile.density} dpi`],
+    ['Android reports maker / model', d => `${R(d).device.manufacturer} / ${R(d).device.model}`, d => d.profile.maker !== '(configurable)' && R(d).device && R(d).device.manufacturer !== d.profile.maker],
+    ['Emulator or physical', d => R(d).environment.kind],
+    ['Android version / API', d => `${R(d).device.android_version} / ${R(d).device.sdk}`, d => d.profile.os_of_real_phone && !d.profile.os_of_real_phone.startsWith('Android ' + R(d).device.android_version) && d.profile.os_of_real_phone !== '(configurable)'],
+    ['Real phone ships', d => d.profile.os_of_real_phone],
+    ['App window / density', d => `${R(d).display.window_px} at ${R(d).display.density_dpi} dpi (${R(d).display.dp} dp)`],
+    ['App language / time zone', d => `${R(d).locale.app_locales} / ${R(d).locale.time_zone}`],
+    ['GPS location read', d => `${perm(d,'location').latitude}, ${perm(d,'location').longitude} (${d.profile.city})`],
+    ['Accelerometer read', d => fmt(R(d).sensors.readings.accelerometer.values)],
+    ['Battery read', d => R(d).memory_storage_battery.battery_percent + '%'],
+    ['Memory / cores', d => `${R(d).memory_storage_battery.memory_total_mb} MB / ${R(d).device.cpu_cores}`],
+    ['GPU renderer', d => R(d).gpu.renderer],
+    ['Network / server saw', d => `${fmt(R(d).network.transports)} / ${R(d).network.server_saw.client_ip}`],
+    ['Native round trips (ms)', d => fmt(R(d).network.server_round_trips_ms)],
+    ['App session id', d => d.session_id],
+    ['Chrome User-Agent', d => d.chrome.browser.userAgent],
+    ['Chrome screen (CSS px)', d => `${d.chrome.screen.width}×${d.chrome.screen.height} at ${d.chrome.screen.devicePixelRatio}x, pointer ${d.chrome.screen.pointer}`],
+    ['Chrome language / time zone', d => `${d.chrome.browser.language} / ${d.chrome.time.timeZone}`],
+    ['Canvas / audio hash', d => `${d.chrome.canvas.hash} / ${d.chrome.audio.hash}`],
+    ['WebGL renderer', d => d.chrome.webgl.unmaskedRenderer || d.chrome.webgl.renderer],
+    ['Fonts found', d => (d.chrome.fonts.found || []).join(', ')],
+    ['Booted in / tests took', d => `${d.times.booted_s} s / ${d.times.tests_s} s`],
+  ].map(([label, f, diff]) => [label, D.devices.map(d => ({v: g(d, f), diff: diff ? g(d, diff) : false}))]);
+}
+function compare() {
+  return `<h2>Side by side</h2><p class="mute">An orange edge marks where what the profile claims differs from what Android reports. Differences are shown, never hidden.</p>
+  <div class="scroll"><table><thead><tr><th></th>${D.devices.map(d => `<th>${esc(d.profile.name)}</th>`).join('')}</tr></thead><tbody>${compareRows().map(([l, cells]) => `<tr><th>${esc(l)}</th>${cells.map(c => `<td class="${c.diff ? 'diff' : ''}">${esc(c.v ?? '—')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+
+function acceptance() {
+  return `<h2>Acceptance report</h2><p class="mute">Each cell is worked out from that device's checks: any failure makes it FAIL, all passed makes it PASS, nothing tried makes it NOT TESTED, anything else is PARTIAL. Select a cell's device to see the checks.</p>
+  <div class="scroll"><table><thead><tr><th>Requirement</th>${D.devices.map(d => `<th>${esc(d.profile.maker === '(configurable)' ? 'Device 5' : d.profile.maker)}</th>`).join('')}</tr></thead><tbody>${D.rows.map(r => `<tr><th>${esc(r)}</th>${D.devices.map(d => { const a = d.acceptance[r] || {status:'NOT TESTED', checks:[]}; return `<td title="${esc(a.checks.join('\n'))}"><a href="#device-${esc(d.id)}">${chip(a.status)}</a></td>`; }).join('')}</tr>`).join('')}</tbody></table></div>
+  <p class="note">"Genuine execution environment" means genuine Android 14 in Google's emulator. Physical Samsung, Pixel, Xiaomi and vivo hardware was not available and is not claimed. "Physical interaction" is PARTIAL because scripted touches were recorded and classified, while genuine human touch needs a person on a physical phone and stays NOT TESTED.</p>`;
+}
+
+function permissions() {
+  const names = [...new Set(D.devices.flatMap(d => Object.keys(R(d).permissions || {})))];
+  return `<h2>Permission inspector</h2><p class="mute">Android's own prompts were shown and answered by the lab's script. A permission is PASS only when the function was used and returned real data. Pick a cell for details.</p>
+  <div class="scroll"><table><thead><tr><th>Permission</th>${D.devices.map(d => `<th>${esc(d.profile.maker === '(configurable)' ? 'Device 5' : d.profile.maker)}</th>`).join('')}</tr></thead><tbody>${names.map(n => `<tr><th>${esc(n.replace(/_/g,' '))}</th>${D.devices.map(d => { const p = perm(d, n); return `<td><button class="btn" data-perm="${esc(d.id)}|${esc(n)}" style="min-height:36px;padding:2px 8px">${chip(p.result || 'NOT TESTED')}</button></td>`; }).join('')}</tr>`).join('')}</tbody></table></div>
+  <div id="permdetail" class="box" style="margin-top:14px"><p class="mute">Select a cell to see availability, authorization, what came back, restrictions and errors.</p></div>
+  <h3>How the permissions were granted</h3>${D.devices.map(d => `<p><b>${esc(d.profile.name)}</b>: ${(d.permission_prompts||[]).filter(x=>x.tapped).length} Android prompts tapped by script; health: ${esc((d.health_permission_path||{}).granted_by || '—')}.</p>`).join('')}`;
+}
+function permDetail(id, n) {
+  const d = D.devices.find(x => x.id === id); const p = perm(d, n);
+  const rows = Object.entries(p).filter(([k]) => k !== 'ms');
+  $('#permdetail').innerHTML = `<h3 style="margin-top:0">${esc(n.replace(/_/g,' '))} on ${esc(d.profile.name)} ${chip(p.result || 'NOT TESTED')}</h3>
+    <div class="scroll"><table><tbody>${rows.map(([k,v]) => `<tr><th>${esc(k.replace(/_/g,' '))}</th><td>${esc(fmt(v))}</td></tr>`).join('')}</tbody></table></div>
+    ${n === 'camera' && d.images.camera ? `<p>Picture the app took (emulated camera scene):</p><img src="${esc(d.images.camera)}" alt="Picture from the emulator camera" style="max-width:240px;border-radius:10px">` : ''}`;
+}
+
+function padSvg(d) {
+  const t = d.touch || {}; const pad = t.pad || {width: 1000, height: 1000}; const gs = t.recorded || [];
+  const w = pad.width || 1000, h = pad.height || 1000;
+  const col = o => o === 'injected' ? 'var(--acc)' : 'var(--ink)';
+  const lines = gs.map((g, i) => { const pts = (g.points || []).map(p => p[0] + ',' + p[1]).join(' '); const last = (g.points || []).slice(-1)[0] || [0,0];
+    const lab = ((t.sent || [])[i] || {}).label || ''; return `<polyline points="${pts}" fill="none" stroke="${col(g.origin)}" stroke-width="${w/90}" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="${(g.points||[[0,0]])[0][0]}" cy="${(g.points||[[0,0]])[0][1]}" r="${w/50}" fill="${col(g.origin)}"/><text x="${Math.min(last[0], w*0.6)}" y="${last[1] - w/30}" font-size="${w/22}" fill="currentColor">${i+1}</text>`; }).join('');
+  return `<svg viewBox="0 0 ${w} ${h}" style="width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px" role="img" aria-label="Touch trajectories on ${esc(d.profile.name)}">${lines}</svg>`;
+}
+function interaction() {
+  return `<h2>Interaction visualizer</h2><p class="mute">Paths the native app recorded on each phone's touch pad. Orange: Android says the touch was sent by software. Dark: it came through the touchscreen driver (origin not proven: a finger and a driver-level event look the same to an app). The numbers are the order the lab sent them.</p>
+  <div class="pads">${D.devices.map(d => `<div><b>${esc(d.profile.name)}</b>${padSvg(d)}<ol style="padding-left:18px;font-size:13px">${((d.touch||{}).recorded||[]).map((g,i) => `<li>${esc(((d.touch.sent||[])[i]||{}).label || '?')}: app saw ${esc(g.kind)}, ${esc(g.origin)}, ${esc(g.point_count)} points, ${esc(g.duration_ms)} ms, ${esc(g.speed_px_per_s)} px/s, device "${esc(g.device_name)}"</li>`).join('')}</ol></div>`).join('')}</div>
+  <h3>In Chrome on each phone</h3><div class="scroll"><table class="stack"><thead><tr><th>Device</th><th>Gestures (kind / origin)</th><th>Typing</th><th>Page lifecycle</th></tr></thead><tbody>${D.devices.map(d => { const s = d.chrome_server || {}; return `<tr><td>${esc(d.profile.name)}</td><td>${esc((s.gestures||[]).map(g => g ? g.kind + ' / ' + g.origin : '?').join('; ') || '—')}</td><td>${esc((s.typing||[]).map(t => t.keys + ' keys, ' + t.trusted + ' trusted, mean gap ' + t.meanGapMs + ' ms').join('; ') || '—')}</td><td>${esc((s.page_lifecycle||[]).join(', ') || '—')}</td></tr>`; }).join('')}</tbody></table></div>
+  <p class="note">Four kinds are kept apart: genuine human (needs a person on a physical phone: NOT TESTED here), scripted (adb input, WebDriver), simulated (page-script events, driver-level events) and replay (a recorded gesture sent again). None of the recorded gestures is labelled human.</p>`;
+}
+
+function network() {
+  return `<h2>Network activity</h2>${D.devices.map(d => { const n = R(d).network || {}; const s = d.server || {}; const c = d.chrome_server || {}; const h = (n.server_saw || {}).headers || {};
+    return `<div class="box" style="margin-bottom:14px"><h3 style="margin-top:0">${esc(d.profile.name)} ${chip(n.result || 'NOT TESTED')}</h3><div class="grid2"><div>
+    <p><b>The phone</b>: ${esc(fmt(n.transports))}, interface ${esc(n.interface)}, addresses ${esc(fmt(n.device_addresses))}, DNS ${esc(fmt(n.dns_servers))}, validated ${esc(n.validated)}, ${esc(n.down_kbps)} kbps down.</p>
+    <p><b>The server saw the app</b> from ${esc((n.server_saw||{}).client_ip)} over ${esc((n.server_saw||{}).http_version)}; User-Agent "${esc(h['User-Agent'])}"; test header "${esc(h['X-DeviceLab-Test'])}"; TLS: ${esc((n.server_saw||{}).tls)}. Round trips ${esc(fmt(n.server_round_trips_ms))} ms.</p></div><div>
+    <p><b>Server log, native app</b>: ${esc(s.requests)} requests from ${esc(fmt(s.client_ips))}.</p><pre>${esc((s.paths||[]).join('\n'))}</pre>
+    <p><b>Server log, Chrome</b>: ${esc(c.requests)} requests; User-Agent ${esc(fmt(c.user_agents))}.</p><pre>${esc((c.paths||[]).slice(0,30).join('\n'))}</pre></div></div></div>`; }).join('')}`;
+}
+
+function lifecycle() {
+  return `<h2>Application lifecycle</h2><p class="mute">Events the native app wrote as Android called it, while the lab sent it to the background, rotated the screen and let Android end its process.</p>${D.devices.map(d => { const l = d.lifecycle || {}; const ev = l.events || []; const t0 = ev.length ? ev[0].t : 0;
+    return `<div class="box" style="margin-bottom:12px"><h3 style="margin-top:0">${esc(d.profile.name)}</h3><p class="mute">Lab steps: ${esc((l.steps||[]).join(' → '))}. Process ids: ${esc(fmt(l.pids))}. Background jobs: ${esc((l.jobs||[]).length)}.</p>
+    <ul class="steps">${ev.map(e => `<li>${((e.t - t0)/1000).toFixed(1)} s · ${esc(e.event)}${e.detail ? ' (' + esc(e.detail) + ')' : ''} · ${esc(e.orientation)} · pid ${esc(e.pid)}</li>`).join('')}</ul></div>`; }).join('')}`;
+}
+
+function history() {
+  const h = D.history || [];
+  return `<h2>Test history</h2>${h.length ? `<div class="scroll"><table class="stack"><thead><tr><th>Run</th><th>Date</th><th>Result</th><th>What happened</th></tr></thead><tbody>${h.map(x => `<tr><td>${esc(x.run)}</td><td>${esc(x.date)}</td><td>${esc(x.totals)}</td><td>${esc(x.note)}</td></tr>`).join('')}</tbody></table></div>` : '<p class="mute">No earlier runs recorded.</p>'}`;
+}
+
+function errors() {
+  const bad = D.devices.flatMap(d => d.checks.filter(c => c.result !== 'PASS').map(c => ({d, c})));
+  return `<h2>Error reports</h2><p class="mute">Every check that did not pass, with the evidence the lab recorded.</p>${bad.length ? bad.map(({d, c}) => `<div class="box" style="margin-bottom:10px"><p>${chip(c.result)} <b>${esc(d.profile.name)}</b>: ${esc(c.check)}</p><pre>${esc(typeof c.evidence === 'string' ? c.evidence : JSON.stringify(c.evidence, null, 1))}</pre></div>`).join('') : '<p>None.</p>'}`;
+}
+
+function device(id) {
+  const d = D.devices.find(x => x.id === id); if (!d) return '<p>No such device.</p>';
+  const c = counts(d.checks);
+  return `<h2>${esc(d.profile.name)} <span class="mute" style="font-size:16px">${esc(d.serial)}</span></h2>
+  <div class="grid2"><div>
+    <h3>Claimed and observed</h3><div class="scroll"><table><thead><tr><th></th><th>Profile claims</th><th>Android reports</th></tr></thead><tbody>
+    ${[['Maker', d.profile.maker, R(d).device?.manufacturer], ['Model', d.profile.name, R(d).device?.model], ['Operating system', d.profile.os_of_real_phone, 'Android ' + (R(d).device?.android_version ?? '?')],
+       ['Screen', `${d.profile.width}×${d.profile.height}, ${d.profile.density} dpi`, `${R(d).display?.window_px} at ${R(d).display?.density_dpi} dpi`], ['Language', d.profile.locale, R(d).locale?.app_locales], ['Time zone', d.profile.tz, R(d).locale?.time_zone],
+       ['Location', `${d.profile.city} ${d.profile.lat}, ${d.profile.lon}`, `${perm(d,'location').latitude}, ${perm(d,'location').longitude}`], ['Hardware', 'the maker\'s phone', R(d).environment?.kind]]
+      .map(([k,a,b]) => `<tr><th>${esc(k)}</th><td>${esc(a)}</td><td class="${String(a) !== String(b) ? 'diff' : ''}">${esc(b ?? '—')}</td></tr>`).join('')}</tbody></table></div>
+    <h3>Pictures</h3><div class="imgs">${Object.entries(d.images).map(([k,v]) => `<figure><img src="${esc(v)}" alt="${esc(k)} on ${esc(d.profile.name)}"><figcaption>${esc(k.replace('-', ' '))}</figcaption></figure>`).join('')}</div>
+  </div><div>
+    <h3>Checks ${bar(c)}</h3><label for="filter" class="mute">Show</label> <select id="filter"><option value="">all checks</option><option>PASS</option><option>PARTIAL</option><option>FAIL</option><option>NOT TESTED</option></select>
+    <div id="checklist"></div>
+  </div></div>
+  <h3>Everything the app reported</h3><pre style="max-height:420px">${esc(JSON.stringify(Object.assign({}, R(d), {permissions: undefined}), null, 1))}</pre>
+  <h3>What Chrome on this phone showed the test website</h3><pre style="max-height:420px">${esc(JSON.stringify(d.chrome, null, 1))}</pre>`;
+}
+function checklist(id, f) {
+  const d = D.devices.find(x => x.id === id);
+  $('#checklist').innerHTML = d.checks.filter(c => !f || c.result === f).map(c => `<details class="box" style="margin:8px 0"><summary>${chip(c.result)} ${esc(c.check)}</summary><pre>${esc(typeof c.evidence === 'string' ? c.evidence : JSON.stringify(c.evidence, null, 1))}</pre></details>`).join('') || '<p class="mute">None.</p>';
+}
+
+function show() {
+  const h = (location.hash || '#overview').slice(1);
+  const fns = {overview, compare, acceptance, permissions, interaction, network, lifecycle, history, errors};
+  $('#view').innerHTML = h.startsWith('device-') ? device(h.slice(7)) : (fns[h] || overview)();
+  document.querySelectorAll('#nav a').forEach(a => { if (a.dataset.v !== h) a.removeAttribute('aria-current'); else a.setAttribute('aria-current', 'page'); });
+  if (h.startsWith('device-')) { checklist(h.slice(7), ''); $('#filter').addEventListener('change', e => checklist(h.slice(7), e.target.value)); }
+}
+
+document.addEventListener('click', e => {
+  const go = e.target.closest('[data-go]'); if (go) { location.hash = go.dataset.go; window.scrollTo({top: $('nav').offsetTop, behavior: 'smooth'}); }
+  const p = e.target.closest('[data-perm]'); if (p) { const [id, n] = p.dataset.perm.split('|'); permDetail(id, n); }
+});
+addEventListener('hashchange', show);
+fetch('data.json').then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(j => { D = j; header(); show(); })
+  .catch(e => { $('#lead').textContent = 'The results file (data.json) could not be loaded: ' + e.message; });
+}
+</script>
+</body>
+</html>
