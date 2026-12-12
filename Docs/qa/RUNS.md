@@ -43,3 +43,14 @@ History of the work of 12 December (device identity, Safari proxy, profile scree
    detailed; the check itself was not changed.
 5. Run 48921043720 (Mac) and 48921043744 (Linux): everything passed; "Open a new tab" passed (new tab at /page3,
    loaded, in front). These are the saved results.
+6. Run 48949406438 (Mac): the line for the live Claude test said "no key" although the key was set; it now points to
+   the group that really tests the key. Test 2 timed out once loading a page (30 s); not changed.
+7. Run 48952050836 (Linux): the bridge failed to start when its random key began with "-". Keys are now passed as
+   `--key=...`. The fleet check then failed once: after a virtual phone restarted, ChromeDriver said
+   "Device emulator-5560 is already in use". The bridge now waits and tries again (up to 4 times); 2 new bridge
+   tests (61 in all). Mac run 48952050788 finished with success.
+8. Run 48954927297 (Mac): success. Run 48954927273 (Linux), first attempt: the fleet job passed (the restarted
+   phone came back after 65 s and a new session worked), but the "android" job had 1 FAIL: Chrome on phone D5
+   lost its DevTools connection while loading the test page ("disconnected: not connected to DevTools"). Nothing
+   in that part of the code had changed. The same job, run again (attempt 2), passed: 63 PASS, 4 BLOCKED, 0 FAIL;
+   phone 20 PASS; desktop 61 PASS. We count this as a one-time failure of Chrome on the emulator, not as fixed.
