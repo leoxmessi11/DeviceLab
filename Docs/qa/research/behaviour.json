@@ -1,0 +1,935 @@
+{
+ "sessions": [
+  {
+   "id": "913257c0-1cc",
+   "device": "artifact",
+   "declared": "human",
+   "predicted": "person-like",
+   "reasons": [
+    "no machine sign found",
+    "weak sign: taps never move (median movement 0.0 px, 2.0 points per tap)"
+   ],
+   "agrees": true,
+   "browser": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Claude/1.261209.19",
+   "viewport": [
+    430,
+    819
+   ],
+   "features": {
+    "gestures": 18,
+    "untrusted_share": 0.0,
+    "webdriver": false,
+    "pointer_types": [
+     "touch"
+    ],
+    "tap_ms_median": 42.0,
+    "tap_ms_cv": 0.667,
+    "tap_points_median": 2.0,
+    "tap_move_px_median": 0.0,
+    "tap_offset_px_median": 19.671,
+    "tap_gap_ms_median": 474,
+    "tap_gap_cv": 2.051,
+    "contact_sizes": 4,
+    "pressures": 1,
+    "swipe_ms_median": 110,
+    "swipe_straightness_median": 0.994,
+    "swipe_lateral_median": 0.032,
+    "swipe_sample_cv_median": 0.433,
+    "type_inputs": 0,
+    "type_gap_ms_median": null,
+    "type_gap_cv": null,
+    "seconds": 41
+   }
+  },
+  {
+   "id": "1ea9f69e-d8e",
+   "device": "artifact",
+   "declared": "human",
+   "predicted": "person-like",
+   "reasons": [
+    "no machine sign found",
+    "weak sign: taps never move (median movement 0.0 px, 2 points per tap)"
+   ],
+   "agrees": true,
+   "browser": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Claude/1.261209.19",
+   "viewport": [
+    430,
+    819
+   ],
+   "features": {
+    "gestures": 14,
+    "untrusted_share": 0.0,
+    "webdriver": false,
+    "pointer_types": [
+     "touch"
+    ],
+    "tap_ms_median": 42,
+    "tap_ms_cv": 0.241,
+    "tap_points_median": 2,
+    "tap_move_px_median": 0.0,
+    "tap_offset_px_median": 16.286,
+    "tap_gap_ms_median": 441.5,
+    "tap_gap_cv": 0.075,
+    "contact_sizes": 5,
+    "pressures": 1,
+    "swipe_ms_median": 84.0,
+    "swipe_straightness_median": 0.992,
+    "swipe_lateral_median": 0.04,
+    "swipe_sample_cv_median": 0.605,
+    "type_inputs": 0,
+    "type_gap_ms_median": null,
+    "type_gap_cv": null,
+    "seconds": 56
+   }
+  },
+  {
+   "id": "78f55af7-aa4",
+   "device": "artifact",
+   "declared": "human",
+   "predicted": "person-like",
+   "reasons": [
+    "no machine sign found",
+    "weak sign: taps never move (median movement 0.0 px, 2.0 points per tap)"
+   ],
+   "agrees": true,
+   "browser": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Claude/1.261209.19",
+   "viewport": [
+    430,
+    819
+   ],
+   "features": {
+    "gestures": 14,
+    "untrusted_share": 0.0,
+    "webdriver": false,
+    "pointer_types": [
+     "touch"
+    ],
+    "tap_ms_median": 41.0,
+    "tap_ms_cv": 0.252,
+    "tap_points_median": 2.0,
+    "tap_move_px_median": 0.0,
+    "tap_offset_px_median": 11.14,
+    "tap_gap_ms_median": 475,
+    "tap_gap_cv": 0.133,
+    "contact_sizes": 4,
+    "pressures": 1,
+    "swipe_ms_median": 91,
+    "swipe_straightness_median": 0.996,
+    "swipe_lateral_median": 0.016,
+    "swipe_sample_cv_median": 0.58,
+    "type_inputs": 34,
+    "type_gap_ms_median": 232,
+    "type_gap_cv": 0.482,
+    "seconds": 24
+   }
+  },
+  {
+   "id": "61e9eb12-c78",
+   "device": "artifact",
+   "declared": "human",
+   "predicted": "person-like",
+   "reasons": [
+    "no machine sign found",
+    "weak sign: taps never move (median movement 0.0 px, 2.0 points per tap)"
+   ],
+   "agrees": true,
+   "browser": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Claude/1.261209.19",
+   "viewport": [
+    430,
+    819
+   ],
+   "features": {
+    "gestures": 13,
+    "untrusted_share": 0.0,
+    "webdriver": false,
+    "pointer_types": [
+     "touch"
+    ],
+    "tap_ms_median": 40.0,
+    "tap_ms_cv": 0.349,
+    "tap_points_median": 2.0,
+    "tap_move_px_median": 0.0,
+    "tap_offset_px_median": 9.858,
+    "tap_gap_ms_median": 427,
+    "tap_gap_cv": 0.055,
+    "contact_sizes": 5,
+    "pressures": 1,
+    "swipe_ms_median": 97.0,
+    "swipe_straightness_median": 0.992,
+    "swipe_lateral_median": 0.034,
+    "swipe_sample_cv_median": 0.514,
+    "type_inputs": 84,
+    "type_gap_ms_median": 280,
+    "type_gap_cv": 0.585,
+    "seconds": 66
+   }
+  },
+  {
+   "id": "c75b6685-4ab",
+   "device": "artifact",
+   "declared": "human",
+   "predicted": "person-like",
+   "reasons": [
+    "no machine sign found",
+    "weak sign: taps never move (median movement 0.0 px, 2.0 points per tap)"
+   ],
+   "agrees": true,
+   "browser": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Claude/1.261209.19",
+   "viewport": [
+    430,
+    819
+   ],
+   "features": {
+    "gestures": 14,
+    "untrusted_share": 0.0,
+    "webdriver": false,
+    "pointer_types": [
+     "touch"
+    ],
+    "tap_ms_median": 40.0,
+    "tap_ms_cv": 0.312,
+    "tap_points_median": 2.0,
+    "tap_move_px_median": 0.0,
+    "tap_offset_px_median": 17.488,
+    "tap_gap_ms_median": 459,
+    "tap_gap_cv": 0.29,
+    "contact_sizes": 5,
+    "pressures": 1,
+    "swipe_ms_median": 88,
+    "swipe_straightness_median": 0.992,
+    "swipe_lateral_median": 0.037,
+    "swipe_sample_cv_median": 0.616,
+    "type_inputs": 36,
+    "type_gap_ms_median": 300,
+    "type_gap_cv": 0.604,
+    "seconds": 101
+   }
+  },
+  {
+   "id": "a91ae92f-350",
+   "device": "samsung",
+   "declared": "scripted",
+   "predicted": "automated",
+   "reasons": [
+    "taps never move (median movement 0.0 px, 2.0 points per tap)",
+    "swipes are ruler-straight (largest sideways drift 0.00% of their length)",
+    "taps land on the exact centre of the dot (median 0.2 px away)",
+    "the pauses between taps are almost identical (variation 0.1%)"
+   ],
+   "agrees": true,
+   "browser": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "viewport": [
+    384,
+    728
+   ],
+   "features": {
+    "gestures": 17,
+    "untrusted_share": 0.0,
+    "webdriver": false,
+    "pointer_types": [
+     "touch"
+    ],
+    "tap_ms_median": 0.45,
+    "tap_ms_cv": 0.346,
+    "tap_points_median": 2.0,
+    "tap_move_px_median": 0.0,
+    "tap_offset_px_median": 0.2,
+    "tap_gap_ms_median": 620.0,
+    "tap_gap_cv": 0.001,
+    "contact_sizes": 2,
+    "pressures": 2,
+    "swipe_ms_median": 298.55,
+    "swipe_straightness_median": 1.0,
+    "swipe_lateral_median": 0.0,
+    "swipe_sample_cv_median": 0.343,
+    "type_inputs": 25,
+    "type_gap_ms_median": 10.45,
+    "type_gap_cv": 2.195,
+    "seconds": 35
+   }
+  },
+  {
+   "id": "fea1ae75-55c",
+   "device": "samsung",
+   "declared": "simulated",
+   "predicted": "simulated",
+   "reasons": [
+    "100% of gestures are marked untrusted by the browser (made by a page script)"
+   ],
+   "agrees": true,
+   "browser": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "viewport": [
+    384,
+    728
+   ],
+   "features": {
+    "gestures": 12,
+    "untrusted_share": 1.0,
+    "webdriver": false,
+    "pointer_types": [
+     "touch"
+    ],
+    "tap_ms_median": 87.9,
+    "tap_ms_cv": 0.001,
+    "tap_points_median": 3.0,
+    "tap_move_px_median": 0.0,
+    "tap_offset_px_median": 0.0,
+    "tap_gap_ms_median": 408.0,
+    "tap_gap_cv": 0.0,
+    "contact_sizes": 1,
+    "pressures": 2,
+    "swipe_ms_median": 319.9,
+    "swipe_straightness_median": 1.0,
+    "swipe_lateral_median": 0.0,
+    "swipe_sample_cv_median": 0.316,
+    "type_inputs": 25,
+    "type_gap_ms_median": 96.25,
+    "type_gap_cv": 0.158,
+    "seconds": 21
+   }
+  },
+  {
+   "id": "04a67b2f-20c",
+   "device": "samsung",
+   "declared": "replay",
+   "predicted": "replay",
+   "reasons": [
+    "8 of its 8 taps land on the same spot as in session 913257c0-1cc (within 0.4% of the screen)"
+   ],
+   "agrees": true,
+   "browser": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "viewport": [
+    0,
+    0
+   ],
+   "features": {
+    "gestures": 22,
+    "untrusted_share": 0.0,
+    "webdriver": false,
+    "pointer_types": [
+     "touch"
+    ],
+    "tap_ms_median": 241.35,
+    "tap_ms_cv": 0.163,
+    "tap_points_median": 2.0,
+    "tap_move_px_median": 0.0,
+    "tap_offset_px_median": 17.491,
+    "tap_gap_ms_median": 692.1,
+    "tap_gap_cv": 0.86,
+    "contact_sizes": 2,
+    "pressures": 3,
+    "swipe_ms_median": 895,
+    "swipe_straightness_median": 0.994,
+    "swipe_lateral_median": 0.032,
+    "swipe_sample_cv_median": 0.316,
+    "type_inputs": 25,
+    "type_gap_ms_median": 67.9,
+    "type_gap_cv": 0.77,
+    "seconds": 53
+   }
+  },
+  {
+   "id": "3ee76c58-f62",
+   "device": "pixel",
+   "declared": "scripted",
+   "predicted": "automated",
+   "reasons": [
+    "taps never move (median movement 0.0 px, 2.0 points per tap)",
+    "swipes are ruler-straight (largest sideways drift 0.00% of their length)",
+    "taps land on the exact centre of the dot (median 0.3 px away)",
+    "the pauses between taps are almost identical (variation 0.2%)"
+   ],
+   "agrees": true,
+   "browser": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "viewport": [
+    427,
+    848
+   ],
+   "features": {
+    "gestures": 16,
+    "untrusted_share": 0.0,
+    "webdriver": false,
+    "pointer_types": [
+     "touch"
+    ],
+    "tap_ms_median": 0.4,
+    "tap_ms_cv": 0.629,
+    "tap_points_median": 2.0,
+    "tap_move_px_median": 0.0,
+    "tap_offset_px_median": 0.262,
+    "tap_gap_ms_median": 621.0,
+    "tap_gap_cv": 0.002,
+    "contact_sizes": 2,
+    "pressures": 2,
+    "swipe_ms_median": 298.75,
+    "swipe_straightness_median": 1.0,
+    "swipe_lateral_median": 0.0,
+    "swipe_sample_cv_median": 0.382,
+    "type_inputs": 25,
+    "type_gap_ms_median": 23.05,
+    "type_gap_cv": 0.924,
+    "seconds": 31
+   }
+  },
+  {
+   "id": "4ca16563-0a1",
+   "device": "pixel",
+   "declared": "simulated",
+   "predicted": "simulated",
+   "reasons": [
+    "100% of gestures are marked untrusted by the browser (made by a page script)"
+   ],
+   "agrees": true,
+   "browser": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "viewport": [
+    0,
+    0
+   ],
+   "features": {
+    "gestures": 12,
+    "untrusted_share": 1.0,
+    "webdriver": false,
+    "pointer_types": [
+     "touch"
+    ],
+    "tap_ms_median": 87.95,
+    "tap_ms_cv": 0.001,
+    "tap_points_median": 3.0,
+    "tap_move_px_median": 0.0,
+    "tap_offset_px_median": 0.0,
+    "tap_gap_ms_median": 408.0,
+    "tap_gap_cv": 0.0,
+    "contact_sizes": 1,
+    "pressures": 2,
+    "swipe_ms_median": 320.05,
+    "swipe_straightness_median": 1.0,
+    "swipe_lateral_median": 0.0,
+    "swipe_sample_cv_median": 0.316,
+    "type_inputs": 25,
+    "type_gap_ms_median": 99.85,
+    "type_gap_cv": 0.168,
+    "seconds": 20
+   }
+  },
+  {
+   "id": "8a882397-824",
+   "device": "pixel",
+   "declared": "replay",
+   "predicted": "replay",
+   "reasons": [
+    "9 of its 9 taps land on the same spot as in session 1ea9f69e-d8e (within 0.4% of the screen)"
+   ],
+   "agrees": true,
+   "browser": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "viewport": [
+    427,
+    848
+   ],
+   "features": {
+    "gestures": 17,
+    "untrusted_share": 0.0,
+    "webdriver": false,
+    "pointer_types": [
+     "touch"
+    ],
+    "tap_ms_median": 199.7,
+    "tap_ms_cv": 0.387,
+    "tap_points_median": 2,
+    "tap_move_px_median": 0.0,
+    "tap_offset_px_median": 16.508,
+    "tap_gap_ms_median": 652.6,
+    "tap_gap_cv": 0.065,
+    "contact_sizes": 2,
+    "pressures": 3,
+    "swipe_ms_median": 769.65,
+    "swipe_straightness_median": 0.991,
+    "swipe_lateral_median": 0.041,
+    "swipe_sample_cv_median": 0.288,
+    "type_inputs": 25,
+    "type_gap_ms_median": 52.8,
+    "type_gap_cv": 1.123,
+    "seconds": 36
+   }
+  },
+  {
+   "id": "32666627-211",
+   "device": "xiaomi",
+   "declared": "scripted",
+   "predicted": "automated",
+   "reasons": [
+    "taps never move (median movement 0.0 px, 2.0 points per tap)",
+    "swipes are ruler-straight (largest sideways drift 0.00% of their length)",
+    "taps land on the exact centre of the dot (median 0.2 px away)",
+    "the pauses between taps are almost identical (variation 0.1%)"
+   ],
+   "agrees": true,
+   "browser": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "viewport": [
+    412,
+    811
+   ],
+   "features": {
+    "gestures": 16,
+    "untrusted_share": 0.0,
+    "webdriver": false,
+    "pointer_types": [
+     "touch"
+    ],
+    "tap_ms_median": 0.4,
+    "tap_ms_cv": 0.643,
+    "tap_points_median": 2.0,
+    "tap_move_px_median": 0.0,
+    "tap_offset_px_median": 0.212,
+    "tap_gap_ms_median": 619.5,
+    "tap_gap_cv": 0.001,
+    "contact_sizes": 2,
+    "pressures": 2,
+    "swipe_ms_median": 299.05,
+    "swipe_straightness_median": 1.0,
+    "swipe_lateral_median": 0.0,
+    "swipe_sample_cv_median": 0.326,
+    "type_inputs": 25,
+    "type_gap_ms_median": 14.9,
+    "type_gap_cv": 1.533,
+    "seconds": 32
+   }
+  },
+  {
+   "id": "673e5ebc-e5a",
+   "device": "xiaomi",
+   "declared": "simulated",
+   "predicted": "simulated",
+   "reasons": [
+    "100% of gestures are marked untrusted by the browser (made by a page script)"
+   ],
+   "agrees": true,
+   "browser": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "viewport": [
+    412,
+    811
+   ],
+   "features": {
+    "gestures": 12,
+    "untrusted_share": 1.0,
+    "webdriver": false,
+    "pointer_types": [
+     "touch"
+    ],
+    "tap_ms_median": 87.9,
+    "tap_ms_cv": 0.001,
+    "tap_points_median": 3.0,
+    "tap_move_px_median": 0.0,
+    "tap_offset_px_median": 0.0,
+    "tap_gap_ms_median": 408.0,
+    "tap_gap_cv": 0.0,
+    "contact_sizes": 1,
+    "pressures": 2,
+    "swipe_ms_median": 319.9,
+    "swipe_straightness_median": 1.0,
+    "swipe_lateral_median": 0.0,
+    "swipe_sample_cv_median": 0.316,
+    "type_inputs": 25,
+    "type_gap_ms_median": 96.1,
+    "type_gap_cv": 0.102,
+    "seconds": 21
+   }
+  },
+  {
+   "id": "f14ad7a0-07e",
+   "device": "xiaomi",
+   "declared": "replay",
+   "predicted": "replay",
+   "reasons": [
+    "8 of its 8 taps land on the same spot as in session 78f55af7-aa4 (within 0.4% of the screen)"
+   ],
+   "agrees": true,
+   "browser": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "viewport": [
+    412,
+    811
+   ],
+   "features": {
+    "gestures": 17,
+    "untrusted_share": 0.0,
+    "webdriver": false,
+    "pointer_types": [
+     "touch"
+    ],
+    "tap_ms_median": 203.3,
+    "tap_ms_cv": 0.148,
+    "tap_points_median": 2.0,
+    "tap_move_px_median": 0.0,
+    "tap_offset_px_median": 11.064,
+    "tap_gap_ms_median": 668.5,
+    "tap_gap_cv": 0.116,
+    "contact_sizes": 2,
+    "pressures": 3,
+    "swipe_ms_median": 764.75,
+    "swipe_straightness_median": 0.995,
+    "swipe_lateral_median": 0.015,
+    "swipe_sample_cv_median": 0.352,
+    "type_inputs": 25,
+    "type_gap_ms_median": 274.15,
+    "type_gap_cv": 0.485,
+    "seconds": 44
+   }
+  },
+  {
+   "id": "2060e3ec-c80",
+   "device": "vivo",
+   "declared": "scripted",
+   "predicted": "automated",
+   "reasons": [
+    "taps never move (median movement 0.0 px, 2.0 points per tap)",
+    "swipes are ruler-straight (largest sideways drift 0.00% of their length)",
+    "taps land on the exact centre of the dot (median 0.2 px away)",
+    "the pauses between taps are almost identical (variation 0.2%)"
+   ],
+   "agrees": true,
+   "browser": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "viewport": [
+    420,
+    830
+   ],
+   "features": {
+    "gestures": 16,
+    "untrusted_share": 0.0,
+    "webdriver": false,
+    "pointer_types": [
+     "touch"
+    ],
+    "tap_ms_median": 0.4,
+    "tap_ms_cv": 0.451,
+    "tap_points_median": 2.0,
+    "tap_move_px_median": 0.0,
+    "tap_offset_px_median": 0.2,
+    "tap_gap_ms_median": 618.0,
+    "tap_gap_cv": 0.002,
+    "contact_sizes": 2,
+    "pressures": 2,
+    "swipe_ms_median": 299.2,
+    "swipe_straightness_median": 1.0,
+    "swipe_lateral_median": 0.0,
+    "swipe_sample_cv_median": 0.392,
+    "type_inputs": 25,
+    "type_gap_ms_median": 10.45,
+    "type_gap_cv": 1.412,
+    "seconds": 33
+   }
+  },
+  {
+   "id": "ab2e38be-af3",
+   "device": "vivo",
+   "declared": "simulated",
+   "predicted": "simulated",
+   "reasons": [
+    "100% of gestures are marked untrusted by the browser (made by a page script)"
+   ],
+   "agrees": true,
+   "browser": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "viewport": [
+    420,
+    830
+   ],
+   "features": {
+    "gestures": 12,
+    "untrusted_share": 1.0,
+    "webdriver": false,
+    "pointer_types": [
+     "touch"
+    ],
+    "tap_ms_median": 88.0,
+    "tap_ms_cv": 0.001,
+    "tap_points_median": 3.0,
+    "tap_move_px_median": 0.0,
+    "tap_offset_px_median": 0.0,
+    "tap_gap_ms_median": 408.0,
+    "tap_gap_cv": 0.0,
+    "contact_sizes": 1,
+    "pressures": 2,
+    "swipe_ms_median": 320.05,
+    "swipe_straightness_median": 1.0,
+    "swipe_lateral_median": 0.0,
+    "swipe_sample_cv_median": 0.316,
+    "type_inputs": 25,
+    "type_gap_ms_median": 99.05,
+    "type_gap_cv": 0.188,
+    "seconds": 20
+   }
+  },
+  {
+   "id": "b9c0f1cc-2f6",
+   "device": "vivo",
+   "declared": "replay",
+   "predicted": "replay",
+   "reasons": [
+    "8 of its 8 taps land on the same spot as in session 61e9eb12-c78 (within 0.4% of the screen)"
+   ],
+   "agrees": true,
+   "browser": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "viewport": [
+    0,
+    0
+   ],
+   "features": {
+    "gestures": 16,
+    "untrusted_share": 0.0,
+    "webdriver": false,
+    "pointer_types": [
+     "touch"
+    ],
+    "tap_ms_median": 195.65,
+    "tap_ms_cv": 0.104,
+    "tap_points_median": 2.0,
+    "tap_move_px_median": 0.0,
+    "tap_offset_px_median": 9.883,
+    "tap_gap_ms_median": 640.0,
+    "tap_gap_cv": 0.043,
+    "contact_sizes": 2,
+    "pressures": 3,
+    "swipe_ms_median": 815.75,
+    "swipe_straightness_median": 0.992,
+    "swipe_lateral_median": 0.035,
+    "swipe_sample_cv_median": 0.258,
+    "type_inputs": 25,
+    "type_gap_ms_median": 344.85,
+    "type_gap_cv": 0.547,
+    "seconds": 44
+   }
+  },
+  {
+   "id": "27a96148-769",
+   "device": "device5",
+   "declared": "scripted",
+   "predicted": "automated",
+   "reasons": [
+    "taps never move (median movement 0.0 px, 2.0 points per tap)",
+    "swipes are ruler-straight (largest sideways drift 0.00% of their length)",
+    "taps land on the exact centre of the dot (median 0.3 px away)",
+    "the pauses between taps are almost identical (variation 0.1%)"
+   ],
+   "agrees": true,
+   "browser": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "viewport": [
+    412,
+    786
+   ],
+   "features": {
+    "gestures": 16,
+    "untrusted_share": 0.0,
+    "webdriver": false,
+    "pointer_types": [
+     "touch"
+    ],
+    "tap_ms_median": 0.45,
+    "tap_ms_cv": 0.26,
+    "tap_points_median": 2.0,
+    "tap_move_px_median": 0.0,
+    "tap_offset_px_median": 0.291,
+    "tap_gap_ms_median": 620.9,
+    "tap_gap_cv": 0.001,
+    "contact_sizes": 2,
+    "pressures": 2,
+    "swipe_ms_median": 299.1,
+    "swipe_straightness_median": 1.0,
+    "swipe_lateral_median": 0.0,
+    "swipe_sample_cv_median": 0.372,
+    "type_inputs": 25,
+    "type_gap_ms_median": 1.25,
+    "type_gap_cv": 2.728,
+    "seconds": 32
+   }
+  },
+  {
+   "id": "76c6912c-459",
+   "device": "device5",
+   "declared": "simulated",
+   "predicted": "simulated",
+   "reasons": [
+    "100% of gestures are marked untrusted by the browser (made by a page script)"
+   ],
+   "agrees": true,
+   "browser": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "viewport": [
+    412,
+    786
+   ],
+   "features": {
+    "gestures": 12,
+    "untrusted_share": 1.0,
+    "webdriver": false,
+    "pointer_types": [
+     "touch"
+    ],
+    "tap_ms_median": 87.9,
+    "tap_ms_cv": 0.001,
+    "tap_points_median": 3.0,
+    "tap_move_px_median": 0.0,
+    "tap_offset_px_median": 0.0,
+    "tap_gap_ms_median": 408.1,
+    "tap_gap_cv": 0.0,
+    "contact_sizes": 1,
+    "pressures": 2,
+    "swipe_ms_median": 319.95,
+    "swipe_straightness_median": 1.0,
+    "swipe_lateral_median": 0.0,
+    "swipe_sample_cv_median": 0.316,
+    "type_inputs": 25,
+    "type_gap_ms_median": 96.8,
+    "type_gap_cv": 0.11,
+    "seconds": 21
+   }
+  },
+  {
+   "id": "01aec701-8a5",
+   "device": "device5",
+   "declared": "replay",
+   "predicted": "replay",
+   "reasons": [
+    "8 of its 8 taps land on the same spot as in session c75b6685-4ab (within 0.4% of the screen)"
+   ],
+   "agrees": true,
+   "browser": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "viewport": [
+    412,
+    786
+   ],
+   "features": {
+    "gestures": 17,
+    "untrusted_share": 0.0,
+    "webdriver": false,
+    "pointer_types": [
+     "touch"
+    ],
+    "tap_ms_median": 213.95,
+    "tap_ms_cv": 0.503,
+    "tap_points_median": 2.0,
+    "tap_move_px_median": 0.0,
+    "tap_offset_px_median": 16.782,
+    "tap_gap_ms_median": 655.8,
+    "tap_gap_cv": 0.207,
+    "contact_sizes": 2,
+    "pressures": 3,
+    "swipe_ms_median": 791.9,
+    "swipe_straightness_median": 0.993,
+    "swipe_lateral_median": 0.036,
+    "swipe_sample_cv_median": 0.318,
+    "type_inputs": 25,
+    "type_gap_ms_median": 345.1,
+    "type_gap_cv": 0.602,
+    "seconds": 48
+   }
+  }
+ ],
+ "matrix": {
+  "human": {
+   "simulated": 0,
+   "automated": 0,
+   "replay": 0,
+   "person-like": 5
+  },
+  "replay": {
+   "simulated": 0,
+   "automated": 0,
+   "replay": 5,
+   "person-like": 0
+  },
+  "scripted": {
+   "simulated": 0,
+   "automated": 5,
+   "replay": 0,
+   "person-like": 0
+  },
+  "simulated": {
+   "simulated": 5,
+   "automated": 0,
+   "replay": 0,
+   "person-like": 0
+  }
+ },
+ "classes": [
+  "simulated",
+  "automated",
+  "replay",
+  "person-like"
+ ],
+ "medians_by_declared": {
+  "human": {
+   "untrusted_share": 0.0,
+   "tap_ms_median": 41.0,
+   "tap_ms_cv": 0.312,
+   "tap_move_px_median": 0.0,
+   "tap_offset_px_median": 16.286,
+   "tap_gap_ms_median": 459,
+   "tap_gap_cv": 0.133,
+   "contact_sizes": 5,
+   "pressures": 1,
+   "swipe_ms_median": 91,
+   "swipe_straightness_median": 0.992,
+   "swipe_lateral_median": 0.034,
+   "swipe_sample_cv_median": 0.58,
+   "type_inputs": 34,
+   "type_gap_ms_median": 280,
+   "type_gap_cv": 0.585
+  },
+  "replay": {
+   "untrusted_share": 0.0,
+   "tap_ms_median": 203.3,
+   "tap_ms_cv": 0.163,
+   "tap_move_px_median": 0.0,
+   "tap_offset_px_median": 16.508,
+   "tap_gap_ms_median": 655.8,
+   "tap_gap_cv": 0.116,
+   "contact_sizes": 2,
+   "pressures": 3,
+   "swipe_ms_median": 791.9,
+   "swipe_straightness_median": 0.993,
+   "swipe_lateral_median": 0.035,
+   "swipe_sample_cv_median": 0.316,
+   "type_inputs": 25,
+   "type_gap_ms_median": 274.15,
+   "type_gap_cv": 0.602
+  },
+  "scripted": {
+   "untrusted_share": 0.0,
+   "tap_ms_median": 0.4,
+   "tap_ms_cv": 0.451,
+   "tap_move_px_median": 0.0,
+   "tap_offset_px_median": 0.212,
+   "tap_gap_ms_median": 620.0,
+   "tap_gap_cv": 0.001,
+   "contact_sizes": 2,
+   "pressures": 2,
+   "swipe_ms_median": 299.05,
+   "swipe_straightness_median": 1.0,
+   "swipe_lateral_median": 0.0,
+   "swipe_sample_cv_median": 0.372,
+   "type_inputs": 25,
+   "type_gap_ms_median": 10.45,
+   "type_gap_cv": 1.533
+  },
+  "simulated": {
+   "untrusted_share": 1.0,
+   "tap_ms_median": 87.9,
+   "tap_ms_cv": 0.001,
+   "tap_move_px_median": 0.0,
+   "tap_offset_px_median": 0.0,
+   "tap_gap_ms_median": 408.0,
+   "tap_gap_cv": 0.0,
+   "contact_sizes": 1,
+   "pressures": 2,
+   "swipe_ms_median": 319.95,
+   "swipe_straightness_median": 1.0,
+   "swipe_lateral_median": 0.0,
+   "swipe_sample_cv_median": 0.316,
+   "type_inputs": 25,
+   "type_gap_ms_median": 96.8,
+   "type_gap_cv": 0.158
+  }
+ },
+ "agreement": {
+  "judged": 20,
+  "agree": 20
+ },
+ "human_sessions": 5
+}

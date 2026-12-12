@@ -133,5 +133,26 @@
   },
   "what_happened": "Xiaomi typing fixed; replays finished on all five; 17 of 17 sessions placed correctly. The single-command scripted typing did not finish on 3 phones: Enter was sent after the keyboard came back.",
   "fix": "Enter is sent while the keyboard is still off, after waiting for Chrome to reconnect the text box."
+ },
+ {
+  "run": "49014170500",
+  "result": "FAIL (5)",
+  "totals": {
+   "PASS": 235,
+   "FAIL": 5,
+   "NOT TESTED": 5
+  },
+  "what_happened": "Typing in the automated research sessions still stopped on some phones at random; the lab could not see whether the letters had arrived.",
+  "fix": "In automated runs the page reports each typed letter; the lab taps the box, checks the page saw the letters and retries once if not (recorded)."
+ },
+ {
+  "run": "49016154814",
+  "result": "PASS (no FAIL)",
+  "totals": {
+   "PASS": 240,
+   "NOT TESTED": 5
+  },
+  "what_happened": "All five phones ran scripted, simulated and replay sessions of the touch research page, plus the compatibility checks (sign-in and session, navigation, scrolling, touch response, video, network, website location). The analyser classified 20 of 20 sessions as they really were: 5 iPhone sessions by a person as person-like, 5 scripted as automated, 5 simulated as simulated, 5 replays as replay. Only genuine human touch on a physical Android phone remains NOT TESTED.",
+  "fix": "None needed. Replays of the older recordings scroll the list by script (stated in each session); newer recordings include full scroll paths."
  }
 ]
