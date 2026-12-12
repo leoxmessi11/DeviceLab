@@ -157,7 +157,7 @@ function show(id) {
   if (id === 'taps') placeDot();
   if (id === 'swipes') drawCards();
   if (id === 'feed') $('feed').scrollTop = 0;
-  if (id === 'typing') { $('typeIn').value = ''; $('typeNext').disabled = true; const r = $('typeIn').getBoundingClientRect(); tell('layout', {input: [r.left + r.width / 2, r.top + r.height / 2]}); }
+  if (id === 'typing') { $('typeIn').value = ''; $('typeNext').disabled = true; const r = $('typeIn').getBoundingClientRect(); tell('layout', {input: [r.left + r.width / 2, r.top + r.height / 2]}); if (MODE) $('typeIn').focus(); }
 }
 function placeDot() {
   const [fx, fy] = TAPS[tapK];

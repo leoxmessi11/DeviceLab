@@ -1066,11 +1066,13 @@ class Device:
             go("/compat/long")
             js("""window.__geo = null; navigator.geolocation.getCurrentPosition(p => window.__geo = {lat: p.coords.latitude, lon: p.coords.longitude},
                   e => window.__geo = {error: e.code + ' ' + e.message}, {timeout: 40000}); return 1""")
-            answered = self.answer_prompts(["com.android.chrome", "permissioncontroller"], ["permission_allow_foreground_only_button", "permission_allow_button"],
-                                           ["Allow this time", "While visiting the site", "Allow", "Continue", "While using the app", "Only this time"], rounds=12)
+            answered = []
             t0 = time.time()
-            while time.time() - t0 < 45 and not js("return window.__geo"):
-                time.sleep(2)
+            while time.time() - t0 < 50 and not js("return window.__geo"):
+                # Chrome asks for the site, then Android asks for Chrome; buttons are found by their ids, which do not change with the language
+                answered += self.tap_ids(["permission_allow_foreground_only_button", "permission_allow_one_time_button", "permission_allow_button",
+                                          "positive_button"], seconds=3)
+                time.sleep(1)
             geo = js("return window.__geo") or {}
             self.check("Compatibility: a website's location request goes through Chrome's and Android's own prompts",
                        "PASS" if "lat" in geo else "FAIL", {"prompts": answered, "result": geo,
@@ -1079,6 +1081,26 @@ class Device:
         finally:
             http(base, None, method="DELETE", timeout=60)
 
+    def tap_ids(self, ids, seconds=4):
+        """Taps the first visible button whose resource id ends with one of ids (in that order of preference). Returns what it tapped."""
+        done, t0 = [], time.time()
+        while time.time() - t0 < seconds:
+            root = self.ui()
+            nodes = list(root.iter("node")) if root is not None else []
+            hit = None
+            for rid in ids:
+                hit = next((n for n in nodes if (n.get("resource-id") or "").endswith(":id/" + rid) and n.get("enabled") == "true"), None)
+                if hit is not None:
+                    break
+            if hit is None:
+                time.sleep(1)
+                continue
+            self.sh("input tap %d %d" % self.center(hit))
+            done.append({"tapped_id": hit.get("resource-id"), "text": hit.get("text"), "package": hit.get("package"),
+                         "dialog_text": [n.get("text") for n in nodes if n.get("text") and n.get("package") == hit.get("package")][:6]})
+            time.sleep(1.5)
+        return done
+
     # ---- 8. interaction research: the touch research page in Chrome, driven three ways (never by a person)
     def research_events(self, mode, kind):
         ev = http(SITE + "/research/events?d=%s&mode=%s" % (self.p["id"], mode)) or []
@@ -1086,12 +1108,13 @@ class Device:
 
     def research_open(self, mode):
         self.sh("am force-stop com.android.chrome")
-        self.sh("rm -f /data/local/tmp/chrome-command-line")   # left by ChromeDriver; it would mark Chrome as automated
+        # ChromeDriver leaves its own flags here (they can mark Chrome as automated); replace them with only "skip the welcome screens"
+        self.sh("echo '_ --disable-fre --no-default-browser-check --no-first-run' > /data/local/tmp/chrome-command-line")
         self.sh("am start -a android.intent.action.VIEW -n com.android.chrome/com.google.android.apps.chrome.Main -d '%s/research?d=%s&mode=%s'"
                 % ("http://localhost:8765", self.p["id"], mode))
         t0 = time.time()
         while time.time() - t0 < 40 and not self.research_events(mode, "step"):
-            self.answer_prompts(["com.android.chrome"], [], ["Accept & continue", "No thanks", "Use without an account", "Got it", "No, thanks"], rounds=2)
+            self.tap_ids(["signin_fre_dismiss_button", "terms_accept", "negative_button"], seconds=4)
             time.sleep(2)
         time.sleep(2)
         W, H = self.p["width"], self.p["height"]
@@ -1138,9 +1161,7 @@ class Device:
                 a, b = px(.5, .8), px(.5, .25)
                 self.sh("input swipe %d %d %d %d 250" % (a[0], a[1], b[0], b[1])); time.sleep(1.2)
             if self.research_wait_step(mode, "typing", 5):
-                lay = self.research_events(mode, "layout")
-                ix, iy = lay[-1]["data"]["input"] if lay else (m["vw"] / 2, m["vh"] * .3)
-                self.sh("input tap %d %d" % (m["ox"] + ix * m["dpr"], m["oy"] + iy * m["dpr"])); time.sleep(1.5)
+                time.sleep(1.5)   # the page puts the cursor in the box itself in automated runs (a tap could land on the button)
                 self.sh("input text 'the%squick%sbrown%sfox%sjumps'"); time.sleep(1)
                 self.sh("input keyevent 66")
             done[mode] = self.research_wait_step(mode, "done", 15)
@@ -1189,9 +1210,7 @@ class Device:
                             end = g["t0"] + g["pts"][-1][0]
                             time.sleep(min(3.0, max(0.2, ((nxt - end) / 1000.0) if nxt else 0.5)))
                 if self.research_wait_step(mode, "typing", 5):
-                    lay = self.research_events(mode, "layout")
-                    ix, iy = lay[-1]["data"]["input"] if lay else (m["vw"] / 2, m["vh"] * .3)
-                    self.sh("input tap %d %d" % (m["ox"] + ix * m["dpr"], m["oy"] + iy * m["dpr"])); time.sleep(1.5)
+                    time.sleep(1.5)   # the page puts the cursor in the box itself in automated runs (a tap could land on the button)
                     ins = [k for k in src.get("keys", []) if k[1] == "input"]
                     cmds, prev = [], ins[0][0] if ins else 0
                     for ch, k in zip("the quick brown fox jumps", ins or [[0]] * 25):
