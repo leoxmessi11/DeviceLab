@@ -257,6 +257,49 @@ final class DeviceBridgeClient {
         _ = try await object("POST", "/bridge/emulators/\(name)/stop")
     }
 
+    // MARK: The screen of an Android phone (set only on virtual phones)
+
+    /// What Android itself reports about its screen (`wm size`, `wm density`), read through the bridge.
+    struct ScreenReport {
+        var width = 0, height = 0, density = 0
+        var physicalWidth = 0, physicalHeight = 0, physicalDensity = 0
+        var pixelRatio = 0.0
+        var cssWidth = 0, cssHeight = 0
+        var changed = false
+        var kind = ""
+        var note = ""
+        init(_ json: [String: Any]) {
+            func pair(_ key: String) -> (Int, Int) {
+                let values = (json[key] as? [Any] ?? []).compactMap { ($0 as? NSNumber)?.intValue }
+                return values.count == 2 ? (values[0], values[1]) : (0, 0)
+            }
+            (width, height) = pair("size")
+            (physicalWidth, physicalHeight) = pair("physical_size")
+            (cssWidth, cssHeight) = pair("css_screen")
+            density = (json["density"] as? NSNumber)?.intValue ?? 0
+            physicalDensity = (json["physical_density"] as? NSNumber)?.intValue ?? 0
+            pixelRatio = (json["pixel_ratio"] as? NSNumber)?.doubleValue ?? 0
+            changed = JSONValue.bool(json["changed"])
+            kind = json["kind"] as? String ?? ""
+            note = json["note"] as? String ?? ""
+        }
+        var text: String {
+            "\(width)×\(height) px at density \(density) (pixel ratio \(pixelRatio), CSS screen \(cssWidth)×\(cssHeight))"
+        }
+    }
+
+    func screen(of id: String) async throws -> ScreenReport { ScreenReport(try await object("GET", "/bridge/devices/\(id)/display")) }
+
+    /// Gives a virtual phone (Android emulator) a profile's screen. The bridge refuses this for a physical phone.
+    func setScreen(of id: String, width: Int, height: Int, density: Int) async throws -> ScreenReport {
+        ScreenReport(try await object("POST", "/bridge/devices/\(id)/display", body: ["width": width, "height": height, "density": density]))
+    }
+
+    /// Puts the virtual phone's own screen back.
+    func resetScreen(of id: String) async throws -> ScreenReport {
+        ScreenReport(try await object("POST", "/bridge/devices/\(id)/display", body: ["reset": true]))
+    }
+
     // MARK: What Safari sent, from the bridge's recording proxy
 
     /// The proxy's records after number `since`. `recording` is false when the bridge was started without --record-proxy.

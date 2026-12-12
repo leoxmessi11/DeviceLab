@@ -697,6 +697,41 @@ final class Lab {
                    "D\(first.number)'s session asked through \(second.device.id): HTTP \(through); through its own \(first.device.id): HTTP \(own)", verified: "no: the bridge's own answers")
         }
 
+        // The profile's screen on each virtual phone: what Android reports, and what the genuine Chrome itself measures.
+        var screensMatch = !live.isEmpty, touchGenuine = !live.isEmpty
+        var screenLines: [String] = [], touchLines: [String] = []
+        let measure = """
+        return JSON.stringify({sw: screen.width, sh: screen.height, dpr: window.devicePixelRatio,
+          exact: matchMedia('(device-width: ' + screen.width + 'px)').matches,
+          coarse: matchMedia('(pointer: coarse)').matches, hoverNone: matchMedia('(hover: none)').matches,
+          points: navigator.maxTouchPoints, touchEvents: ('ontouchstart' in window), ua: navigator.userAgent});
+        """
+        for member in live {
+            let spec = member.config.spec
+            let density = Int((spec.devicePixelRatio * 160).rounded())
+            let wantRatio = Double(density) / 160
+            let wantWidth = Int((Double(spec.resolutionWidthPx) / wantRatio).rounded()), wantHeight = Int((Double(spec.resolutionHeightPx) / wantRatio).rounded())
+            let android = try? await bridge.screen(of: member.device.id)
+            let text = (try? await member.session?.evaluate(measure)) as? String ?? "{}"
+            let page = (try? JSONSerialization.jsonObject(with: Data(text.utf8))) as? [String: Any] ?? [:]
+            let sw = Int(JSONValue.double(page["sw"]) ?? 0), sh = Int(JSONValue.double(page["sh"]) ?? 0)
+            let dpr = JSONValue.double(page["dpr"]) ?? 0
+            let androidOK = android.map { $0.width == spec.resolutionWidthPx && $0.height == spec.resolutionHeightPx && $0.density == density && $0.changed } ?? false
+            let pageOK = abs(sw - wantWidth) <= 1 && abs(sh - wantHeight) <= 1 && abs(dpr - wantRatio) < 0.01 && JSONValue.bool(page["exact"])
+            let applied = member.session?.applied.contains { $0.hasPrefix("Screen of the virtual phone") } ?? false
+            if !(androidOK && pageOK && applied) { screensMatch = false }
+            screenLines.append("D\(member.number) \(spec.name): profile \(spec.resolutionWidthPx)×\(spec.resolutionHeightPx) px at \(spec.devicePixelRatio)x → expected CSS screen \(wantWidth)×\(wantHeight); Android reports \(android?.text ?? "nothing") (its own panel \(android.map { "\($0.physicalWidth)×\($0.physicalHeight) at density \($0.physicalDensity)" } ?? "?")); Chrome measures screen \(sw)×\(sh), devicePixelRatio \(dpr), device-width media query exact: \(JSONValue.bool(page["exact"]))")
+            let coarse = JSONValue.bool(page["coarse"]), hoverNone = JSONValue.bool(page["hoverNone"])
+            let points = Int(JSONValue.double(page["points"]) ?? 0), events = JSONValue.bool(page["touchEvents"])
+            if !(coarse && hoverNone && points > 0 && events) { touchGenuine = false }
+            touchLines.append("D\(member.number): pointer coarse \(coarse), hover none \(hoverNone), maxTouchPoints \(points), touch events \(events)")
+        }
+        expect(area, "Each virtual phone has its profile's screen, and the genuine Chrome lays pages out at that size", screensMatch,
+               screenLines.joined(separator: " | ") + ". The size and density are settings of the Android system on an emulator; Chrome's numbers are its own measurements (rounding of ±1 CSS pixel allowed).",
+               verified: "no: Android's own report (wm) and Chrome's own measurements")
+        expect(area, "Touch features are the genuine Android Chrome's own (not simulated)", touchGenuine, touchLines.joined(separator: " | "),
+               verified: "no: the browser's own answers")
+
         // Pictures and logs, one set per system.
         var files: [String] = []
         var allFiles = !live.isEmpty

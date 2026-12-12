@@ -864,6 +864,49 @@ class TrafficRecorder:
         return "on" if proxy_points_here(text_of(out), self.port) else "off"
 
 
+
+# ---------------------------------------------------------------- the screen of a virtual phone
+
+def display_commands(asked):
+    """What `adb shell` runs to give a virtual phone a profile's screen, or to put its own screen back.
+    Returns (problem, commands). Only numbers in sensible ranges are accepted."""
+    if not isinstance(asked, dict):
+        return "Send width, height and density, or reset.", []
+    if asked.get("reset") is True:
+        return None, [["wm", "size", "reset"], ["wm", "density", "reset"]]
+    values = []
+    for name, low, high in (("width", 240, 4000), ("height", 320, 6000), ("density", 72, 800)):
+        value = asked.get(name)
+        if isinstance(value, bool) or not isinstance(value, (int, float)) or int(value) != value or not (low <= value <= high):
+            return "%s must be a whole number from %d to %d." % (name, low, high), []
+        values.append(int(value))
+    width, height, density = values
+    return None, [["wm", "size", "%dx%d" % (width, height)], ["wm", "density", str(density)]]
+
+
+def parse_display(size_text, density_text):
+    """Reads what Android itself reports (`wm size`, `wm density`). The override, when there is one, is what apps use."""
+    def pair(label, text):
+        found = re.search(label + r" size:\s*(\d+)x(\d+)", text)
+        return [int(found.group(1)), int(found.group(2))] if found else None
+
+    def number(label, text):
+        found = re.search(label + r" density:\s*(\d+)", text)
+        return int(found.group(1)) if found else None
+
+    physical, override = pair("Physical", size_text), pair("Override", size_text)
+    physical_density, override_density = number("Physical", density_text), number("Override", density_text)
+    size = override or physical
+    density = override_density or physical_density
+    result = {"physical_size": physical, "physical_density": physical_density, "size": size, "density": density,
+              "changed": bool(override or override_density)}
+    if size and density:
+        ratio = density / 160.0
+        result["pixel_ratio"] = round(ratio, 4)
+        result["css_screen"] = [round(size[0] / ratio), round(size[1] / ratio)]
+    return result
+
+
 def failure_text(error):
     if isinstance(error, ConnectionRefusedError):
         return "connection refused"
@@ -1127,10 +1170,48 @@ def make_handler(bridge):
                     return self.screenshot(device)
                 if action == "reconnect" and self.command == "POST":
                     return self.reconnect(device)
+                if action == "display" and self.command in ("GET", "POST") and device["platform"] == "android":
+                    return self.display(device, body)
                 if action == "log" and self.command == "GET" and device["platform"] == "android":
                     code, out = bridge.inventory.run([bridge.inventory.tools["adb"], "-s", device["id"], "logcat", "-d", "-t", "200"], 20)
                     return self.reply(200 if code == 0 else 500, out, "text/plain; charset=utf-8")
             return self.reply(404, webdriver_error("unknown command", "The bridge has no such question."))
+
+        def display(self, device, body):
+            """The screen size and density Android itself reports; on a virtual phone, POST sets them to a profile's."""
+            adb = bridge.inventory.tools.get("adb")
+            if not adb:
+                return self.reply(501, webdriver_error("unsupported operation", "adb is not installed on this computer."))
+            if device["state"] != "online":
+                return self.reply(503, webdriver_error("device disconnected", "The phone is %s. %s" % (device["state"], device.get("advice", ""))))
+            if self.command == "POST":
+                if device["kind"] != "emulator":
+                    return self.reply(409, webdriver_error("unsupported operation",
+                                      "This is a physical phone: its screen is genuine and the bridge does not change it. "
+                                      "Screen sizes are set only on virtual phones (Android emulators)."))
+                try:
+                    asked = json.loads(body or b"{}")
+                except ValueError:
+                    asked = None
+                problem, commands = display_commands(asked)
+                if problem:
+                    return self.reply(400, webdriver_error("invalid argument", problem))
+                for command in commands:
+                    code, out = bridge.inventory.run([adb, "-s", device["id"], "shell"] + command, 20)
+                    if code != 0:
+                        return self.reply(500, webdriver_error("unknown error", "Android refused '%s': %s" % (" ".join(command), text_of(out)[:200])))
+                bridge.inventory.note(device["id"], "screen set to %s" % ("its own" if asked.get("reset") else "%sx%s px, density %s" % (asked["width"], asked["height"], asked["density"])))
+            code_size, size = bridge.inventory.run([adb, "-s", device["id"], "shell", "wm", "size"], 20)
+            code_density, density = bridge.inventory.run([adb, "-s", device["id"], "shell", "wm", "density"], 20)
+            if code_size != 0 or code_density != 0:
+                return self.reply(500, webdriver_error("unknown error", "Android did not report its screen: %s" % text_of(size + density)[:200]))
+            answer = parse_display(text_of(size), text_of(density))
+            answer["device"] = device["id"]
+            answer["kind"] = device["kind"]
+            answer["source"] = "Android's own window manager (wm size, wm density)"
+            answer["note"] = ("A virtual phone: the screen size and density are settings of the Android system, not a physical panel."
+                              if device["kind"] == "emulator" else "A physical phone: this is its own screen.")
+            return self.reply(200, answer)
 
         def screenshot(self, device):
             tools = bridge.inventory.tools

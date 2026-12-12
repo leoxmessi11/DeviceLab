@@ -384,6 +384,10 @@ final class RealSession {
     var trafficBridge: DeviceBridgeClient?
     /// The newest proxy record before the last page load: later ones belong to that load.
     var trafficMark = 0
+    /// The virtual Android phone whose screen this session set to the profile's (put back when the session ends).
+    private(set) var screenSetOn: String?
+    /// What Android reported about its screen after the profile's was set.
+    private(set) var screenReport: DeviceBridgeClient.ScreenReport?
     /// What the service says it started (browser name, version, platform).
     private(set) var reported: [String: Any] = [:]
     /// Settings of the device profile that were applied in the real browser.
@@ -486,6 +490,12 @@ final class RealSession {
             if (capabilities["browserName"] as? String ?? "").lowercased().contains("chrome"), capabilities["goog:loggingPrefs"] == nil {
                 capabilities["goog:loggingPrefs"] = ["performance": "ALL", "browser": "ALL"]
             }
+            // Chrome on a virtual Android phone reached through the bridge: the phone's own screen gets the profile's
+            // size and density, so the genuine browser lays pages out at the profile's real viewport.
+            if let bridge = trafficBridge, config.spec.platform == .android,
+               let serial = (capabilities["goog:chromeOptions"] as? [String: Any])?["androidDeviceSerial"] as? String, !serial.isEmpty {
+                await applyProfileScreen(bridge, serial: serial, spec: config.spec)
+            }
             if (capabilities["browserName"] as? String ?? "").lowercased().contains("safari"), capabilities["webSocketUrl"] == nil {
                 // Safari keeps its live event stream behind a switch of its own. An older Safari that refuses it is started without.
                 var withStream = capabilities
@@ -501,7 +511,11 @@ final class RealSession {
                 reported = try await client.newSession(capabilities: capabilities)
             }
             await connectEventStream()
-            notApplied.append("Screen and user agent are the real device's or browser's own, not this profile's")
+            if screenReport != nil {
+                notApplied.append("User agent and engine are the real browser's own, not this profile's (the screen is the profile's, set on the virtual phone)")
+            } else {
+                notApplied.append("Screen and user agent are the real device's or browser's own, not this profile's")
+            }
             await tagRealDevice(config)
         }
         await applyLocation(config)
@@ -593,6 +607,29 @@ final class RealSession {
     func end() async {
         eventStream?.stop()
         await client.deleteSession()
+        if let serial = screenSetOn, let bridge = trafficBridge {
+            _ = try? await bridge.resetScreen(of: serial)
+            screenSetOn = nil
+        }
+    }
+
+    /// Sets the virtual phone's screen to the profile's pixels and density, and reads back what Android reports.
+    /// A physical phone is never changed: the bridge refuses, and the phone keeps its own (genuine) screen.
+    private func applyProfileScreen(_ bridge: DeviceBridgeClient, serial: String, spec: DeviceSpec) async {
+        let density = Int((spec.devicePixelRatio * 160).rounded())
+        do {
+            let report = try await bridge.setScreen(of: serial, width: spec.resolutionWidthPx, height: spec.resolutionHeightPx, density: density)
+            guard report.width == spec.resolutionWidthPx, report.height == spec.resolutionHeightPx, report.density == density else {
+                notApplied.append("Screen: Android reports \(report.text) instead of the profile's \(spec.resolutionWidthPx)×\(spec.resolutionHeightPx) px at density \(density)")
+                screenSetOn = serial
+                return
+            }
+            screenSetOn = serial
+            screenReport = report
+            applied.append("Screen of the virtual phone set to the profile's \(report.text), as Android itself reports it. A setting of the Android system on an emulator, not a physical panel")
+        } catch {
+            notApplied.append("Screen: \(error.localizedDescription)")
+        }
     }
 
     /// Connects to the browser's event stream when the driver named one in its answer.

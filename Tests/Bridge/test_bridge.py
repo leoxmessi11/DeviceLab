@@ -41,6 +41,7 @@ class FakeAdb:
     def __init__(self):
         self.phones = {}
         self.calls = []
+        self.screens = {}  # serial -> {"size": "WxH" or None, "density": str or None}: overrides set with wm
 
     def __call__(self, command, timeout=15, input_bytes=None):
         self.calls.append(command)
@@ -59,6 +60,18 @@ class FakeAdb:
                 return 0, "".join("[%s]: [%s]\n" % item for item in phone[1].items()).encode()
             if rest[:3] == ["shell", "dumpsys", "package"]:
                 return 0, ("    versionName=%s\n" % phone[2]).encode()
+            if rest[:2] == ["shell", "wm"]:
+                screen = self.screens.setdefault(serial, {"size": None, "density": None})
+                what, value = rest[2], rest[3] if len(rest) > 3 else None
+                if value == "reset":
+                    screen[what] = None
+                    return 0, b""
+                if value is not None:
+                    screen[what] = value
+                    return 0, b""
+                if what == "size":
+                    return 0, ("Physical size: 1080x2400\n" + ("Override size: %s\n" % screen["size"] if screen["size"] else "")).encode()
+                return 0, ("Physical density: 420\n" + ("Override density: %s\n" % screen["density"] if screen["density"] else "")).encode()
             if rest == ["exec-out", "screencap", "-p"]:
                 return 0, PNG
             if rest[:1] == ["logcat"]:
@@ -353,6 +366,41 @@ class TheBridge(unittest.TestCase):
         status, answer = self.rig.call("POST", "/d/%s/%s/session" % (serial, route), body or {"capabilities": {"alwaysMatch": {}}})
         self.assertEqual(status, 200, answer)
         return answer["value"]["sessionId"]
+
+    # --- the screen of a virtual phone
+    def test_a_virtual_phone_gets_a_profiles_screen_and_reports_it(self):
+        status, answer = self.rig.call("GET", "/bridge/devices/emulator-5554/display")
+        self.assertEqual(status, 200, answer)
+        self.assertEqual((answer["size"], answer["density"], answer["changed"]), ([1080, 2400], 420, False))
+        status, answer = self.rig.call("POST", "/bridge/devices/emulator-5554/display", {"width": 1440, "height": 3120, "density": 600})
+        self.assertEqual(status, 200, answer)
+        self.assertEqual((answer["size"], answer["density"], answer["changed"]), ([1440, 3120], 600, True))
+        self.assertEqual((answer["pixel_ratio"], answer["css_screen"]), (3.75, [384, 832]))
+        self.assertEqual(answer["physical_size"], [1080, 2400])
+        self.assertIn("virtual phone", answer["note"])
+        status, answer = self.rig.call("POST", "/bridge/devices/emulator-5554/display", {"reset": True})
+        self.assertEqual((status, answer["size"], answer["density"], answer["changed"]), (200, [1080, 2400], 420, False))
+
+    def test_a_physical_phones_screen_is_read_but_never_changed(self):
+        status, answer = self.rig.call("GET", "/bridge/devices/R5CX123ABC/display")
+        self.assertEqual(status, 200, answer)
+        self.assertIn("own screen", answer["note"])
+        status, answer = self.rig.call("POST", "/bridge/devices/R5CX123ABC/display", {"width": 1440, "height": 3120, "density": 600})
+        self.assertEqual(status, 409)
+        self.assertIn("physical phone", answer["value"]["message"])
+        changes = [c for c in self.rig.adb.calls if c[:5] == ["adb", "-s", "R5CX123ABC", "shell", "wm"] and len(c) > 6]
+        self.assertEqual(changes, [])
+
+    def test_screen_numbers_are_checked(self):
+        for body in ({"width": 1440, "height": 3120}, {"width": "1440", "height": 3120, "density": 600}, {"width": 1440.5, "height": 3120, "density": 600},
+                     {"width": 99999, "height": 3120, "density": 600}, {"width": True, "height": 3120, "density": 600}, ["x"]):
+            status, answer = self.rig.call("POST", "/bridge/devices/emulator-5554/display", body)
+            self.assertEqual(status, 400, (body, answer))
+        self.assertIsNone(self.rig.adb.screens.get("emulator-5554", {}).get("size"))
+
+    def test_the_screen_needs_the_key(self):
+        status, _ = self.rig.call("POST", "/bridge/devices/emulator-5554/display", {"reset": True}, key="wrong-key-0000000000000000")
+        self.assertEqual(status, 401)
 
     # --- the key
     def test_status_says_only_that_a_bridge_is_here(self):
