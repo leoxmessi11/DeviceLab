@@ -105,12 +105,26 @@ def write_markdown(path, data):
     open(path, "w").write("\n".join(L) + "\n")
 
 
+def traces(lab, human_path):
+    """Tap and swipe paths of every research session, small enough for the dashboard."""
+    ss = []
+    if human_path and os.path.exists(human_path):
+        ss += [x for x in json.load(open(human_path)) if x.get("declared") == "human"]
+    for d in lab["devices"].values():
+        ss += d.get("research_sessions") or []
+    return [{"id": s.get("id"), "device": s.get("device"), "declared": s.get("declared"), "viewport": (s.get("env") or {}).get("viewport"),
+             "gestures": [{"task": g.get("task"), "pts": [[p[1], p[2]] for p in g["pts"]]} for g in s.get("gestures", []) if g.get("task") in ("taps", "swipes")]}
+            for s in ss]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("results")
     ap.add_argument("out")
     ap.add_argument("--history")
     ap.add_argument("--run", default="")
+    ap.add_argument("--behaviour", help="report.json from Tests/Research/analyse.py")
+    ap.add_argument("--human-sessions", help="sessions a person recorded on the touch research page")
     ap.add_argument("--markdown", help="also write the acceptance report (Markdown) to this file")
     a = ap.parse_args()
     lab = json.load(open(os.path.join(a.results, "native-lab.json")))
@@ -118,7 +132,7 @@ def main():
     devices = []
     for did, d in lab["devices"].items():
         imgs = {}
-        for kind in ("after-tests", "touch", "chrome", "landscape", "health-prompt"):
+        for kind in ("after-tests", "touch", "chrome", "landscape", "health-prompt", "video", "research-scripted"):
             src = os.path.join(a.results, "native-%s-%s.png" % (did, kind))
             if os.path.exists(src) and os.path.getsize(src) > 1000:
                 name = "%s-%s.jpg" % (did, kind)
@@ -146,7 +160,9 @@ def main():
     history = json.load(open(a.history)) if a.history and os.path.exists(a.history) else []
     data = {"run": a.run, "started": lab.get("started"), "finished": lab.get("finished"), "image": lab.get("image"),
             "concurrency": lab.get("concurrency"), "mode": lab.get("mode"), "machine": lab.get("machine"), "totals": lab.get("totals"),
-            "rows": ROWS, "devices": devices, "history": history}
+            "rows": ROWS, "devices": devices, "history": history,
+            "behaviour": json.load(open(a.behaviour)) if a.behaviour and os.path.exists(a.behaviour) else None,
+            "traces": traces(lab, a.human_sessions)}
     json.dump(data, open(os.path.join(a.out, "data.json"), "w"), default=str)
     here = os.path.dirname(os.path.abspath(__file__))
     shutil.copy(os.path.join(here, "native_dashboard.html"), os.path.join(a.out, "index.html"))

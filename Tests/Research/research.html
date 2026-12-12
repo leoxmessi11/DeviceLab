@@ -37,7 +37,10 @@ input[type=checkbox]{width:24px;height:24px;flex:none;accent-color:var(--hot)}
 #feed .item{margin:0 18px 12px;padding:16px;border-radius:16px;background:var(--card);display:flex;gap:14px;align-items:center}
 #feed .item i{width:44px;height:44px;border-radius:12px;flex:none;background:var(--soft)}
 #feed .top{padding:max(18px,env(safe-area-inset-top)) 18px 6px}
+#typing{touch-action:manipulation}
 #typing form{display:grid;gap:14px;max-width:520px}
+#typeNext:disabled{opacity:.4}
+.link{background:none;color:inherit;text-decoration:underline;min-height:44px;padding:0;font-weight:400;font-size:15px}
 #typing input{font:16px Inter,system-ui;padding:14px;border-radius:14px;border:2px solid var(--soft);background:var(--card);color:var(--ink);-webkit-user-select:text;user-select:text}
 #done{overflow-y:auto;touch-action:pan-y}
 .rows{display:grid;gap:8px;margin:14px 0 18px;max-width:560px}
@@ -78,7 +81,7 @@ input[type=checkbox]{width:24px;height:24px;flex:none;accent-color:var(--hot)}
   <h2>Type this sentence</h2>
   <form id="typeForm" autocomplete="off"><p><b id="phrase">the quick brown fox jumps</b></p>
     <input id="typeIn" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Type the sentence">
-    <button id="typeNext" type="submit">Next</button></form>
+    <div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap"><button id="typeNext" type="submit" disabled>Next</button><button id="typeSkip" type="button" class="link">Skip typing</button></div></form>
 </div>
 
 <div id="done" class="scr pad">
@@ -143,7 +146,8 @@ function onPointer(e) {
 document.addEventListener('touchstart', e => { const g = open.get([...open.keys()].pop()); const c = e.changedTouches[0]; if (g && c) g.touch = {rx: r1(c.radiusX || 0), ry: r1(c.radiusY || 0), force: Math.round((c.force || 0) * 1000) / 1000}; }, {capture: true, passive: true});
 $('feed').addEventListener('scroll', e => { S.scroll.push([now(), Math.round($('feed').scrollTop), e.isTrusted]); checkFeed(); }, {passive: true});
 $('typeIn').addEventListener('keydown', e => S.keys.push([now(), 'down', e.isTrusted, e.key && e.key.length === 1 ? 'char' : e.key]));
-$('typeIn').addEventListener('input', e => S.keys.push([now(), 'input', e.isTrusted, e.inputType || '', $('typeIn').value.length]));
+$('typeIn').addEventListener('input', e => { S.keys.push([now(), 'input', e.isTrusted, e.inputType || '', $('typeIn').value.length]); $('typeNext').disabled = !$('typeIn').value.trim(); });
+$('typeSkip').addEventListener('click', () => { S.typingSkipped = true; finish(); });
 
 // ---- tasks
 function show(id) {
@@ -151,7 +155,8 @@ function show(id) {
   document.querySelectorAll('.scr').forEach(s => s.classList.toggle('on', s.id === id));
   if (id === 'taps') placeDot();
   if (id === 'swipes') drawCards();
-  if (id === 'typing') { $('typeIn').value = ''; const r = $('typeIn').getBoundingClientRect(); tell('layout', {input: [r.left + r.width / 2, r.top + r.height / 2]}); }
+  if (id === 'feed') $('feed').scrollTop = 0;
+  if (id === 'typing') { $('typeIn').value = ''; $('typeNext').disabled = true; const r = $('typeIn').getBoundingClientRect(); tell('layout', {input: [r.left + r.width / 2, r.top + r.height / 2]}); }
 }
 function placeDot() {
   const [fx, fy] = TAPS[tapK];
@@ -171,11 +176,11 @@ function act(g) {
     if (g.hit && ++tapK >= TAPS.length) show('swipes'); else if (g.hit) placeDot();
   } else if (step === 'swipes' && g.end === 'up') {
     g.swipe = b[1] - a[1] < -60 && Math.abs(b[1] - a[1]) > Math.abs(b[2] - a[2]);
-    if (g.swipe) { const top = $('cardbox').lastElementChild; if (top) top.style.transform = 'translateX(-140%) rotate(-12deg)'; swipeK++; setTimeout(() => swipeK >= SWIPES ? show('feed') : drawCards(), 260); }
+    if (g.swipe && swipeK < SWIPES) { const top = $('cardbox').lastElementChild; if (top) top.style.transform = 'translateX(-140%) rotate(-12deg)'; swipeK++; setTimeout(() => { if (step === 'swipes') swipeK >= SWIPES ? show('feed') : drawCards(); }, 260); }
   }
 }
 $('items').innerHTML = Array.from({length: 40}, (_, k) => '<div class="item"><i></i><div><b>Item ' + (k + 1) + '</b><br><span class="small">A row to scroll past</span></div></div>').join('');
-function checkFeed() { const f = $('feed'); if (step === 'feed' && f.scrollTop + f.clientHeight >= f.scrollHeight - 4) show('typing'); }
+function checkFeed() { const f = $('feed'); if (step === 'feed' && f.scrollTop > 0 && f.scrollTop + f.clientHeight >= f.scrollHeight - 4) show('typing'); }
 $('typeForm').addEventListener('submit', e => { e.preventDefault(); $('typeIn').blur(); finish(); });
 
 // ---- start: with no mode, a person ticks the box; the lab's automated runs carry their mode in the address

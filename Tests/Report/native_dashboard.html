@@ -84,7 +84,7 @@ const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const cls = r => r === 'NOT TESTED' ? 'NT' : r;
 const chip = r => `<span class="chip ${cls(r)}">${esc(r)}</span>`;
 const fmt = v => v === null || v === undefined ? '—' : (typeof v === 'object' ? JSON.stringify(v) : String(v));
-const views = [['overview','Overview'],['compare','Compare'],['acceptance','Acceptance'],['permissions','Permissions'],['interaction','Interaction'],['network','Network'],['lifecycle','Lifecycle'],['history','History'],['errors','Errors']];
+const views = [['overview','Overview'],['compare','Compare'],['acceptance','Acceptance'],['permissions','Permissions'],['interaction','Interaction'],['network','Network'],['lifecycle','Lifecycle'],['compat','Compatibility'],['behaviour','Behaviour'],['history','History'],['errors','Errors']];
 let D = null;
 
 function counts(checks) { const c = {PASS:0, PARTIAL:0, FAIL:0, 'NOT TESTED':0}; for (const k of checks) c[k.result] = (c[k.result] || 0) + 1; return c; }
@@ -211,6 +211,40 @@ function lifecycle() {
     <ul class="steps">${ev.map(e => `<li>${((e.t - t0)/1000).toFixed(1)} s · ${esc(e.event)}${e.detail ? ' (' + esc(e.detail) + ')' : ''} · ${esc(e.orientation)} · pid ${esc(e.pid)}</li>`).join('')}</ul></div>`; }).join('')}`;
 }
 
+function compat() {
+  const rows = D.devices.map(d => ({d, cs: d.checks.filter(c => c.row === 'Application compatibility')}));
+  const names = [...new Set(rows.flatMap(r => r.cs.map(c => c.check)))];
+  if (!names.length) return '<h2>Application compatibility</h2><p class="mute">This run had no compatibility checks.</p>';
+  return `<h2>Application compatibility</h2><p class="mute">The lab's own test website in Chrome on each phone, driven by ChromeDriver (standard automated testing). Pick a cell for the evidence.</p>
+  <div class="scroll"><table><thead><tr><th>Check</th>${D.devices.map(d => `<th>${esc(d.profile.maker === '(configurable)' ? 'Device 5' : d.profile.maker)}</th>`).join('')}</tr></thead><tbody>
+  ${names.map(n => `<tr><th>${esc(n.replace('Compatibility: ', ''))}</th>${rows.map(r => { const c = r.cs.find(x => x.check === n); return `<td>${c ? `<details><summary>${chip(c.result)}</summary><pre style="max-width:320px">${esc(typeof c.evidence === 'string' ? c.evidence : JSON.stringify(c.evidence, null, 1))}</pre></details>` : '—'}</td>`; }).join('')}</tr>`).join('')}</tbody></table></div>
+  <div class="imgs">${D.devices.filter(d => d.images.video).map(d => `<figure><img src="${esc(d.images.video)}" alt="Video test on ${esc(d.profile.name)}"><figcaption>${esc(d.profile.name)}: video</figcaption></figure>`).join('')}</div>`;
+}
+function traceSvg(t) {
+  const [vw, vh] = t.viewport || [400, 800];
+  const col = {human: 'var(--ink)', scripted: 'var(--acc)', simulated: '#d9534f', replay: '#7b5cd6'}[t.declared] || 'var(--mute)';
+  const lines = (t.gestures || []).filter(g => g.task !== 'feed').map(g => g.pts.length === 1 ? `<circle cx="${g.pts[0][0]}" cy="${g.pts[0][1]}" r="${vw/45}" fill="${col}"/>` :
+    `<polyline points="${g.pts.map(p => p[0] + ',' + p[1]).join(' ')}" fill="none" stroke="${col}" stroke-width="${vw/110}" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${g.pts[0][0]}" cy="${g.pts[0][1]}" r="${vw/70}" fill="${col}"/>`).join('');
+  return `<svg viewBox="0 0 ${vw} ${vh}" style="width:100%;max-height:260px;background:var(--card);border:1px solid var(--line);border-radius:12px" role="img" aria-label="Taps and swipes of session ${esc(t.id)}">${lines}</svg>`;
+}
+function behaviour() {
+  const B = D.behaviour; if (!B) return '<h2>Behaviour analysis</h2><p class="mute">No research sessions in this run.</p>';
+  const tr = D.traces || [];
+  const L = {untrusted_share: 'Gestures the browser marks untrusted', tap_ms_median: 'Tap length (ms)', tap_ms_cv: 'Tap length variation', tap_move_px_median: 'Movement during a tap (px)',
+    tap_offset_px_median: 'Distance from dot centre (px)', tap_gap_ms_median: 'Pause between taps (ms)', tap_gap_cv: 'Pause variation', contact_sizes: 'Contact sizes seen',
+    swipe_ms_median: 'Swipe length (ms)', swipe_lateral_median: 'Sideways drift (share)', swipe_sample_cv_median: 'Sample timing unevenness', type_gap_ms_median: 'Pause between letters (ms)', type_gap_cv: 'Letter pause variation'};
+  const kinds = Object.keys(B.medians_by_declared);
+  return `<h2>Behaviour analysis</h2><p class="mute">Sessions of the touch research page: a person on a physical iPhone (when recorded), and on each emulated phone the lab's script (adb input), the page's own simulated events and a replay of a recorded person. Each is classified from its measurements alone, then compared with what it really was.</p>
+  <div class="figs" style="margin:10px 0"><div class="fig"><b>${esc(B.agreement.agree)} of ${esc(B.agreement.judged)}</b><span>classified as they really were</span></div><div class="fig"><b>${esc(B.human_sessions)}</b><span>sessions by a person</span></div></div>
+  ${B.human_sessions ? '' : '<p class="note">No person has recorded a session yet, so there is no human column and no replay. Nothing here is labelled human.</p>'}
+  <h3>What it really was, and what the analyser found</h3><div class="scroll"><table><thead><tr><th>Declared</th>${B.classes.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${Object.entries(B.matrix).map(([d, r]) => `<tr><th>${esc(d)}</th>${B.classes.map(c => `<td>${r[c] ? '<b>' + esc(r[c]) + '</b>' : '0'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+  <h3>What tells them apart</h3><div class="scroll"><table><thead><tr><th>Median</th>${kinds.map(k => `<th>${esc(k)}</th>`).join('')}</tr></thead><tbody>${Object.entries(L).map(([k, l]) => `<tr><th>${esc(l)}</th>${kinds.map(d => `<td>${esc(B.medians_by_declared[d][k] ?? '—')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+  <h3>Paths, one per session</h3><p class="mute">Dots are taps, lines are swipes, drawn in each session's own screen. Dark: person. Orange: script. Red: simulated. Purple: replay.</p>
+  <div class="pads">${tr.map(t => `<div><b>${esc(t.declared)}</b> <span class="mute">${esc(t.device)}</span>${traceSvg(t)}</div>`).join('')}</div>
+  <h3>Every session</h3><div class="scroll"><table class="stack"><thead><tr><th>Session</th><th>Device</th><th>Declared</th><th>Found</th><th>Why</th></tr></thead><tbody>${B.sessions.map(r => `<tr><td>${esc(r.id)}</td><td>${esc(r.device)}</td><td>${esc(r.declared)}</td><td>${esc(r.predicted)}${r.agrees === null ? '' : (r.agrees ? ' ✓' : ' ✗')}</td><td>${esc(r.reasons.join('; '))}</td></tr>`).join('')}</tbody></table></div>
+  <p class="note">"person-like" means no machine sign was found; it is not proof of a person. iPhone and Android differ in hardware and browser, so some differences come from the device, not from who moved.</p>`;
+}
+
 function history() {
   const h = D.history || [];
   return `<h2>Test history</h2>${h.length ? `<div class="scroll"><table class="stack"><thead><tr><th>GitHub run</th><th>Result</th><th>Checks</th><th>What happened</th><th>What was changed next</th></tr></thead><tbody>${h.map(x => `<tr><td>${esc(x.run)}</td><td>${esc(x.result || '')}</td><td>${esc(x.totals ? Object.entries(x.totals).map(([k, v]) => v + ' ' + k.toLowerCase()).join(', ') : 'no results published')}</td><td>${esc(x.what_happened || x.note || '')}</td><td>${esc(x.fix || '')}</td></tr>`).join('')}</tbody></table></div>` : '<p class="mute">No earlier runs recorded.</p>'}`;
@@ -246,7 +280,7 @@ function checklist(id, f) {
 
 function show() {
   const h = (location.hash || '#overview').slice(1);
-  const fns = {overview, compare, acceptance, permissions, interaction, network, lifecycle, history, errors};
+  const fns = {overview, compare, acceptance, permissions, interaction, network, lifecycle, compat, behaviour, history, errors};
   $('#view').innerHTML = h.startsWith('device-') ? device(h.slice(7)) : (fns[h] || overview)();
   document.querySelectorAll('#nav a').forEach(a => { if (a.dataset.v !== h) a.removeAttribute('aria-current'); else a.setAttribute('aria-current', 'page'); });
   if (h.startsWith('device-')) { checklist(h.slice(7), ''); $('#filter').addEventListener('change', e => checklist(h.slice(7), e.target.value)); }
