@@ -1,0 +1,18 @@
+Building for debugging...
+[0/6] Write sources
+[0/6] Write AndroidLab-entitlement.plist
+[2/6] Write swift-version--79AA4F9932D1E87A.txt
+[4/13] Emitting module AndroidLab
+[5/16] Compiling AndroidLab RealBrowserControl.swift
+[6/16] Compiling AndroidLab SignalRows.swift
+[7/16] Compiling AndroidLab WebDriver.swift
+[8/16] Compiling AndroidLab DeviceCatalog.swift
+[9/16] Compiling AndroidLab Models.swift
+[10/16] Compiling AndroidLab PhoneControl.swift
+[11/16] Compiling AndroidLab Lab.swift
+[12/16] Compiling AndroidLab BrowserEvents.swift
+[13/16] Compiling AndroidLab DeviceBridge.swift
+[13/16] Write Objects.LinkFileList
+[14/16] Linking AndroidLab
+[15/16] Applying AndroidLab
+Build complete! (68.79s)

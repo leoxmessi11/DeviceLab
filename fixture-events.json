@@ -1,0 +1,132 @@
+[
+ {
+  "event": "register",
+  "user": "qa-user-1-1797086553",
+  "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 16_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.6 Mobile/15E148 Safari/604.1 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 1; Apple iPhone 8)"
+ },
+ {
+  "event": "settings",
+  "user": "qa-user-1-1797086553",
+  "display": "Tester 1"
+ },
+ {
+  "event": "logout",
+  "user": "qa-user-1-1797086553"
+ },
+ {
+  "event": "login",
+  "user": "qa-user-1-1797086553"
+ },
+ {
+  "event": "register",
+  "user": "qa-user-2-1797086561",
+  "ua": "Mozilla/5.0 (Linux; Android 15; SM-S938B) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/27.0 Chrome/125.0.0.0 Mobile Safari/537.36 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 2; Samsung Galaxy S25 Ultra)"
+ },
+ {
+  "event": "settings",
+  "user": "qa-user-2-1797086561",
+  "display": "Tester 2"
+ },
+ {
+  "event": "logout",
+  "user": "qa-user-2-1797086561"
+ },
+ {
+  "event": "login",
+  "user": "qa-user-2-1797086561"
+ },
+ {
+  "event": "register",
+  "user": "qa-user-3-1797086565",
+  "ua": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 3; vivo X200 Pro)"
+ },
+ {
+  "event": "settings",
+  "user": "qa-user-3-1797086565",
+  "display": "Tester 3"
+ },
+ {
+  "event": "logout",
+  "user": "qa-user-3-1797086565"
+ },
+ {
+  "event": "login",
+  "user": "qa-user-3-1797086565"
+ },
+ {
+  "event": "register",
+  "user": "qa-user-4-1797086573",
+  "ua": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 4; Google Pixel 9 Pro)"
+ },
+ {
+  "event": "settings",
+  "user": "qa-user-4-1797086573",
+  "display": "Tester 4"
+ },
+ {
+  "event": "logout",
+  "user": "qa-user-4-1797086573"
+ },
+ {
+  "event": "login",
+  "user": "qa-user-4-1797086573"
+ },
+ {
+  "event": "register",
+  "user": "qa-user-5-1797086579",
+  "ua": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 5; Xiaomi 15 Ultra)"
+ },
+ {
+  "event": "settings",
+  "user": "qa-user-5-1797086579",
+  "display": "Tester 5"
+ },
+ {
+  "event": "logout",
+  "user": "qa-user-5-1797086579"
+ },
+ {
+  "event": "login",
+  "user": "qa-user-5-1797086579"
+ },
+ {
+  "event": "form",
+  "fields": {
+   "name": "Ada",
+   "email": "ada@example.com",
+   "topic": "Bug",
+   "agree": "yes",
+   "message": "Hello from device 3"
+  }
+ },
+ {
+  "event": "upload",
+  "content_type": "multipart/form-data",
+  "bytes": 206,
+  "contains_payload": true
+ },
+ {
+  "event": "form",
+  "fields": {
+   "name": "Grace gen-form",
+   "email": "grace@example.com",
+   "topic": "General"
+  }
+ },
+ {
+  "event": "form",
+  "fields": {
+   "name": "Grace safarimacctl",
+   "email": "grace@example.com",
+   "topic": "General"
+  }
+ },
+ {
+  "event": "form",
+  "fields": {
+   "name": "Grace safarisimctl",
+   "email": "grace@example.com",
+   "topic": "General"
+  }
+ }
+]

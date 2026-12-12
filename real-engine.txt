@@ -1,0 +1,4 @@
+driver: /usr/local/share/chromedriver-mac-arm64/chromedriver
+ChromeDriver 158.0.8127.107 (03768130ff041b65ae5b9ec12e4f1902756ffb44-refs/branch-heads/8127@{#2963})
+Google Chrome 158.0.8127.108 
+{"value":{"build":{"version":"158.0.8127.107 (03768130ff041b65ae5b9ec12e4f1902756ffb44-refs/branch-heads/8127@{#2963})"},"message":"ChromeDriver ready for new sessions.","os":{"arch":"arm64","name":"Mac OS X","version":"15.8.3"},"ready":true}}

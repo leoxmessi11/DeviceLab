@@ -1,0 +1,278 @@
+{
+  "devices" : [
+    {
+      "architecture" : "arm64",
+      "deviceId" : "AD54B4A4-1DA5-4A6E-9046-C4506DFA7559",
+      "deviceName" : "iPhone 17 Pro",
+      "modelName" : "iPhone 17 Pro",
+      "osBuildNumber" : "23C54",
+      "osVersion" : "26.2",
+      "platform" : "iOS Simulator"
+    }
+  ],
+  "testNodes" : [
+    {
+      "children" : [
+        {
+          "children" : [
+            {
+              "children" : [
+                {
+                  "duration" : "1s",
+                  "durationInSeconds" : 1.0443289279937744,
+                  "name" : "test01_FiveIndependentConfigurations()",
+                  "nodeIdentifier" : "DeviceLabQATests/test01_FiveIndependentConfigurations()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/DeviceLabHost/DeviceLabTests/DeviceLabQATests/test01_FiveIndependentConfigurations",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "10s",
+                  "durationInSeconds" : 10.340909957885742,
+                  "name" : "test02_WebsiteDetectionAllDevices()",
+                  "nodeIdentifier" : "DeviceLabQATests/test02_WebsiteDetectionAllDevices()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/DeviceLabHost/DeviceLabTests/DeviceLabQATests/test02_WebsiteDetectionAllDevices",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "2s",
+                  "durationInSeconds" : 2.992018938064575,
+                  "name" : "test03_StorageIsolation()",
+                  "nodeIdentifier" : "DeviceLabQATests/test03_StorageIsolation()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/DeviceLabHost/DeviceLabTests/DeviceLabQATests/test03_StorageIsolation",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "33s",
+                  "durationInSeconds" : 33.632920026779175,
+                  "name" : "test04_AccountsOnEachDevice()",
+                  "nodeIdentifier" : "DeviceLabQATests/test04_AccountsOnEachDevice()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/DeviceLabHost/DeviceLabTests/DeviceLabQATests/test04_AccountsOnEachDevice",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "10s",
+                  "durationInSeconds" : 10.35529100894928,
+                  "name" : "test05_Interactivity()",
+                  "nodeIdentifier" : "DeviceLabQATests/test05_Interactivity()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/DeviceLabHost/DeviceLabTests/DeviceLabQATests/test05_Interactivity",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "14s",
+                  "durationInSeconds" : 14.35770308971405,
+                  "name" : "test06_NetworkProfilesAndSettings()",
+                  "nodeIdentifier" : "DeviceLabQATests/test06_NetworkProfilesAndSettings()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/DeviceLabHost/DeviceLabTests/DeviceLabQATests/test06_NetworkProfilesAndSettings",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "13s",
+                  "durationInSeconds" : 13.963899970054626,
+                  "name" : "test07_ClaudeToolCommands()",
+                  "nodeIdentifier" : "DeviceLabQATests/test07_ClaudeToolCommands()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/DeviceLabHost/DeviceLabTests/DeviceLabQATests/test07_ClaudeToolCommands",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "2s",
+                  "durationInSeconds" : 2.0371280908584595,
+                  "name" : "test08_ClaudeControlLoop()",
+                  "nodeIdentifier" : "DeviceLabQATests/test08_ClaudeControlLoop()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/DeviceLabHost/DeviceLabTests/DeviceLabQATests/test08_ClaudeControlLoop",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "14s",
+                  "durationInSeconds" : 14.110931038856506,
+                  "name" : "test09_CompatibilityAndPerformance()",
+                  "nodeIdentifier" : "DeviceLabQATests/test09_CompatibilityAndPerformance()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/DeviceLabHost/DeviceLabTests/DeviceLabQATests/test09_CompatibilityAndPerformance",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "1s",
+                  "durationInSeconds" : 1.054813027381897,
+                  "name" : "test10_PrivacyAndSecurity()",
+                  "nodeIdentifier" : "DeviceLabQATests/test10_PrivacyAndSecurity()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/DeviceLabHost/DeviceLabTests/DeviceLabQATests/test10_PrivacyAndSecurity",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "17s",
+                  "durationInSeconds" : 17.926558017730713,
+                  "name" : "test11_ScreensRender()",
+                  "nodeIdentifier" : "DeviceLabQATests/test11_ScreensRender()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/DeviceLabHost/DeviceLabTests/DeviceLabQATests/test11_ScreensRender",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "14s",
+                  "durationInSeconds" : 14.878377914428711,
+                  "name" : "test12_PerDeviceNetworkRoutes()",
+                  "nodeIdentifier" : "DeviceLabQATests/test12_PerDeviceNetworkRoutes()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/DeviceLabHost/DeviceLabTests/DeviceLabQATests/test12_PerDeviceNetworkRoutes",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "1m 20s",
+                  "durationInSeconds" : 80.52650797367096,
+                  "name" : "test13_RealEngineAndSignalReport()",
+                  "nodeIdentifier" : "DeviceLabQATests/test13_RealEngineAndSignalReport()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/DeviceLabHost/DeviceLabTests/DeviceLabQATests/test13_RealEngineAndSignalReport",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "5s",
+                  "durationInSeconds" : 5.652209997177124,
+                  "name" : "test14_ClaudeSafetyAndPermissions()",
+                  "nodeIdentifier" : "DeviceLabQATests/test14_ClaudeSafetyAndPermissions()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/DeviceLabHost/DeviceLabTests/DeviceLabQATests/test14_ClaudeSafetyAndPermissions",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "2s",
+                  "durationInSeconds" : 2.3280199766159058,
+                  "name" : "test15_ClaudeLoopRobustness()",
+                  "nodeIdentifier" : "DeviceLabQATests/test15_ClaudeLoopRobustness()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/DeviceLabHost/DeviceLabTests/DeviceLabQATests/test15_ClaudeLoopRobustness",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.46s",
+                  "durationInSeconds" : 0.456184983253479,
+                  "name" : "test16_DatesFollowTheDeviceTimeZone()",
+                  "nodeIdentifier" : "DeviceLabQATests/test16_DatesFollowTheDeviceTimeZone()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/DeviceLabHost/DeviceLabTests/DeviceLabQATests/test16_DatesFollowTheDeviceTimeZone",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "17s",
+                  "durationInSeconds" : 17.019652009010315,
+                  "name" : "test17_DialogsPopupsAndDownloads()",
+                  "nodeIdentifier" : "DeviceLabQATests/test17_DialogsPopupsAndDownloads()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/DeviceLabHost/DeviceLabTests/DeviceLabQATests/test17_DialogsPopupsAndDownloads",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "9s",
+                  "durationInSeconds" : 9.818709015846252,
+                  "name" : "test18_GuardsAndHousekeeping()",
+                  "nodeIdentifier" : "DeviceLabQATests/test18_GuardsAndHousekeeping()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/DeviceLabHost/DeviceLabTests/DeviceLabQATests/test18_GuardsAndHousekeeping",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "11s",
+                  "durationInSeconds" : 11.3838529586792,
+                  "name" : "test19_AndroidPhoneLink()",
+                  "nodeIdentifier" : "DeviceLabQATests/test19_AndroidPhoneLink()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/DeviceLabHost/DeviceLabTests/DeviceLabQATests/test19_AndroidPhoneLink",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "20s",
+                  "durationInSeconds" : 20.241303086280823,
+                  "name" : "test20_SiteOwnerAuthorization()",
+                  "nodeIdentifier" : "DeviceLabQATests/test20_SiteOwnerAuthorization()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/DeviceLabHost/DeviceLabTests/DeviceLabQATests/test20_SiteOwnerAuthorization",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "57s",
+                  "durationInSeconds" : 57.624061942100525,
+                  "name" : "test21_FiveGenuineEnvironments()",
+                  "nodeIdentifier" : "DeviceLabQATests/test21_FiveGenuineEnvironments()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/DeviceLabHost/DeviceLabTests/DeviceLabQATests/test21_FiveGenuineEnvironments",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "3s",
+                  "durationInSeconds" : 3.628791093826294,
+                  "name" : "test22_RealClaudeAPI()",
+                  "nodeIdentifier" : "DeviceLabQATests/test22_RealClaudeAPI()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/DeviceLabHost/DeviceLabTests/DeviceLabQATests/test22_RealClaudeAPI",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "7s",
+                  "durationInSeconds" : 7.536509990692139,
+                  "name" : "test23_ClaudeStreamingAndKey()",
+                  "nodeIdentifier" : "DeviceLabQATests/test23_ClaudeStreamingAndKey()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/DeviceLabHost/DeviceLabTests/DeviceLabQATests/test23_ClaudeStreamingAndKey",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.17s",
+                  "durationInSeconds" : 0.16549408435821533,
+                  "name" : "test24_SafariInspectionAndReportRules()",
+                  "nodeIdentifier" : "DeviceLabQATests/test24_SafariInspectionAndReportRules()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/DeviceLabHost/DeviceLabTests/DeviceLabQATests/test24_SafariInspectionAndReportRules",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "13s",
+                  "durationInSeconds" : 13.32119596004486,
+                  "name" : "test25_DeviceIdentitySimulation()",
+                  "nodeIdentifier" : "DeviceLabQATests/test25_DeviceIdentitySimulation()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/DeviceLabHost/DeviceLabTests/DeviceLabQATests/test25_DeviceIdentitySimulation",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.11s",
+                  "durationInSeconds" : 0.10899507999420166,
+                  "name" : "test99_WriteReport()",
+                  "nodeIdentifier" : "DeviceLabQATests/test99_WriteReport()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/DeviceLabHost/DeviceLabTests/DeviceLabQATests/test99_WriteReport",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                }
+              ],
+              "name" : "DeviceLabQATests",
+              "nodeIdentifierURL" : "test://com.apple.xcode/DeviceLabHost/DeviceLabTests/DeviceLabQATests",
+              "nodeType" : "Test Suite",
+              "result" : "Passed"
+            }
+          ],
+          "name" : "DeviceLabTests",
+          "nodeIdentifierURL" : "test://com.apple.xcode/DeviceLabHost/DeviceLabTests",
+          "nodeType" : "Unit test bundle",
+          "result" : "Passed"
+        }
+      ],
+      "name" : "DeviceLabHost",
+      "nodeType" : "Test Plan",
+      "result" : "Passed"
+    }
+  ],
+  "testPlanConfigurations" : [
+    {
+      "configurationId" : "1",
+      "configurationName" : "Test Scheme Action"
+    }
+  ]
+}
