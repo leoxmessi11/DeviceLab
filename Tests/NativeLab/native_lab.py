@@ -26,6 +26,7 @@ port 8765, and (for Chrome) ChromeDriver 113 at --chromedriver.
 """
 import argparse
 import json
+import contextlib
 import math
 import os
 import re
@@ -1082,6 +1083,21 @@ class Device:
         finally:
             http(base, None, method="DELETE", timeout=60)
 
+    @contextlib.contextmanager
+    def no_keyboard(self):
+        """Turns the on-screen keyboard off while the lab types, then back on. Typed keys then go straight to the page;
+        a keyboard set to another language (for example Chinese pinyin on the Xiaomi profile) would hold them back."""
+        ime = self.sh("settings get secure default_input_method")[1].strip()
+        self.data.setdefault("keyboard_off_while_typing", []).append(ime)
+        if ime and ime != "null":
+            self.sh("ime disable %s" % ime)
+            time.sleep(1)
+        try:
+            yield
+        finally:
+            if ime and ime != "null":
+                self.sh("ime enable %s; ime set %s" % (ime, ime))
+
     def tap_ids(self, ids, seconds=4):
         """Taps the first visible button whose resource id ends with one of ids (in that order of preference). Returns what it tapped."""
         done, t0 = [], time.time()
@@ -1163,7 +1179,8 @@ class Device:
                 self.sh("input swipe %d %d %d %d 250" % (a[0], a[1], b[0], b[1])); time.sleep(1.2)
             if self.research_wait_step(mode, "typing", 5):
                 time.sleep(1.5)   # the page puts the cursor in the box itself in automated runs (a tap could land on the button)
-                self.sh("input text 'the%squick%sbrown%sfox%sjumps'"); time.sleep(1)
+                with self.no_keyboard():
+                    self.sh("input text 'the%squick%sbrown%sfox%sjumps'"); time.sleep(1)
                 self.sh("input keyevent 66")
             done[mode] = self.research_wait_step(mode, "done", 15)
         except Exception as e:  # noqa: BLE001
@@ -1231,7 +1248,8 @@ class Device:
                     for ch, k in zip("the quick brown fox jumps", ins or [[0]] * 25):
                         cmds.append("sleep %.3f" % (max(0.0, min(2.0, (k[0] - prev) / 1000.0)))); prev = k[0]
                         cmds.append("input text '%s'" % ("%s" if ch == " " else ch))
-                    self.sh("; ".join(cmds), timeout=120)
+                    with self.no_keyboard():
+                        self.sh("; ".join(cmds), timeout=120)
                     self.sh("input keyevent 66")
                 done[mode] = self.research_wait_step(mode, "done", 15)
                 self.data["research_replay"] = {"source_session": src.get("id"), "gestures_played": played, "feed": feed_note or "replayed from the recorded touch paths",

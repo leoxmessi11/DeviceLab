@@ -163,6 +163,9 @@ jobs:
           python3 app/Tests/NativeLab/native_lab.py --apk none --out all --merge $(ls all/*/native-lab.json | grep -v older-run) > all/native-lab-console.txt 2>&1
           echo "$?" > all/native-lab-exit.txt
           cat all/native-lab-console.txt | cut -c1-400
+          # behaviour analysis: every research session of this run, plus the sessions a person recorded
+          python3 -I app/Tests/Research/analyse.py --sessions app/Docs/qa/research/human-sessions.json all/native-lab.json \
+            --out all/behaviour.json --markdown all/BEHAVIOUR_REPORT.md || echo "behaviour analysis did not run"
           cd app && git log -1 --format='%H %s' > ../all/commit.txt
 
       - name: Publish all five to the ci-results-native branch

@@ -93,7 +93,10 @@ def resample(pts, vw, vh, n=16):
 
 
 def features(s):
-    vw, vh = (s.get("env") or {}).get("viewport") or [400, 800]
+    vw, vh = (s.get("env") or {}).get("viewport") or [0, 0]
+    if not vw or not vh:   # a page opened while the browser was still starting can report 0; the first touch has the size
+        c = s.get("calib") or {}
+        vw, vh = c.get("vw") or 400, c.get("vh") or 800
     g = [x for x in s["gestures"] if x.get("task") in ("taps", "swipes", "feed")]
     taps = [x for x in g if x["task"] == "taps" and x.get("end") == "up"]
     swipes = [x for x in g if x["task"] == "swipes" and x.get("end") == "up" and len(x["pts"]) >= 2]
