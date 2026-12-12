@@ -1,28 +1,28 @@
-Executed 25 tests, with 0 failures (0 unexpected) in 300.559 (300.613) seconds
-Executed 25 tests, with 0 failures (0 unexpected) in 300.559 (300.615) seconds
-Executed 25 tests, with 0 failures (0 unexpected) in 300.559 (300.617) seconds
-Test Case '-[DeviceLabTests.DeviceLabQATests test01_FiveIndependentConfigurations]' passed (0.994 seconds).
-Test Case '-[DeviceLabTests.DeviceLabQATests test02_WebsiteDetectionAllDevices]' passed (7.917 seconds).
-Test Case '-[DeviceLabTests.DeviceLabQATests test03_StorageIsolation]' passed (2.245 seconds).
-Test Case '-[DeviceLabTests.DeviceLabQATests test04_AccountsOnEachDevice]' passed (32.041 seconds).
-Test Case '-[DeviceLabTests.DeviceLabQATests test05_Interactivity]' passed (7.012 seconds).
-Test Case '-[DeviceLabTests.DeviceLabQATests test06_NetworkProfilesAndSettings]' passed (11.735 seconds).
-Test Case '-[DeviceLabTests.DeviceLabQATests test07_ClaudeToolCommands]' passed (9.971 seconds).
-Test Case '-[DeviceLabTests.DeviceLabQATests test08_ClaudeControlLoop]' passed (1.664 seconds).
-Test Case '-[DeviceLabTests.DeviceLabQATests test09_CompatibilityAndPerformance]' passed (11.015 seconds).
-Test Case '-[DeviceLabTests.DeviceLabQATests test10_PrivacyAndSecurity]' passed (0.438 seconds).
-Test Case '-[DeviceLabTests.DeviceLabQATests test11_ScreensRender]' passed (15.062 seconds).
-Test Case '-[DeviceLabTests.DeviceLabQATests test12_PerDeviceNetworkRoutes]' passed (13.686 seconds).
-Test Case '-[DeviceLabTests.DeviceLabQATests test13_RealEngineAndSignalReport]' passed (58.556 seconds).
-Test Case '-[DeviceLabTests.DeviceLabQATests test14_ClaudeSafetyAndPermissions]' passed (4.563 seconds).
-Test Case '-[DeviceLabTests.DeviceLabQATests test15_ClaudeLoopRobustness]' passed (1.719 seconds).
-Test Case '-[DeviceLabTests.DeviceLabQATests test16_DatesFollowTheDeviceTimeZone]' passed (0.428 seconds).
-Test Case '-[DeviceLabTests.DeviceLabQATests test17_DialogsPopupsAndDownloads]' passed (16.349 seconds).
-Test Case '-[DeviceLabTests.DeviceLabQATests test18_GuardsAndHousekeeping]' passed (9.102 seconds).
-Test Case '-[DeviceLabTests.DeviceLabQATests test19_AndroidPhoneLink]' passed (11.213 seconds).
-Test Case '-[DeviceLabTests.DeviceLabQATests test20_SiteOwnerAuthorization]' passed (19.619 seconds).
-Test Case '-[DeviceLabTests.DeviceLabQATests test21_FiveGenuineEnvironments]' passed (55.067 seconds).
-Test Case '-[DeviceLabTests.DeviceLabQATests test22_RealClaudeAPI]' passed (2.282 seconds).
-Test Case '-[DeviceLabTests.DeviceLabQATests test23_ClaudeStreamingAndKey]' passed (7.704 seconds).
-Test Case '-[DeviceLabTests.DeviceLabQATests test24_SafariInspectionAndReportRules]' passed (0.072 seconds).
-Test Case '-[DeviceLabTests.DeviceLabQATests test99_WriteReport]' passed (0.105 seconds).
+Executed 25 tests, with 0 failures (0 unexpected) in 330.983 (331.021) seconds
+Executed 25 tests, with 0 failures (0 unexpected) in 330.983 (331.023) seconds
+Executed 25 tests, with 0 failures (0 unexpected) in 330.983 (331.024) seconds
+Test Case '-[DeviceLabTests.DeviceLabQATests test01_FiveIndependentConfigurations]' passed (1.090 seconds).
+Test Case '-[DeviceLabTests.DeviceLabQATests test02_WebsiteDetectionAllDevices]' passed (11.153 seconds).
+Test Case '-[DeviceLabTests.DeviceLabQATests test03_StorageIsolation]' passed (2.735 seconds).
+Test Case '-[DeviceLabTests.DeviceLabQATests test04_AccountsOnEachDevice]' passed (38.164 seconds).
+Test Case '-[DeviceLabTests.DeviceLabQATests test05_Interactivity]' passed (9.358 seconds).
+Test Case '-[DeviceLabTests.DeviceLabQATests test06_NetworkProfilesAndSettings]' passed (13.179 seconds).
+Test Case '-[DeviceLabTests.DeviceLabQATests test07_ClaudeToolCommands]' passed (12.908 seconds).
+Test Case '-[DeviceLabTests.DeviceLabQATests test08_ClaudeControlLoop]' passed (2.168 seconds).
+Test Case '-[DeviceLabTests.DeviceLabQATests test09_CompatibilityAndPerformance]' passed (13.363 seconds).
+Test Case '-[DeviceLabTests.DeviceLabQATests test10_PrivacyAndSecurity]' passed (0.404 seconds).
+Test Case '-[DeviceLabTests.DeviceLabQATests test11_ScreensRender]' passed (16.073 seconds).
+Test Case '-[DeviceLabTests.DeviceLabQATests test12_PerDeviceNetworkRoutes]' passed (16.784 seconds).
+Test Case '-[DeviceLabTests.DeviceLabQATests test13_RealEngineAndSignalReport]' passed (67.248 seconds).
+Test Case '-[DeviceLabTests.DeviceLabQATests test14_ClaudeSafetyAndPermissions]' passed (3.402 seconds).
+Test Case '-[DeviceLabTests.DeviceLabQATests test15_ClaudeLoopRobustness]' passed (1.499 seconds).
+Test Case '-[DeviceLabTests.DeviceLabQATests test16_DatesFollowTheDeviceTimeZone]' passed (0.298 seconds).
+Test Case '-[DeviceLabTests.DeviceLabQATests test17_DialogsPopupsAndDownloads]' passed (15.770 seconds).
+Test Case '-[DeviceLabTests.DeviceLabQATests test18_GuardsAndHousekeeping]' passed (9.764 seconds).
+Test Case '-[DeviceLabTests.DeviceLabQATests test19_AndroidPhoneLink]' passed (11.611 seconds).
+Test Case '-[DeviceLabTests.DeviceLabQATests test20_SiteOwnerAuthorization]' passed (19.191 seconds).
+Test Case '-[DeviceLabTests.DeviceLabQATests test21_FiveGenuineEnvironments]' passed (54.949 seconds).
+Test Case '-[DeviceLabTests.DeviceLabQATests test22_RealClaudeAPI]' passed (2.538 seconds).
+Test Case '-[DeviceLabTests.DeviceLabQATests test23_ClaudeStreamingAndKey]' passed (7.257 seconds).
+Test Case '-[DeviceLabTests.DeviceLabQATests test24_SafariInspectionAndReportRules]' passed (0.057 seconds).
+Test Case '-[DeviceLabTests.DeviceLabQATests test99_WriteReport]' passed (0.021 seconds).
