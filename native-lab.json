@@ -1,0 +1,8058 @@
+{
+ "started": 1797102551.4585009,
+ "finished": 1797103526.5105257,
+ "image": "system-images;android-34;google_apis;x86_64",
+ "concurrency": {
+  "online_at_once": [
+   "emulator-5554"
+  ],
+  "test_runs": 1,
+  "seconds_all_test_runs_overlapped": 0.0,
+  "while_testing": {
+   "online_at_once": [
+    "emulator-5554"
+   ],
+   "test_runs": 0,
+   "seconds_all_test_runs_overlapped": 0.0
+  }
+ },
+ "machine": {
+  "cores": 4,
+  "load": [
+   3.54052734375,
+   2.32373046875,
+   1.4306640625
+  ],
+  "host": "runnervmdxvd2",
+  "runner": "GitHub Actions 1000000293",
+  "job": "phone",
+  "emulator_memory_mb": 4096,
+  "emulator_cores": 3
+ },
+ "mode": "one phone on this machine",
+ "devices": {
+  "samsung": {
+   "profile": {
+    "id": "samsung",
+    "name": "Samsung Galaxy S25 Ultra",
+    "maker": "Samsung",
+    "width": 1440,
+    "height": 3120,
+    "density": 600,
+    "locale": "ko-KR",
+    "tz": "Asia/Seoul",
+    "city": "Seoul",
+    "lat": 37.5665,
+    "lon": 126.978,
+    "os_of_real_phone": "Android 15 (One UI 7)"
+   },
+   "serial": "emulator-5554",
+   "avd": "native-samsung",
+   "photo_setup": {
+    "insert": "",
+    "write": "",
+    "uri": "content://media/external_primary/images/media/1000000018",
+    "listed": "Row: 0 _display_name=devicelab-test-samsung.png, _size=157"
+   },
+   "system": {
+    "wm_size": "Physical size: 1080x2400\nOverride size: 1440x3120",
+    "wm_density": "Physical density: 420\nOverride density: 600",
+    "timezone_prop": "Asia/Seoul",
+    "locale_prop": "ko-KR",
+    "timezone_command": "Arg ManualTimeZoneSuggestion{mZoneId=Asia/Seoul, mDebugInfo=[Command line injection]} injected.",
+    "android": "14",
+    "sdk": "34",
+    "model": "sdk_gphone64_x86_64",
+    "manufacturer": "Google",
+    "qemu": "1"
+   },
+   "fingerprint_enrolment": {
+    "pin": "1234 (test PIN set with locksettings)",
+    "rounds": [
+     {
+      "texts": [
+       "Re-enter your PIN",
+       "Enter your device PIN to continue"
+      ],
+      "did": "typed the test PIN"
+     },
+     {
+      "texts": [
+       "Set up Pixel Imprint",
+       "Use your fingerprint to unlock your device or verify it\u2019s you, like when you sign in to apps or approve a purchase",
+       "How it works",
+       "Pixel Imprint creates a unique model of your fingerprint to verify it\u2019s you. To create this fingerprint model during setup, you will take images of your fingerprint from different positions.",
+       "MORE"
+      ],
+      "did": "tapped 'MORE'"
+     },
+     {
+      "texts": [
+       "Pixel Imprint creates a unique model of your fingerprint to verify it\u2019s you. To create this fingerprint model during setup, you will take images of your fingerprint from different positions.",
+       "When you use Pixel Imprint, images are used to update your fingerprint model. Images used to create your fingerprint model are never stored, but the fingerprint model is stored securely on your phone and never leaves the phone. All processing occurs securely on your phone.",
+       "You\u2019re in control",
+       "You can delete your fingerprint model, or turn off Pixel Imprint at any time in Settings. Fingerprint models are stored on the phone until you delete them.",
+       "Keep in mind",
+       "Your phone can be unlocked when you don\u2019t intend to, like if someone holds it up to your finger.",
+       "Learn more about Pixel fingerprint unlock at g.co/pixel/fingerprintunlock.",
+       "NO THANKS",
+       "I AGREE"
+      ],
+      "did": "tapped 'I AGREE'"
+     },
+     {
+      "texts": [
+       "Touch the sensor",
+       "It\u2019s on the back of your phone. Use your index finger.",
+       "DO IT LATER"
+      ],
+      "did": "pressed the virtual sensor with finger 1 (press 1)"
+     },
+     {
+      "texts": [
+       "Lift, then touch again",
+       "Put your finger on the sensor and lift after you feel a vibration",
+       "DO IT LATER"
+      ],
+      "did": "pressed the virtual sensor with finger 1 (press 2)"
+     },
+     {
+      "texts": [
+       "Lift, then touch again",
+       "Keep lifting your finger to add the different parts of your fingerprint",
+       "Lift finger, then touch sensor again",
+       "DO IT LATER"
+      ],
+      "did": "pressed the virtual sensor with finger 1 (press 3)"
+     },
+     {
+      "texts": [
+       "Fingerprint added",
+       "Now you can use your fingerprint to unlock your phone or verify it\u2019s you, like when you sign in to apps or approve a purchase",
+       "ADD ANOTHER",
+       "DONE"
+      ],
+      "did": "tapped 'DONE'"
+     }
+    ],
+    "set_pin": "Pin set to '1234'",
+    "start": "Starting: Intent { act=android.settings.FINGERPRINT_ENROLL }",
+    "virtual_sensor_presses": 3,
+    "enrolled_fingers": 1,
+    "settings_language_reset": ""
+   },
+   "fingerprint_enrolled": true,
+   "permission_prompts": [
+    {
+     "prompt": "DeviceLab Probe\uc5d0\uc11c \uc0ac\uc9c4\uc744 \ucd2c\uc601\ud558\uace0 \ub3d9\uc601\uc0c1\uc744 \ub179\ud654\ud558\ub3c4\ub85d \ud5c8\uc6a9\ud558\uc2dc\uaca0\uc2b5\ub2c8\uae4c?",
+     "tapped": "\uc571 \uc0ac\uc6a9 \uc911\uc5d0\ub9cc \ud5c8\uc6a9"
+    },
+    {
+     "prompt": "DeviceLab Probe\uc5d0\uc11c \ub0b4 \uae30\uae30\uc758 \uc704\uce58 \uc815\ubcf4\uc5d0 \uc561\uc138\uc2a4\ud558\ub3c4\ub85d \ud5c8\uc6a9\ud558\uc2dc\uaca0\uc2b5\ub2c8\uae4c?",
+     "tapped": "\uc571 \uc0ac\uc6a9 \uc911\uc5d0\ub9cc \ud5c8\uc6a9"
+    },
+    {
+     "prompt": "DeviceLab Probe\uc5d0\uc11c \uc624\ub514\uc624\ub97c \ub179\uc74c\ud558\ub3c4\ub85d \ud5c8\uc6a9\ud558\uc2dc\uaca0\uc2b5\ub2c8\uae4c?",
+     "tapped": "\uc571 \uc0ac\uc6a9 \uc911\uc5d0\ub9cc \ud5c8\uc6a9"
+    },
+    {
+     "prompt": "DeviceLab Probe\uc5d0\uc11c \ub0b4 \uc2e0\uccb4 \ud65c\ub3d9 \uc815\ubcf4\uc5d0 \uc561\uc138\uc2a4\ud558\ub3c4\ub85d \ud5c8\uc6a9\ud558\uc2dc\uaca0\uc2b5\ub2c8\uae4c?",
+     "tapped": "\ud5c8\uc6a9"
+    },
+    {
+     "prompt": "DeviceLab Probe\uc5d0\uc11c \ub0b4 \uc5f0\ub77d\ucc98\uc5d0 \uc561\uc138\uc2a4\ud558\ub3c4\ub85d \ud5c8\uc6a9\ud558\uc2dc\uaca0\uc2b5\ub2c8\uae4c?",
+     "tapped": "\ud5c8\uc6a9"
+    },
+    {
+     "prompt": "DeviceLab Probe\uc5d0\uc11c \uadfc\ucc98\uc5d0 \uc788\ub294 \uae30\uae30\ub97c \ucc3e\uc544 \uc5f0\uacb0\ud558\uace0 \uae30\uae30 \uac04 \uc0c1\ub300\uc801 \uc704\uce58\ub97c \ud30c\uc545\ud558\ub3c4\ub85d \ud5c8\uc6a9\ud558\uc2dc\uaca0\uc2b5\ub2c8\uae4c?",
+     "tapped": "\ud5c8\uc6a9"
+    },
+    {
+     "prompt": "DeviceLab Probe\uc5d0\uc11c \uc54c\ub9bc\uc744 \ubcf4\ub0b4\ub3c4\ub85d \ud5c8\uc6a9\ud558\uc2dc\uaca0\uc2b5\ub2c8\uae4c?",
+     "tapped": "\ud5c8\uc6a9"
+    },
+    {
+     "prompt": "DeviceLab Probe\uc5d0\uc11c \uae30\uae30\uc758 \uc0ac\uc9c4\uacfc \ub3d9\uc601\uc0c1\uc5d0 \uc561\uc138\uc2a4\ud558\ub3c4\ub85d \ud5c8\uc6a9\ud558\uc2dc\uaca0\uc2b5\ub2c8\uae4c?",
+     "tapped": "\ubaa8\ub450 \ud5c8\uc6a9"
+    },
+    {
+     "prompt": "DeviceLab Probe\uc5d0\uc11c \uc0dd\uccb4 \uc2e0\ud638\uc5d0 \uad00\ud55c \uc13c\uc11c \ub370\uc774\ud130\uc5d0 \uc561\uc138\uc2a4\ud558\ub3c4\ub85d \ud5c8\uc6a9\ud558\uc2dc\uaca0\uc2b5\ub2c8\uae4c?",
+     "tapped": "\uc571 \uc0ac\uc6a9 \uc911\uc5d0\ub9cc \ud5c8\uc6a9"
+    }
+   ],
+   "runtime_granted_by": {
+    "CAMERA": "Android's prompt, tapped by the lab's script",
+    "RECORD_AUDIO": "Android's prompt, tapped by the lab's script",
+    "ACCESS_FINE_LOCATION": "Android's prompt, tapped by the lab's script",
+    "ACCESS_COARSE_LOCATION": "Android's prompt, tapped by the lab's script",
+    "READ_MEDIA_IMAGES": "Android's prompt, tapped by the lab's script",
+    "READ_CONTACTS": "Android's prompt, tapped by the lab's script",
+    "WRITE_CONTACTS": "Android's prompt, tapped by the lab's script",
+    "POST_NOTIFICATIONS": "Android's prompt, tapped by the lab's script",
+    "BLUETOOTH_CONNECT": "Android's prompt, tapped by the lab's script",
+    "BLUETOOTH_SCAN": "Android's prompt, tapped by the lab's script",
+    "NEARBY_WIFI_DEVICES": "Android's prompt, tapped by the lab's script",
+    "ACTIVITY_RECOGNITION": "Android's prompt, tapped by the lab's script",
+    "BODY_SENSORS": "Android's prompt, tapped by the lab's script"
+   },
+   "health_permission_path": {
+    "prompts": [
+     {
+      "prompt": "\ud5ec\uc2a4\u00a0\ucee4\ub125\ud2b8 \uc2dc\uc791\ud558\uae30",
+      "tapped": null
+     }
+    ],
+    "granted_by": "the lab's 'pm grant' command (Health Connect's screen was not completed by script)",
+    "granted": [
+     "android.permission.health.WRITE_HEART_RATE",
+     "android.permission.health.WRITE_SLEEP",
+     "android.permission.health.WRITE_STEPS",
+     "android.permission.health.WRITE_EXERCISE",
+     "android.permission.health.READ_EXERCISE",
+     "android.permission.health.READ_SLEEP",
+     "android.permission.health.READ_STEPS",
+     "android.permission.health.READ_HEART_RATE"
+    ]
+   },
+   "granted": {
+    "android.permission.INTERNET": true,
+    "android.permission.CHANGE_WIFI_STATE": true,
+    "android.permission.ACCESS_NETWORK_STATE": true,
+    "android.permission.ACCESS_WIFI_STATE": true,
+    "android.permission.USE_BIOMETRIC": true,
+    "android.permission.health.WRITE_HEART_RATE": true,
+    "android.permission.POST_NOTIFICATIONS": true,
+    "android.permission.ACCESS_FINE_LOCATION": true,
+    "android.permission.health.WRITE_SLEEP": true,
+    "android.permission.health.WRITE_STEPS": true,
+    "android.permission.BODY_SENSORS": true,
+    "android.permission.READ_MEDIA_VISUAL_USER_SELECTED": true,
+    "android.permission.NEARBY_WIFI_DEVICES": true,
+    "android.permission.BLUETOOTH_CONNECT": true,
+    "android.permission.ACCESS_COARSE_LOCATION": true,
+    "android.permission.READ_MEDIA_IMAGES": true,
+    "android.permission.WRITE_CONTACTS": true,
+    "android.permission.CAMERA": true,
+    "android.permission.health.WRITE_EXERCISE": true,
+    "android.permission.health.READ_EXERCISE": true,
+    "android.permission.health.READ_SLEEP": true,
+    "android.permission.health.READ_STEPS": true,
+    "android.permission.ACTIVITY_RECOGNITION": true,
+    "android.permission.RECORD_AUDIO": true,
+    "android.permission.READ_CONTACTS": true,
+    "android.permission.BLUETOOTH_SCAN": true,
+    "android.permission.health.READ_HEART_RATE": true
+   },
+   "report": {
+    "device": {
+     "manufacturer": "Google",
+     "brand": "google",
+     "model": "sdk_gphone64_x86_64",
+     "device": "emu64xa",
+     "product": "sdk_gphone64_x86_64",
+     "hardware": "ranchu",
+     "board": "goldfish_x86_64",
+     "fingerprint": "google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.050/12077443:userdebug/dev-keys",
+     "android_version": "14",
+     "sdk": 34,
+     "security_patch": "2023-09-05",
+     "abis": [
+      "x86_64",
+      "arm64-v8a"
+     ],
+     "cpu_cores": 3,
+     "kernel": "6.1.23-android14-4-00257-g7e35917775b8-ab9964412",
+     "vm": "2.1.0",
+     "soc": "AOSP ranchu",
+     "features": [
+      "touchscreen.multitouch=true",
+      "camera.any=true",
+      "microphone=true",
+      "location.gps=true",
+      "bluetooth=true",
+      "bluetooth_le=true",
+      "wifi=true",
+      "telephony=true",
+      "fingerprint=true",
+      "biometrics.face=true",
+      "nfc=false",
+      "sensor.accelerometer=true",
+      "sensor.gyroscope=true",
+      "sensor.compass=true",
+      "sensor.light=true",
+      "sensor.proximity=true",
+      "sensor.stepcounter=false",
+      "sensor.heartrate=false"
+     ],
+     "ms": 3
+    },
+    "profile": "Samsung Galaxy S25 Ultra profile",
+    "started": 1797102998847,
+    "app": "DeviceLab Probe 1.0 (native Android app)",
+    "pid": 9900,
+    "environment": {
+     "kind": "Android emulator (virtual phone)",
+     "is_emulator": true,
+     "emulator_signs": [
+      "hardware is 'ranchu' (the Android Emulator's virtual board)",
+      "product 'sdk_gphone64_x86_64' is Google's emulator system image"
+     ],
+     "native_app": true,
+     "runtime": "native Android app (Java on ART)",
+     "browser": false,
+     "note": "Read from Android's own Build values; the app does not change them.",
+     "ms": 1
+    },
+    "display": {
+     "window_px": "1440x3120",
+     "panel_px": "1080x2400",
+     "density_dpi": 600,
+     "scale": 3.75,
+     "xdpi": 420,
+     "ydpi": 420,
+     "dp": "384x832",
+     "refresh_hz": 60.000004,
+     "orientation": "portrait",
+     "ms": 0
+    },
+    "memory_storage_battery": {
+     "memory_total_mb": 3922,
+     "memory_available_mb": 2440,
+     "low_ram": false,
+     "memory_class_mb": 192,
+     "storage_total_mb": 5939,
+     "storage_free_mb": 4852,
+     "battery_percent": 41,
+     "battery_status": 3,
+     "battery_plugged": 0,
+     "battery_temperature_c": 25,
+     "battery_technology": "Li-ion",
+     "ms": 2
+    },
+    "gpu": {
+     "egl": "1.0",
+     "vendor": "Google (Google Inc.)",
+     "renderer": "Android Emulator OpenGL ES Translator (Google SwiftShader)",
+     "version": "OpenGL ES 3.0 (OpenGL ES 3.0 SwiftShader 4.0.0.1)",
+     "ms": 59
+    },
+    "locale": {
+     "locale": "ko-KR",
+     "app_locales": "ko-KR",
+     "system_locales": "ko-KR",
+     "time_zone": "Asia/Seoul",
+     "utc_offset_min": 540,
+     "ms": 2
+    },
+    "session": {
+     "session_id": "be92e4b5-2f2c-48c7-b9fe-81f9cb7d3734",
+     "new_session": true,
+     "runs_with_this_session": 1,
+     "first_seen": 1797102998920,
+     "database_rows": 1,
+     "stored_in": "this app's private storage on this device only",
+     "ms": 126
+    },
+    "network": {
+     "internet": true,
+     "validated": true,
+     "not_metered": true,
+     "down_kbps": 30000,
+     "up_kbps": 12000,
+     "transports": [
+      "wifi"
+     ],
+     "interface": "wlan0",
+     "device_addresses": [
+      "fe80::f5:b1a5:db3f:6190/64",
+      "10.0.2.16/24",
+      "fec0::e18c:2b20:def3:9b/64",
+      "fec0::3d1a:406d:f31e:b9aa/64"
+     ],
+     "dns_servers": [
+      "10.0.2.3"
+     ],
+     "private_dns": false,
+     "mobile_network_name": "T-Mobile",
+     "server_round_trips_ms": [
+      8,
+      5,
+      10,
+      14,
+      6
+     ],
+     "server_saw": {
+      "ok": true,
+      "d": "samsung",
+      "client_ip": "127.0.0.1",
+      "http_version": "HTTP/1.1",
+      "headers": {
+       "X-DeviceLab-Test": "native-probe",
+       "User-Agent": "Dalvik/2.1.0 (Linux; U; Android 14; sdk_gphone64_x86_64 Build/UE1A.230829.050)",
+       "Host": "localhost:8765",
+       "Connection": "Keep-Alive",
+       "Accept-Encoding": "gzip"
+      },
+      "server_time": 1797102999.2396176,
+      "tls": "none: this test server speaks plain HTTP on this computer"
+     },
+     "result": "PASS",
+     "ms": 54
+    },
+    "sensors": {
+     "all_sensors": [
+      {
+       "name": "Goldfish 3-axis Accelerometer",
+       "vendor": "The Android Open Source Project",
+       "type": "android.sensor.accelerometer",
+       "max_range": 39.300102,
+       "resolution": 0.0002480159,
+       "power_ma": 3,
+       "wake_up": false
+      },
+      {
+       "name": "Goldfish 3-axis Gyroscope",
+       "vendor": "The Android Open Source Project",
+       "type": "android.sensor.gyroscope",
+       "max_range": 16.46,
+       "resolution": 0.001,
+       "power_ma": 3,
+       "wake_up": false
+      },
+      {
+       "name": "Goldfish 3-axis Magnetic field sensor",
+       "vendor": "The Android Open Source Project",
+       "type": "android.sensor.magnetic_field",
+       "max_range": 2000,
+       "resolution": 0.5,
+       "power_ma": 6.7,
+       "wake_up": false
+      },
+      {
+       "name": "Goldfish Orientation sensor",
+       "vendor": "The Android Open Source Project",
+       "type": "android.sensor.orientation",
+       "max_range": 360,
+       "resolution": 1,
+       "power_ma": 9.7,
+       "wake_up": false
+      },
+      {
+       "name": "Goldfish Ambient Temperature sensor",
+       "vendor": "The Android Open Source Project",
+       "type": "android.sensor.ambient_temperature",
+       "max_range": 80,
+       "resolution": 1,
+       "power_ma": 0.001,
+       "wake_up": false
+      },
+      {
+       "name": "Goldfish Proximity sensor",
+       "vendor": "The Android Open Source Project",
+       "type": "android.sensor.proximity",
+       "max_range": 1,
+       "resolution": 1,
+       "power_ma": 20,
+       "wake_up": true
+      },
+      {
+       "name": "Goldfish Light sensor",
+       "vendor": "The Android Open Source Project",
+       "type": "android.sensor.light",
+       "max_range": 40000,
+       "resolution": 1,
+       "power_ma": 20,
+       "wake_up": false
+      },
+      {
+       "name": "Goldfish Pressure sensor",
+       "vendor": "The Android Open Source Project",
+       "type": "android.sensor.pressure",
+       "max_range": 800,
+       "resolution": 1,
+       "power_ma": 20,
+       "wake_up": false
+      },
+      {
+       "name": "Goldfish Humidity sensor",
+       "vendor": "The Android Open Source Project",
+       "type": "android.sensor.relative_humidity",
+       "max_range": 100,
+       "resolution": 1,
+       "power_ma": 20,
+       "wake_up": false
+      },
+      {
+       "name": "Goldfish 3-axis Magnetic field sensor (uncalibrated)",
+       "vendor": "The Android Open Source Project",
+       "type": "android.sensor.magnetic_field_uncalibrated",
+       "max_range": 2000,
+       "resolution": 0.5,
+       "power_ma": 6.7,
+       "wake_up": false
+      },
+      {
+       "name": "Goldfish 3-axis Gyroscope (uncalibrated)",
+       "vendor": "The Android Open Source Project",
+       "type": "android.sensor.gyroscope_uncalibrated",
+       "max_range": 16.46,
+       "resolution": 0.001,
+       "power_ma": 3,
+       "wake_up": false
+      },
+      {
+       "name": "Goldfish 3-axis Accelerometer Uncalibrated",
+       "vendor": "The Android Open Source Project",
+       "type": "android.sensor.accelerometer_uncalibrated",
+       "max_range": 39.300102,
+       "resolution": 0.0002480159,
+       "power_ma": 3,
+       "wake_up": false
+      },
+      {
+       "name": "Game Rotation Vector Sensor",
+       "vendor": "AOSP",
+       "type": "android.sensor.game_rotation_vector",
+       "max_range": 1,
+       "resolution": 5.9604645e-08,
+       "power_ma": 12.7,
+       "wake_up": false
+      },
+      {
+       "name": "GeoMag Rotation Vector Sensor",
+       "vendor": "AOSP",
+       "type": "android.sensor.geomagnetic_rotation_vector",
+       "max_range": 1,
+       "resolution": 5.9604645e-08,
+       "power_ma": 12.7,
+       "wake_up": false
+      },
+      {
+       "name": "Gravity Sensor",
+       "vendor": "AOSP",
+       "type": "android.sensor.gravity",
+       "max_range": 19.6133,
+       "resolution": 0.0002480159,
+       "power_ma": 12.7,
+       "wake_up": false
+      },
+      {
+       "name": "Linear Acceleration Sensor",
+       "vendor": "AOSP",
+       "type": "android.sensor.linear_acceleration",
+       "max_range": 19.6133,
+       "resolution": 0.0002480159,
+       "power_ma": 12.7,
+       "wake_up": false
+      },
+      {
+       "name": "Rotation Vector Sensor",
+       "vendor": "AOSP",
+       "type": "android.sensor.rotation_vector",
+       "max_range": 1,
+       "resolution": 5.9604645e-08,
+       "power_ma": 12.7,
+       "wake_up": false
+      },
+      {
+       "name": "Orientation Sensor",
+       "vendor": "AOSP",
+       "type": "android.sensor.orientation",
+       "max_range": 360,
+       "resolution": 0.00390625,
+       "power_ma": 12.7,
+       "wake_up": false
+      }
+     ],
+     "readings": {
+      "light": {
+       "values": [
+        101
+       ],
+       "accuracy": 3,
+       "sensor": "Goldfish Light sensor"
+      },
+      "proximity": {
+       "values": [
+        1
+       ],
+       "accuracy": 3,
+       "sensor": "Goldfish Proximity sensor"
+      },
+      "temperature": {
+       "values": [
+        -2147483.648
+       ],
+       "accuracy": 3,
+       "sensor": "Goldfish Ambient Temperature sensor"
+      },
+      "humidity": {
+       "values": [
+        0
+       ],
+       "accuracy": 3,
+       "sensor": "Goldfish Humidity sensor"
+      },
+      "accelerometer": {
+       "values": [
+        0.1,
+        9.5,
+        0.2
+       ],
+       "accuracy": 2,
+       "sensor": "Goldfish 3-axis Accelerometer"
+      },
+      "gravity": {
+       "values": [
+        0.103,
+        9.804,
+        0.206
+       ],
+       "accuracy": 2,
+       "sensor": "Gravity Sensor"
+      },
+      "linear_acceleration": {
+       "values": [
+        -0.003,
+        -0.304,
+        -0.006
+       ],
+       "accuracy": 2,
+       "sensor": "Linear Acceleration Sensor"
+      },
+      "gyroscope": {
+       "values": [
+        0,
+        0,
+        0
+       ],
+       "accuracy": 2,
+       "sensor": "Goldfish 3-axis Gyroscope"
+      },
+      "magnetic_field": {
+       "values": [
+        11,
+        -5,
+        30
+       ],
+       "accuracy": 3,
+       "sensor": "Goldfish 3-axis Magnetic field sensor"
+      },
+      "pressure": {
+       "values": [
+        1013.25
+       ],
+       "accuracy": 3,
+       "sensor": "Goldfish Pressure sensor"
+      },
+      "rotation_vector": {
+       "values": [
+        0.126,
+        0.688,
+        0.704,
+        0.121,
+        0
+       ],
+       "accuracy": 3,
+       "sensor": "Rotation Vector Sensor"
+      }
+     },
+     "not_on_this_device": [
+      "step_counter",
+      "heart_rate"
+     ],
+     "no_value_in_4s": [],
+     "result": "PASS",
+     "ms": 240
+    },
+    "permissions": {
+     "camera": {
+      "permission": {
+       "android.permission.CAMERA": "granted"
+      },
+      "available": true,
+      "cameras": [
+       "1:back"
+      ],
+      "camera_used": "1",
+      "size": "1280x720",
+      "jpeg_bytes": 21857,
+      "mean_brightness_0_255": 226,
+      "saved_as": "files/camera.jpg (in the app's private storage)",
+      "result": "PASS",
+      "ms": 401
+     },
+     "microphone": {
+      "permission": {
+       "android.permission.RECORD_AUDIO": "granted"
+      },
+      "available": true,
+      "samples": 16000,
+      "seconds": 1,
+      "rms": 3.9,
+      "peak": 8,
+      "result": "PASS",
+      "ms": 1059
+     },
+     "location": {
+      "permission": {
+       "android.permission.ACCESS_FINE_LOCATION": "granted",
+       "android.permission.ACCESS_COARSE_LOCATION": "granted"
+      },
+      "location_on": true,
+      "providers": [
+       "passive",
+       "network",
+       "fused",
+       "gps"
+      ],
+      "provider": "gps",
+      "latitude": 37.566498333333335,
+      "longitude": 126.97799833333333,
+      "accuracy_m": 5,
+      "age_s": 0,
+      "marked_mock_by_android": false,
+      "result": "PASS",
+      "ms": 4326
+     },
+     "photos_media": {
+      "permission": {
+       "android.permission.READ_MEDIA_IMAGES": "granted"
+      },
+      "photos_visible": 1,
+      "test_photo": {
+       "name": "devicelab-test-samsung.png",
+       "width": 64,
+       "height": 48,
+       "bytes": 157,
+       "read_bytes": 157
+      },
+      "result": "PASS",
+      "ms": 12
+     },
+     "contacts": {
+      "permission": {
+       "android.permission.READ_CONTACTS": "granted",
+       "android.permission.WRITE_CONTACTS": "granted"
+      },
+      "wrote_test_contact": "DeviceLab Test Contact samsung",
+      "test_contact_found": 1,
+      "contacts_on_device": 1,
+      "note": "Only a test contact made by this app is written and read.",
+      "result": "PASS",
+      "ms": 143
+     },
+     "notifications": {
+      "permission": {
+       "android.permission.POST_NOTIFICATIONS": "granted"
+      },
+      "enabled": true,
+      "shown_by_android": true,
+      "result": "PASS",
+      "ms": 1006
+     },
+     "bluetooth": {
+      "permission": {
+       "android.permission.BLUETOOTH_CONNECT": "granted",
+       "android.permission.BLUETOOTH_SCAN": "granted"
+      },
+      "feature_bluetooth": true,
+      "feature_ble": true,
+      "enabled": true,
+      "adapter_name": "sdk_gphone64_x86_64",
+      "paired_devices": 0,
+      "result": "PASS",
+      "ms": 6
+     },
+     "nearby_devices": {
+      "permission": {
+       "android.permission.NEARBY_WIFI_DEVICES": "granted",
+       "android.permission.BLUETOOTH_SCAN": "granted"
+      },
+      "wifi_on": true,
+      "wifi_scan_started": true,
+      "wifi_networks": [
+       "AndroidWifi (-50 dBm)"
+      ],
+      "bluetooth_scan": "ran 4 s",
+      "bluetooth_devices_seen": 0,
+      "result": "PASS",
+      "ms": 7025
+     },
+     "files_storage": {
+      "permission": "none needed for the app's own files and for adding to Downloads",
+      "private_file_round_trip": true,
+      "downloads_file": "content://media/external/downloads/1000000019",
+      "downloads_round_trip": true,
+      "restriction": "Other apps' files open only through Android's file picker, chosen by a person.",
+      "result": "PASS",
+      "ms": 26
+     },
+     "motion_sensors": {
+      "permission": {
+       "android.permission.ACTIVITY_RECOGNITION": "granted",
+       "android.permission.BODY_SENSORS": "granted"
+      },
+      "accelerometer": {
+       "values": [
+        0.1,
+        9.5,
+        0.2
+       ],
+       "accuracy": 2,
+       "sensor": "Goldfish 3-axis Accelerometer"
+      },
+      "gyroscope": {
+       "values": [
+        0,
+        0,
+        0
+       ],
+       "accuracy": 2,
+       "sensor": "Goldfish 3-axis Gyroscope"
+      },
+      "step_counter": null,
+      "result": "PARTIAL",
+      "why": "motion values arrive, but this device has no step counter",
+      "ms": 1
+     },
+     "health_data": {
+      "permission": {
+       "android.permission.health.READ_STEPS": "granted",
+       "android.permission.health.WRITE_STEPS": "granted",
+       "android.permission.health.READ_HEART_RATE": "granted",
+       "android.permission.health.WRITE_HEART_RATE": "granted",
+       "android.permission.health.READ_SLEEP": "granted",
+       "android.permission.health.WRITE_SLEEP": "granted",
+       "android.permission.health.READ_EXERCISE": "granted",
+       "android.permission.health.WRITE_EXERCISE": "granted"
+      },
+      "test_records_written": 4,
+      "steps_records_read": 1,
+      "heart_rate_records_read": 1,
+      "sleep_records_read": 1,
+      "exercise_records_read": 1,
+      "note": "Test records written by this app and read back; no other app's health data is read.",
+      "result": "PASS",
+      "ms": 125
+     },
+     "background_activity": {
+      "permission": "none (Android decides when the job runs)",
+      "job_scheduled": true,
+      "runs_after_s": "15 to 40",
+      "earlier_runs": 0,
+      "result": "NOT TESTED",
+      "why": "scheduled now; the lab checks later, with the app in the background, whether Android ran it",
+      "ms": 3
+     },
+     "biometric": {
+      "permission": {
+       "android.permission.USE_BIOMETRIC": "granted"
+      },
+      "fingerprint_hardware": true,
+      "face_hardware": true,
+      "biometric_status": "ready",
+      "screen_lock_status": "ready",
+      "result": "PARTIAL",
+      "why": "a fingerprint is ready, but a real check needs the prompt to be answered by a finger",
+      "ms": 2
+     },
+     "clipboard": {
+      "permission": "none; Android shows a 'copied' notice and blocks reading in the background",
+      "wrote": "DeviceLab clipboard test samsung 1797103013488",
+      "read_back": "DeviceLab clipboard test samsung 1797103013488",
+      "app_had_focus": true,
+      "result": "PASS",
+      "ms": 33
+     }
+    },
+    "summary": {
+     "PASS": 11,
+     "PARTIAL": 2,
+     "NOT TESTED": 1
+    },
+    "finished": 1797103013519,
+    "report_upload": {
+     "http_status": 200,
+     "bytes": 12051,
+     "result": "PASS",
+     "ms": 74
+    }
+   },
+   "motion_in_app": {
+    "permission": {
+     "android.permission.ACTIVITY_RECOGNITION": "granted",
+     "android.permission.BODY_SENSORS": "granted"
+    },
+    "accelerometer": {
+     "values": [
+      0.1,
+      9.5,
+      0.2
+     ],
+     "accuracy": 2,
+     "sensor": "Goldfish 3-axis Accelerometer"
+    },
+    "gyroscope": {
+     "values": [
+      0,
+      0,
+      0
+     ],
+     "accuracy": 2,
+     "sensor": "Goldfish 3-axis Gyroscope"
+    },
+    "step_counter": null,
+    "result": "PARTIAL",
+    "why": "motion values arrive, but this device has no step counter",
+    "ms": 1
+   },
+   "background_scheduled_by_app": {
+    "permission": "none (Android decides when the job runs)",
+    "job_scheduled": true,
+    "runs_after_s": "15 to 40",
+    "earlier_runs": 0,
+    "result": "NOT TESTED",
+    "why": "scheduled now; the lab checks later, with the app in the background, whether Android ran it",
+    "ms": 3
+   },
+   "biometric_in_app": {
+    "permission": {
+     "android.permission.USE_BIOMETRIC": "granted"
+    },
+    "fingerprint_hardware": true,
+    "face_hardware": true,
+    "biometric_status": "ready",
+    "screen_lock_status": "ready",
+    "result": "PARTIAL",
+    "why": "a fingerprint is ready, but a real check needs the prompt to be answered by a finger",
+    "ms": 2
+   },
+   "touch": {
+    "sent": [
+     {
+      "label": "scripted: adb input swipe (software)",
+      "expect": "injected"
+     },
+     {
+      "label": "scripted: adb input tap (software)",
+      "expect": "injected"
+     },
+     {
+      "label": "scripted at driver level: sendevent into /dev/input/event2",
+      "expect": "touchscreen"
+     },
+     {
+      "label": "replay of recorded gesture 1 (timing and path), through the driver",
+      "expect": "touchscreen"
+     }
+    ],
+    "recorded": [
+     {
+      "n": 1,
+      "down_time": 467141,
+      "wall_time": 1797103021499,
+      "device_id": -1,
+      "device_name": "Virtual",
+      "device_virtual": true,
+      "device_external": false,
+      "source": 4098,
+      "tool_type": 1,
+      "flags": 0,
+      "origin": "injected",
+      "origin_text": "sent by software through the virtual input device 'Virtual'",
+      "kind": "swipe right",
+      "cancelled": false,
+      "duration_ms": 671,
+      "path_px": 989,
+      "straight_px": 989,
+      "speed_px_per_s": 1474,
+      "point_count": 16,
+      "points": [
+       [
+        211,
+        432,
+        467141,
+        1,
+        1
+       ],
+       [
+        219,
+        433,
+        467146,
+        1,
+        1
+       ],
+       [
+        223,
+        433,
+        467148,
+        1,
+        1
+       ],
+       [
+        242,
+        435,
+        467160,
+        1,
+        1
+       ],
+       [
+        254,
+        436,
+        467167,
+        1,
+        1
+       ],
+       [
+        270,
+        437,
+        467177,
+        1,
+        1
+       ],
+       [
+        283,
+        438,
+        467185,
+        1,
+        1
+       ],
+       [
+        772,
+        481,
+        467483,
+        1,
+        1
+       ],
+       [
+        863,
+        489,
+        467538,
+        1,
+        1
+       ],
+       [
+        927,
+        494,
+        467577,
+        1,
+        1
+       ],
+       [
+        965,
+        498,
+        467600,
+        1,
+        1
+       ],
+       [
+        1060,
+        506,
+        467658,
+        1,
+        1
+       ],
+       [
+        1094,
+        509,
+        467679,
+        1,
+        1
+       ],
+       [
+        1127,
+        512,
+        467699,
+        1,
+        1
+       ],
+       [
+        1140,
+        513,
+        467707,
+        1,
+        1
+       ],
+       [
+        1196,
+        518,
+        467812,
+        0,
+        1
+       ]
+      ]
+     },
+     {
+      "n": 2,
+      "down_time": 469408,
+      "wall_time": 1797103023763,
+      "device_id": -1,
+      "device_name": "Virtual",
+      "device_virtual": true,
+      "device_external": false,
+      "source": 4098,
+      "tool_type": 1,
+      "flags": 0,
+      "origin": "injected",
+      "origin_text": "sent by software through the virtual input device 'Virtual'",
+      "kind": "tap",
+      "cancelled": false,
+      "duration_ms": 0,
+      "path_px": 0,
+      "straight_px": 0,
+      "speed_px_per_s": null,
+      "point_count": 2,
+      "points": [
+       [
+        704,
+        259,
+        469408,
+        1,
+        1
+       ],
+       [
+        704,
+        259,
+        469408,
+        0,
+        1
+       ]
+      ]
+     },
+     {
+      "n": 3,
+      "down_time": 471470,
+      "wall_time": 1797103025825,
+      "device_id": 4,
+      "device_name": "virtio_input_multi_touch_1",
+      "device_virtual": false,
+      "device_external": false,
+      "source": 20482,
+      "tool_type": 1,
+      "flags": 0,
+      "origin": "touchscreen",
+      "origin_text": "came through the input device 'virtio_input_multi_touch_1' (a touchscreen driver). A person's finger and an event written into the driver look the same to an app, so the origin is not proven",
+      "kind": "swipe right",
+      "cancelled": false,
+      "duration_ms": 1156,
+      "path_px": 913,
+      "straight_px": 912,
+      "speed_px_per_s": 790,
+      "point_count": 12,
+      "points": [
+       [
+        282,
+        648,
+        471470,
+        0.059,
+        0
+       ],
+       [
+        366,
+        613,
+        471565,
+        0.059,
+        0
+       ],
+       [
+        451,
+        579,
+        471691,
+        0.059,
+        0
+       ],
+       [
+        535,
+        544,
+        471805,
+        0.059,
+        0
+       ],
+       [
+        619,
+        510,
+        471898,
+        0.059,
+        0
+       ],
+       [
+        704,
+        475,
+        472017,
+        0.059,
+        0
+       ],
+       [
+        788,
+        441,
+        472126,
+        0.059,
+        0
+       ],
+       [
+        873,
+        406,
+        472234,
+        0.059,
+        0
+       ],
+       [
+        957,
+        371,
+        472334,
+        0.059,
+        0
+       ],
+       [
+        1042,
+        337,
+        472438,
+        0.059,
+        0
+       ],
+       [
+        1126,
+        302,
+        472546,
+        0.059,
+        0
+       ],
+       [
+        1126,
+        302,
+        472626,
+        0.059,
+        0
+       ]
+      ]
+     },
+     {
+      "n": 4,
+      "down_time": 474361,
+      "wall_time": 1797103028716,
+      "device_id": 4,
+      "device_name": "virtio_input_multi_touch_1",
+      "device_virtual": false,
+      "device_external": false,
+      "source": 20482,
+      "tool_type": 1,
+      "flags": 0,
+      "origin": "touchscreen",
+      "origin_text": "came through the input device 'virtio_input_multi_touch_1' (a touchscreen driver). A person's finger and an event written into the driver look the same to an app, so the origin is not proven",
+      "kind": "swipe right",
+      "cancelled": false,
+      "duration_ms": 1849,
+      "path_px": 989,
+      "straight_px": 989,
+      "speed_px_per_s": 535,
+      "point_count": 17,
+      "points": [
+       [
+        211,
+        648,
+        474361,
+        0.059,
+        0
+       ],
+       [
+        219,
+        649,
+        474446,
+        0.059,
+        0
+       ],
+       [
+        223,
+        649,
+        474557,
+        0.059,
+        0
+       ],
+       [
+        242,
+        651,
+        474678,
+        0.059,
+        0
+       ],
+       [
+        254,
+        652,
+        474778,
+        0.059,
+        0
+       ],
+       [
+        270,
+        653,
+        474873,
+        0.059,
+        0
+       ],
+       [
+        283,
+        654,
+        474990,
+        0.059,
+        0
+       ],
+       [
+        772,
+        697,
+        475145,
+        0.059,
+        0
+       ],
+       [
+        863,
+        705,
+        475273,
+        0.059,
+        0
+       ],
+       [
+        927,
+        710,
+        475397,
+        0.059,
+        0
+       ],
+       [
+        965,
+        714,
+        475505,
+        0.059,
+        0
+       ],
+       [
+        1060,
+        722,
+        475646,
+        0.059,
+        0
+       ],
+       [
+        1094,
+        725,
+        475757,
+        0.059,
+        0
+       ],
+       [
+        1127,
+        728,
+        475898,
+        0.059,
+        0
+       ],
+       [
+        1140,
+        729,
+        476001,
+        0.059,
+        0
+       ],
+       [
+        1196,
+        734,
+        476129,
+        0.059,
+        0
+       ],
+       [
+        1196,
+        734,
+        476210,
+        0.059,
+        0
+       ]
+      ]
+     }
+    ],
+    "touch_device": {
+     "path": "/dev/input/event2",
+     "name": "virtio_input_multi_touch_1",
+     "max_x": 32767,
+     "max_y": 32767,
+     "phys_w": 1080,
+     "phys_h": 2400,
+     "pressure": true
+    },
+    "pad": {
+     "x": 16,
+     "y": 1285,
+     "width": 1408,
+     "height": 864
+    }
+   },
+   "fingerprint_test": [
+    {
+     "t": 1797103032599,
+     "event": "prompt shown",
+     "code": 0,
+     "text": null
+    },
+    {
+     "t": 1797103037021,
+     "event": "failed",
+     "code": 0,
+     "text": "not recognised"
+    },
+    {
+     "t": 1797103041587,
+     "event": "succeeded",
+     "code": 2,
+     "text": "biometric"
+    }
+   ],
+   "activity_recognition": {
+    "without_permission": [
+     {
+      "t": 1797103048045,
+      "request": "play services check",
+      "play_services_status": 0,
+      "play_services_ok": true
+     },
+     {
+      "t": 1797103048574,
+      "request": "activity updates",
+      "permission_granted": false,
+      "accepted_by_play_services": false,
+      "error": "java.lang.SecurityException: Activity detection usage requires the ACTIVITY_RECOGNITION permission"
+     },
+     {
+      "t": 1797103048586,
+      "request": "activity transitions",
+      "permission_granted": false,
+      "accepted_by_play_services": false,
+      "error": "java.lang.SecurityException: Activity detection usage requires the ACTIVITY_RECOGNITION permission"
+     }
+    ],
+    "with_permission": [
+     {
+      "t": 1797103063823,
+      "request": "play services check",
+      "play_services_status": 0,
+      "play_services_ok": true
+     },
+     {
+      "t": 1797103063831,
+      "request": "activity updates",
+      "permission_granted": true,
+      "accepted_by_play_services": true,
+      "error": null
+     },
+     {
+      "t": 1797103063901,
+      "request": "activity transitions",
+      "permission_granted": true,
+      "accepted_by_play_services": true,
+      "error": null
+     }
+    ],
+    "answers_while_still": [
+     {
+      "t": 1797103084134,
+      "kind": "activity update",
+      "most_probable": "still",
+      "confidence": 100,
+      "all": [
+       {
+        "activity": "still",
+        "confidence": 100
+       }
+      ],
+      "result_time": 1797103084128
+     },
+     {
+      "t": 1797103092951,
+      "kind": "activity update",
+      "most_probable": "still",
+      "confidence": 100,
+      "all": [
+       {
+        "activity": "still",
+        "confidence": 100
+       }
+      ],
+      "result_time": 1797103092948
+     },
+     {
+      "t": 1797103092961,
+      "kind": "transition",
+      "activity": "still",
+      "transition": "enter"
+     },
+     {
+      "t": 1797103101772,
+      "kind": "activity update",
+      "most_probable": "still",
+      "confidence": 100,
+      "all": [
+       {
+        "activity": "still",
+        "confidence": 100
+       }
+      ],
+      "result_time": 1797103101768
+     },
+     {
+      "t": 1797103110592,
+      "kind": "activity update",
+      "most_probable": "still",
+      "confidence": 100,
+      "all": [
+       {
+        "activity": "still",
+        "confidence": 100
+       }
+      ],
+      "result_time": 1797103110588
+     }
+    ],
+    "answers_while_walking_rhythm": [
+     {
+      "t": 1797103144672,
+      "kind": "activity update",
+      "most_probable": "on foot",
+      "confidence": 77,
+      "all": [
+       {
+        "activity": "on foot",
+        "confidence": 77
+       },
+       {
+        "activity": "walking",
+        "confidence": 77
+       },
+       {
+        "activity": "unknown",
+        "confidence": 11
+       },
+       {
+        "activity": "in vehicle",
+        "confidence": 3
+       },
+       {
+        "activity": "on bicycle",
+        "confidence": 3
+       },
+       {
+        "activity": "still",
+        "confidence": 3
+       },
+       {
+        "activity": "running",
+        "confidence": 3
+       }
+      ],
+      "result_time": 1797103144668
+     },
+     {
+      "t": 1797103144679,
+      "kind": "transition",
+      "activity": "still",
+      "transition": "exit"
+     },
+     {
+      "t": 1797103144679,
+      "kind": "transition",
+      "activity": "walking",
+      "transition": "enter"
+     },
+     {
+      "t": 1797103153492,
+      "kind": "activity update",
+      "most_probable": "on foot",
+      "confidence": 96,
+      "all": [
+       {
+        "activity": "on foot",
+        "confidence": 96
+       },
+       {
+        "activity": "walking",
+        "confidence": 96
+       },
+       {
+        "activity": "unknown",
+        "confidence": 2
+       },
+       {
+        "activity": "on bicycle",
+        "confidence": 1
+       },
+       {
+        "activity": "still",
+        "confidence": 1
+       }
+      ],
+      "result_time": 1797103153488
+     },
+     {
+      "t": 1797103162312,
+      "kind": "activity update",
+      "most_probable": "on foot",
+      "confidence": 99,
+      "all": [
+       {
+        "activity": "on foot",
+        "confidence": 99
+       },
+       {
+        "activity": "walking",
+        "confidence": 99
+       },
+       {
+        "activity": "unknown",
+        "confidence": 1
+       }
+      ],
+      "result_time": 1797103162308
+     },
+     {
+      "t": 1797103171132,
+      "kind": "activity update",
+      "most_probable": "on foot",
+      "confidence": 100,
+      "all": [
+       {
+        "activity": "on foot",
+        "confidence": 100
+       },
+       {
+        "activity": "walking",
+        "confidence": 100
+       }
+      ],
+      "result_time": 1797103171128
+     },
+     {
+      "t": 1797103179952,
+      "kind": "activity update",
+      "most_probable": "on foot",
+      "confidence": 99,
+      "all": [
+       {
+        "activity": "on foot",
+        "confidence": 99
+       },
+       {
+        "activity": "walking",
+        "confidence": 99
+       },
+       {
+        "activity": "unknown",
+        "confidence": 1
+       }
+      ],
+      "result_time": 1797103179948
+     },
+     {
+      "t": 1797103188792,
+      "kind": "activity update",
+      "most_probable": "on foot",
+      "confidence": 99,
+      "all": [
+       {
+        "activity": "on foot",
+        "confidence": 99
+       },
+       {
+        "activity": "walking",
+        "confidence": 99
+       },
+       {
+        "activity": "unknown",
+        "confidence": 1
+       }
+      ],
+      "result_time": 1797103188788
+     },
+     {
+      "t": 1797103197611,
+      "kind": "activity update",
+      "most_probable": "on foot",
+      "confidence": 99,
+      "all": [
+       {
+        "activity": "on foot",
+        "confidence": 99
+       },
+       {
+        "activity": "walking",
+        "confidence": 99
+       },
+       {
+        "activity": "unknown",
+        "confidence": 1
+       }
+      ],
+      "result_time": 1797103197608
+     },
+     {
+      "t": 1797103206452,
+      "kind": "activity update",
+      "most_probable": "on foot",
+      "confidence": 96,
+      "all": [
+       {
+        "activity": "on foot",
+        "confidence": 96
+       },
+       {
+        "activity": "walking",
+        "confidence": 96
+       },
+       {
+        "activity": "unknown",
+        "confidence": 2
+       },
+       {
+        "activity": "on bicycle",
+        "confidence": 1
+       },
+       {
+        "activity": "still",
+        "confidence": 1
+       }
+      ],
+      "result_time": 1797103206448
+     }
+    ]
+   },
+   "lifecycle": {
+    "steps": [
+     "app schedules a background job (15 to 40 s)",
+     "home",
+     "open again",
+     "rotate to landscape",
+     "rotate back",
+     "home",
+     "Android ends the background process (am kill)",
+     "open again"
+    ],
+    "events": [
+     {
+      "t": 1797103231165,
+      "pid": 11047,
+      "event": "onPause",
+      "detail": "",
+      "orientation": "portrait"
+     },
+     {
+      "t": 1797103231166,
+      "pid": 11047,
+      "event": "onNewIntent",
+      "detail": "job",
+      "orientation": "portrait"
+     },
+     {
+      "t": 1797103231173,
+      "pid": 11047,
+      "event": "onResume",
+      "detail": "",
+      "orientation": "portrait"
+     },
+     {
+      "t": 1797103233221,
+      "pid": 11047,
+      "event": "onPause",
+      "detail": "",
+      "orientation": "portrait"
+     },
+     {
+      "t": 1797103233224,
+      "pid": 11047,
+      "event": "focus lost",
+      "detail": "",
+      "orientation": "portrait"
+     },
+     {
+      "t": 1797103233527,
+      "pid": 11047,
+      "event": "onTrimMemory",
+      "detail": "20",
+      "orientation": "portrait"
+     },
+     {
+      "t": 1797103233691,
+      "pid": 11047,
+      "event": "onStop",
+      "detail": "",
+      "orientation": "portrait"
+     },
+     {
+      "t": 1797103233698,
+      "pid": 11047,
+      "event": "onSaveInstanceState",
+      "detail": "",
+      "orientation": "portrait"
+     },
+     {
+      "t": 1797103246334,
+      "pid": 11047,
+      "event": "background job ran",
+      "detail": "job 42, importance 230",
+      "orientation": "portrait"
+     },
+     {
+      "t": 1797103247275,
+      "pid": 11047,
+      "event": "onRestart",
+      "detail": "",
+      "orientation": "portrait"
+     },
+     {
+      "t": 1797103247275,
+      "pid": 11047,
+      "event": "onStart",
+      "detail": "",
+      "orientation": "portrait"
+     },
+     {
+      "t": 1797103247276,
+      "pid": 11047,
+      "event": "onNewIntent",
+      "detail": "null",
+      "orientation": "portrait"
+     },
+     {
+      "t": 1797103247278,
+      "pid": 11047,
+      "event": "onResume",
+      "detail": "",
+      "orientation": "portrait"
+     },
+     {
+      "t": 1797103247537,
+      "pid": 11047,
+      "event": "focus gained",
+      "detail": "",
+      "orientation": "portrait"
+     },
+     {
+      "t": 1797103251418,
+      "pid": 11047,
+      "event": "onPause",
+      "detail": "",
+      "orientation": "portrait"
+     },
+     {
+      "t": 1797103251420,
+      "pid": 11047,
+      "event": "onStop",
+      "detail": "",
+      "orientation": "portrait"
+     },
+     {
+      "t": 1797103251421,
+      "pid": 11047,
+      "event": "onSaveInstanceState",
+      "detail": "",
+      "orientation": "portrait"
+     },
+     {
+      "t": 1797103251422,
+      "pid": 11047,
+      "event": "onDestroy",
+      "detail": "for a configuration change",
+      "orientation": "portrait"
+     },
+     {
+      "t": 1797103251470,
+      "pid": 11047,
+      "event": "onCreate",
+      "detail": "state restored after Android recreated the screen",
+      "orientation": "landscape"
+     },
+     {
+      "t": 1797103251549,
+      "pid": 11047,
+      "event": "onStart",
+      "detail": "",
+      "orientation": "landscape"
+     },
+     {
+      "t": 1797103251556,
+      "pid": 11047,
+      "event": "onResume",
+      "detail": "",
+      "orientation": "landscape"
+     },
+     {
+      "t": 1797103251721,
+      "pid": 11047,
+      "event": "focus gained",
+      "detail": "",
+      "orientation": "landscape"
+     },
+     {
+      "t": 1797103259821,
+      "pid": 11047,
+      "event": "onPause",
+      "detail": "",
+      "orientation": "landscape"
+     },
+     {
+      "t": 1797103259972,
+      "pid": 11047,
+      "event": "onStop",
+      "detail": "",
+      "orientation": "landscape"
+     },
+     {
+      "t": 1797103259973,
+      "pid": 11047,
+      "event": "onSaveInstanceState",
+      "detail": "",
+      "orientation": "landscape"
+     },
+     {
+      "t": 1797103259974,
+      "pid": 11047,
+      "event": "onDestroy",
+      "detail": "for a configuration change",
+      "orientation": "landscape"
+     },
+     {
+      "t": 1797103259985,
+      "pid": 11047,
+      "event": "onCreate",
+      "detail": "state restored after Android recreated the screen",
+      "orientation": "portrait"
+     },
+     {
+      "t": 1797103260072,
+      "pid": 11047,
+      "event": "onStart",
+      "detail": "",
+      "orientation": "portrait"
+     },
+     {
+      "t": 1797103260078,
+      "pid": 11047,
+      "event": "onResume",
+      "detail": "",
+      "orientation": "portrait"
+     },
+     {
+      "t": 1797103260210,
+      "pid": 11047,
+      "event": "focus gained",
+      "detail": "",
+      "orientation": "portrait"
+     },
+     {
+      "t": 1797103267737,
+      "pid": 11047,
+      "event": "onPause",
+      "detail": "",
+      "orientation": "portrait"
+     },
+     {
+      "t": 1797103267747,
+      "pid": 11047,
+      "event": "focus lost",
+      "detail": "",
+      "orientation": "portrait"
+     },
+     {
+      "t": 1797103268296,
+      "pid": 11047,
+      "event": "onStop",
+      "detail": "",
+      "orientation": "portrait"
+     },
+     {
+      "t": 1797103268385,
+      "pid": 11047,
+      "event": "onSaveInstanceState",
+      "detail": "",
+      "orientation": "portrait"
+     },
+     {
+      "t": 1797103268446,
+      "pid": 11047,
+      "event": "onTrimMemory",
+      "detail": "20",
+      "orientation": "portrait"
+     },
+     {
+      "t": 1797103274041,
+      "pid": 11334,
+      "event": "onCreate",
+      "detail": "state restored after Android recreated the screen",
+      "orientation": "portrait"
+     },
+     {
+      "t": 1797103274110,
+      "pid": 11334,
+      "event": "onStart",
+      "detail": "",
+      "orientation": "portrait"
+     },
+     {
+      "t": 1797103274118,
+      "pid": 11334,
+      "event": "onNewIntent",
+      "detail": "null",
+      "orientation": "portrait"
+     },
+     {
+      "t": 1797103274119,
+      "pid": 11334,
+      "event": "onResume",
+      "detail": "",
+      "orientation": "portrait"
+     },
+     {
+      "t": 1797103274689,
+      "pid": 11334,
+      "event": "focus gained",
+      "detail": "",
+      "orientation": "portrait"
+     }
+    ],
+    "jobs": [
+     {
+      "ran_at": 1797103046462,
+      "job_id": 42,
+      "pid": 11047,
+      "importance": 230,
+      "app_in_foreground": false
+     },
+     {
+      "ran_at": 1797103246333,
+      "job_id": 42,
+      "pid": 11047,
+      "importance": 230,
+      "app_in_foreground": false
+     }
+    ],
+    "pids": [
+     "11047",
+     "",
+     "11334"
+    ]
+   },
+   "session_id": "be92e4b5-2f2c-48c7-b9fe-81f9cb7d3734",
+   "chrome_inspect": {
+    "apis": {
+     "missing": [
+      "serial",
+      "hid",
+      "nfc"
+     ],
+     "navigator": [
+      "serviceWorker",
+      "bluetooth",
+      "usb",
+      "xr",
+      "gpu",
+      "wakeLock",
+      "share",
+      "clipboard",
+      "credentials",
+      "storage",
+      "locks",
+      "mediaDevices",
+      "geolocation",
+      "permissions",
+      "getBattery",
+      "vibrate",
+      "connection",
+      "userActivation",
+      "virtualKeyboard",
+      "contacts"
+     ],
+     "window": [
+      "PaymentRequest",
+      "Notification",
+      "DeviceMotionEvent",
+      "DeviceOrientationEvent",
+      "Accelerometer",
+      "Gyroscope",
+      "IdleDetector",
+      "BarcodeDetector",
+      "webkitSpeechRecognition",
+      "RTCPeerConnection",
+      "WebTransport",
+      "WebSocket"
+     ]
+    },
+    "audio": {
+     "available": true,
+     "hash": "63e0ff3d499107a02f098bac",
+     "sampleRate": 44100,
+     "sum": 172.671651
+    },
+    "battery": {
+     "charging": false,
+     "level": 0.41
+    },
+    "browser": {
+     "appVersion": "5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+     "clientHints": {
+      "brands": [
+       {
+        "brand": "Google Chrome",
+        "version": "113"
+       },
+       {
+        "brand": "Chromium",
+        "version": "113"
+       },
+       {
+        "brand": "Not-A.Brand",
+        "version": "24"
+       }
+      ],
+      "mobile": true,
+      "platform": "Android"
+     },
+     "clientHintsHigh": {
+      "architecture": "",
+      "bitness": "",
+      "brands": [
+       {
+        "brand": "Google Chrome",
+        "version": "113"
+       },
+       {
+        "brand": "Chromium",
+        "version": "113"
+       },
+       {
+        "brand": "Not-A.Brand",
+        "version": "24"
+       }
+      ],
+      "fullVersionList": [
+       {
+        "brand": "Google Chrome",
+        "version": "113.0.5672.136"
+       },
+       {
+        "brand": "Chromium",
+        "version": "113.0.5672.136"
+       },
+       {
+        "brand": "Not-A.Brand",
+        "version": "24.0.0.0"
+       }
+      ],
+      "mobile": true,
+      "model": "sdk_gphone64_x86_64",
+      "platform": "Android",
+      "platformVersion": "14.0.0",
+      "wow64": false
+     },
+     "cookieEnabled": true,
+     "deviceMemory": 4,
+     "doNotTrack": null,
+     "engine": "Blink",
+     "engineEvidence": {
+      "chromeObject": true,
+      "mozCSS": false,
+      "webkitCSS": false
+     },
+     "globalPrivacyControl": null,
+     "hardwareConcurrency": 3,
+     "language": "ko-KR",
+     "languages": [
+      "ko-KR",
+      "ko",
+      "en-US",
+      "en"
+     ],
+     "maxTouchPoints": 5,
+     "onLine": true,
+     "os": "Android 14",
+     "pdfViewerEnabled": false,
+     "platform": "Linux x86_64",
+     "userAgent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+     "vendor": "Google Inc.",
+     "webdriver": true
+    },
+    "canvas": {
+     "hash": "d1984814f3d74b4072725205"
+    },
+    "css": {
+     "backdrop": true,
+     "container": true,
+     "dvh": true,
+     "grid": true,
+     "has": true,
+     "p3": false,
+     "subgrid": false
+    },
+    "fonts": {
+     "found": [
+      "Arial",
+      "Helvetica",
+      "Times New Roman",
+      "Courier New",
+      "Georgia",
+      "Verdana"
+     ],
+     "tested": 14
+    },
+    "geolocation": {
+     "error": "no answer within 5 s (a permission prompt may be open)"
+    },
+    "href": "http://localhost:8765/inspect?d=samsung-chrome",
+    "media": {
+     "av1": "supported",
+     "devices": [
+      "audioinput:(label hidden until permission)",
+      "videoinput:(label hidden until permission)",
+      "audiooutput:(label hidden until permission)"
+     ],
+     "h264": "supported, power-efficient",
+     "vp9": "supported, power-efficient"
+    },
+    "network": {
+     "connection": {
+      "downlink": 2.8,
+      "effectiveType": "4g",
+      "rtt": 100,
+      "saveData": false,
+      "type": "wifi"
+     },
+     "httpProtocol": "http/1.0",
+     "loadMs": 322,
+     "transferBytes": 19406,
+     "ttfbMs": 2,
+     "webrtc": {
+      "candidates": [
+       {
+        "address": "10.0.2.16",
+        "protocol": "udp",
+        "type": "host"
+       },
+       {
+        "address": "fec0::3d1a:406d:f31e:b9aa",
+        "protocol": "udp",
+        "type": "host"
+       }
+      ],
+      "note": "no STUN server is used, so only this device's own (host) candidates appear"
+     }
+    },
+    "permissions": {
+     "accelerometer": "granted",
+     "background-sync": "granted",
+     "camera": "prompt",
+     "clipboard-read": "prompt",
+     "clipboard-write": "granted",
+     "geolocation": "prompt",
+     "gyroscope": "granted",
+     "magnetometer": "granted",
+     "microphone": "prompt",
+     "midi": "granted",
+     "notifications": "prompt",
+     "persistent-storage": "prompt"
+    },
+    "screen": {
+     "availHeight": 833,
+     "availWidth": 385,
+     "colorDepth": 24,
+     "devicePixelRatio": 3.75,
+     "height": 833,
+     "hover": false,
+     "innerHeight": 728,
+     "innerWidth": 384,
+     "orientation": "portrait-primary",
+     "pointer": "fine",
+     "prefersDark": false,
+     "reducedMotion": true,
+     "touchEvents": true,
+     "width": 385
+    },
+    "secureContext": true,
+    "sensors": {
+     "deviceMotion": {
+      "interval": 16,
+      "x": 0.1,
+      "y": 9.5,
+      "z": 0.2
+     },
+     "deviceOrientation": {
+      "alpha": 296.6,
+      "beta": 88.7,
+      "gamma": -26.6
+     }
+    },
+    "storage": {
+     "allCookieNames": [
+      "inspect_samsung-chrome"
+     ],
+     "cacheAPI": "round trip ok",
+     "cookieSet": true,
+     "earlierVisitCookie": null,
+     "indexedDB": "round trip ok",
+     "localStorage": true,
+     "persisted": false,
+     "quotaMB": 3564,
+     "serviceWorker": "registered (scope http://localhost:8765/)",
+     "sessionStorage": true
+    },
+    "time": {
+     "date": "Sun Dec 13 2026 04:21:44 GMT+0900 (\ud55c\uad6d \ud45c\uc900\uc2dc)",
+     "locale": "ko",
+     "offsetMin": -540,
+     "timeZone": "Asia/Seoul"
+    },
+    "timing": {
+     "historyLength": 2,
+     "inspectMs": 9674,
+     "referrer": null,
+     "visibility": "visible"
+    },
+    "webgl": {
+     "available": true,
+     "extensions": 20,
+     "maxTexture": 4096,
+     "renderer": "WebKit WebGL",
+     "unmaskedRenderer": "Android Emulator OpenGL ES Translator (Google SwiftShader)",
+     "unmaskedVendor": "Google (Google Inc.)",
+     "vendor": "WebKit",
+     "version": "WebGL 1.0 (OpenGL ES 2.0 Chromium)"
+    }
+   },
+   "chrome_server_report": {
+    "device": "samsung-chrome",
+    "requests": 13,
+    "client_ips": [
+     "127.0.0.1"
+    ],
+    "user_agents": [
+     "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+     "Python-urllib/3.12"
+    ],
+    "test_headers": [],
+    "paths": [
+     "GET /inspect",
+     "POST /collect",
+     "POST /collect",
+     "POST /collect",
+     "POST /collect",
+     "POST /collect",
+     "POST /collect",
+     "POST /collect",
+     "POST /collect",
+     "POST /collect",
+     "POST /collect",
+     "POST /collect",
+     "GET /report"
+    ],
+    "inspect": {
+     "href": "http://localhost:8765/inspect?d=samsung-chrome",
+     "secureContext": true,
+     "browser": {
+      "userAgent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+      "appVersion": "5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+      "platform": "Linux x86_64",
+      "vendor": "Google Inc.",
+      "language": "ko-KR",
+      "languages": [
+       "ko-KR",
+       "ko",
+       "en-US",
+       "en"
+      ],
+      "cookieEnabled": true,
+      "doNotTrack": null,
+      "webdriver": true,
+      "pdfViewerEnabled": false,
+      "hardwareConcurrency": 3,
+      "deviceMemory": 4,
+      "maxTouchPoints": 5,
+      "onLine": true,
+      "globalPrivacyControl": null,
+      "clientHints": {
+       "brands": [
+        {
+         "brand": "Google Chrome",
+         "version": "113"
+        },
+        {
+         "brand": "Chromium",
+         "version": "113"
+        },
+        {
+         "brand": "Not-A.Brand",
+         "version": "24"
+        }
+       ],
+       "mobile": true,
+       "platform": "Android"
+      },
+      "clientHintsHigh": {
+       "architecture": "",
+       "bitness": "",
+       "brands": [
+        {
+         "brand": "Google Chrome",
+         "version": "113"
+        },
+        {
+         "brand": "Chromium",
+         "version": "113"
+        },
+        {
+         "brand": "Not-A.Brand",
+         "version": "24"
+        }
+       ],
+       "fullVersionList": [
+        {
+         "brand": "Google Chrome",
+         "version": "113.0.5672.136"
+        },
+        {
+         "brand": "Chromium",
+         "version": "113.0.5672.136"
+        },
+        {
+         "brand": "Not-A.Brand",
+         "version": "24.0.0.0"
+        }
+       ],
+       "mobile": true,
+       "model": "sdk_gphone64_x86_64",
+       "platform": "Android",
+       "platformVersion": "14.0.0",
+       "wow64": false
+      },
+      "engine": "Blink",
+      "engineEvidence": {
+       "chromeObject": true,
+       "webkitCSS": false,
+       "mozCSS": false
+      },
+      "os": "Android 14"
+     },
+     "screen": {
+      "width": 385,
+      "height": 833,
+      "availWidth": 385,
+      "availHeight": 833,
+      "colorDepth": 24,
+      "devicePixelRatio": 3.75,
+      "innerWidth": 384,
+      "innerHeight": 728,
+      "orientation": "portrait-primary",
+      "pointer": "fine",
+      "hover": false,
+      "touchEvents": true,
+      "prefersDark": false,
+      "reducedMotion": true
+     },
+     "time": {
+      "timeZone": "Asia/Seoul",
+      "offsetMin": -540,
+      "locale": "ko",
+      "date": "Sun Dec 13 2026 04:21:44 GMT+0900 (\ud55c\uad6d \ud45c\uc900\uc2dc)"
+     },
+     "canvas": {
+      "hash": "d1984814f3d74b4072725205"
+     },
+     "webgl": {
+      "available": true,
+      "vendor": "WebKit",
+      "renderer": "WebKit WebGL",
+      "unmaskedVendor": "Google (Google Inc.)",
+      "unmaskedRenderer": "Android Emulator OpenGL ES Translator (Google SwiftShader)",
+      "version": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+      "extensions": 20,
+      "maxTexture": 4096
+     },
+     "audio": {
+      "available": true,
+      "sampleRate": 44100,
+      "sum": 172.671651,
+      "hash": "63e0ff3d499107a02f098bac"
+     },
+     "fonts": {
+      "found": [
+       "Arial",
+       "Helvetica",
+       "Times New Roman",
+       "Courier New",
+       "Georgia",
+       "Verdana"
+      ],
+      "tested": 14
+     },
+     "css": {
+      "grid": true,
+      "container": true,
+      "has": true,
+      "backdrop": true,
+      "subgrid": false,
+      "dvh": true,
+      "p3": false
+     },
+     "apis": {
+      "navigator": [
+       "serviceWorker",
+       "bluetooth",
+       "usb",
+       "xr",
+       "gpu",
+       "wakeLock",
+       "share",
+       "clipboard",
+       "credentials",
+       "storage",
+       "locks",
+       "mediaDevices",
+       "geolocation",
+       "permissions",
+       "getBattery",
+       "vibrate",
+       "connection",
+       "userActivation",
+       "virtualKeyboard",
+       "contacts"
+      ],
+      "missing": [
+       "serial",
+       "hid",
+       "nfc"
+      ],
+      "window": [
+       "PaymentRequest",
+       "Notification",
+       "DeviceMotionEvent",
+       "DeviceOrientationEvent",
+       "Accelerometer",
+       "Gyroscope",
+       "IdleDetector",
+       "BarcodeDetector",
+       "webkitSpeechRecognition",
+       "RTCPeerConnection",
+       "WebTransport",
+       "WebSocket"
+      ]
+     },
+     "storage": {
+      "cookieSet": true,
+      "allCookieNames": [
+       "inspect_samsung-chrome"
+      ],
+      "localStorage": true,
+      "sessionStorage": true,
+      "indexedDB": "round trip ok",
+      "cacheAPI": "round trip ok",
+      "serviceWorker": "registered (scope http://localhost:8765/)",
+      "quotaMB": 3564,
+      "persisted": false,
+      "earlierVisitCookie": null
+     },
+     "permissions": {
+      "geolocation": "prompt",
+      "notifications": "prompt",
+      "camera": "prompt",
+      "microphone": "prompt",
+      "accelerometer": "granted",
+      "gyroscope": "granted",
+      "magnetometer": "granted",
+      "clipboard-read": "prompt",
+      "clipboard-write": "granted",
+      "persistent-storage": "prompt",
+      "midi": "granted",
+      "background-sync": "granted"
+     },
+     "media": {
+      "h264": "supported, power-efficient",
+      "vp9": "supported, power-efficient",
+      "av1": "supported",
+      "devices": [
+       "audioinput:(label hidden until permission)",
+       "videoinput:(label hidden until permission)",
+       "audiooutput:(label hidden until permission)"
+      ]
+     },
+     "network": {
+      "connection": {
+       "effectiveType": "4g",
+       "rtt": 100,
+       "downlink": 2.8,
+       "saveData": false,
+       "type": "wifi"
+      },
+      "httpProtocol": "http/1.0",
+      "ttfbMs": 2,
+      "loadMs": 322,
+      "transferBytes": 19406,
+      "webrtc": {
+       "candidates": [
+        {
+         "type": "host",
+         "protocol": "udp",
+         "address": "10.0.2.16"
+        },
+        {
+         "type": "host",
+         "protocol": "udp",
+         "address": "fec0::3d1a:406d:f31e:b9aa"
+        }
+       ],
+       "note": "no STUN server is used, so only this device's own (host) candidates appear"
+      }
+     },
+     "battery": {
+      "level": 0.41,
+      "charging": false
+     },
+     "sensors": {
+      "deviceMotion": {
+       "x": 0.1,
+       "y": 9.5,
+       "z": 0.2,
+       "interval": 16
+      },
+      "deviceOrientation": {
+       "alpha": 296.6,
+       "beta": 88.7,
+       "gamma": -26.6
+      }
+     },
+     "geolocation": {
+      "error": "no answer within 5 s (a permission prompt may be open)"
+     },
+     "timing": {
+      "inspectMs": 9674,
+      "historyLength": 2,
+      "referrer": null,
+      "visibility": "visible"
+     }
+    },
+    "gestures": [
+     {
+      "n": 1,
+      "type": "touch",
+      "isTrusted": true,
+      "origin": "automation",
+      "webdriver": true,
+      "points": [
+       [
+        46,
+        364,
+        0,
+        0.5
+       ],
+       [
+        338,
+        384,
+        42000,
+        0.5
+       ]
+      ],
+      "durationMs": 564000,
+      "kind": "swipe right",
+      "pathPx": 293,
+      "straightPx": 293,
+      "speedPxPerS": 1,
+      "pointCount": 2
+     },
+     {
+      "n": 2,
+      "type": "touch",
+      "isTrusted": false,
+      "origin": "simulated",
+      "webdriver": true,
+      "points": [
+       [
+        36,
+        364,
+        0,
+        0.5
+       ],
+       [
+        56,
+        364,
+        0,
+        0.5
+       ],
+       [
+        76,
+        364,
+        0,
+        0.5
+       ],
+       [
+        96,
+        364,
+        0,
+        0.5
+       ],
+       [
+        116,
+        364,
+        0,
+        0.5
+       ],
+       [
+        136,
+        364,
+        0,
+        0.5
+       ],
+       [
+        156,
+        364,
+        0,
+        0.5
+       ],
+       [
+        176,
+        364,
+        0,
+        0.5
+       ],
+       [
+        196,
+        364,
+        0,
+        0.5
+       ]
+      ],
+      "durationMs": 0,
+      "kind": "swipe right",
+      "pathPx": 160,
+      "straightPx": 160,
+      "speedPxPerS": null,
+      "pointCount": 9
+     }
+    ],
+    "gesture_origins": {
+     "automation": 1,
+     "simulated": 1
+    },
+    "typing": [
+     {
+      "d": "samsung-chrome",
+      "kind": "typing",
+      "at": 1797103321979,
+      "keys": 9,
+      "trusted": 9,
+      "gapsMs": [
+       0,
+       5,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0
+      ],
+      "meanGapMs": 1,
+      "webdriver": true,
+      "_server": {
+       "client_ip": "127.0.0.1",
+       "headers": {
+        "Host": "localhost:8765",
+        "Connection": "keep-alive",
+        "Content-Length": "136",
+        "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+        "sec-ch-ua-platform": "\"Android\"",
+        "sec-ch-ua-mobile": "?1",
+        "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+        "content-type": "application/json",
+        "Accept": "*/*",
+        "Origin": "http://localhost:8765",
+        "Sec-Fetch-Site": "same-origin",
+        "Sec-Fetch-Mode": "cors",
+        "Sec-Fetch-Dest": "empty",
+        "Referer": "http://localhost:8765/inspect?d=samsung-chrome",
+        "Accept-Encoding": "gzip, deflate, br",
+        "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7",
+        "Cookie": "inspect_samsung-chrome=v1797103305773; inspect_first=1797103305996"
+       }
+      }
+     }
+    ],
+    "scroll": [
+     {
+      "d": "samsung-chrome",
+      "kind": "scroll",
+      "at": 1797103314745,
+      "events": 1,
+      "distancePx": 104.26667022705078,
+      "direction": "down",
+      "speedPxPerS": 11,
+      "_server": {
+       "client_ip": "127.0.0.1",
+       "headers": {
+        "Host": "localhost:8765",
+        "Connection": "keep-alive",
+        "Content-Length": "136",
+        "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+        "sec-ch-ua-platform": "\"Android\"",
+        "sec-ch-ua-mobile": "?1",
+        "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+        "content-type": "application/json",
+        "Accept": "*/*",
+        "Origin": "http://localhost:8765",
+        "Sec-Fetch-Site": "same-origin",
+        "Sec-Fetch-Mode": "cors",
+        "Sec-Fetch-Dest": "empty",
+        "Referer": "http://localhost:8765/inspect?d=samsung-chrome",
+        "Accept-Encoding": "gzip, deflate, br",
+        "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7",
+        "Cookie": "inspect_samsung-chrome=v1797103305773; inspect_first=1797103305996"
+       }
+      }
+     },
+     {
+      "d": "samsung-chrome",
+      "kind": "scroll",
+      "at": 1797103322261,
+      "events": 1,
+      "distancePx": 112.79999542236328,
+      "direction": "down",
+      "speedPxPerS": 14,
+      "_server": {
+       "client_ip": "127.0.0.1",
+       "headers": {
+        "Host": "localhost:8765",
+        "Connection": "keep-alive",
+        "Content-Length": "136",
+        "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+        "sec-ch-ua-platform": "\"Android\"",
+        "sec-ch-ua-mobile": "?1",
+        "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+        "content-type": "application/json",
+        "Accept": "*/*",
+        "Origin": "http://localhost:8765",
+        "Sec-Fetch-Site": "same-origin",
+        "Sec-Fetch-Mode": "cors",
+        "Sec-Fetch-Dest": "empty",
+        "Referer": "http://localhost:8765/inspect?d=samsung-chrome",
+        "Accept-Encoding": "gzip, deflate, br",
+        "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7",
+        "Cookie": "inspect_samsung-chrome=v1797103305773; inspect_first=1797103305996"
+       }
+      }
+     }
+    ],
+    "page_lifecycle": [
+     "pageshow",
+     "blur",
+     "focus",
+     "visibility hidden",
+     "visibility visible"
+    ],
+    "native_report_received": false,
+    "native_summary": null,
+    "native_server_view": null
+   },
+   "compat": {
+    "register": "Account created for lab-samsung",
+    "wrong_password": "Wrong username or password",
+    "login": "Signed in as lab-samsung",
+    "after_navigating_away": "Signed in as lab-samsung",
+    "session_cookie_hidden_from_scripts": true,
+    "settings": "Saved display name Display samsung",
+    "after_sign_out": "Not signed in",
+    "video": {
+     "canPlay": {
+      "av1": "probably",
+      "h264": "probably",
+      "vp9": "probably"
+     },
+     "currentTime": 2.594858,
+     "dropped": 35,
+     "duration": 6,
+     "error": null,
+     "events": [
+      [
+       "waiting",
+       298
+      ],
+      [
+       "loadedmetadata",
+       568
+      ],
+      [
+       "canplay",
+       2211
+      ],
+      [
+       "playing",
+       2211
+      ]
+     ],
+     "frames": 81,
+     "height": 270,
+     "paused": false,
+     "readyState": 4,
+     "width": 480
+    }
+   },
+   "keyboard_off_while_typing": [
+    "com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME",
+    "com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME"
+   ],
+   "research_replay": {
+    "source_session": "913257c0-1cc",
+    "gestures_played": 17,
+    "feed": "the recording has no full scroll paths: the list was scrolled by adb input swipe (scripted), not replayed",
+    "note": "a person's recorded gestures, scaled to this screen and replayed with their timing; typing timing is approximate (each key is a separate command)"
+   },
+   "research_steps": {
+    "scripted": [
+     [
+      45.5,
+      "intro"
+     ],
+     [
+      7991.6,
+      "taps"
+     ],
+     [
+      12385.2,
+      "swipes"
+     ],
+     [
+      16934.7,
+      "feed"
+     ],
+     [
+      23782.3,
+      "typing"
+     ],
+     [
+      31119.3,
+      "done"
+     ]
+    ],
+    "simulated": [
+     [
+      34.6,
+      "intro"
+     ],
+     [
+      7809.1,
+      "taps"
+     ],
+     [
+      11974.3,
+      "swipes"
+     ],
+     [
+      15462,
+      "feed"
+     ],
+     [
+      17497.1,
+      "typing"
+     ],
+     [
+      20087.6,
+      "done"
+     ]
+    ],
+    "replay": [
+     [
+      91.5,
+      "intro"
+     ],
+     [
+      8276.9,
+      "taps"
+     ],
+     [
+      17800.8,
+      "swipes"
+     ],
+     [
+      34769.8,
+      "feed"
+     ],
+     [
+      41781.5,
+      "typing"
+     ]
+    ]
+   },
+   "research_sessions": [
+    {
+     "id": "1479c050-812",
+     "device": "samsung",
+     "mode": "scripted",
+     "declared": "scripted",
+     "startedAt": "2026-12-12T19:23:09.075Z",
+     "env": {
+      "ua": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+      "platform": "Linux x86_64",
+      "vendor": "Google Inc.",
+      "uaData": {
+       "mobile": true,
+       "platform": "Android"
+      },
+      "maxTouchPoints": 5,
+      "screen": [
+       385,
+       833
+      ],
+      "dpr": 3.75,
+      "viewport": [
+       384,
+       728
+      ],
+      "webdriver": false,
+      "language": "ko-KR",
+      "tz": "Asia/Seoul",
+      "cores": 3,
+      "memory": 4,
+      "coarse": false,
+      "hoverNone": true,
+      "inFrame": false
+     },
+     "gestures": [
+      {
+       "task": "intro",
+       "type": "touch",
+       "trusted": true,
+       "t0": 7985.9,
+       "pts": [
+        [
+         0,
+         192,
+         336,
+         1,
+         0,
+         0
+        ],
+        [
+         5.4,
+         192,
+         336,
+         0,
+         1,
+         1
+        ]
+       ],
+       "touch": {
+        "rx": 0,
+        "ry": 0,
+        "force": 1
+       },
+       "end": "up"
+      },
+      {
+       "task": "taps",
+       "type": "touch",
+       "trusted": true,
+       "t0": 8018.7,
+       "pts": [
+        [
+         0,
+         96,
+         232.8,
+         1,
+         0,
+         0
+        ],
+        [
+         0.9,
+         96,
+         232.8,
+         0,
+         1,
+         1
+        ]
+       ],
+       "target": [
+        96,
+        233
+       ],
+       "touch": {
+        "rx": 0,
+        "ry": 0,
+        "force": 1
+       },
+       "end": "up",
+       "hit": true
+      },
+      {
+       "task": "taps",
+       "type": "touch",
+       "trusted": true,
+       "t0": 8646.7,
+       "pts": [
+        [
+         0,
+         288,
+         203.7,
+         1,
+         0,
+         0
+        ],
+        [
+         0.2,
+         288,
+         203.7,
+         0,
+         1,
+         1
+        ]
+       ],
+       "target": [
+        288,
+        203.8
+       ],
+       "touch": {
+        "rx": 0,
+        "ry": 0,
+        "force": 1
+       },
+       "end": "up",
+       "hit": true
+      },
+      {
+       "task": "taps",
+       "type": "touch",
+       "trusted": true,
+       "t0": 9267.3,
+       "pts": [
+        [
+         0,
+         192,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         0.8,
+         192,
+         364,
+         0,
+         1,
+         1
+        ]
+       ],
+       "target": [
+        192,
+        364
+       ],
+       "touch": {
+        "rx": 0,
+        "ry": 0,
+        "force": 1
+       },
+       "end": "up",
+       "hit": true
+      },
+      {
+       "task": "taps",
+       "type": "touch",
+       "trusted": true,
+       "t0": 9890.2,
+       "pts": [
+        [
+         0,
+         76.8,
+         509.6,
+         1,
+         0,
+         0
+        ],
+        [
+         0.5,
+         76.8,
+         509.6,
+         0,
+         1,
+         1
+        ]
+       ],
+       "target": [
+        76.8,
+        509.6
+       ],
+       "touch": {
+        "rx": 0,
+        "ry": 0,
+        "force": 1
+       },
+       "end": "up",
+       "hit": true
+      },
+      {
+       "task": "taps",
+       "type": "touch",
+       "trusted": true,
+       "t0": 10511.8,
+       "pts": [
+        [
+         0,
+         307.2,
+         480.3,
+         1,
+         0,
+         0
+        ],
+        [
+         0.5,
+         307.2,
+         480.3,
+         0,
+         1,
+         1
+        ]
+       ],
+       "target": [
+        307.2,
+        480.5
+       ],
+       "touch": {
+        "rx": 0,
+        "ry": 0,
+        "force": 1
+       },
+       "end": "up",
+       "hit": true
+      },
+      {
+       "task": "taps",
+       "type": "touch",
+       "trusted": true,
+       "t0": 11140.6,
+       "pts": [
+        [
+         0,
+         153.6,
+         625.9,
+         1,
+         0,
+         0
+        ],
+        [
+         0.5,
+         153.6,
+         625.9,
+         0,
+         1,
+         1
+        ]
+       ],
+       "target": [
+        153.6,
+        626.1
+       ],
+       "touch": {
+        "rx": 0,
+        "ry": 0,
+        "force": 1
+       },
+       "end": "up",
+       "hit": true
+      },
+      {
+       "task": "taps",
+       "type": "touch",
+       "trusted": true,
+       "t0": 11763.4,
+       "pts": [
+        [
+         0,
+         253.3,
+         305.6,
+         1,
+         0,
+         0
+        ],
+        [
+         0.5,
+         253.3,
+         305.6,
+         0,
+         1,
+         1
+        ]
+       ],
+       "target": [
+        253.4,
+        305.8
+       ],
+       "touch": {
+        "rx": 0,
+        "ry": 0,
+        "force": 1
+       },
+       "end": "up",
+       "hit": true
+      },
+      {
+       "task": "taps",
+       "type": "touch",
+       "trusted": true,
+       "t0": 12384.4,
+       "pts": [
+        [
+         0,
+         114.9,
+         407.5,
+         1,
+         0,
+         0
+        ],
+        [
+         0.7,
+         114.9,
+         407.5,
+         0,
+         1,
+         1
+        ]
+       ],
+       "target": [
+        115.2,
+        407.7
+       ],
+       "touch": {
+        "rx": 0,
+        "ry": 0,
+        "force": 1
+       },
+       "end": "up",
+       "hit": true
+      },
+      {
+       "task": "swipes",
+       "type": "touch",
+       "trusted": true,
+       "t0": 13008.5,
+       "pts": [
+        [
+         0,
+         307.2,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         13.4,
+         296.4,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         14.3,
+         295.7,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         30.2,
+         283.4,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         46.7,
+         271.1,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         63.5,
+         258,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         80.3,
+         245,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         96.8,
+         231.9,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         113.5,
+         219.6,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         130.3,
+         206.6,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         146.9,
+         193.5,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         163.6,
+         181.2,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         180.6,
+         168.2,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         196.8,
+         155.1,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         213.5,
+         142.8,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         230.2,
+         129.8,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         246.8,
+         116.7,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         263.4,
+         104.4,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         280.2,
+         91.4,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         296.8,
+         79.1,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         299.2,
+         77.6,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         299.4,
+         76.8,
+         364,
+         0,
+         1,
+         1
+        ]
+       ],
+       "touch": {
+        "rx": 0,
+        "ry": 0,
+        "force": 1
+       },
+       "end": "up",
+       "swipe": true
+      },
+      {
+       "task": "swipes",
+       "type": "touch",
+       "trusted": true,
+       "t0": 14129.2,
+       "pts": [
+        [
+         0,
+         307.2,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         1,
+         306.4,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         9.6,
+         299.5,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         26,
+         286.5,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         43,
+         273.4,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         59.4,
+         261.1,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         76.1,
+         248.1,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         92.6,
+         235.8,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         109.3,
+         222.7,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         126.3,
+         209.7,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         142.6,
+         197.4,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         159.3,
+         184.3,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         176,
+         171.3,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         192.8,
+         159,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         209.4,
+         145.9,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         226.2,
+         132.9,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         242.8,
+         120.6,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         259.5,
+         107.5,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         276.1,
+         94.5,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         292.9,
+         82.2,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         298.9,
+         77.6,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         299.1,
+         76.8,
+         364,
+         0,
+         1,
+         1
+        ]
+       ],
+       "touch": {
+        "rx": 0,
+        "ry": 0,
+        "force": 1
+       },
+       "end": "up",
+       "swipe": true
+      },
+      {
+       "task": "swipes",
+       "type": "touch",
+       "trusted": true,
+       "t0": 15253.5,
+       "pts": [
+        [
+         0,
+         307.2,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         18.6,
+         292.6,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         19.7,
+         291.8,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         35.3,
+         279.6,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         51.8,
+         266.5,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         68.4,
+         254.2,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         85.1,
+         241.2,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         101.6,
+         228.1,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         118.4,
+         215.8,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         134.9,
+         202.8,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         152,
+         189.7,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         168.3,
+         177.4,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         184.9,
+         164.4,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         201.7,
+         151.3,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         218.5,
+         139,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         235.1,
+         126,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         251.7,
+         112.9,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         268.3,
+         100.6,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         285,
+         87.6,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         298.7,
+         77.6,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         298.9,
+         76.8,
+         364,
+         0,
+         1,
+         1
+        ]
+       ],
+       "touch": {
+        "rx": 0,
+        "ry": 0,
+        "force": 1
+       },
+       "end": "up",
+       "swipe": true
+      },
+      {
+       "task": "swipes",
+       "type": "touch",
+       "trusted": true,
+       "t0": 16373.9,
+       "pts": [
+        [
+         0,
+         307.2,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         1.1,
+         306.4,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         14.7,
+         295.7,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         16.1,
+         294.9,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         31.3,
+         283.4,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         47.9,
+         270.3,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         64.8,
+         257.3,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         81.6,
+         245,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         98,
+         231.9,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         114.9,
+         218.9,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         131.3,
+         205.8,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         148,
+         193.5,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         164.6,
+         180.5,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         181.3,
+         168.2,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         197.9,
+         155.1,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         214.5,
+         142.1,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         231.4,
+         129,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         248,
+         116.7,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         264.6,
+         103.7,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         281.4,
+         90.6,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         297.8,
+         78.3,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         299.3,
+         77.6,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         299.5,
+         76.8,
+         364,
+         0,
+         1,
+         1
+        ]
+       ],
+       "touch": {
+        "rx": 0,
+        "ry": 0,
+        "force": 1
+       },
+       "end": "up",
+       "swipe": true
+      },
+      {
+       "task": "feed",
+       "type": "touch",
+       "trusted": true,
+       "t0": 17498,
+       "pts": [
+        [
+         0,
+         192,
+         582.4,
+         1,
+         0,
+         0
+        ],
+        [
+         4.4,
+         192,
+         572.8,
+         1,
+         0,
+         0
+        ]
+       ],
+       "touch": {
+        "rx": 0,
+        "ry": 0,
+        "force": 1
+       },
+       "end": "cancel"
+      },
+      {
+       "task": "feed",
+       "type": "touch",
+       "trusted": true,
+       "t0": 19042.5,
+       "pts": [
+        [
+         0,
+         192,
+         638.4,
+         1,
+         0,
+         0
+        ],
+        [
+         0.3,
+         192,
+         632,
+         1,
+         0,
+         0
+        ],
+        [
+         5.3,
+         192,
+         624,
+         1,
+         0,
+         0
+        ]
+       ],
+       "touch": {
+        "rx": 0,
+        "ry": 0,
+        "force": 1
+       },
+       "end": "cancel"
+      },
+      {
+       "task": "feed",
+       "type": "touch",
+       "trusted": true,
+       "t0": 20576.5,
+       "pts": [
+        [
+         0,
+         192,
+         638.4,
+         1,
+         0,
+         0
+        ],
+        [
+         12.9,
+         192,
+         601.6,
+         1,
+         0,
+         0
+        ]
+       ],
+       "touch": {
+        "rx": 0,
+        "ry": 0,
+        "force": 1
+       },
+       "end": "cancel"
+      },
+      {
+       "task": "feed",
+       "type": "touch",
+       "trusted": true,
+       "t0": 22115.8,
+       "pts": [
+        [
+         0,
+         192,
+         638.4,
+         1,
+         0,
+         0
+        ],
+        [
+         0.4,
+         192,
+         636.8,
+         1,
+         0,
+         0
+        ],
+        [
+         6.3,
+         192,
+         628.8,
+         1,
+         0,
+         0
+        ]
+       ],
+       "touch": {
+        "rx": 0,
+        "ry": 0,
+        "force": 1
+       },
+       "end": "cancel"
+      },
+      {
+       "task": "feed",
+       "type": "touch",
+       "trusted": true,
+       "t0": 23672.2,
+       "pts": [
+        [
+         0,
+         192,
+         638.4,
+         1,
+         0,
+         0
+        ],
+        [
+         2.9,
+         192,
+         635.2,
+         1,
+         0,
+         0
+        ],
+        [
+         47.9,
+         192,
+         561.5,
+         1,
+         0,
+         0
+        ]
+       ],
+       "touch": {
+        "rx": 0,
+        "ry": 0,
+        "force": 1
+       },
+       "end": "cancel"
+      }
+     ],
+     "touches": [
+      {
+       "task": "intro",
+       "trusted": true,
+       "t0": 7991,
+       "pts": [
+        [
+         0,
+         192,
+         336,
+         1,
+         0,
+         0
+        ],
+        [
+         2.4,
+         192,
+         336,
+         0,
+         0,
+         0
+        ]
+       ]
+      },
+      {
+       "task": "taps",
+       "trusted": true,
+       "t0": 8018.9,
+       "pts": [
+        [
+         0,
+         96,
+         232.8,
+         1,
+         0,
+         0
+        ],
+        [
+         1,
+         96,
+         232.8,
+         0,
+         0,
+         0
+        ]
+       ]
+      },
+      {
+       "task": "taps",
+       "trusted": true,
+       "t0": 8646.8,
+       "pts": [
+        [
+         0,
+         288,
+         203.7,
+         1,
+         0,
+         0
+        ],
+        [
+         0.5,
+         288,
+         203.7,
+         0,
+         0,
+         0
+        ]
+       ]
+      },
+      {
+       "task": "taps",
+       "trusted": true,
+       "t0": 9267.3,
+       "pts": [
+        [
+         0,
+         192,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         1,
+         192,
+         364,
+         0,
+         0,
+         0
+        ]
+       ]
+      },
+      {
+       "task": "taps",
+       "trusted": true,
+       "t0": 9890.3,
+       "pts": [
+        [
+         0,
+         76.8,
+         509.6,
+         1,
+         0,
+         0
+        ],
+        [
+         0.5,
+         76.8,
+         509.6,
+         0,
+         0,
+         0
+        ]
+       ]
+      },
+      {
+       "task": "taps",
+       "trusted": true,
+       "t0": 10512,
+       "pts": [
+        [
+         0,
+         307.2,
+         480.3,
+         1,
+         0,
+         0
+        ],
+        [
+         0.6,
+         307.2,
+         480.3,
+         0,
+         0,
+         0
+        ]
+       ]
+      },
+      {
+       "task": "taps",
+       "trusted": true,
+       "t0": 11140.7,
+       "pts": [
+        [
+         0,
+         153.6,
+         625.9,
+         1,
+         0,
+         0
+        ],
+        [
+         0.7,
+         153.6,
+         625.9,
+         0,
+         0,
+         0
+        ]
+       ]
+      },
+      {
+       "task": "taps",
+       "trusted": true,
+       "t0": 11763.5,
+       "pts": [
+        [
+         0,
+         253.3,
+         305.6,
+         1,
+         0,
+         0
+        ],
+        [
+         0.5,
+         253.3,
+         305.6,
+         0,
+         0,
+         0
+        ]
+       ]
+      },
+      {
+       "task": "taps",
+       "trusted": true,
+       "t0": 12384.5,
+       "pts": [
+        [
+         0,
+         114.9,
+         407.5,
+         1,
+         0,
+         0
+        ],
+        [
+         1.7,
+         114.9,
+         407.5,
+         0,
+         0,
+         0
+        ]
+       ]
+      },
+      {
+       "task": "swipes",
+       "trusted": true,
+       "t0": 13008.7,
+       "pts": [
+        [
+         0,
+         307.2,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         13.4,
+         296.4,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         14.2,
+         295.7,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         30,
+         283.4,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         46.6,
+         271.1,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         63.3,
+         258,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         80.2,
+         245,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         97.1,
+         231.9,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         113.4,
+         219.6,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         130.3,
+         206.6,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         146.8,
+         193.5,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         163.5,
+         181.2,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         181,
+         168.2,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         196.8,
+         155.1,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         213.3,
+         142.8,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         230,
+         129.8,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         246.7,
+         116.7,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         263.4,
+         104.4,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         280.2,
+         91.4,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         296.7,
+         79.1,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         299,
+         77.6,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         299.3,
+         76.8,
+         364,
+         0,
+         0,
+         0
+        ]
+       ]
+      },
+      {
+       "task": "swipes",
+       "trusted": true,
+       "t0": 14129.3,
+       "pts": [
+        [
+         0,
+         307.2,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         26.1,
+         286.5,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         43,
+         273.4,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         59.5,
+         261.1,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         76.1,
+         248.1,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         92.6,
+         235.8,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         109.3,
+         222.7,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         126.3,
+         209.7,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         142.6,
+         197.4,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         159.3,
+         184.3,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         176,
+         171.3,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         192.9,
+         159,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         209.4,
+         145.9,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         226.2,
+         132.9,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         242.7,
+         120.6,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         259.5,
+         107.5,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         276.1,
+         94.5,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         292.9,
+         82.2,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         298.8,
+         77.6,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         299.1,
+         76.8,
+         364,
+         0,
+         0,
+         0
+        ]
+       ]
+      },
+      {
+       "task": "swipes",
+       "trusted": true,
+       "t0": 15253.7,
+       "pts": [
+        [
+         0,
+         307.2,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         18.7,
+         292.6,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         19.5,
+         291.8,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         35.3,
+         279.6,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         51.8,
+         266.5,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         68.3,
+         254.2,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         85,
+         241.2,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         101.5,
+         228.1,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         118.3,
+         215.8,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         134.7,
+         202.8,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         151.8,
+         189.7,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         168.1,
+         177.4,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         184.8,
+         164.4,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         201.5,
+         151.3,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         218.3,
+         139,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         235,
+         126,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         251.5,
+         112.9,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         268.2,
+         100.6,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         284.8,
+         87.6,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         298.6,
+         77.6,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         299,
+         76.8,
+         364,
+         0,
+         0,
+         0
+        ]
+       ]
+      },
+      {
+       "task": "swipes",
+       "trusted": true,
+       "t0": 16374.1,
+       "pts": [
+        [
+         0,
+         307.2,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         14.6,
+         295.7,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         16,
+         294.9,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         31.2,
+         283.4,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         47.9,
+         270.3,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         64.8,
+         257.3,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         81.7,
+         245,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         97.8,
+         231.9,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         114.9,
+         218.9,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         131.3,
+         205.8,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         147.8,
+         193.5,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         164.5,
+         180.5,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         181.3,
+         168.2,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         197.8,
+         155.1,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         214.3,
+         142.1,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         231.3,
+         129,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         248,
+         116.7,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         264.5,
+         103.7,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         281.2,
+         90.6,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         297.7,
+         78.3,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         299.1,
+         77.6,
+         364,
+         1,
+         0,
+         0
+        ],
+        [
+         299.4,
+         76.8,
+         364,
+         0,
+         0,
+         0
+        ]
+       ]
+      },
+      {
+       "task": "feed",
+       "trusted": true,
+       "t0": 17498,
+       "pts": [
+        [
+         0,
+         192,
+         582.4,
+         1,
+         0,
+         0
+        ],
+        [
+         4.4,
+         192,
+         572.8,
+         1,
+         0,
+         0
+        ],
+        [
+         7.7,
+         192,
+         568,
+         1,
+         0,
+         0
+        ],
+        [
+         259.1,
+         192,
+         210.7,
+         1,
+         0,
+         0
+        ],
+        [
+         259.3,
+         192,
+         181.9,
+         0,
+         0,
+         0
+        ]
+       ]
+      },
+      {
+       "task": "feed",
+       "trusted": true,
+       "t0": 19042.5,
+       "pts": [
+        [
+         0,
+         192,
+         638.4,
+         1,
+         0,
+         0
+        ],
+        [
+         5.4,
+         192,
+         624,
+         1,
+         0,
+         0
+        ],
+        [
+         23.9,
+         192,
+         601.6,
+         1,
+         0,
+         0
+        ],
+        [
+         256.5,
+         192,
+         277.9,
+         1,
+         0,
+         0
+        ],
+        [
+         256.8,
+         192,
+         237.9,
+         0,
+         0,
+         0
+        ]
+       ]
+      },
+      {
+       "task": "feed",
+       "trusted": true,
+       "t0": 20576.5,
+       "pts": [
+        [
+         0,
+         192,
+         638.4,
+         1,
+         0,
+         0
+        ],
+        [
+         12.9,
+         192,
+         601.6,
+         1,
+         0,
+         0
+        ],
+        [
+         39.3,
+         192,
+         543.9,
+         1,
+         0,
+         0
+        ],
+        [
+         146.7,
+         192,
+         374,
+         1,
+         0,
+         0
+        ],
+        [
+         237.1,
+         192,
+         239.5,
+         1,
+         0,
+         0
+        ],
+        [
+         237.2,
+         192,
+         237.9,
+         0,
+         0,
+         0
+        ]
+       ]
+      },
+      {
+       "task": "feed",
+       "trusted": true,
+       "t0": 22115.9,
+       "pts": [
+        [
+         0,
+         192,
+         638.4,
+         1,
+         0,
+         0
+        ],
+        [
+         6.2,
+         192,
+         628.8,
+         1,
+         0,
+         0
+        ],
+        [
+         26.1,
+         192,
+         595.1,
+         1,
+         0,
+         0
+        ],
+        [
+         261.2,
+         192,
+         239.5,
+         1,
+         0,
+         0
+        ],
+        [
+         261.2,
+         192,
+         237.9,
+         0,
+         0,
+         0
+        ]
+       ]
+      },
+      {
+       "task": "feed",
+       "trusted": true,
+       "t0": 23675,
+       "pts": [
+        [
+         0,
+         192,
+         638.4,
+         1,
+         0,
+         0
+        ],
+        [
+         45.2,
+         192,
+         561.5,
+         1,
+         0,
+         0
+        ],
+        [
+         52.2,
+         192,
+         548.7,
+         1,
+         0,
+         0
+        ],
+        [
+         246.2,
+         192,
+         239.5,
+         1,
+         0,
+         0
+        ],
+        [
+         304.5,
+         192,
+         237.9,
+         0,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "scroll": [
+      [
+       17699.4,
+       258,
+       true
+      ],
+      [
+       18065.9,
+       591,
+       true
+      ],
+      [
+       18496.9,
+       746,
+       true
+      ],
+      [
+       18548.9,
+       746,
+       true
+      ],
+      [
+       19066.9,
+       760,
+       true
+      ],
+      [
+       19093.4,
+       823,
+       true
+      ],
+      [
+       19210.6,
+       1003,
+       true
+      ],
+      [
+       19304.4,
+       1142,
+       true
+      ],
+      [
+       19506.7,
+       1302,
+       true
+      ],
+      [
+       20200.3,
+       1538,
+       true
+      ],
+      [
+       20615.8,
+       1566,
+       true
+      ],
+      [
+       20723.3,
+       1794,
+       true
+      ],
+      [
+       20825.1,
+       1930,
+       true
+      ],
+      [
+       20935.2,
+       1982,
+       true
+      ],
+      [
+       21018.9,
+       2121,
+       true
+      ],
+      [
+       21128.8,
+       2203,
+       true
+      ],
+      [
+       21224.9,
+       2280,
+       true
+      ],
+      [
+       21313.3,
+       2321,
+       true
+      ],
+      [
+       21416.6,
+       2343,
+       true
+      ],
+      [
+       21528.3,
+       2360,
+       true
+      ],
+      [
+       21625.5,
+       2368,
+       true
+      ],
+      [
+       22142.2,
+       2393,
+       true
+      ],
+      [
+       22182.4,
+       2461,
+       true
+      ],
+      [
+       22331,
+       2701,
+       true
+      ],
+      [
+       22469.1,
+       2775,
+       true
+      ],
+      [
+       22585.4,
+       2920,
+       true
+      ],
+      [
+       22698.6,
+       3041,
+       true
+      ],
+      [
+       22792.9,
+       3114,
+       true
+      ],
+      [
+       22892.6,
+       3154,
+       true
+      ],
+      [
+       22980.4,
+       3179,
+       true
+      ],
+      [
+       23063.7,
+       3191,
+       true
+      ],
+      [
+       23158.8,
+       3197,
+       true
+      ],
+      [
+       23727.3,
+       3253,
+       true
+      ],
+      [
+       23782.2,
+       3261,
+       true
+      ]
+     ],
+     "keys": [
+      [
+       29311.5,
+       "down",
+       true,
+       "char"
+      ],
+      [
+       29312.7,
+       "input",
+       true,
+       "insertText",
+       1
+      ],
+      [
+       29319.4,
+       "down",
+       true,
+       "char"
+      ],
+      [
+       29320,
+       "input",
+       true,
+       "insertText",
+       2
+      ],
+      [
+       29371.2,
+       "down",
+       true,
+       "char"
+      ],
+      [
+       29371.9,
+       "input",
+       true,
+       "insertText",
+       3
+      ],
+      [
+       29392.9,
+       "down",
+       true,
+       "char"
+      ],
+      [
+       29396,
+       "input",
+       true,
+       "insertText",
+       4
+      ],
+      [
+       29567.1,
+       "down",
+       true,
+       "char"
+      ],
+      [
+       29568.5,
+       "input",
+       true,
+       "insertText",
+       5
+      ],
+      [
+       29573.4,
+       "down",
+       true,
+       "char"
+      ],
+      [
+       29574.8,
+       "input",
+       true,
+       "insertText",
+       6
+      ],
+      [
+       29682,
+       "down",
+       true,
+       "char"
+      ],
+      [
+       29683.2,
+       "input",
+       true,
+       "insertText",
+       7
+      ],
+      [
+       29697.2,
+       "down",
+       true,
+       "char"
+      ],
+      [
+       29697.9,
+       "input",
+       true,
+       "insertText",
+       8
+      ],
+      [
+       29700.9,
+       "down",
+       true,
+       "char"
+      ],
+      [
+       29701.3,
+       "input",
+       true,
+       "insertText",
+       9
+      ],
+      [
+       29711.2,
+       "down",
+       true,
+       "char"
+      ],
+      [
+       29712,
+       "input",
+       true,
+       "insertText",
+       10
+      ],
+      [
+       29731.1,
+       "down",
+       true,
+       "char"
+      ],
+      [
+       29731.8,
+       "input",
+       true,
+       "insertText",
+       11
+      ],
+      [
+       29757.3,
+       "down",
+       true,
+       "char"
+      ],
+      [
+       29758.1,
+       "input",
+       true,
+       "insertText",
+       12
+      ],
+      [
+       29767.2,
+       "down",
+       true,
+       "char"
+      ],
+      [
+       29767.8,
+       "input",
+       true,
+       "insertText",
+       13
+      ],
+      [
+       29788,
+       "down",
+       true,
+       "char"
+      ],
+      [
+       29788.7,
+       "input",
+       true,
+       "insertText",
+       14
+      ],
+      [
+       29805.9,
+       "down",
+       true,
+       "char"
+      ],
+      [
+       29813.3,
+       "input",
+       true,
+       "insertText",
+       15
+      ],
+      [
+       29828.2,
+       "down",
+       true,
+       "char"
+      ],
+      [
+       29829.5,
+       "input",
+       true,
+       "insertText",
+       16
+      ],
+      [
+       29835.1,
+       "down",
+       true,
+       "char"
+      ],
+      [
+       29835.8,
+       "input",
+       true,
+       "insertText",
+       17
+      ],
+      [
+       29893.4,
+       "down",
+       true,
+       "char"
+      ],
+      [
+       29894.4,
+       "input",
+       true,
+       "insertText",
+       18
+      ],
+      [
+       29907.7,
+       "down",
+       true,
+       "char"
+      ],
+      [
+       29909.5,
+       "input",
+       true,
+       "insertText",
+       19
+      ],
+      [
+       29910.2,
+       "down",
+       true,
+       "char"
+      ],
+      [
+       29910.8,
+       "input",
+       true,
+       "insertText",
+       20
+      ],
+      [
+       29919.1,
+       "down",
+       true,
+       "char"
+      ],
+      [
+       29921.4,
+       "input",
+       true,
+       "insertText",
+       21
+      ],
+      [
+       29936.2,
+       "down",
+       true,
+       "char"
+      ],
+      [
+       29937.2,
+       "input",
+       true,
+       "insertText",
+       22
+      ],
+      [
+       29950.5,
+       "down",
+       true,
+       "char"
+      ],
+      [
+       29951.3,
+       "input",
+       true,
+       "insertText",
+       23
+      ],
+      [
+       30002.6,
+       "down",
+       true,
+       "char"
+      ],
+      [
+       30003.4,
+       "input",
+       true,
+       "insertText",
+       24
+      ],
+      [
+       30016.9,
+       "down",
+       true,
+       "char"
+      ],
+      [
+       30017.6,
+       "input",
+       true,
+       "insertText",
+       25
+      ],
+      [
+       31108.2,
+       "down",
+       true,
+       "Enter"
+      ]
+     ],
+     "steps": [
+      [
+       45.4,
+       "intro"
+      ],
+      [
+       7991.6,
+       "taps"
+      ],
+      [
+       12385.1,
+       "swipes"
+      ],
+      [
+       16934.6,
+       "feed"
+      ],
+      [
+       23782.3,
+       "typing"
+      ],
+      [
+       31119.2,
+       "done"
+      ]
+     ],
+     "calib": {
+      "x": 192,
+      "y": 336,
+      "dpr": 3.75,
+      "vw": 384,
+      "vh": 728
+     },
+     "finishedAt": "2026-12-12T19:23:40.194Z",
+     "summary": {
+      "gestures": 18,
+      "trusted": 18,
+      "pointerTypes": "touch",
+      "tapMeanMs": 1,
+      "tapHits": "8 of 8",
+      "scrollEvents": 34,
+      "keyInputs": 25,
+      "typed": "matches",
+      "seconds": 31,
+      "webdriver": false
+     },
+     "_server": {
+      "client_ip": "127.0.0.1",
+      "user_agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+      "received": 1797103420.3944821
+     }
+    },
+    {
+     "id": "74f21f83-98e",
+     "device": "samsung",
+     "mode": "simulated",
+     "declared": "simulated",
+     "startedAt": "2026-12-12T19:23:47.020Z",
+     "env": {
+      "ua": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+      "platform": "Linux x86_64",
+      "vendor": "Google Inc.",
+      "uaData": {
+       "mobile": true,
+       "platform": "Android"
+      },
+      "maxTouchPoints": 5,
+      "screen": [
+       385,
+       833
+      ],
+      "dpr": 3.75,
+      "viewport": [
+       384,
+       728
+      ],
+      "webdriver": false,
+      "language": "ko-KR",
+      "tz": "Asia/Seoul",
+      "cores": 3,
+      "memory": 4,
+      "coarse": false,
+      "hoverNone": true,
+      "inFrame": false
+     },
+     "gestures": [
+      {
+       "task": "intro",
+       "type": "touch",
+       "trusted": true,
+       "t0": 7808,
+       "pts": [
+        [
+         0,
+         192,
+         336,
+         1,
+         0,
+         0
+        ],
+        [
+         0.9,
+         192,
+         336,
+         0,
+         1,
+         1
+        ]
+       ],
+       "touch": {
+        "rx": 0,
+        "ry": 0,
+        "force": 1
+       },
+       "end": "up"
+      },
+      {
+       "task": "taps",
+       "type": "touch",
+       "trusted": false,
+       "t0": 8414.4,
+       "pts": [
+        [
+         0,
+         96,
+         233,
+         0.5,
+         1,
+         1
+        ],
+        [
+         87.8,
+         96,
+         233,
+         0.5,
+         1,
+         1
+        ],
+        [
+         87.8,
+         96,
+         233,
+         0,
+         1,
+         1
+        ]
+       ],
+       "target": [
+        96,
+        233
+       ],
+       "end": "up",
+       "hit": true
+      },
+      {
+       "task": "taps",
+       "type": "touch",
+       "trusted": false,
+       "t0": 8910.2,
+       "pts": [
+        [
+         0,
+         288,
+         203.8,
+         0.5,
+         1,
+         1
+        ],
+        [
+         87.9,
+         288,
+         203.8,
+         0.5,
+         1,
+         1
+        ],
+        [
+         87.9,
+         288,
+         203.8,
+         0,
+         1,
+         1
+        ]
+       ],
+       "target": [
+        288,
+        203.8
+       ],
+       "end": "up",
+       "hit": true
+      },
+      {
+       "task": "taps",
+       "type": "touch",
+       "trusted": false,
+       "t0": 9406.1,
+       "pts": [
+        [
+         0,
+         192,
+         364,
+         0.5,
+         1,
+         1
+        ],
+        [
+         88.1,
+         192,
+         364,
+         0.5,
+         1,
+         1
+        ],
+        [
+         88.1,
+         192,
+         364,
+         0,
+         1,
+         1
+        ]
+       ],
+       "target": [
+        192,
+        364
+       ],
+       "end": "up",
+       "hit": true
+      },
+      {
+       "task": "taps",
+       "type": "touch",
+       "trusted": false,
+       "t0": 9902.2,
+       "pts": [
+        [
+         0,
+         76.8,
+         509.6,
+         0.5,
+         1,
+         1
+        ],
+        [
+         88.1,
+         76.8,
+         509.6,
+         0.5,
+         1,
+         1
+        ],
+        [
+         88.1,
+         76.8,
+         509.6,
+         0,
+         1,
+         1
+        ]
+       ],
+       "target": [
+        76.8,
+        509.6
+       ],
+       "end": "up",
+       "hit": true
+      },
+      {
+       "task": "taps",
+       "type": "touch",
+       "trusted": false,
+       "t0": 10398.2,
+       "pts": [
+        [
+         0,
+         307.2,
+         480.5,
+         0.5,
+         1,
+         1
+        ],
+        [
+         88,
+         307.2,
+         480.5,
+         0.5,
+         1,
+         1
+        ],
+        [
+         88,
+         307.2,
+         480.5,
+         0,
+         1,
+         1
+        ]
+       ],
+       "target": [
+        307.2,
+        480.5
+       ],
+       "end": "up",
+       "hit": true
+      },
+      {
+       "task": "taps",
+       "type": "touch",
+       "trusted": false,
+       "t0": 10894.2,
+       "pts": [
+        [
+         0,
+         153.6,
+         626.1,
+         0.5,
+         1,
+         1
+        ],
+        [
+         88,
+         153.6,
+         626.1,
+         0.5,
+         1,
+         1
+        ],
+        [
+         88,
+         153.6,
+         626.1,
+         0,
+         1,
+         1
+        ]
+       ],
+       "target": [
+        153.6,
+        626.1
+       ],
+       "end": "up",
+       "hit": true
+      },
+      {
+       "task": "taps",
+       "type": "touch",
+       "trusted": false,
+       "t0": 11390.2,
+       "pts": [
+        [
+         0,
+         253.4,
+         305.8,
+         0.5,
+         1,
+         1
+        ],
+        [
+         87.9,
+         253.4,
+         305.8,
+         0.5,
+         1,
+         1
+        ],
+        [
+         88,
+         253.4,
+         305.8,
+         0,
+         1,
+         1
+        ]
+       ],
+       "target": [
+        253.4,
+        305.8
+       ],
+       "end": "up",
+       "hit": true
+      },
+      {
+       "task": "taps",
+       "type": "touch",
+       "trusted": false,
+       "t0": 11886.2,
+       "pts": [
+        [
+         0,
+         115.2,
+         407.7,
+         0.5,
+         1,
+         1
+        ],
+        [
+         88,
+         115.2,
+         407.7,
+         0.5,
+         1,
+         1
+        ],
+        [
+         88,
+         115.2,
+         407.7,
+         0,
+         1,
+         1
+        ]
+       ],
+       "target": [
+        115.2,
+        407.7
+       ],
+       "end": "up",
+       "hit": true
+      },
+      {
+       "task": "swipes",
+       "type": "touch",
+       "trusted": false,
+       "t0": 12386.4,
+       "pts": [
+        [
+         0,
+         307.2,
+         364,
+         0.5,
+         1,
+         1
+        ],
+        [
+         38,
+         284.2,
+         364,
+         0.5,
+         1,
+         1
+        ],
+        [
+         75.8,
+         261.1,
+         364,
+         0.5,
+         1,
+         1
+        ],
+        [
+         114,
+         238.1,
+         364,
+         0.5,
+         1,
+         1
+        ],
+        [
+         147.8,
+         215,
+         364,
+         0.5,
+         1,
+         1
+        ],
+        [
+         179.7,
+         192,
+         364,
+         0.5,
+         1,
+         1
+        ],
+        [
+         212.1,
+         169,
+         364,
+         0.5,
+         1,
+         1
+        ],
+        [
+         243.8,
+         145.9,
+         364,
+         0.5,
+         1,
+         1
+        ],
+        [
+         275.7,
+         122.9,
+         364,
+         0.5,
+         1,
+         1
+        ],
+        [
+         307.8,
+         99.8,
+         364,
+         0.5,
+         1,
+         1
+        ],
+        [
+         339.8,
+         76.8,
+         364,
+         0.5,
+         1,
+         1
+        ],
+        [
+         339.8,
+         76.8,
+         364,
+         0,
+         1,
+         1
+        ]
+       ],
+       "end": "up",
+       "swipe": true
+      },
+      {
+       "task": "swipes",
+       "type": "touch",
+       "trusted": false,
+       "t0": 13230.2,
+       "pts": [
+        [
+         0,
+         307.2,
+         364,
+         0.5,
+         1,
+         1
+        ],
+        [
+         32,
+         284.2,
+         364,
+         0.5,
+         1,
+         1
+        ],
+        [
+         64,
+         261.1,
+         364,
+         0.5,
+         1,
+         1
+        ],
+        [
+         95.9,
+         238.1,
+         364,
+         0.5,
+         1,
+         1
+        ],
+        [
+         127.9,
+         215,
+         364,
+         0.5,
+         1,
+         1
+        ],
+        [
+         160.1,
+         192,
+         364,
+         0.5,
+         1,
+         1
+        ],
+        [
+         191.9,
+         169,
+         364,
+         0.5,
+         1,
+         1
+        ],
+        [
+         224,
+         145.9,
+         364,
+         0.5,
+         1,
+         1
+        ],
+        [
+         256,
+         122.9,
+         364,
+         0.5,
+         1,
+         1
+        ],
+        [
+         287.9,
+         99.8,
+         364,
+         0.5,
+         1,
+         1
+        ],
+        [
+         320,
+         76.8,
+         364,
+         0.5,
+         1,
+         1
+        ],
+        [
+         320,
+         76.8,
+         364,
+         0,
+         1,
+         1
+        ]
+       ],
+       "end": "up",
+       "swipe": true
+      },
+      {
+       "task": "swipes",
+       "type": "touch",
+       "trusted": false,
+       "t0": 14054.2,
+       "pts": [
+        [
+         0,
+         307.2,
+         364,
+         0.5,
+         1,
+         1
+        ],
+        [
+         32,
+         284.2,
+         364,
+         0.5,
+         1,
+         1
+        ],
+        [
+         63.9,
+         261.1,
+         364,
+         0.5,
+         1,
+         1
+        ],
+        [
+         96,
+         238.1,
+         364,
+         0.5,
+         1,
+         1
+        ],
+        [
+         127.9,
+         215,
+         364,
+         0.5,
+         1,
+         1
+        ],
+        [
+         159.8,
+         192,
+         364,
+         0.5,
+         1,
+         1
+        ],
+        [
+         192,
+         169,
+         364,
+         0.5,
+         1,
+         1
+        ],
+        [
+         223.9,
+         145.9,
+         364,
+         0.5,
+         1,
+         1
+        ],
+        [
+         256.1,
+         122.9,
+         364,
+         0.5,
+         1,
+         1
+        ],
+        [
+         287.8,
+         99.8,
+         364,
+         0.5,
+         1,
+         1
+        ],
+        [
+         320,
+         76.8,
+         364,
+         0.5,
+         1,
+         1
+        ],
+        [
+         320,
+         76.8,
+         364,
+         0,
+         1,
+         1
+        ]
+       ],
+       "end": "up",
+       "swipe": true
+      },
+      {
+       "task": "swipes",
+       "type": "touch",
+       "trusted": false,
+       "t0": 14878.3,
+       "pts": [
+        [
+         0,
+         307.2,
+         364,
+         0.5,
+         1,
+         1
+        ],
+        [
+         31.9,
+         284.2,
+         364,
+         0.5,
+         1,
+         1
+        ],
+        [
+         63.8,
+         261.1,
+         364,
+         0.5,
+         1,
+         1
+        ],
+        [
+         95.9,
+         238.1,
+         364,
+         0.5,
+         1,
+         1
+        ],
+        [
+         127.9,
+         215,
+         364,
+         0.5,
+         1,
+         1
+        ],
+        [
+         159.9,
+         192,
+         364,
+         0.5,
+         1,
+         1
+        ],
+        [
+         191.8,
+         169,
+         364,
+         0.5,
+         1,
+         1
+        ],
+        [
+         223.9,
+         145.9,
+         364,
+         0.5,
+         1,
+         1
+        ],
+        [
+         256,
+         122.9,
+         364,
+         0.5,
+         1,
+         1
+        ],
+        [
+         287.9,
+         99.8,
+         364,
+         0.5,
+         1,
+         1
+        ],
+        [
+         319.8,
+         76.8,
+         364,
+         0.5,
+         1,
+         1
+        ],
+        [
+         319.8,
+         76.8,
+         364,
+         0,
+         1,
+         1
+        ]
+       ],
+       "end": "up",
+       "swipe": true
+      }
+     ],
+     "touches": [
+      {
+       "task": "intro",
+       "trusted": true,
+       "t0": 7808.8,
+       "pts": [
+        [
+         0,
+         192,
+         336,
+         1,
+         0,
+         0
+        ],
+        [
+         4,
+         192,
+         336,
+         0,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "scroll": [
+      [
+       15710.7,
+       120,
+       true
+      ],
+      [
+       15777.2,
+       240,
+       true
+      ],
+      [
+       15865.4,
+       360,
+       true
+      ],
+      [
+       15967.3,
+       600,
+       true
+      ],
+      [
+       16059,
+       720,
+       true
+      ],
+      [
+       16182.5,
+       960,
+       true
+      ],
+      [
+       16223.1,
+       1080,
+       true
+      ],
+      [
+       16280.5,
+       1200,
+       true
+      ],
+      [
+       16379,
+       1320,
+       true
+      ],
+      [
+       16508.8,
+       1560,
+       true
+      ],
+      [
+       16542.4,
+       1680,
+       true
+      ],
+      [
+       16741.9,
+       1920,
+       true
+      ],
+      [
+       16798.8,
+       2040,
+       true
+      ],
+      [
+       16894.9,
+       2280,
+       true
+      ],
+      [
+       17016.6,
+       2520,
+       true
+      ],
+      [
+       17115.1,
+       2640,
+       true
+      ],
+      [
+       17203.7,
+       2760,
+       true
+      ],
+      [
+       17310,
+       3000,
+       true
+      ],
+      [
+       17401.5,
+       3240,
+       true
+      ],
+      [
+       17497,
+       3317,
+       true
+      ]
+     ],
+     "keys": [
+      [
+       17616,
+       "input",
+       false,
+       "insertText",
+       1
+      ],
+      [
+       17711.4,
+       "input",
+       false,
+       "insertText",
+       2
+      ],
+      [
+       17819.8,
+       "input",
+       false,
+       "insertText",
+       3
+      ],
+      [
+       17918.6,
+       "input",
+       false,
+       "insertText",
+       4
+      ],
+      [
+       18009.5,
+       "input",
+       false,
+       "insertText",
+       5
+      ],
+      [
+       18102.5,
+       "input",
+       false,
+       "insertText",
+       6
+      ],
+      [
+       18198.3,
+       "input",
+       false,
+       "insertText",
+       7
+      ],
+      [
+       18294.2,
+       "input",
+       false,
+       "insertText",
+       8
+      ],
+      [
+       18393.6,
+       "input",
+       false,
+       "insertText",
+       9
+      ],
+      [
+       18486.4,
+       "input",
+       false,
+       "insertText",
+       10
+      ],
+      [
+       18582.2,
+       "input",
+       false,
+       "insertText",
+       11
+      ],
+      [
+       18678.3,
+       "input",
+       false,
+       "insertText",
+       12
+      ],
+      [
+       18774.6,
+       "input",
+       false,
+       "insertText",
+       13
+      ],
+      [
+       18868.3,
+       "input",
+       false,
+       "insertText",
+       14
+      ],
+      [
+       18962.6,
+       "input",
+       false,
+       "insertText",
+       15
+      ],
+      [
+       19054.2,
+       "input",
+       false,
+       "insertText",
+       16
+      ],
+      [
+       19170.2,
+       "input",
+       false,
+       "insertText",
+       17
+      ],
+      [
+       19264.6,
+       "input",
+       false,
+       "insertText",
+       18
+      ],
+      [
+       19358.2,
+       "input",
+       false,
+       "insertText",
+       19
+      ],
+      [
+       19454.2,
+       "input",
+       false,
+       "insertText",
+       20
+      ],
+      [
+       19553,
+       "input",
+       false,
+       "insertText",
+       21
+      ],
+      [
+       19646.2,
+       "input",
+       false,
+       "insertText",
+       22
+      ],
+      [
+       19775,
+       "input",
+       false,
+       "insertText",
+       23
+      ],
+      [
+       19870.6,
+       "input",
+       false,
+       "insertText",
+       24
+      ],
+      [
+       19963.5,
+       "input",
+       false,
+       "insertText",
+       25
+      ]
+     ],
+     "steps": [
+      [
+       34.6,
+       "intro"
+      ],
+      [
+       7809.1,
+       "taps"
+      ],
+      [
+       11974.2,
+       "swipes"
+      ],
+      [
+       15462,
+       "feed"
+      ],
+      [
+       17497,
+       "typing"
+      ],
+      [
+       20087.6,
+       "done"
+      ]
+     ],
+     "calib": {
+      "x": 192,
+      "y": 336,
+      "dpr": 3.75,
+      "vw": 384,
+      "vh": 728
+     },
+     "finishedAt": "2026-12-12T19:24:07.091Z",
+     "summary": {
+      "gestures": 13,
+      "trusted": 1,
+      "pointerTypes": "touch",
+      "tapMeanMs": 88,
+      "tapHits": "8 of 8",
+      "scrollEvents": 20,
+      "keyInputs": 25,
+      "typed": "matches",
+      "seconds": 20,
+      "webdriver": false
+     },
+     "_server": {
+      "client_ip": "127.0.0.1",
+      "user_agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+      "received": 1797103447.3160622
+     }
+    }
+   ],
+   "server_report": {
+    "device": "samsung",
+    "requests": 154,
+    "client_ips": [
+     "127.0.0.1"
+    ],
+    "user_agents": [
+     "Dalvik/2.1.0 (Linux; U; Android 14; sdk_gphone64_x86_64 Build/UE1A.230829.050)",
+     "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+     "Python-urllib/3.12"
+    ],
+    "test_headers": [
+     "native-probe"
+    ],
+    "paths": [
+     "GET /research/events",
+     "GET /research/events",
+     "GET /research/events",
+     "GET /research/events",
+     "GET /research/events",
+     "GET /research/events",
+     "GET /research/events",
+     "GET /research/events",
+     "GET /research/events",
+     "GET /research/events",
+     "GET /research/events",
+     "POST /research/event",
+     "GET /research/events",
+     "GET /research/events",
+     "GET /research/events",
+     "GET /research/events",
+     "GET /research/events",
+     "GET /research/events",
+     "GET /research/events",
+     "POST /research/event",
+     "POST /research/event",
+     "GET /research/events",
+     "GET /research/events",
+     "GET /research/events",
+     "GET /research/events",
+     "GET /research/events",
+     "GET /research/events",
+     "GET /research/events",
+     "GET /research/events",
+     "GET /research/events",
+     "GET /research/events",
+     "GET /research/events",
+     "GET /research/events",
+     "GET /research/events",
+     "GET /research/events",
+     "GET /research/events",
+     "GET /research/events",
+     "GET /research/events",
+     "GET /research/events",
+     "GET /research/events",
+     "GET /research/events",
+     "GET /research/events",
+     "GET /research/events",
+     "GET /research/events",
+     "GET /research/events",
+     "GET /research/events",
+     "GET /research/events",
+     "GET /research/events",
+     "GET /research/events",
+     "GET /research/events",
+     "GET /research/events",
+     "GET /research/events",
+     "GET /research/events",
+     "GET /research/events",
+     "GET /research/events",
+     "GET /research/events",
+     "GET /research/events",
+     "GET /research/events",
+     "GET /research/sessions",
+     "GET /report"
+    ],
+    "inspect": null,
+    "gestures": [],
+    "gesture_origins": {},
+    "typing": [],
+    "scroll": [],
+    "page_lifecycle": [],
+    "native_report_received": true,
+    "native_summary": {
+     "PASS": 11,
+     "PARTIAL": 2,
+     "NOT TESTED": 1
+    },
+    "native_server_view": {
+     "client_ip": "127.0.0.1",
+     "received": 1797103013.895891,
+     "user_agent": "Dalvik/2.1.0 (Linux; U; Android 14; sdk_gphone64_x86_64 Build/UE1A.230829.050)",
+     "test_header": "native-probe"
+    }
+   },
+   "logcat_crashes": "",
+   "checks": [
+    {
+     "check": "Fingerprint enrolment through Android's Settings (virtual sensor)",
+     "result": "PASS",
+     "evidence": {
+      "pin": "1234 (test PIN set with locksettings)",
+      "set_pin": "Pin set to '1234'",
+      "start": "Starting: Intent { act=android.settings.FINGERPRINT_ENROLL }",
+      "virtual_sensor_presses": 3,
+      "enrolled_fingers": 1,
+      "settings_language_reset": "",
+      "screens": [
+       "typed the test PIN",
+       "tapped 'MORE'",
+       "tapped 'I AGREE'",
+       "pressed the virtual sensor with finger 1 (press 1)",
+       "pressed the virtual sensor with finger 1 (press 2)",
+       "pressed the virtual sensor with finger 1 (press 3)",
+       "tapped 'DONE'"
+      ]
+     },
+     "row": "Permission testing"
+    },
+    {
+     "check": "Android's own permission prompts appear and are answered (by script)",
+     "result": "PASS",
+     "evidence": "9 prompts shown by Android and tapped by the lab's script; granted through them: 13 of 13 (CAMERA, RECORD_AUDIO, ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION, READ_MEDIA_IMAGES, READ_CONTACTS, WRITE_CONTACTS, POST_NOTIFICATIONS, BLUETOOTH_CONNECT, BLUETOOTH_SCAN, NEARBY_WIFI_DEVICES, ACTIVITY_RECOGNITION, BODY_SENSORS)",
+     "row": "Permission testing"
+    },
+    {
+     "check": "Genuine Android system (not a browser imitation)",
+     "result": "PASS",
+     "evidence": "the native app ran on Android 14 (API 34) and reports: Android emulator (virtual phone); signs: hardware is 'ranchu' (the Android Emulator's virtual board); product 'sdk_gphone64_x86_64' is Google's emulator system image",
+     "row": "Genuine execution environment"
+    },
+    {
+     "check": "The device is reported truthfully as an emulator, not as Samsung hardware",
+     "result": "PASS",
+     "evidence": "Android says manufacturer 'Google', model 'sdk_gphone64_x86_64', hardware 'ranchu'. Profile asks for Samsung Galaxy S25 Ultra. Difference kept visible, not hidden.",
+     "row": "Device information"
+    },
+    {
+     "check": "Operating system read by the app matches the system itself",
+     "result": "PASS",
+     "evidence": "app: Android 14 / API 34; adb getprop: Android 14 / API 34. A real Samsung Galaxy S25 Ultra ships Android 15 (One UI 7).",
+     "row": "Correct operating system"
+    },
+    {
+     "check": "Screen of the virtual phone is the profile's",
+     "result": "PASS",
+     "evidence": "app sees window 1440x3120 px at 600 dpi (scale 3.75), 384x832 dp; profile 1440x3120 at 600 dpi. Set with Android's wm size/density on the emulator.",
+     "row": "Device information"
+    },
+    {
+     "check": "Language and time zone are the profile's",
+     "result": "PASS",
+     "evidence": "app language ko-KR (profile ko-KR, set with Android's per-app language); time zone Asia/Seoul (profile Asia/Seoul)",
+     "row": "Device information"
+    },
+    {
+     "check": "GPS location is the profile's test location (Seoul)",
+     "result": "PASS",
+     "evidence": "app got 37.566498333333335, 126.97799833333333 (accuracy 5 m, marked as mock by Android: False); lab set 37.5665, 126.978 through the emulator's GPS",
+     "row": "Sensor testing"
+    },
+    {
+     "check": "Sensor values set on this phone reach the app (accelerometer, magnetometer, light)",
+     "result": "PASS",
+     "evidence": "set {'acceleration': [0.1, 9.5, 0.2], 'magnetic-field': [11.0, -5.0, 30.0], 'light': [101.0]}; app read accelerometer [0.1, 9.5, 0.2], magnetic field [11, -5, 30], light [101]; gyroscope [0, 0, 0]. Emulated sensor hardware, not a physical sensor.",
+     "row": "Sensor testing"
+    },
+    {
+     "check": "Battery level set on this phone reaches the app",
+     "result": "PASS",
+     "evidence": "set 41% through the emulator; app read 41%",
+     "row": "Sensor testing"
+    },
+    {
+     "check": "Permission: camera",
+     "result": "PASS",
+     "evidence": {
+      "permission": {
+       "android.permission.CAMERA": "granted"
+      },
+      "available": true,
+      "cameras": [
+       "1:back"
+      ],
+      "camera_used": "1",
+      "size": "1280x720",
+      "jpeg_bytes": 21857,
+      "mean_brightness_0_255": 226,
+      "saved_as": "files/camera.jpg (in the app's private storage)",
+      "how_granted": {
+       "CAMERA": "Android's prompt, tapped by the lab's script"
+      }
+     },
+     "row": "Permission testing"
+    },
+    {
+     "check": "Permission: microphone",
+     "result": "PASS",
+     "evidence": {
+      "permission": {
+       "android.permission.RECORD_AUDIO": "granted"
+      },
+      "available": true,
+      "samples": 16000,
+      "seconds": 1,
+      "rms": 3.9,
+      "peak": 8,
+      "how_granted": {
+       "RECORD_AUDIO": "Android's prompt, tapped by the lab's script"
+      }
+     },
+     "row": "Permission testing"
+    },
+    {
+     "check": "Permission: location",
+     "result": "PASS",
+     "evidence": {
+      "permission": {
+       "android.permission.ACCESS_FINE_LOCATION": "granted",
+       "android.permission.ACCESS_COARSE_LOCATION": "granted"
+      },
+      "location_on": true,
+      "providers": [
+       "passive",
+       "network",
+       "fused",
+       "gps"
+      ],
+      "provider": "gps",
+      "latitude": 37.566498333333335,
+      "longitude": 126.97799833333333,
+      "accuracy_m": 5,
+      "age_s": 0,
+      "marked_mock_by_android": false,
+      "how_granted": {
+       "ACCESS_FINE_LOCATION": "Android's prompt, tapped by the lab's script",
+       "ACCESS_COARSE_LOCATION": "Android's prompt, tapped by the lab's script"
+      }
+     },
+     "row": "Permission testing"
+    },
+    {
+     "check": "Permission: photos media",
+     "result": "PASS",
+     "evidence": {
+      "permission": {
+       "android.permission.READ_MEDIA_IMAGES": "granted"
+      },
+      "photos_visible": 1,
+      "test_photo": {
+       "name": "devicelab-test-samsung.png",
+       "width": 64,
+       "height": 48,
+       "bytes": 157,
+       "read_bytes": 157
+      },
+      "how_granted": {
+       "READ_MEDIA_IMAGES": "Android's prompt, tapped by the lab's script"
+      }
+     },
+     "row": "Permission testing"
+    },
+    {
+     "check": "Permission: contacts",
+     "result": "PASS",
+     "evidence": {
+      "permission": {
+       "android.permission.READ_CONTACTS": "granted",
+       "android.permission.WRITE_CONTACTS": "granted"
+      },
+      "wrote_test_contact": "DeviceLab Test Contact samsung",
+      "test_contact_found": 1,
+      "contacts_on_device": 1,
+      "note": "Only a test contact made by this app is written and read.",
+      "how_granted": {
+       "READ_CONTACTS": "Android's prompt, tapped by the lab's script",
+       "WRITE_CONTACTS": "Android's prompt, tapped by the lab's script"
+      }
+     },
+     "row": "Permission testing"
+    },
+    {
+     "check": "Permission: notifications",
+     "result": "PASS",
+     "evidence": {
+      "permission": {
+       "android.permission.POST_NOTIFICATIONS": "granted"
+      },
+      "enabled": true,
+      "shown_by_android": true,
+      "how_granted": {
+       "POST_NOTIFICATIONS": "Android's prompt, tapped by the lab's script"
+      }
+     },
+     "row": "Permission testing"
+    },
+    {
+     "check": "Permission: bluetooth",
+     "result": "PASS",
+     "evidence": {
+      "permission": {
+       "android.permission.BLUETOOTH_CONNECT": "granted",
+       "android.permission.BLUETOOTH_SCAN": "granted"
+      },
+      "feature_bluetooth": true,
+      "feature_ble": true,
+      "enabled": true,
+      "adapter_name": "sdk_gphone64_x86_64",
+      "paired_devices": 0,
+      "how_granted": {
+       "BLUETOOTH_CONNECT": "Android's prompt, tapped by the lab's script",
+       "BLUETOOTH_SCAN": "Android's prompt, tapped by the lab's script"
+      }
+     },
+     "row": "Permission testing"
+    },
+    {
+     "check": "Permission: nearby devices",
+     "result": "PASS",
+     "evidence": {
+      "permission": {
+       "android.permission.NEARBY_WIFI_DEVICES": "granted",
+       "android.permission.BLUETOOTH_SCAN": "granted"
+      },
+      "wifi_on": true,
+      "wifi_scan_started": true,
+      "wifi_networks": [
+       "AndroidWifi (-50 dBm)"
+      ],
+      "bluetooth_scan": "ran 4 s",
+      "bluetooth_devices_seen": 0,
+      "how_granted": {
+       "NEARBY_WIFI_DEVICES": "Android's prompt, tapped by the lab's script",
+       "BLUETOOTH_SCAN": "Android's prompt, tapped by the lab's script"
+      }
+     },
+     "row": "Permission testing"
+    },
+    {
+     "check": "Permission: files storage",
+     "result": "PASS",
+     "evidence": {
+      "permission": "none needed for the app's own files and for adding to Downloads",
+      "private_file_round_trip": true,
+      "downloads_file": "content://media/external/downloads/1000000019",
+      "downloads_round_trip": true,
+      "restriction": "Other apps' files open only through Android's file picker, chosen by a person.",
+      "how_granted": {}
+     },
+     "row": "Permission testing"
+    },
+    {
+     "check": "Permission: health data",
+     "result": "PASS",
+     "evidence": {
+      "permission": {
+       "android.permission.health.READ_STEPS": "granted",
+       "android.permission.health.WRITE_STEPS": "granted",
+       "android.permission.health.READ_HEART_RATE": "granted",
+       "android.permission.health.WRITE_HEART_RATE": "granted",
+       "android.permission.health.READ_SLEEP": "granted",
+       "android.permission.health.WRITE_SLEEP": "granted",
+       "android.permission.health.READ_EXERCISE": "granted",
+       "android.permission.health.WRITE_EXERCISE": "granted"
+      },
+      "test_records_written": 4,
+      "steps_records_read": 1,
+      "heart_rate_records_read": 1,
+      "sleep_records_read": 1,
+      "exercise_records_read": 1,
+      "note": "Test records written by this app and read back; no other app's health data is read.",
+      "how_granted": {
+       "READ_STEPS": "the lab's 'pm grant' command (Health Connect's screen was not completed by script)",
+       "WRITE_STEPS": "the lab's 'pm grant' command (Health Connect's screen was not completed by script)",
+       "READ_HEART_RATE": "the lab's 'pm grant' command (Health Connect's screen was not completed by script)",
+       "WRITE_HEART_RATE": "the lab's 'pm grant' command (Health Connect's screen was not completed by script)",
+       "READ_SLEEP": "the lab's 'pm grant' command (Health Connect's screen was not completed by script)",
+       "WRITE_SLEEP": "the lab's 'pm grant' command (Health Connect's screen was not completed by script)",
+       "READ_EXERCISE": "the lab's 'pm grant' command (Health Connect's screen was not completed by script)",
+       "WRITE_EXERCISE": "the lab's 'pm grant' command (Health Connect's screen was not completed by script)"
+      }
+     },
+     "row": "Permission testing"
+    },
+    {
+     "check": "Permission: clipboard",
+     "result": "PASS",
+     "evidence": {
+      "permission": "none; Android shows a 'copied' notice and blocks reading in the background",
+      "wrote": "DeviceLab clipboard test samsung 1797103013488",
+      "read_back": "DeviceLab clipboard test samsung 1797103013488",
+      "app_had_focus": true,
+      "how_granted": {}
+     },
+     "row": "Permission testing"
+    },
+    {
+     "check": "Native networking reaches the test website",
+     "result": "PASS",
+     "evidence": "transports ['wifi'], device addresses ['fe80::f5:b1a5:db3f:6190/64', '10.0.2.16/24', 'fec0::e18c:2b20:def3:9b/64', 'fec0::3d1a:406d:f31e:b9aa/64'], DNS ['10.0.2.3']; round trips [8, 5, 10, 14, 6] ms; the server saw 127.0.0.1 with User-Agent 'Dalvik/2.1.0 (Linux; U; Android 14; sdk_gphone64_x86_64 Build/UE1A.230829.050)' and test header 'native-probe'",
+     "row": "Network connectivity"
+    },
+    {
+     "check": "The app's own report was received by the test website",
+     "result": "PASS",
+     "evidence": {
+      "http_status": 200,
+      "bytes": 12051,
+      "result": "PASS",
+      "ms": 74
+     },
+     "row": "Server traffic logging"
+    },
+    {
+     "check": "Touch recording: every gesture is recorded with its path, timing and real source",
+     "result": "PASS",
+     "evidence": {
+      "pairs": [
+       {
+        "lab_sent": "scripted: adb input swipe (software)",
+        "app_saw": "swipe right, injected, 16 points, 671 ms, 989 px",
+        "matches": true
+       },
+       {
+        "lab_sent": "scripted: adb input tap (software)",
+        "app_saw": "tap, injected, 2 points, 0 ms, 0 px",
+        "matches": true
+       },
+       {
+        "lab_sent": "scripted at driver level: sendevent into /dev/input/event2",
+        "app_saw": "swipe right, touchscreen, 12 points, 1156 ms, 913 px",
+        "matches": true
+       },
+       {
+        "lab_sent": "replay of recorded gesture 1 (timing and path), through the driver",
+        "app_saw": "swipe right, touchscreen, 17 points, 1849 ms, 989 px",
+        "matches": true
+       }
+      ],
+      "screenshot": "native-samsung-touch.png",
+      "note": "Software touches are classified 'injected'; driver-level ones 'touchscreen, origin not proven'. None is called human."
+     },
+     "row": "Physical interaction"
+    },
+    {
+     "check": "Genuine human touch on a physical Samsung",
+     "result": "NOT TESTED",
+     "evidence": "needs a person's finger on a physical phone; this is an emulator and no person was involved",
+     "row": "Physical interaction"
+    },
+    {
+     "check": "Permission: biometric",
+     "result": "PASS",
+     "evidence": {
+      "android_status_in_app": "ready",
+      "prompt": "Android's BiometricPrompt, strong biometrics only",
+      "unenrolled_finger_2": "refused",
+      "enrolled_finger_1": "accepted",
+      "events": [
+       "prompt shown ",
+       "failed not recognised",
+       "succeeded biometric"
+      ],
+      "screenshot": "native-samsung-fingerprint-prompt.png",
+      "screenshot_note": "Android blanks screenshots of its fingerprint prompt (a secure window), so that picture is black; the events above are Android's own answers",
+      "sensor": "the emulator's virtual fingerprint sensor, pressed by the lab (adb emu finger touch); no person, no real finger"
+     },
+     "row": "Permission testing"
+    },
+    {
+     "check": "Permission: motion sensors",
+     "result": "PASS",
+     "evidence": {
+      "accelerometer": {
+       "values": [
+        0.1,
+        9.5,
+        0.2
+       ],
+       "accuracy": 2,
+       "sensor": "Goldfish 3-axis Accelerometer"
+      },
+      "gyroscope": {
+       "values": [
+        0,
+        0,
+        0
+       ],
+       "accuracy": 2,
+       "sensor": "Goldfish 3-axis Gyroscope"
+      },
+      "step_counter": "not on this device (Google's Android Emulator has no step counter)",
+      "without_permission": [
+       "activity updates: java.lang.SecurityException: Activity detection usage requires the ACTIVITY_RECOGNITION permission",
+       "activity transitions: java.lang.SecurityException: Activity detection usage requires the ACTIVITY_RECOGNITION permission"
+      ],
+      "with_permission": [
+       "activity updates: accepted",
+       "activity transitions: accepted"
+      ],
+      "play_services_status": 0,
+      "answers_while_still": "5: ['still', 'still enter']",
+      "answers_during_walking_rhythm": "10: ['on foot', 'still exit', 'walking enter']",
+      "how": "Google Play services' activity recognition (needs ACTIVITY_RECOGNITION). The walking rhythm is simulated accelerometer input fed by the lab into the emulator, not a person walking.",
+      "how_granted": {
+       "ACTIVITY_RECOGNITION": "Android's prompt, tapped by the lab's script; revoked and restored with pm revoke / pm grant for this check"
+      }
+     },
+     "row": "Permission testing"
+    },
+    {
+     "check": "App lifecycle on real Android: background, return, rotation, process death and restore",
+     "result": "PASS",
+     "evidence": {
+      "verified": [
+       "background (pause, stop)",
+       "return (restart, start, resume)",
+       "rotation recreates the screen in landscape",
+       "process ended and restored with saved state",
+       "focus changes recorded"
+      ],
+      "not_seen": [],
+      "events": [
+       "onPause(p)",
+       "onNewIntent(p)",
+       "onResume(p)",
+       "onPause(p)",
+       "focus lost(p)",
+       "onTrimMemory(p)",
+       "onStop(p)",
+       "onSaveInstanceState(p)",
+       "background job ran(p)",
+       "onRestart(p)",
+       "onStart(p)",
+       "onNewIntent(p)",
+       "onResume(p)",
+       "focus gained(p)",
+       "onPause(p)",
+       "onStop(p)",
+       "onSaveInstanceState(p)",
+       "onDestroy(p)",
+       "onCreate(l)",
+       "onStart(l)",
+       "onResume(l)",
+       "focus gained(l)",
+       "onPause(l)",
+       "onStop(l)",
+       "onSaveInstanceState(l)",
+       "onDestroy(l)",
+       "onCreate(p)",
+       "onStart(p)",
+       "onResume(p)",
+       "focus gained(p)",
+       "onPause(p)",
+       "focus lost(p)",
+       "onStop(p)",
+       "onSaveInstanceState(p)",
+       "onTrimMemory(p)",
+       "onCreate(p)",
+       "onStart(p)",
+       "onNewIntent(p)",
+       "onResume(p)",
+       "focus gained(p)"
+      ],
+      "pids": [
+       "11047",
+       "",
+       "11334"
+      ]
+     },
+     "row": "Application lifecycle"
+    },
+    {
+     "check": "Permission: background activity (a job Android's scheduler ran while the app was in the background)",
+     "result": "PASS",
+     "evidence": "job runs: [{\"ran_at\": 1797103246333, \"job_id\": 42, \"pid\": 11047, \"importance\": 230, \"app_in_foreground\": false}]",
+     "row": "Permission testing"
+    },
+    {
+     "check": "Error handling: a network check against a closed port fails cleanly and the app keeps running",
+     "result": "PASS",
+     "evidence": "result FAIL, error 'java.net.ConnectException: Failed to connect to localhost/127.0.0.1:9', app still running: True",
+     "row": "Network connectivity"
+    },
+    {
+     "check": "Session survives the app being force-stopped",
+     "result": "PASS",
+     "evidence": "session id before be92e4b5-2f2c-48c7-b9fe-81f9cb7d3734, after be92e4b5-2f2c-48c7-b9fe-81f9cb7d3734 (kept in this app copy's private storage on this phone)",
+     "row": "Independent sessions"
+    },
+    {
+     "check": "Chrome is genuine Chrome for Android with its own Blink engine",
+     "result": "PASS",
+     "evidence": "ChromeDriver reports chrome 113.0.5672.136; the page sees engine Blink, OS Android 14, User-Agent 'Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36', client hints {\"brands\": [{\"brand\": \"Google Chrome\", \"version\": \"113\"}, {\"brand\": \"Chromium\", \"version\": \"113\"}, {\"brand\": \"Not-A.Brand\", \"version\": \"24\"}], \"mobile\": true, \"platform\": \"Android\"}",
+     "row": "Browser engine"
+    },
+    {
+     "check": "Chrome lays pages out at the profile's screen size",
+     "result": "PASS",
+     "evidence": "screen 385x833 CSS px at 3.75x; expected width 384 (profile 1440 px / 3.75)",
+     "row": "Device information"
+    },
+    {
+     "check": "Chrome's language and time zone are the profile's",
+     "result": "PASS",
+     "evidence": "navigator.language ko-KR, languages ['ko-KR', 'ko', 'en-US', 'en'], time zone Asia/Seoul (profile ko-KR, Asia/Seoul; an older IANA name of the same zone, such as Asia/Calcutta for Asia/Kolkata, counts as the same)",
+     "row": "Device information"
+    },
+    {
+     "check": "Chrome storage works on this phone (cookies, localStorage, IndexedDB, Cache, service worker)",
+     "result": "PASS",
+     "evidence": {
+      "allCookieNames": [
+       "inspect_samsung-chrome"
+      ],
+      "cacheAPI": "round trip ok",
+      "cookieSet": true,
+      "earlierVisitCookie": null,
+      "indexedDB": "round trip ok",
+      "localStorage": true,
+      "persisted": false,
+      "quotaMB": 3564,
+      "serviceWorker": "registered (scope http://localhost:8765/)",
+      "sessionStorage": true
+     },
+     "row": "Independent sessions"
+    },
+    {
+     "check": "Browser interaction recorder labels each gesture by what the website can prove",
+     "result": "PASS",
+     "evidence": {
+      "origins": {
+       "automation": 1,
+       "simulated": 1
+      },
+      "gestures": [
+       "swipe right / automation",
+       "swipe right / simulated"
+      ],
+      "typing": [
+       [
+        9,
+        9,
+        1
+       ]
+      ],
+      "page_lifecycle": [
+       "pageshow",
+       "blur",
+       "focus",
+       "visibility hidden",
+       "visibility visible"
+      ],
+      "note": "webdriver is on in this Chrome, so real input is labelled 'automation'; script-made events 'simulated'."
+     },
+     "row": "Physical interaction"
+    },
+    {
+     "check": "The test website logged this phone's Chrome traffic on its own",
+     "result": "PASS",
+     "evidence": "requests 13 from ['127.0.0.1']; User-Agent ['Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36', 'Python-urllib/3.12']; paths ['GET /inspect', 'POST /collect', 'POST /collect', 'POST /collect', 'POST /collect', 'POST /collect', 'POST /collect', 'POST /collect']",
+     "row": "Server traffic logging"
+    },
+    {
+     "check": "Compatibility: sign-up, wrong password, sign-in, session kept across pages, settings, sign-out",
+     "result": "PASS",
+     "evidence": {
+      "register": "Account created for lab-samsung",
+      "wrong_password": "Wrong username or password",
+      "login": "Signed in as lab-samsung",
+      "after_navigating_away": "Signed in as lab-samsung",
+      "session_cookie_hidden_from_scripts": true,
+      "settings": "Saved display name Display samsung",
+      "after_sign_out": "Not signed in",
+      "video": {
+       "canPlay": {
+        "av1": "probably",
+        "h264": "probably",
+        "vp9": "probably"
+       },
+       "currentTime": 2.594858,
+       "dropped": 35,
+       "duration": 6,
+       "error": null,
+       "events": [
+        [
+         "waiting",
+         298
+        ],
+        [
+         "loadedmetadata",
+         568
+        ],
+        [
+         "canplay",
+         2211
+        ],
+        [
+         "playing",
+         2211
+        ]
+       ],
+       "frames": 81,
+       "height": 270,
+       "paused": false,
+       "readyState": 4,
+       "width": 480
+      }
+     },
+     "row": "Application compatibility"
+    },
+    {
+     "check": "Compatibility: link, back, forward, refresh",
+     "result": "PASS",
+     "evidence": {
+      "paths_after_each_step": [
+       "/page2",
+       "/links",
+       "/page2",
+       "/page2"
+      ]
+     },
+     "row": "Application compatibility"
+    },
+    {
+     "check": "Compatibility: a touch swipe scrolls the page",
+     "result": "PASS",
+     "evidence": {
+      "scrollY_after_swipe": 429.0666809082031
+     },
+     "row": "Application compatibility"
+    },
+    {
+     "check": "Compatibility: touch responsiveness (time from touch to the next drawn frame)",
+     "result": "PASS",
+     "evidence": {
+      "input_to_frame_ms": [
+       -9933366670,
+       -9934299736,
+       -9935239803
+      ],
+      "note": "measured inside the page from the touch's own timestamp to two animation frames later; emulator, no GPU"
+     },
+     "row": "Application compatibility"
+    },
+    {
+     "check": "Compatibility: video playback (H.264 test clip with sound, muted autoplay)",
+     "result": "PASS",
+     "evidence": {
+      "canPlay": {
+       "av1": "probably",
+       "h264": "probably",
+       "vp9": "probably"
+      },
+      "currentTime": 2.594858,
+      "dropped": 35,
+      "duration": 6,
+      "error": null,
+      "events": [
+       [
+        "waiting",
+        298
+       ],
+       [
+        "loadedmetadata",
+        568
+       ],
+       [
+        "canplay",
+        2211
+       ],
+       [
+        "playing",
+        2211
+       ]
+      ],
+      "frames": 81,
+      "height": 270,
+      "paused": false,
+      "readyState": 4,
+      "width": 480
+     },
+     "row": "Application compatibility"
+    },
+    {
+     "check": "Compatibility: page scripts send and receive over the network (GET and POST)",
+     "result": "PASS",
+     "evidence": {
+      "get": {
+       "bytes": 15,
+       "ms": 47,
+       "status": 200
+      },
+      "post": 200
+     },
+     "row": "Application compatibility"
+    },
+    {
+     "check": "Compatibility: a website's location request goes through Chrome's and Android's own prompts",
+     "result": "PASS",
+     "evidence": {
+      "prompts": [
+       {
+        "tapped_id": "com.android.chrome:id/positive_button",
+        "text": "\ud5c8\uc6a9",
+        "package": "com.android.chrome",
+        "dialog_text": [
+         "localhost:8765/compat/long",
+         "http://localhost:8765\uc5d0\uc11c \uae30\uae30\uc758 \uc704\uce58\uc5d0 \uc561\uc138\uc2a4\ud558\ub824\uace0 \ud569\ub2c8\ub2e4.",
+         "\ucc28\ub2e8",
+         "\ud5c8\uc6a9",
+         "\uc601\uc5b4",
+         "\ud55c\uad6d\uc5b4"
+        ]
+       }
+      ],
+      "result": {
+       "lat": 37.5664983,
+       "lon": 126.9779983
+      },
+      "note": "location is the emulator's set position, not a real place"
+     },
+     "row": "Application compatibility"
+    },
+    {
+     "check": "Research page session: standard automated testing (adb input, like UI Automator)",
+     "result": "PASS",
+     "evidence": {
+      "finished": true,
+      "summary": {
+       "gestures": 18,
+       "trusted": 18,
+       "pointerTypes": "touch",
+       "tapMeanMs": 1,
+       "tapHits": "8 of 8",
+       "scrollEvents": 34,
+       "keyInputs": 25,
+       "typed": "matches",
+       "seconds": 31,
+       "webdriver": false
+      },
+      "declared": "scripted",
+      "note": "trusted = the browser's own isTrusted flag; only the start tap of a simulated run is real input"
+     },
+     "row": "Interaction research"
+    },
+    {
+     "check": "Research page session: simulated by the page's own script",
+     "result": "PASS",
+     "evidence": {
+      "finished": true,
+      "summary": {
+       "gestures": 13,
+       "trusted": 1,
+       "pointerTypes": "touch",
+       "tapMeanMs": 88,
+       "tapHits": "8 of 8",
+       "scrollEvents": 20,
+       "keyInputs": 25,
+       "typed": "matches",
+       "seconds": 20,
+       "webdriver": false
+      },
+      "declared": "simulated",
+      "note": "trusted = the browser's own isTrusted flag; only the start tap of a simulated run is real input"
+     },
+     "row": "Interaction research"
+    },
+    {
+     "check": "Research page session: replay of a person's recorded session through the touchscreen driver",
+     "result": "FAIL",
+     "evidence": {
+      "finished": false,
+      "page_steps": [
+       [
+        91.5,
+        "intro"
+       ],
+       [
+        8276.9,
+        "taps"
+       ],
+       [
+        17800.8,
+        "swipes"
+       ],
+       [
+        34769.8,
+        "feed"
+       ],
+       [
+        41781.5,
+        "typing"
+       ]
+      ]
+     },
+     "row": "Interaction research"
+    }
+   ],
+   "times": {
+    "create_start": 1797102551.4587152,
+    "boot_start": 1797102552.7242222,
+    "booted_s": 40,
+    "settled_s": 71,
+    "configure_start": 1797102623.2554169,
+    "locale_restart_s": 35,
+    "fingerprint enrolment_start": 1797102674.0428212,
+    "install_start": 1797102719.1076527,
+    "permissions_start": 1797102723.4059935,
+    "waited_for_shared_start_s": 221.2,
+    "shared_start_at": 1797102999.0,
+    "tests_start": 1797102999.0001254,
+    "tests_s": 18,
+    "tests_end": 1797103019.401941,
+    "end": 1797103520.1965365
+   }
+  }
+ },
+ "totals": {
+  "PASS": 45,
+  "NOT TESTED": 1,
+  "FAIL": 1
+ }
+}
