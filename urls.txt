@@ -1,0 +1,16 @@
+play-services-base/ https://www.googleapis.com/auth/games
+play-services-base/ https://www.googleapis.com/auth/games_lite
+play-services-basement/ https://plus.google.com/
+play-services-basement/ https://www.googleapis.com/auth/appstate
+play-services-basement/ https://www.googleapis.com/auth/datastoremobile
+play-services-basement/ https://www.googleapis.com/auth/drive
+play-services-basement/ https://www.googleapis.com/auth/drive.appdata
+play-services-basement/ https://www.googleapis.com/auth/drive.apps
+play-services-basement/ https://www.googleapis.com/auth/drive.file
+play-services-basement/ https://www.googleapis.com/auth/games
+play-services-basement/ https://www.googleapis.com/auth/games.firstparty
+play-services-basement/ https://www.googleapis.com/auth/games_lite
+play-services-basement/ https://www.googleapis.com/auth/plus.login
+play-services-basement/ https://www.googleapis.com/auth/plus.me
+play-services-basement/ https://www.googleapis.com/auth/userinfo.email
+play-services-basement/ https://www.googleapis.com/auth/userinfo.profile

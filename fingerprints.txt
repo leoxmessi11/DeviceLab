@@ -1,0 +1,8 @@
+play-services-location-21.3.0.aar: OK
+d5024384d5bf66c75edf353d95eb8e7b5bf64483138474c6e2e93e2c2394f842  play-services-location-21.3.0.aar
+play-services-tasks-18.2.0.aar: OK
+7f2aaa8f502068eaf54356ca92aec04271d6e7c416c52c45c0d23440fcbd1654  play-services-tasks-18.2.0.aar
+play-services-basement-18.4.0.aar: OK
+ce5c936fd66814b3602f5c6a5e929911ff973d4b05f6de9996da596bef97cad2  play-services-basement-18.4.0.aar
+play-services-base-18.5.0.aar: OK
+59a5c0c2da12311d75d965ce1f419498536b1a167fb28ff7dfc2dfd9cefa4157  play-services-base-18.5.0.aar
