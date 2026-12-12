@@ -8,6 +8,7 @@ downloads and uploads. Everything is stored under RESULTS_DIR.
 
 Run: RESULTS_DIR=out python3 server.py   (listens on 127.0.0.1:8765)
 """
+import inspect_page
 import json
 import time, os, secrets, sys, threading, time, urllib.parse, html, socket, socketserver, select, base64, struct
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
@@ -15,6 +16,7 @@ from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 RESULTS = os.environ.get("RESULTS_DIR", "fixture-results")
 os.makedirs(RESULTS, exist_ok=True)
 LOCK = threading.Lock()
+NATIVE = {}            # device tag -> latest report from the native Android app (DeviceLab Probe)
 REQUESTS = []          # every request: path, query, headers, client ip
 COLLECTED = {}         # device tag -> list of JS fingerprint posts
 USERS = {}             # username -> {password, display}
@@ -212,6 +214,19 @@ class Handler(BaseHTTPRequestHandler):
                     f"<a id='next' href='/page2?d={d}'>next</a>"
                     "<style>#cssr{width:1px;height:1px}@media (min-resolution: 3dppx){#cssr{width:3px}}</style><div id='cssr'></div>" + PROBE_JS)
             return self._send(200, page("Probe " + d, body))
+        if p == "/inspect":
+            return self._send(200, page("Inspect " + d, inspect_page.INSPECT_BODY + inspect_page.INSPECT_JS))
+        if p == "/sw.js":
+            return self._send(200, inspect_page.SW_JS, "text/javascript")
+        if p == "/native/hello":
+            # What this server saw of a request from the native app: its address, headers and HTTP version.
+            return self._json({"ok": True, "d": d, "client_ip": self.client_address[0], "http_version": self.request_version,
+                               "headers": {k: v for k, v in self.headers.items()}, "server_time": time.time(),
+                               "tls": "none: this test server speaks plain HTTP on this computer"})
+        if p == "/native/all":
+            with LOCK: return self._json(NATIVE)
+        if p == "/report":
+            return self._json(device_report(d))
         if p == "/img.png":
             return self._send(200, PNG, "image/png")
         if p == "/state/set":
@@ -449,6 +464,15 @@ class Handler(BaseHTTPRequestHandler):
             data["_server"] = {"client_ip": self.client_address[0], "headers": {k: v for k, v in self.headers.items()}}
             with LOCK: COLLECTED.setdefault(d, []).append(data)
             return self._json({"ok": True})
+        if p == "/native/report":
+            d = q.get("d", "?")
+            try: data = json.loads(body)
+            except Exception: data = {"raw": body.decode("utf-8", "replace")[:2000]}
+            data["_server"] = {"client_ip": self.client_address[0], "received": time.time(),
+                               "user_agent": self.headers.get("User-Agent"), "test_header": self.headers.get("X-DeviceLab-Test")}
+            with LOCK: NATIVE[d] = data
+            with open(os.path.join(RESULTS, "native-report-%s.json" % os.path.basename(d)), "w") as f: json.dump(data, f, indent=1)
+            return self._json({"ok": True})
         if p == "/artifact":
             name = os.path.basename(q.get("name", "artifact.bin"))
             with open(os.path.join(RESULTS, name), "wb") as f: f.write(body)
@@ -491,6 +515,28 @@ class Handler(BaseHTTPRequestHandler):
                                       "contains_payload": b"DeviceLab upload payload" in body})
             return self._json({"ok": True, "bytes": len(body)})
         return self._send(404, "not found", "text/plain")
+
+
+def device_report(d):
+    """Everything this server recorded for one device tag: requests, what its pages reported, and its native app."""
+    with LOCK:
+        reqs = [r for r in REQUESTS if r["query"].get("d") == d]
+        col = list(COLLECTED.get(d, []))
+        nat = NATIVE.get(d)
+    kinds = {}
+    for c in col:
+        kinds.setdefault(c.get("kind", "probe"), []).append(c)
+    gestures = [c.get("gesture") for c in kinds.get("interaction", [])]
+    return {"device": d, "requests": len(reqs), "client_ips": sorted({r["client_ip"] for r in reqs}),
+            "user_agents": sorted({r["headers"].get("User-Agent", "") for r in reqs}),
+            "test_headers": sorted({r["headers"].get("X-DeviceLab-Test", "") for r in reqs if r["headers"].get("X-DeviceLab-Test")}),
+            "paths": [r["method"] + " " + r["path"] for r in reqs][-60:],
+            "inspect": (kinds.get("inspect") or [{}])[-1].get("inspect"),
+            "gestures": gestures, "gesture_origins": {o: sum(1 for g in gestures if g and g.get("origin") == o) for o in {g.get("origin") for g in gestures if g}},
+            "typing": [c for c in kinds.get("typing", [])], "scroll": [c for c in kinds.get("scroll", [])],
+            "page_lifecycle": [c.get("event") for c in kinds.get("lifecycle", [])],
+            "native_report_received": nat is not None,
+            "native_summary": (nat or {}).get("summary"), "native_server_view": (nat or {}).get("_server")}
 
 
 def dump():

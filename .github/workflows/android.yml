@@ -16,6 +16,8 @@ on:
     paths:
       - "Sources/**"
       - "Tests/**"
+      - "!Tests/NativeLab/**"
+      - "!Tests/Fixture/inspect_page.py"
       - ".github/workflows/android.yml"
   workflow_dispatch:
 

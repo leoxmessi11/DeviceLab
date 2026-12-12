@@ -1,0 +1,790 @@
+#!/usr/bin/env python3
+"""DeviceLab native lab: five genuine Android systems (Google's Android Emulator) at the same time, each with its
+own profile, its own copy of the native DeviceLab Probe app, its own Chrome, its own records.
+
+What it does, per device, all five at once:
+  1. Creates and starts an Android 14 emulator (a virtual phone; never presented as the maker's hardware).
+  2. Applies the profile: screen size and density (Android's own wm settings), app language (Android's per-app
+     language setting), time zone, test location (the emulator's GPS), sensor values and battery level (the
+     emulator's virtual sensors), and puts a test photo in its gallery.
+  3. Installs the app and asks Android for its permissions: Android shows its own prompts and the lab taps
+     "Allow" by script (recorded as scripted, never as a person). Health permissions go through Health Connect's
+     screen when possible, otherwise through "pm grant" (recorded as such).
+  4. Runs every test in the app and reads the report (also sent to the test website).
+  5. Checks that what the app read matches what the lab set (screen, language, time zone, location, sensors,
+     battery), and lists every difference between the profile and the real system (maker, model).
+  6. Touch: scripted swipes and taps through adb (software path), a swipe written into the touchscreen driver,
+     and a replay of a recorded swipe; checks how the app classified each. No gesture is called human.
+  7. App lifecycle: background, background job, return, rotation, process death and restore.
+  8. Error handling: a network check against a closed port must fail cleanly while the app keeps running.
+  9. Chrome on the same phone (through Google's ChromeDriver): the /inspect page, automation touch, simulated touch,
+     page lifecycle; the test website's own per-device report.
+Results: <out>/native-lab.json, <out>/native-lab.log ("LAB [RESULT] device | check | evidence" lines), screenshots.
+
+Needs: ANDROID_HOME with the emulator, platform-tools, the system image below, the APK, the test website on
+port 8765, and (for Chrome) ChromeDriver 113 at --chromedriver.
+"""
+import argparse
+import json
+import os
+import re
+import subprocess
+import sys
+import threading
+import time
+import urllib.request
+import xml.etree.ElementTree as ET
+import zlib
+import struct
+
+IMAGE = "system-images;android-34;google_apis;x86_64"
+PKG = "com.devicelab.probe"
+ACT = PKG + "/.MainActivity"
+SITE = "http://127.0.0.1:8765"
+
+# The five devices. Screen figures are the makers' published panels; density = round(CSS pixel ratio x 160).
+# Device 5 is configurable: pass --device5 '{"name": ..., "width": ..., ...}'.
+PROFILES = [
+    {"id": "samsung", "name": "Samsung Galaxy S25 Ultra", "maker": "Samsung", "width": 1440, "height": 3120, "density": 600,
+     "locale": "ko-KR", "tz": "Asia/Seoul", "city": "Seoul", "lat": 37.5665, "lon": 126.9780, "os_of_real_phone": "Android 15 (One UI 7)"},
+    {"id": "pixel", "name": "Google Pixel 9 Pro", "maker": "Google", "width": 1280, "height": 2856, "density": 480,
+     "locale": "en-US", "tz": "America/Los_Angeles", "city": "San Francisco", "lat": 37.7749, "lon": -122.4194, "os_of_real_phone": "Android 14"},
+    {"id": "xiaomi", "name": "Xiaomi 15 Ultra", "maker": "Xiaomi", "width": 1440, "height": 3200, "density": 560,
+     "locale": "zh-CN", "tz": "Asia/Shanghai", "city": "Shenzhen", "lat": 22.5431, "lon": 114.0579, "os_of_real_phone": "Android 15 (HyperOS 2)"},
+    {"id": "vivo", "name": "vivo X200 Pro", "maker": "vivo", "width": 1260, "height": 2800, "density": 480,
+     "locale": "hi-IN", "tz": "Asia/Kolkata", "city": "Mumbai", "lat": 19.0760, "lon": 72.8777, "os_of_real_phone": "Android 15 (OriginOS 5)"},
+    {"id": "device5", "name": "Configurable Android device", "maker": "(configurable)", "width": 1080, "height": 2400, "density": 420,
+     "locale": "de-DE", "tz": "Europe/Berlin", "city": "Berlin", "lat": 52.5200, "lon": 13.4050, "os_of_real_phone": "(configurable)"},
+]
+
+LOCK = threading.Lock()
+LOG = []
+
+
+def say(line):
+    with LOCK:
+        LOG.append(line)
+        print(line, flush=True)
+
+
+def run(cmd, timeout=60, input_bytes=None):
+    try:
+        p = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=timeout, input=input_bytes)
+        return p.returncode, p.stdout.decode("utf-8", "replace")
+    except subprocess.TimeoutExpired:
+        return 124, "timed out after %d s" % timeout
+    except Exception as e:  # noqa: BLE001
+        return 1, str(e)
+
+
+def http(url, data=None, method=None, timeout=60):
+    body = None if data is None else json.dumps(data).encode()
+    req = urllib.request.Request(url, data=body, method=method or ("POST" if data is not None else "GET"),
+                                 headers={"Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return json.loads(r.read() or b"{}")
+    except urllib.error.HTTPError as e:
+        try:
+            return json.loads(e.read() or b"{}")
+        except Exception:  # noqa: BLE001
+            return {"error": "HTTP %d" % e.code}
+
+
+def png(width, height, rgb):
+    raw = b"".join(b"\x00" + bytes(rgb) * width for _ in range(height))
+    def chunk(t, d):
+        return struct.pack(">I", len(d)) + t + d + struct.pack(">I", zlib.crc32(t + d) & 0xffffffff)
+    return b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", width, height, 8, 2, 0, 0, 0)) + \
+        chunk(b"IDAT", zlib.compress(raw)) + chunk(b"IEND", b"")
+
+
+class Device:
+    def __init__(self, lab, profile, index):
+        self.lab, self.p, self.i = lab, profile, index
+        self.port = 5554 + 2 * index
+        self.serial = "emulator-%d" % self.port
+        self.avd = "native-" + profile["id"]
+        self.checks = []
+        self.data = {"profile": profile, "serial": self.serial, "avd": self.avd}
+        self.proc = None
+        self.times = {}
+
+    # ---- helpers
+    def adb(self, *args, timeout=60, input_bytes=None):
+        return run([self.lab.adb, "-s", self.serial] + list(args), timeout, input_bytes)
+
+    def sh(self, command, timeout=60):
+        return self.adb("shell", command, timeout=timeout)
+
+    def check(self, name, result, evidence, row=None):
+        self.checks.append({"check": name, "result": result, "evidence": evidence, "row": row})
+        say("LAB [%s] %s | %s | %s" % (result, self.p["name"], name, evidence if isinstance(evidence, str) else json.dumps(evidence)[:600]))
+
+    def app_file(self, name):
+        code, out = self.adb("exec-out", "run-as", PKG, "cat", "files/" + name, timeout=30)
+        return out if code == 0 else ""
+
+    def app_jsonl(self, name):
+        out = []
+        for line in self.app_file(name).splitlines():
+            try:
+                out.append(json.loads(line))
+            except Exception:  # noqa: BLE001
+                pass
+        return out
+
+    def screenshot(self, name):
+        path = os.path.join(self.lab.out, "native-%s-%s.png" % (self.p["id"], name))
+        try:
+            with open(path, "wb") as f:
+                subprocess.run([self.lab.adb, "-s", self.serial, "exec-out", "screencap", "-p"], stdout=f, timeout=40)
+            return os.path.basename(path)
+        except Exception as e:  # noqa: BLE001
+            return "screenshot failed: %s" % e
+
+    def start_app(self, *extras):
+        return self.sh("am start -n %s %s" % (ACT, " ".join(extras)))
+
+    # ---- 1. emulator
+    def create(self):
+        avdmanager = os.path.join(self.lab.sdk, "cmdline-tools", "latest", "bin", "avdmanager")
+        code, out = run([avdmanager, "create", "avd", "--force", "-n", self.avd, "-k", IMAGE, "--device", "pixel_6"], 300, b"no\n")
+        if code != 0:
+            raise RuntimeError("avdmanager: " + out[-300:])
+        home = os.environ.get("ANDROID_AVD_HOME") or os.path.expanduser("~/.android/avd")
+        cfg = os.path.join(home, self.avd + ".avd", "config.ini")
+        keep = [l for l in open(cfg).read().splitlines() if not l.split("=")[0].strip() in
+                ("hw.ramSize", "disk.dataPartition.size", "hw.camera.back", "hw.camera.front", "hw.gps", "hw.audioInput", "hw.keyboard")]
+        keep += ["hw.ramSize=1536", "disk.dataPartition.size=2G", "hw.camera.back=emulated", "hw.camera.front=none",
+                 "hw.gps=yes", "hw.audioInput=yes", "hw.keyboard=no"]
+        open(cfg, "w").write("\n".join(keep) + "\n")
+
+    def boot(self):
+        emulator = os.path.join(self.lab.sdk, "emulator", "emulator")
+        log = open(os.path.join(self.lab.out, "emulator-%s.log" % self.p["id"]), "w")
+        self.proc = subprocess.Popen([emulator, "-avd", self.avd, "-port", str(self.port), "-no-window", "-no-audio",
+                                      "-no-boot-anim", "-no-snapshot", "-no-metrics", "-gpu", "swiftshader_indirect",
+                                      "-memory", "1536", "-cores", "2"], stdout=log, stderr=subprocess.STDOUT)
+        t0 = time.time()
+        while time.time() - t0 < self.lab.boot_seconds:
+            if self.proc.poll() is not None:
+                raise RuntimeError("the emulator stopped by itself (exit %s)" % self.proc.returncode)
+            code, out = self.sh("getprop sys.boot_completed", timeout=15)
+            if out.strip() == "1":
+                self.times["booted_s"] = round(time.time() - t0)
+                return
+            time.sleep(5)
+        raise RuntimeError("not booted after %d s" % self.lab.boot_seconds)
+
+    # ---- 2. profile
+    def configure(self):
+        p = self.p
+        for c in ["settings put global window_animation_scale 0", "settings put global transition_animation_scale 0",
+                  "settings put global animator_duration_scale 0", "svc power stayon true", "locksettings set-disabled true",
+                  "input keyevent 82", "settings put system accelerometer_rotation 0", "settings put system user_rotation 0",
+                  "settings put global auto_time_zone 0"]:
+            self.sh(c)
+        self.sh("wm size %dx%d" % (p["width"], p["height"]))
+        self.sh("wm density %d" % p["density"])
+        self.adb("root", timeout=30)
+        time.sleep(3)
+        self.adb("wait-for-device", timeout=60)
+        tz_cmd = self.sh("cmd time_zone_detector suggest_manual_time_zone --zone_id %s" % p["tz"])[1].strip()
+        self.sh("setprop persist.sys.timezone %s" % p["tz"])
+        self.adb("emu", "geo", "fix", str(p["lon"]), str(p["lat"]))
+        k = self.i + 1
+        self.sensor_set = {"acceleration": [round(0.1 * k, 2), 9.5, round(0.2 * k, 2)],
+                           "magnetic-field": [round(10.0 + k, 2), -5.0, 30.0], "light": [100.0 + k]}
+        for name, vals in self.sensor_set.items():
+            self.adb("emu", "sensor", "set", name, ":".join(str(v) for v in vals))
+        self.battery_set = 40 + k
+        self.adb("emu", "power", "ac", "off")
+        self.adb("emu", "power", "status", "discharging")
+        self.adb("emu", "power", "capacity", str(self.battery_set))
+        img = os.path.join(self.lab.out, "devicelab-test-%s.png" % p["id"])
+        open(img, "wb").write(png(64, 48, (40 * k % 256, 120, 200)))
+        self.adb("push", img, "/sdcard/Pictures/devicelab-test-%s.png" % p["id"])
+        self.sh("content call --uri content://media --method scan_volume --arg external_primary", timeout=60)
+        self.sh("am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Pictures/devicelab-test-%s.png" % p["id"])
+        self.adb("reverse", "tcp:8765", "tcp:8765")
+        size = self.sh("wm size")[1]
+        dens = self.sh("wm density")[1]
+        self.data["system"] = {"wm_size": size.strip(), "wm_density": dens.strip(), "timezone_prop": self.sh("getprop persist.sys.timezone")[1].strip(),
+                               "timezone_command": tz_cmd, "android": self.sh("getprop ro.build.version.release")[1].strip(),
+                               "sdk": self.sh("getprop ro.build.version.sdk")[1].strip(), "model": self.sh("getprop ro.product.model")[1].strip(),
+                               "manufacturer": self.sh("getprop ro.product.manufacturer")[1].strip(), "qemu": self.sh("getprop ro.kernel.qemu")[1].strip() or self.sh("getprop ro.boot.qemu")[1].strip()}
+
+    # ---- 3. app and permissions
+    def install(self):
+        code, out = self.adb("install", "-r", self.lab.apk, timeout=240)
+        if "Success" not in out:
+            raise RuntimeError("install failed: " + out[-300:])
+        for app in (PKG, "com.android.chrome"):
+            self.sh("cmd locale set-app-locales %s --user 0 --locales %s" % (app, self.p["locale"]))
+        self.start_app("--es device", self.p["id"], "--es label", "'%s profile'" % self.p["name"], "--es server", "http://localhost:8765")
+        time.sleep(4)
+
+    def ui(self):
+        self.sh("uiautomator dump /sdcard/ui.xml", timeout=40)
+        code, out = self.adb("exec-out", "cat", "/sdcard/ui.xml", timeout=20)
+        try:
+            return ET.fromstring(out[out.find("<?xml"):] if "<?xml" in out else out)
+        except Exception:  # noqa: BLE001
+            return None
+
+    @staticmethod
+    def center(node):
+        m = re.match(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]", node.get("bounds", ""))
+        if not m:
+            return None
+        a, b, c, d = map(int, m.groups())
+        return (a + c) // 2, (b + d) // 2
+
+    def answer_prompts(self, packages, ids, texts, rounds=30, each_text_once=False):
+        """Taps Android's own permission prompts by script. Returns what each prompt said and what was tapped.
+        each_text_once: never tap the same label twice (a switch tapped twice would turn off again)."""
+        answered, quiet, used = [], 0, set()
+        for _ in range(rounds):
+            root = self.ui()
+            if root is None:
+                time.sleep(2)
+                continue
+            nodes = list(root.iter("node"))
+            mine = [n for n in nodes if any(pk in (n.get("package") or "") for pk in packages)]
+            if not mine:
+                quiet += 1
+                if quiet >= 3:
+                    break
+                time.sleep(2)
+                continue
+            quiet = 0
+            message = " ".join(n.get("text") for n in mine if n.get("text") and (n.get("resource-id") or "").endswith(("permission_message", "title")))
+            target = None
+            for rid in ids:
+                target = next((n for n in mine if (n.get("resource-id") or "").endswith(rid) and n.get("enabled") == "true"), None)
+                if target is not None:
+                    break
+            if target is None:
+                for t in texts:
+                    if each_text_once and t in used:
+                        continue
+                    target = next((n for n in mine if (n.get("text") or "").strip().lower() == t.lower()), None)
+                    if target is not None:
+                        used.add(t)
+                    if target is not None:
+                        break
+            if target is None:
+                answered.append({"prompt": message or "(no text)", "tapped": None})
+                break
+            xy = self.center(target)
+            self.sh("input tap %d %d" % xy)
+            answered.append({"prompt": message or "(no text)", "tapped": target.get("text") or target.get("resource-id")})
+            time.sleep(1.5)
+        return answered
+
+    def granted(self):
+        out = self.sh("dumpsys package %s" % PKG, timeout=40)[1]
+        g = {}
+        for m in re.finditer(r"(android\.permission\.[A-Za-z_.]+): granted=(true|false)", out):
+            g[m.group(1)] = m.group(2) == "true"
+        return g
+
+    def permissions(self):
+        self.start_app("--es step", "perms")
+        time.sleep(3)
+        prompts = self.answer_prompts(["permissioncontroller"],
+                                      ["permission_allow_foreground_only_button", "permission_allow_all_button", "permission_allow_button"],
+                                      ["Allow", "While using the app", "Allow all"])
+        g = self.granted()
+        runtime = [p for p in ["CAMERA", "RECORD_AUDIO", "ACCESS_FINE_LOCATION", "ACCESS_COARSE_LOCATION", "READ_MEDIA_IMAGES", "READ_CONTACTS",
+                               "WRITE_CONTACTS", "POST_NOTIFICATIONS", "BLUETOOTH_CONNECT", "BLUETOOTH_SCAN", "NEARBY_WIFI_DEVICES",
+                               "ACTIVITY_RECOGNITION", "BODY_SENSORS"]]
+        via_prompt = [p for p in runtime if g.get("android.permission." + p)]
+        self.data["permission_prompts"] = prompts
+        self.check("Android's own permission prompts appear and are answered (by script)",
+                   "PASS" if len(via_prompt) == len(runtime) else ("PARTIAL" if via_prompt else "FAIL"),
+                   "%d prompts shown by Android and tapped by the lab's script; granted through them: %d of %d (%s)%s" % (
+                       len([a for a in prompts if a["tapped"]]), len(via_prompt), len(runtime), ", ".join(via_prompt),
+                       "" if len(via_prompt) == len(runtime) else "; not granted: " + ", ".join(p for p in runtime if p not in via_prompt)),
+                   row="Permission testing")
+        # Health Connect
+        self.start_app("--es step", "health")
+        time.sleep(5)
+        hc_prompts = self.answer_prompts(["healthconnect", "permissioncontroller"], [], ["Get started", "Continue", "Allow all", "Allow"],
+                                         rounds=8, each_text_once=True)
+        self.screenshot("health-prompt")
+        self.sh("input keyevent 4")
+        g = self.granted()
+        health = [p for p in g if ".health." in p]
+        hc_ok = [p for p in health if g[p]]
+        how = "Health Connect's own screen, tapped by script"
+        if len(hc_ok) < 8:
+            for p in ["READ_STEPS", "WRITE_STEPS", "READ_HEART_RATE", "WRITE_HEART_RATE", "READ_SLEEP", "WRITE_SLEEP", "READ_EXERCISE", "WRITE_EXERCISE"]:
+                self.sh("pm grant %s android.permission.health.%s" % (PKG, p))
+            how = "the lab's 'pm grant' command (Health Connect's screen was not completed by script)"
+            g = self.granted()
+            hc_ok = [p for p in g if ".health." in p and g[p]]
+        self.data["health_permission_path"] = {"prompts": hc_prompts, "granted_by": how, "granted": hc_ok}
+        self.data["granted"] = g
+
+    def run_tests(self):
+        self.lab.server_mark(self.p["id"])
+        self.start_app("--es step", "run")
+        t0 = time.time()
+        report = None
+        while time.time() - t0 < 300:
+            time.sleep(6)
+            text = self.app_file("report.json")
+            if text.strip():
+                try:
+                    r = json.loads(text)
+                    if "report_upload" in r:
+                        report = r
+                        break
+                except Exception:  # noqa: BLE001
+                    pass
+        self.times["tests_s"] = round(time.time() - t0)
+        self.screenshot("after-tests")
+        if report is None:
+            raise RuntimeError("the app's test run did not finish in 300 s: " + self.app_file("report-error.txt")[:300])
+        self.data["report"] = report
+        self.camera_jpeg()
+        return report
+
+    def camera_jpeg(self):
+        path = os.path.join(self.lab.out, "native-%s-camera.jpg" % self.p["id"])
+        try:
+            with open(path, "wb") as f:
+                subprocess.run([self.lab.adb, "-s", self.serial, "exec-out", "run-as", PKG, "cat", "files/camera.jpg"], stdout=f, timeout=30)
+            if os.path.getsize(path) < 100:
+                os.remove(path)
+        except Exception:  # noqa: BLE001
+            pass
+
+    # ---- 4. compare what the app read with what the lab set
+    def verify(self, r):
+        p, sysinfo = self.p, self.data.get("system", {})
+        env, dev, disp, loc = r.get("environment", {}), r.get("device", {}), r.get("display", {}), r.get("locale", {})
+        self.check("Genuine Android system (not a browser imitation)", "PASS" if env.get("native_app") and dev.get("sdk") else "FAIL",
+                   "the native app ran on Android %s (API %s) and reports: %s; signs: %s" % (dev.get("android_version"), dev.get("sdk"),
+                   env.get("kind"), "; ".join(env.get("emulator_signs", []))), row="Genuine execution environment")
+        self.check("The device is reported truthfully as an emulator, not as %s hardware" % p["maker"],
+                   "PASS" if env.get("is_emulator") else "FAIL",
+                   "Android says manufacturer '%s', model '%s', hardware '%s'. Profile asks for %s. Difference kept visible, not hidden." % (
+                       dev.get("manufacturer"), dev.get("model"), dev.get("hardware"), p["name"]), row="Device information")
+        self.check("Operating system read by the app matches the system itself", "PASS" if str(dev.get("sdk")) == sysinfo.get("sdk") else "FAIL",
+                   "app: Android %s / API %s; adb getprop: Android %s / API %s. A real %s ships %s." % (
+                       dev.get("android_version"), dev.get("sdk"), sysinfo.get("android"), sysinfo.get("sdk"), p["name"], p["os_of_real_phone"]),
+                   row="Correct operating system")
+        panel = disp.get("window_px", "")
+        ok_screen = disp.get("density_dpi") == p["density"] and panel.startswith(str(p["width"]) + "x")
+        self.check("Screen of the virtual phone is the profile's", "PASS" if ok_screen else "FAIL",
+                   "app sees window %s px at %s dpi (scale %s), %s dp; profile %dx%d at %d dpi. Set with Android's wm size/density on the emulator." % (
+                       panel, disp.get("density_dpi"), disp.get("scale"), disp.get("dp"), p["width"], p["height"], p["density"]), row="Device information")
+        ok_tz = loc.get("time_zone") == p["tz"]
+        ok_lang = (loc.get("app_locales") or "").lower() == p["locale"].lower()
+        self.check("Language and time zone are the profile's", "PASS" if ok_tz and ok_lang else ("PARTIAL" if ok_tz or ok_lang else "FAIL"),
+                   "app language %s (profile %s, set with Android's per-app language); time zone %s (profile %s)" % (
+                       loc.get("app_locales"), p["locale"], loc.get("time_zone"), p["tz"]), row="Device information")
+        perms = r.get("permissions", {})
+        l = perms.get("location", {})
+        ok_loc = l.get("latitude") is not None and abs(l["latitude"] - p["lat"]) < 0.001 and abs(l["longitude"] - p["lon"]) < 0.001
+        self.check("GPS location is the profile's test location (%s)" % p["city"], "PASS" if ok_loc else "FAIL",
+                   "app got %s, %s (accuracy %s m, marked as mock by Android: %s); lab set %s, %s through the emulator's GPS" % (
+                       l.get("latitude"), l.get("longitude"), l.get("accuracy_m"), l.get("marked_mock_by_android"), p["lat"], p["lon"]),
+                   row="Sensor testing")
+        rd = r.get("sensors", {}).get("readings", {})
+        acc = (rd.get("accelerometer") or {}).get("values") or []
+        mag = (rd.get("magnetic_field") or {}).get("values") or []
+        lux = (rd.get("light") or {}).get("values") or []
+        def near(a, b, tol):
+            return len(a) >= len(b) and all(abs(x - y) <= tol for x, y in zip(a, b))
+        sensor_ok = near(acc, self.sensor_set["acceleration"], 0.05) and near(mag, self.sensor_set["magnetic-field"], 0.5) and near(lux, self.sensor_set["light"], 0.5)
+        self.check("Sensor values set on this phone reach the app (accelerometer, magnetometer, light)",
+                   "PASS" if sensor_ok else ("PARTIAL" if acc else "FAIL"),
+                   "set %s; app read accelerometer %s, magnetic field %s, light %s; gyroscope %s. Emulated sensor hardware, not a physical sensor." % (
+                       self.sensor_set, acc, mag, lux, (rd.get("gyroscope") or {}).get("values")), row="Sensor testing")
+        bat = r.get("memory_storage_battery", {}).get("battery_percent")
+        self.check("Battery level set on this phone reaches the app", "PASS" if bat == self.battery_set else "FAIL",
+                   "set %d%% through the emulator; app read %s%%" % (self.battery_set, bat), row="Sensor testing")
+        for name, o in perms.items():
+            self.check("Permission: %s" % name.replace("_", " "), o.get("result", "FAIL"),
+                       {k: v for k, v in o.items() if k not in ("result", "ms")}, row="Permission testing")
+        net = r.get("network", {})
+        seen = net.get("server_saw") or {}
+        self.check("Native networking reaches the test website", net.get("result", "FAIL"),
+                   "transports %s, device addresses %s, DNS %s; round trips %s ms; the server saw %s with User-Agent '%s' and test header '%s'" % (
+                       net.get("transports"), net.get("device_addresses"), net.get("dns_servers"), net.get("server_round_trips_ms"),
+                       seen.get("client_ip"), (seen.get("headers") or {}).get("User-Agent"), (seen.get("headers") or {}).get("X-DeviceLab-Test")),
+                   row="Network connectivity")
+        self.check("The app's own report was received by the test website", (r.get("report_upload") or {}).get("result", "FAIL"),
+                   r.get("report_upload"), row="Server traffic logging")
+
+    # ---- 5. touch
+    def touch(self):
+        self.start_app("--es step", "clear")
+        time.sleep(2)
+        pad = json.loads(self.app_file("pad.json") or "{}")
+        if not pad:
+            raise RuntimeError("the touch pad position is unknown")
+        x0, y0, w, h = pad["x"], pad["y"], pad["width"], pad["height"]
+        cy = y0 + h // 2
+        sent = []
+        self.sh("input swipe %d %d %d %d 600" % (x0 + w * 0.15, cy, x0 + w * 0.85, cy + h * 0.1))
+        sent.append({"label": "scripted: adb input swipe (software)", "expect": "injected"})
+        time.sleep(1.5)
+        self.sh("input tap %d %d" % (x0 + w // 2, y0 + h * 0.3))
+        sent.append({"label": "scripted: adb input tap (software)", "expect": "injected"})
+        time.sleep(1.5)
+        dev = self.touch_device()
+        first = None
+        if dev:
+            path = [(x0 + w * (0.2 + 0.06 * k), y0 + h * (0.75 - 0.04 * k), 16) for k in range(11)]
+            self.driver_stroke(dev, path)
+            sent.append({"label": "scripted at driver level: sendevent into %s" % dev["path"], "expect": "touchscreen"})
+            time.sleep(1.5)
+            g = self.app_jsonl("touch.jsonl")
+            first = g[0] if g else None
+            if first and first.get("points"):
+                pts = first["points"]
+                # gesture 1's own path (view coordinates) moved down a quarter of the pad, with its own timing
+                rec = [(x0 + pt[0], y0 + pt[1] + h * 0.25, max(1, min(50, (pt[2] - pts[k - 1][2]) if k > 0 else 0))) for k, pt in enumerate(pts)]
+                self.driver_stroke(dev, rec)
+                sent.append({"label": "replay of recorded gesture 1 (timing and path), through the driver", "expect": "touchscreen"})
+                time.sleep(1.5)
+        gestures = self.app_jsonl("touch.jsonl")
+        self.data["touch"] = {"sent": sent, "recorded": gestures, "touch_device": dev}
+        shot = self.screenshot("touch")
+        pairs = []
+        for k, s in enumerate(sent):
+            g = gestures[k] if k < len(gestures) else None
+            pairs.append({"lab_sent": s["label"], "app_saw": None if g is None else "%s, %s, %d points, %s ms, %s px" % (
+                g.get("kind"), g.get("origin"), g.get("point_count", 0), g.get("duration_ms"), g.get("path_px")), "matches": bool(g and g.get("origin") == s["expect"])})
+        ok = len(gestures) == len(sent) and all(x["matches"] for x in pairs)
+        self.check("Touch recording: every gesture is recorded with its path, timing and real source", "PASS" if ok else ("PARTIAL" if gestures else "FAIL"),
+                   {"pairs": pairs, "screenshot": shot, "note": "Software touches are classified 'injected'; driver-level ones 'touchscreen, origin not proven'. None is called human."},
+                   row="Physical interaction")
+        self.check("Genuine human touch on a physical %s" % self.p["maker"], "NOT TESTED",
+                   "needs a person's finger on a physical phone; this is an emulator and no person was involved", row="Physical interaction")
+
+    def touch_device(self):
+        out = self.sh("getevent -pl", timeout=30)[1]
+        blocks = re.split(r"\nadd device \d+: ", "\n" + out)
+        for b in blocks:
+            if "ABS_MT_POSITION_X" in b:
+                path = b.split("\n")[0].strip()
+                name = re.search(r'name:\s+"([^"]+)"', b)
+                mx = re.search(r"ABS_MT_POSITION_X\s*:\s*value \d+, min (\d+), max (\d+)", b)
+                my = re.search(r"ABS_MT_POSITION_Y\s*:\s*value \d+, min (\d+), max (\d+)", b)
+                if mx and my:
+                    phys = re.search(r"Physical size: (\d+)x(\d+)", self.sh("wm size")[1])
+                    return {"path": path, "name": name.group(1) if name else "?", "max_x": int(mx.group(2)), "max_y": int(my.group(2)),
+                            "phys_w": int(phys.group(1)) if phys else 1080, "phys_h": int(phys.group(2)) if phys else 2400,
+                            "pressure": "ABS_MT_PRESSURE" in b}
+        return None
+
+    def driver_stroke(self, dev, path):
+        """Writes a one-finger stroke straight into the touchscreen driver (Linux multi-touch protocol B)."""
+        # The emulator's panel (physical size) shows the profile's screen scaled to fit and centred, so a point on
+        # the profile's screen is first mapped to the panel, then to the driver's own number range.
+        pw, ph, lw, lh = dev["phys_w"], dev["phys_h"], float(self.p["width"]), float(self.p["height"])
+        scale = min(pw / lw, ph / lh)
+        ox, oy = (pw - lw * scale) / 2.0, (ph - lh * scale) / 2.0
+        def ax(x):
+            return int((x * scale + ox) * dev["max_x"] / pw)
+        def ay(y):
+            return int((y * scale + oy) * dev["max_y"] / ph)
+        e = dev["path"]
+        lines = []
+        def ev(t, c, v):
+            lines.append("sendevent %s %d %d %d" % (e, t, c, v))
+        x, y, _ = path[0]
+        ev(3, 47, 0); ev(3, 57, 7); ev(3, 53, ax(x)); ev(3, 54, ay(y))
+        if dev["pressure"]:
+            ev(3, 58, 60)
+        ev(1, 330, 1); ev(0, 0, 0)
+        for (x, y, ms) in path[1:]:
+            lines.append("sleep %.3f" % (ms / 1000.0))
+            ev(3, 53, ax(x)); ev(3, 54, ay(y)); ev(0, 0, 0)
+        ev(3, 57, -1); ev(1, 330, 0); ev(0, 0, 0)
+        self.sh("; ".join(lines), timeout=60)
+
+    # ---- 6. lifecycle
+    def lifecycle(self):
+        before = len(self.app_jsonl("lifecycle.jsonl"))
+        steps = []
+        self.sh("input keyevent 3"); steps.append("home"); time.sleep(4)
+        waited = 0
+        while waited < 45 and not self.app_jsonl("job.jsonl"):
+            time.sleep(5); waited += 5
+        self.start_app(); steps.append("open again"); time.sleep(4)
+        self.sh("settings put system user_rotation 1"); steps.append("rotate to landscape"); time.sleep(5)
+        self.screenshot("landscape")
+        self.sh("settings put system user_rotation 0"); steps.append("rotate back"); time.sleep(5)
+        self.sh("input keyevent 3"); steps.append("home"); time.sleep(3)
+        pid_before = self.sh("pidof %s" % PKG)[1].strip()
+        self.sh("am kill %s" % PKG); steps.append("Android ends the background process (am kill)"); time.sleep(3)
+        pid_gone = self.sh("pidof %s" % PKG)[1].strip()
+        self.start_app(); steps.append("open again"); time.sleep(5)
+        pid_after = self.sh("pidof %s" % PKG)[1].strip()
+        events = self.app_jsonl("lifecycle.jsonl")[before:]
+        names = [e["event"] for e in events]
+        jobs = self.app_jsonl("job.jsonl")
+        self.data["lifecycle"] = {"steps": steps, "events": events, "jobs": jobs, "pids": [pid_before, pid_gone, pid_after]}
+        def has_seq(seq):
+            k = 0
+            for n in names:
+                if k < len(seq) and n == seq[k]:
+                    k += 1
+            return k == len(seq)
+        checks = {
+            "background (pause, stop)": has_seq(["onPause", "onStop"]),
+            "return (restart, start, resume)": has_seq(["onRestart", "onStart", "onResume"]),
+            "rotation recreates the screen in landscape": any(e["event"] == "onCreate" and e["orientation"] == "landscape" for e in events)
+                and any(e["event"] == "onDestroy" and "configuration" in e.get("detail", "") for e in events),
+            "process ended and restored with saved state": pid_before != "" and pid_gone == "" and pid_after not in ("", pid_before)
+                and any(e["event"] == "onCreate" and "restored" in e.get("detail", "") and str(e["pid"]) == pid_after for e in events),
+            "focus changes recorded": "focus lost" in names and "focus gained" in names,
+        }
+        bad = [k for k, v in checks.items() if not v]
+        self.check("App lifecycle on real Android: background, return, rotation, process death and restore",
+                   "PASS" if not bad else ("PARTIAL" if len(bad) < len(checks) else "FAIL"),
+                   {"verified": [k for k, v in checks.items() if v], "not_seen": bad, "events": ["%s(%s)" % (e["event"], e["orientation"][0]) for e in events][:40],
+                    "pids": self.data["lifecycle"]["pids"]}, row="Application lifecycle")
+        bg = [j for j in jobs if not j.get("app_in_foreground")]
+        self.check("Background job run by Android's scheduler while the app was in the background",
+                   "PASS" if bg else ("PARTIAL" if jobs else "FAIL"),
+                   "job runs: %s" % json.dumps(jobs)[:400] if jobs else "Android did not run the job within the waiting time",
+                   row="Permission testing")
+
+    # ---- 7. error handling and sessions
+    def errors_and_session(self):
+        self.start_app("--es step", "net", "--es target", "http://localhost:9")
+        time.sleep(15)
+        r = json.loads(self.app_file("net-check.json") or "{}")
+        alive = self.sh("pidof %s" % PKG)[1].strip() != ""
+        self.check("Error handling: a network check against a closed port fails cleanly and the app keeps running",
+                   "PASS" if r.get("result") == "FAIL" and r.get("error") and alive else "FAIL",
+                   "result %s, error '%s', app still running: %s" % (r.get("result"), r.get("error"), alive), row="Network connectivity")
+        prefs1 = self.adb("exec-out", "run-as", PKG, "cat", "shared_prefs/session.xml")[1]
+        self.sh("am force-stop %s" % PKG)
+        time.sleep(2)
+        self.start_app()
+        time.sleep(4)
+        prefs2 = self.adb("exec-out", "run-as", PKG, "cat", "shared_prefs/session.xml")[1]
+        sid = re.search(r'name="id">([^<]+)<', prefs1)
+        sid2 = re.search(r'name="id">([^<]+)<', prefs2)
+        self.data["session_id"] = sid.group(1) if sid else None
+        self.check("Session survives the app being force-stopped", "PASS" if sid and sid2 and sid.group(1) == sid2.group(1) else "FAIL",
+                   "session id before %s, after %s (kept in this app copy's private storage on this phone)" % (
+                       sid.group(1) if sid else None, sid2.group(1) if sid2 else None), row="Independent sessions")
+
+    # ---- 8. Chrome on this phone
+    def chrome(self):
+        if not self.lab.chromedriver:
+            self.check("Chrome on this phone", "NOT TESTED", "ChromeDriver was not given", row="Browser engine")
+            return
+        tag = self.p["id"] + "-chrome"
+        caps = {"capabilities": {"alwaysMatch": {"goog:chromeOptions": {"androidPackage": "com.android.chrome", "androidDeviceSerial": self.serial}}}}
+        s = None
+        for attempt in range(3):
+            s = http(self.lab.chromedriver + "/session", caps, timeout=240)
+            if (s.get("value") or {}).get("sessionId"):
+                break
+            time.sleep(10)
+        sid = (s.get("value") or {}).get("sessionId")
+        if not sid:
+            self.check("Chrome on this phone starts", "FAIL", json.dumps(s)[:400], row="Browser engine")
+            return
+        base = self.lab.chromedriver + "/session/" + sid
+        def js(script, args=None):
+            return (http(base + "/execute/sync", {"script": script, "args": args or []}) or {}).get("value")
+        try:
+            caps_v = (s.get("value") or {}).get("capabilities", {})
+            http(base + "/url", {"url": "http://localhost:8765/inspect?d=" + tag}, timeout=120)
+            t0 = time.time()
+            while time.time() - t0 < 60 and js("return document.getElementById('status') && document.getElementById('status').textContent") != "collected":
+                time.sleep(2)
+            ins = js("return window.__inspect || null") or {}
+            b, scr = ins.get("browser") or {}, ins.get("screen") or {}
+            self.data["chrome_inspect"] = ins
+            self.check("Chrome is genuine Chrome for Android with its own Blink engine",
+                       "PASS" if b.get("engine") == "Blink" and "Android" in (b.get("userAgent") or "") else "FAIL",
+                       "ChromeDriver reports %s %s; the page sees engine %s, OS %s, User-Agent '%s', client hints %s" % (
+                           caps_v.get("browserName"), caps_v.get("browserVersion"), b.get("engine"), b.get("os"), b.get("userAgent"),
+                           json.dumps(b.get("clientHints"))[:200]), row="Browser engine")
+            css_w = round(self.p["width"] / (self.p["density"] / 160.0))
+            self.check("Chrome lays pages out at the profile's screen size", "PASS" if abs((scr.get("width") or 0) - css_w) <= 1 else "FAIL",
+                       "screen %sx%s CSS px at %sx; expected width %d (profile %d px / %s)" % (scr.get("width"), scr.get("height"),
+                       scr.get("devicePixelRatio"), css_w, self.p["width"], self.p["density"] / 160.0), row="Device information")
+            self.check("Chrome's language and time zone are the profile's",
+                       "PASS" if ins.get("time", {}).get("timeZone") == self.p["tz"] and (b.get("language") or "").lower().startswith(self.p["locale"][:2].lower()) else "PARTIAL",
+                       "navigator.language %s, languages %s, time zone %s (profile %s, %s)" % (b.get("language"), b.get("languages"),
+                       ins.get("time", {}).get("timeZone"), self.p["locale"], self.p["tz"]), row="Device information")
+            st = ins.get("storage") or {}
+            self.check("Chrome storage works on this phone (cookies, localStorage, IndexedDB, Cache, service worker)",
+                       "PASS" if st.get("cookieSet") and st.get("localStorage") and st.get("indexedDB") == "round trip ok" else "FAIL",
+                       st, row="Independent sessions")
+            # interaction through the browser
+            js("document.getElementById('pad').scrollIntoView({block: 'center'}); return 1")
+            time.sleep(1)
+            rect = js("var r = document.getElementById('pad').getBoundingClientRect(); return [r.left, r.top, r.width, r.height]") or [0, 0, 300, 300]
+            actions = {"actions": [{"type": "pointer", "id": "finger", "parameters": {"pointerType": "touch"}, "actions": [
+                {"type": "pointerMove", "duration": 0, "x": int(rect[0] + 30), "y": int(rect[1] + rect[3] / 2)},
+                {"type": "pointerDown", "button": 0},
+                {"type": "pointerMove", "duration": 500, "x": int(rect[0] + rect[2] - 30), "y": int(rect[1] + rect[3] / 2 + 20)},
+                {"type": "pointerUp", "button": 0}]}]}
+            http(base + "/actions", actions)
+            time.sleep(1.5)
+            js("document.getElementById('simulate').click(); return 1")
+            time.sleep(1.5)
+            size = re.search(r"(\d+)x(\d+)", self.sh("wm size | tail -1")[1])
+            if size:
+                W, H = int(size.group(1)), int(size.group(2))
+                self.sh("input swipe %d %d %d %d 500" % (W * 0.2, H * 0.5, W * 0.8, H * 0.52))
+                time.sleep(1.5)
+            js("var e = document.getElementById('typing'); e.focus(); return 1")
+            http(base + "/element/active", None, method="GET")
+            el = (http(base + "/element", {"using": "css selector", "value": "#typing"}).get("value") or {})
+            eid = next(iter(el.values()), None) if el else None
+            if eid:
+                http(base + "/element/%s/value" % eid, {"text": "hello lab"})
+                js("document.getElementById('typing').dispatchEvent(new Event('change')); return 1")
+            self.screenshot("chrome")
+            self.sh("input keyevent 3")
+            time.sleep(3)
+            self.sh("am start -n com.android.chrome/com.google.android.apps.chrome.Main")
+            time.sleep(3)
+            rep = http(SITE + "/report?d=" + tag)
+            self.data["chrome_server_report"] = rep
+            origins = rep.get("gesture_origins") or {}
+            self.check("Browser interaction recorder labels each gesture by what the website can prove",
+                       "PASS" if origins.get("simulated", 0) >= 1 and origins.get("automation", 0) >= 1 and not origins.get("human") else "PARTIAL",
+                       {"origins": origins, "gestures": [(g or {}).get("kind") + " / " + (g or {}).get("origin", "?") for g in rep.get("gestures") or []],
+                        "typing": [(t.get("keys"), t.get("trusted"), t.get("meanGapMs")) for t in rep.get("typing") or []],
+                        "page_lifecycle": rep.get("page_lifecycle"),
+                        "note": "webdriver is on in this Chrome, so real input is labelled 'automation'; script-made events 'simulated'."},
+                       row="Physical interaction")
+            self.check("The test website logged this phone's Chrome traffic on its own", "PASS" if rep.get("requests", 0) >= 3 else "FAIL",
+                       "requests %s from %s; User-Agent %s; paths %s" % (rep.get("requests"), rep.get("client_ips"), rep.get("user_agents"),
+                       (rep.get("paths") or [])[:8]), row="Server traffic logging")
+        finally:
+            http(base, None, method="DELETE", timeout=60)
+
+    # ---- whole device
+    def run_all(self):
+        steps = [("create", self.create), ("boot", self.boot), ("configure", self.configure), ("install", self.install),
+                 ("permissions", self.permissions)]
+        try:
+            for name, f in steps:
+                self.times[name + "_start"] = time.time()
+                f()
+            try:
+                # all phones start their in-app tests together, so they really run at the same time
+                self.lab.barrier.wait(timeout=1200)
+            except threading.BrokenBarrierError:
+                pass
+            self.times["tests_start"] = time.time()
+            r = self.run_tests()
+            self.times["tests_end"] = time.time()
+            self.verify(r)
+        except Exception as e:  # noqa: BLE001
+            self.lab.barrier.abort()
+            self.check("Device set-up and test run", "FAIL", "stopped at %s" % e, row="Genuine execution environment")
+            self.screenshot("error")
+            return
+        for name, f in [("touch", self.touch), ("lifecycle", self.lifecycle), ("errors and session", self.errors_and_session), ("chrome", self.chrome)]:
+            try:
+                f()
+            except Exception as e:  # noqa: BLE001
+                self.check("Step: " + name, "FAIL", "stopped: %s" % e)
+                self.screenshot("error-" + name.replace(" ", "-"))
+        self.data["server_report"] = http(SITE + "/report?d=" + self.p["id"])
+        self.data["logcat_crashes"] = self.sh("logcat -d -b crash", timeout=40)[1][-3000:]
+
+
+class Lab:
+    def __init__(self, a):
+        self.sdk = os.environ.get("ANDROID_HOME") or os.environ.get("ANDROID_SDK_ROOT")
+        self.adb = os.path.join(self.sdk, "platform-tools", "adb")
+        self.apk, self.out, self.boot_seconds = a.apk, a.out, a.boot_seconds
+        self.chromedriver = a.chromedriver
+        os.makedirs(self.out, exist_ok=True)
+        profiles = [dict(p) for p in PROFILES]
+        if a.device5:
+            profiles[4].update(json.loads(a.device5))
+        self.devices = [Device(self, p, k) for k, p in enumerate(profiles[: a.count])]
+        self.barrier = threading.Barrier(len(self.devices))
+
+    def server_mark(self, d):
+        pass
+
+    def concurrency(self):
+        code, out = run([self.adb, "devices"], 30)
+        online = [l.split()[0] for l in out.splitlines()[1:] if l.strip().endswith("device")]
+        spans = [(d.times.get("tests_start"), d.times.get("tests_end")) for d in self.devices if d.times.get("tests_end")]
+        overlap = 0.0
+        if len(spans) >= 2:
+            overlap = max(0.0, min(e for s, e in spans) - max(s for s, e in spans))
+        return {"online_at_once": online, "test_runs": len(spans), "seconds_all_test_runs_overlapped": round(overlap, 1)}
+
+    def main(self):
+        started = time.time()
+        threads = []
+        for k, d in enumerate(self.devices):
+            t = threading.Thread(target=d.run_all, name=d.p["id"])
+            t.start()
+            threads.append(t)
+            time.sleep(15)
+        mid = None
+        while any(t.is_alive() for t in threads):
+            time.sleep(10)
+            if mid is None and all(d.times.get("tests_start") for d in self.devices):
+                mid = self.concurrency()
+        conc = self.concurrency()
+        conc["while_testing"] = mid
+        ids = [d.data.get("session_id") for d in self.devices if d.data.get("session_id")]
+        for d in self.devices:
+            others = [x for x in ids if x != d.data.get("session_id")]
+            d.check("Independent session: this phone's session id is its own", "PASS" if d.data.get("session_id") and d.data.get("session_id") not in others else "FAIL",
+                    "this id %s; the other phones' ids %s" % (d.data.get("session_id"), others), row="Independent sessions")
+            on = (mid or {}).get("online_at_once", [])
+            ov = conc.get("seconds_all_test_runs_overlapped", 0)
+            d.check("Concurrent operation: this phone ran while the others ran",
+                    "PASS" if d.serial in on and len(on) == len(self.devices) and ov > 0 else ("PARTIAL" if d.serial in on else "FAIL"),
+                    "online at the same time while testing: %s; the in-app test runs of all %d phones overlapped for %s s" % (on, conc.get("test_runs"), ov),
+                    row="Concurrent operation")
+        result = {"started": started, "finished": time.time(), "image": IMAGE, "concurrency": conc,
+                  "machine": {"cores": os.cpu_count(), "load": os.getloadavg()},
+                  "devices": {d.p["id"]: dict(d.data, checks=d.checks, times=d.times) for d in self.devices}}
+        totals = {}
+        for d in self.devices:
+            for c in d.checks:
+                totals[c["result"]] = totals.get(c["result"], 0) + 1
+        result["totals"] = totals
+        json.dump(result, open(os.path.join(self.out, "native-lab.json"), "w"), indent=1, default=str)
+        say("LAB SUMMARY native: %s" % json.dumps(totals))
+        for d in self.devices:
+            if d.proc:
+                run([self.adb, "-s", d.serial, "emu", "kill"], 30)
+        return 0 if not totals.get("FAIL") else 1
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--apk", required=True)
+    ap.add_argument("--out", default="out")
+    ap.add_argument("--count", type=int, default=5)
+    ap.add_argument("--boot-seconds", type=int, default=600)
+    ap.add_argument("--chromedriver", help="URL of a running ChromeDriver 113, e.g. http://127.0.0.1:9515")
+    ap.add_argument("--device5", help="JSON to change device 5's profile")
+    a = ap.parse_args()
+    lab = Lab(a)
+    code = lab.main()
+    open(os.path.join(a.out, "native-lab.log"), "w").write("\n".join(LOG) + "\n")
+    sys.exit(code)
+
+
+if __name__ == "__main__":
+    main()

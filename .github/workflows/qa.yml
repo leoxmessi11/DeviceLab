@@ -9,7 +9,7 @@ name: QA on iOS Simulator
 on:
   push:
     branches: [main]
-    paths-ignore: ["Docs/**", "**.md", "Tests/AndroidLab/**", ".github/workflows/android.yml"]
+    paths-ignore: ["Docs/**", "**.md", "Tests/AndroidLab/**", ".github/workflows/android.yml", "Android/**", "Tests/NativeLab/**", ".github/workflows/native.yml", "Tests/Fixture/inspect_page.py"]
   workflow_dispatch:
 
 permissions:
