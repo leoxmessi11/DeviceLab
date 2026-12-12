@@ -94,10 +94,12 @@ const perm = (d, k) => ((R(d).permissions || {})[k]) || {};
 
 function header() {
   const t = D.totals || {}; const all = Object.values(t).reduce((a,b)=>a+b,0);
-  const on = ((D.concurrency || {}).while_testing || {}).online_at_once || [];
+  const C = D.concurrency || {};
+  const on = (C.while_testing || {}).online_at_once || Object.keys(C.running_spans || {});
+  const together = C.seconds_all_phones_running_together ?? C.seconds_all_test_runs_overlapped ?? '—';
   $('#title').textContent = `${on.length} Android systems ran at once: ${t.PASS || 0} of ${all} checks passed`;
   $('#lead').textContent = `Run ${D.run || '(local)'} · ${new Date((D.started||0)*1000).toLocaleString()} · Google's Android Emulator, ${D.image || ''} · each phone ran the native DeviceLab Probe app and Chrome.`;
-  $('#figs').innerHTML = [[on.length, 'online at the same time'], [(D.concurrency||{}).seconds_all_test_runs_overlapped ?? '—', 'seconds all test runs overlapped'],
+  $('#figs').innerHTML = [[on.length, 'online at the same time'], [together, C.running_spans ? 'seconds all five ran together' : 'seconds all test runs overlapped'],
     [t.PASS||0,'passed'], [t.PARTIAL||0,'partial'], [t.FAIL||0,'failed'], [t['NOT TESTED']||0,'not tested']].map(([v,l]) => `<div class="fig"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('');
   $('#phones').innerHTML = D.devices.map(d => {
     const c = counts(d.checks); const dev = R(d).device || {}; const env = R(d).environment || {};
@@ -107,7 +109,7 @@ function header() {
     return `<button class="phone" data-go="device-${esc(d.id)}" aria-label="Open ${esc(d.profile.name)}">
       <div class="screen">${img ? `<img src="${esc(img)}" alt="Screen of the ${esc(d.profile.name)} emulator">` : 'no screenshot'}</div>
       <div class="n">${esc(d.profile.name)}</div>
-      <div class="k">${esc(env.is_emulator ? 'Android emulator' : (env.kind || 'not started'))} · Android ${esc(dev.android_version ?? '?')}<br>reports ${esc(dev.manufacturer ?? '?')} ${esc(dev.model ?? '')}</div>
+      <div class="k">${esc(env.is_emulator ? 'Android emulator' : (d.system ? 'Android emulator · app tests did not finish' : (env.kind || 'not started')))} · Android ${esc(dev.android_version ?? (d.system || {}).android ?? '?')}<br>reports ${esc(dev.manufacturer ?? (d.system || {}).manufacturer ?? '?')} ${esc(dev.model ?? (d.system || {}).model ?? '')}</div>
       <div class="k">${esc(br.engine ? 'Chrome ' + ((br.userAgent||'').match(/Chrome\/([\d.]+)/)||[])[1] + ' · ' + br.engine : 'Chrome: no result')}<br>network ${esc((R(d).network||{}).result || '—')} · permissions ${pp}/${ps.length} pass</div>
       ${bar(c)}<div class="k">${c.PASS} pass · ${c.PARTIAL} partial · ${c.FAIL} fail · ${c['NOT TESTED']} not tested</div></button>`;
   }).join('');

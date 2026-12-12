@@ -60,12 +60,57 @@ def slim_report(r):
     return keep
 
 
+def short(ev, n=260):
+    t = ev if isinstance(ev, str) else json.dumps(ev, ensure_ascii=False, default=str)
+    t = t.replace("|", "/").replace("\n", " ")
+    return t if len(t) <= n else t[:n] + "..."
+
+
+def write_markdown(path, data):
+    """The Part 11 acceptance table and every check behind it, taken only from the lab's results."""
+    devs = data["devices"]
+    names = {"samsung": "Samsung", "pixel": "Pixel", "xiaomi": "Xiaomi", "vivo": "Vivo", "device5": "Device 5"}
+    L = ["# Five-device acceptance report", "",
+         "Made by `Tests/Report/make_native_dashboard.py` from the native lab's results (GitHub run %s). "
+         "Nothing here is typed in by hand: every status comes from the checks listed below it." % (data.get("run") or "?"), "",
+         "**What these five devices are.** Each is a genuine Android 14 system (Google's Android Emulator, x86_64, "
+         "Google APIs image) (%s), set up with a maker's screen size, density, language, time zone "
+         "and test location. None of them is the maker's hardware, and the report never says so. Android itself reports "
+         "manufacturer Google, model sdk_gphone64_x86_64, board ranchu on every one." % (data.get("mode") or "all on one machine"), "",
+         "Rule for a row: any FAIL -> FAIL; all PASS -> PASS; all NOT TESTED -> NOT TESTED; anything else -> PARTIAL.", "",
+         "| Requirement | " + " | ".join(names.get(d["id"], d["id"]) for d in devs) + " |",
+         "|---|" + "---|" * len(devs)]
+    for row in data["rows"]:
+        L.append("| %s | %s |" % (row, " | ".join(d["acceptance"][row]["status"] for d in devs)))
+    tot = data.get("totals") or {}
+    L += ["", "Totals over all checks: " + ", ".join("%s %s" % (k, v) for k, v in sorted(tot.items())), ""]
+    c = data.get("concurrency") or {}
+    if c:
+        L += ["Concurrency: %s phones running together for %s s; in-app test runs overlapped for %s s; machines: %s." % (
+            len(c.get("running_spans") or {}), c.get("seconds_all_phones_running_together"),
+            c.get("seconds_all_in_app_test_runs_overlapped"), short(c.get("machines"), 400)), ""]
+    L += ["## What could not be verified here", "",
+          "- Genuine human touch: no person touched these phones. Every gesture in these results was sent by the lab "
+          "(adb input, or written into the touchscreen driver) and is labelled that way.",
+          "- Physical maker hardware (Samsung, Pixel, Xiaomi, vivo): not connected. Results are for emulators with those "
+          "makers' screen and region settings.",
+          "- Biometrics with a real finger, a real microphone and real camera: the emulator has virtual ones.", ""]
+    for d in devs:
+        L += ["## %s (%s)" % (d["profile"].get("name"), names.get(d["id"], d["id"])), "",
+              "| Result | Check | Evidence |", "|---|---|---|"]
+        for ch in d["checks"]:
+            L.append("| %s | %s | %s |" % (ch["result"], ch["check"].replace("|", "/"), short(ch["evidence"])))
+        L.append("")
+    open(path, "w").write("\n".join(L) + "\n")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("results")
     ap.add_argument("out")
     ap.add_argument("--history")
     ap.add_argument("--run", default="")
+    ap.add_argument("--markdown", help="also write the acceptance report (Markdown) to this file")
     a = ap.parse_args()
     lab = json.load(open(os.path.join(a.results, "native-lab.json")))
     os.makedirs(os.path.join(a.out, "img"), exist_ok=True)
@@ -99,11 +144,13 @@ def main():
     devices.sort(key=lambda x: order.index(x["id"]) if x["id"] in order else 9)
     history = json.load(open(a.history)) if a.history and os.path.exists(a.history) else []
     data = {"run": a.run, "started": lab.get("started"), "finished": lab.get("finished"), "image": lab.get("image"),
-            "concurrency": lab.get("concurrency"), "machine": lab.get("machine"), "totals": lab.get("totals"),
+            "concurrency": lab.get("concurrency"), "mode": lab.get("mode"), "machine": lab.get("machine"), "totals": lab.get("totals"),
             "rows": ROWS, "devices": devices, "history": history}
     json.dump(data, open(os.path.join(a.out, "data.json"), "w"), default=str)
     here = os.path.dirname(os.path.abspath(__file__))
     shutil.copy(os.path.join(here, "native_dashboard.html"), os.path.join(a.out, "index.html"))
+    if a.markdown:
+        write_markdown(a.markdown, data)
     print("dashboard written to", a.out, "devices:", [x["id"] for x in devices])
 
 
