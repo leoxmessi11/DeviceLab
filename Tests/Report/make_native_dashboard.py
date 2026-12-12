@@ -112,7 +112,7 @@ def traces(lab, human_path):
         ss += [x for x in json.load(open(human_path)) if x.get("declared") == "human"]
     for d in lab["devices"].values():
         ss += d.get("research_sessions") or []
-    return [{"id": s.get("id"), "device": s.get("device"), "declared": s.get("declared"), "viewport": (s.get("env") or {}).get("viewport"),
+    return [{"id": s.get("id"), "device": s.get("device"), "declared": s.get("declared"), "viewport": (s.get("env") or {}).get("viewport") if all((s.get("env") or {}).get("viewport") or [0]) else [(s.get("calib") or {}).get("vw", 400), (s.get("calib") or {}).get("vh", 800)],
              "gestures": [{"task": g.get("task"), "pts": [[p[1], p[2]] for p in g["pts"]]} for g in s.get("gestures", []) if g.get("task") in ("taps", "swipes")]}
             for s in ss]
 
