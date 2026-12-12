@@ -1,0 +1,329 @@
+19:09:57
+Mem:           15983        1002        8548          44        6824       14981
+Swap:           7167           0        7167
+ 19:09:57 up 2 min,  0 user,  load average: 1.94, 0.82, 0.31
+[   13.828545] systemd-fstab-generator[1885]: x-systemd.device-timeout ignored for ephemeral0
+[   48.891646] hv_balloon: Max. dynamic memory size: 16384 MB
+[  131.037279] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:3 across:4456444k SS
+19:10:17
+Mem:           15983        3550        5376          45        7448       12433
+Swap:           7167           0        7167
+ 19:10:17 up 2 min,  0 user,  load average: 2.35, 0.98, 0.38
+[   48.891646] hv_balloon: Max. dynamic memory size: 16384 MB
+[  131.037279] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:3 across:4456444k SS
+[  153.475822] kvm: kvm [3106]: vcpu0, guest rIP: 0xffffffff8c203a51 Unhandled WRMSR(0xc0010007) = 0xffff
+19:10:38
+Mem:           15983        5818        2897          45        7659       10165
+Swap:           7167           0        7167
+ 19:10:38 up 3 min,  0 user,  load average: 3.15, 1.24, 0.48
+[   48.891646] hv_balloon: Max. dynamic memory size: 16384 MB
+[  131.037279] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:3 across:4456444k SS
+[  153.475822] kvm: kvm [3106]: vcpu0, guest rIP: 0xffffffff8c203a51 Unhandled WRMSR(0xc0010007) = 0xffff
+19:10:58
+Mem:           15983        5916        2722          45        7736       10067
+Swap:           7167           0        7167
+ 19:10:58 up 3 min,  0 user,  load average: 4.61, 1.69, 0.64
+[   48.891646] hv_balloon: Max. dynamic memory size: 16384 MB
+[  131.037279] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:3 across:4456444k SS
+[  153.475822] kvm: kvm [3106]: vcpu0, guest rIP: 0xffffffff8c203a51 Unhandled WRMSR(0xc0010007) = 0xffff
+19:11:18
+Mem:           15983        6053        2479          45        7843        9930
+Swap:           7167           0        7167
+ 19:11:18 up 3 min,  0 user,  load average: 4.90, 1.95, 0.75
+[   48.891646] hv_balloon: Max. dynamic memory size: 16384 MB
+[  131.037279] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:3 across:4456444k SS
+[  153.475822] kvm: kvm [3106]: vcpu0, guest rIP: 0xffffffff8c203a51 Unhandled WRMSR(0xc0010007) = 0xffff
+19:11:38
+Mem:           15983        6118        2290          45        7966        9865
+Swap:           7167           0        7167
+ 19:11:38 up 4 min,  0 user,  load average: 5.46, 2.25, 0.87
+[   48.891646] hv_balloon: Max. dynamic memory size: 16384 MB
+[  131.037279] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:3 across:4456444k SS
+[  153.475822] kvm: kvm [3106]: vcpu0, guest rIP: 0xffffffff8c203a51 Unhandled WRMSR(0xc0010007) = 0xffff
+19:11:58
+Mem:           15983        6171        2182          45        8021        9812
+Swap:           7167           0        7167
+ 19:11:58 up 4 min,  0 user,  load average: 5.04, 2.36, 0.94
+[   48.891646] hv_balloon: Max. dynamic memory size: 16384 MB
+[  131.037279] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:3 across:4456444k SS
+[  153.475822] kvm: kvm [3106]: vcpu0, guest rIP: 0xffffffff8c203a51 Unhandled WRMSR(0xc0010007) = 0xffff
+19:12:18
+Mem:           15983        6283        2010          45        8082        9700
+Swap:           7167           0        7167
+ 19:12:18 up 4 min,  0 user,  load average: 6.15, 2.78, 1.11
+[   48.891646] hv_balloon: Max. dynamic memory size: 16384 MB
+[  131.037279] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:3 across:4456444k SS
+[  153.475822] kvm: kvm [3106]: vcpu0, guest rIP: 0xffffffff8c203a51 Unhandled WRMSR(0xc0010007) = 0xffff
+19:12:38
+Mem:           15983        6368        1887          45        8120        9615
+Swap:           7167           0        7167
+ 19:12:38 up 5 min,  0 user,  load average: 6.19, 3.01, 1.22
+[   48.891646] hv_balloon: Max. dynamic memory size: 16384 MB
+[  131.037279] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:3 across:4456444k SS
+[  153.475822] kvm: kvm [3106]: vcpu0, guest rIP: 0xffffffff8c203a51 Unhandled WRMSR(0xc0010007) = 0xffff
+19:12:58
+Mem:           15983        6396        1830          45        8149        9587
+Swap:           7167           0        7167
+ 19:12:58 up 5 min,  0 user,  load average: 4.65, 2.86, 1.21
+[   48.891646] hv_balloon: Max. dynamic memory size: 16384 MB
+[  131.037279] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:3 across:4456444k SS
+[  153.475822] kvm: kvm [3106]: vcpu0, guest rIP: 0xffffffff8c203a51 Unhandled WRMSR(0xc0010007) = 0xffff
+19:13:18
+Mem:           15983        6397        1826          45        8152        9586
+Swap:           7167           0        7167
+ 19:13:18 up 5 min,  0 user,  load average: 4.13, 2.85, 1.24
+[   48.891646] hv_balloon: Max. dynamic memory size: 16384 MB
+[  131.037279] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:3 across:4456444k SS
+[  153.475822] kvm: kvm [3106]: vcpu0, guest rIP: 0xffffffff8c203a51 Unhandled WRMSR(0xc0010007) = 0xffff
+19:13:38
+Mem:           15983        6442        1716          45        8217        9541
+Swap:           7167           0        7167
+ 19:13:38 up 6 min,  0 user,  load average: 4.49, 3.00, 1.32
+[   48.891646] hv_balloon: Max. dynamic memory size: 16384 MB
+[  131.037279] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:3 across:4456444k SS
+[  153.475822] kvm: kvm [3106]: vcpu0, guest rIP: 0xffffffff8c203a51 Unhandled WRMSR(0xc0010007) = 0xffff
+19:13:58
+Mem:           15983        6442        1715          45        8217        9541
+Swap:           7167           0        7167
+ 19:13:58 up 6 min,  0 user,  load average: 3.21, 2.80, 1.29
+[   48.891646] hv_balloon: Max. dynamic memory size: 16384 MB
+[  131.037279] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:3 across:4456444k SS
+[  153.475822] kvm: kvm [3106]: vcpu0, guest rIP: 0xffffffff8c203a51 Unhandled WRMSR(0xc0010007) = 0xffff
+19:14:18
+Mem:           15983        6444        1618          46        8313        9539
+Swap:           7167           0        7167
+ 19:14:18 up 6 min,  0 user,  load average: 2.30, 2.62, 1.26
+[   48.891646] hv_balloon: Max. dynamic memory size: 16384 MB
+[  131.037279] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:3 across:4456444k SS
+[  153.475822] kvm: kvm [3106]: vcpu0, guest rIP: 0xffffffff8c203a51 Unhandled WRMSR(0xc0010007) = 0xffff
+19:14:38
+Mem:           15983        6444        1618          46        8313        9539
+Swap:           7167           0        7167
+ 19:14:38 up 7 min,  0 user,  load average: 1.65, 2.45, 1.23
+[   48.891646] hv_balloon: Max. dynamic memory size: 16384 MB
+[  131.037279] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:3 across:4456444k SS
+[  153.475822] kvm: kvm [3106]: vcpu0, guest rIP: 0xffffffff8c203a51 Unhandled WRMSR(0xc0010007) = 0xffff
+19:14:58
+Mem:           15983        6444        1618          46        8313        9539
+Swap:           7167           0        7167
+ 19:14:58 up 7 min,  0 user,  load average: 1.38, 2.34, 1.22
+[   48.891646] hv_balloon: Max. dynamic memory size: 16384 MB
+[  131.037279] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:3 across:4456444k SS
+[  153.475822] kvm: kvm [3106]: vcpu0, guest rIP: 0xffffffff8c203a51 Unhandled WRMSR(0xc0010007) = 0xffff
+19:15:18
+Mem:           15983        6444        1617          46        8313        9538
+Swap:           7167           0        7167
+ 19:15:18 up 7 min,  0 user,  load average: 0.99, 2.18, 1.19
+[   48.891646] hv_balloon: Max. dynamic memory size: 16384 MB
+[  131.037279] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:3 across:4456444k SS
+[  153.475822] kvm: kvm [3106]: vcpu0, guest rIP: 0xffffffff8c203a51 Unhandled WRMSR(0xc0010007) = 0xffff
+19:15:38
+Mem:           15983        6444        1617          46        8313        9538
+Swap:           7167           0        7167
+ 19:15:38 up 8 min,  0 user,  load average: 0.71, 2.04, 1.17
+[   48.891646] hv_balloon: Max. dynamic memory size: 16384 MB
+[  131.037279] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:3 across:4456444k SS
+[  153.475822] kvm: kvm [3106]: vcpu0, guest rIP: 0xffffffff8c203a51 Unhandled WRMSR(0xc0010007) = 0xffff
+19:15:58
+Mem:           15983        6444        1616          46        8314        9538
+Swap:           7167           0        7167
+ 19:15:58 up 8 min,  0 user,  load average: 0.50, 1.91, 1.14
+[   48.891646] hv_balloon: Max. dynamic memory size: 16384 MB
+[  131.037279] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:3 across:4456444k SS
+[  153.475822] kvm: kvm [3106]: vcpu0, guest rIP: 0xffffffff8c203a51 Unhandled WRMSR(0xc0010007) = 0xffff
+19:16:18
+Mem:           15983        6445        1616          46        8314        9538
+Swap:           7167           0        7167
+ 19:16:18 up 8 min,  0 user,  load average: 0.36, 1.78, 1.12
+[   48.891646] hv_balloon: Max. dynamic memory size: 16384 MB
+[  131.037279] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:3 across:4456444k SS
+[  153.475822] kvm: kvm [3106]: vcpu0, guest rIP: 0xffffffff8c203a51 Unhandled WRMSR(0xc0010007) = 0xffff
+19:16:38
+Mem:           15983        6445        1615          46        8315        9538
+Swap:           7167           0        7167
+ 19:16:38 up 9 min,  0 user,  load average: 0.41, 1.70, 1.10
+[   48.891646] hv_balloon: Max. dynamic memory size: 16384 MB
+[  131.037279] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:3 across:4456444k SS
+[  153.475822] kvm: kvm [3106]: vcpu0, guest rIP: 0xffffffff8c203a51 Unhandled WRMSR(0xc0010007) = 0xffff
+19:16:58
+Mem:           15983        6446        1611          46        8318        9537
+Swap:           7167           0        7167
+ 19:16:58 up 9 min,  0 user,  load average: 0.96, 1.74, 1.13
+[   48.891646] hv_balloon: Max. dynamic memory size: 16384 MB
+[  131.037279] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:3 across:4456444k SS
+[  153.475822] kvm: kvm [3106]: vcpu0, guest rIP: 0xffffffff8c203a51 Unhandled WRMSR(0xc0010007) = 0xffff
+19:17:18
+Mem:           15983        6447        1609          46        8319        9536
+Swap:           7167           0        7167
+ 19:17:18 up 9 min,  0 user,  load average: 1.84, 1.90, 1.19
+[   48.891646] hv_balloon: Max. dynamic memory size: 16384 MB
+[  131.037279] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:3 across:4456444k SS
+[  153.475822] kvm: kvm [3106]: vcpu0, guest rIP: 0xffffffff8c203a51 Unhandled WRMSR(0xc0010007) = 0xffff
+19:17:38
+Mem:           15983        6447        1608          46        8319        9536
+Swap:           7167           0        7167
+ 19:17:38 up 10 min,  0 user,  load average: 1.32, 1.77, 1.17
+[   48.891646] hv_balloon: Max. dynamic memory size: 16384 MB
+[  131.037279] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:3 across:4456444k SS
+[  153.475822] kvm: kvm [3106]: vcpu0, guest rIP: 0xffffffff8c203a51 Unhandled WRMSR(0xc0010007) = 0xffff
+19:17:58
+Mem:           15983        6448        1607          46        8320        9535
+Swap:           7167           0        7167
+ 19:17:58 up 10 min,  0 user,  load average: 1.01, 1.67, 1.15
+[   48.891646] hv_balloon: Max. dynamic memory size: 16384 MB
+[  131.037279] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:3 across:4456444k SS
+[  153.475822] kvm: kvm [3106]: vcpu0, guest rIP: 0xffffffff8c203a51 Unhandled WRMSR(0xc0010007) = 0xffff
+19:18:18
+Mem:           15983        6451        1604          46        8320        9532
+Swap:           7167           0        7167
+ 19:18:18 up 10 min,  0 user,  load average: 0.72, 1.56, 1.12
+[   48.891646] hv_balloon: Max. dynamic memory size: 16384 MB
+[  131.037279] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:3 across:4456444k SS
+[  153.475822] kvm: kvm [3106]: vcpu0, guest rIP: 0xffffffff8c203a51 Unhandled WRMSR(0xc0010007) = 0xffff
+19:18:38
+Mem:           15983        6453        1603          46        8320        9530
+Swap:           7167           0        7167
+ 19:18:38 up 11 min,  0 user,  load average: 0.67, 1.50, 1.11
+[   48.891646] hv_balloon: Max. dynamic memory size: 16384 MB
+[  131.037279] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:3 across:4456444k SS
+[  153.475822] kvm: kvm [3106]: vcpu0, guest rIP: 0xffffffff8c203a51 Unhandled WRMSR(0xc0010007) = 0xffff
+19:18:58
+Mem:           15983        6456        1599          46        8320        9527
+Swap:           7167           0        7167
+ 19:18:58 up 11 min,  0 user,  load average: 0.71, 1.45, 1.10
+[   48.891646] hv_balloon: Max. dynamic memory size: 16384 MB
+[  131.037279] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:3 across:4456444k SS
+[  153.475822] kvm: kvm [3106]: vcpu0, guest rIP: 0xffffffff8c203a51 Unhandled WRMSR(0xc0010007) = 0xffff
+19:19:18
+Mem:           15983        6462        1593          46        8320        9521
+Swap:           7167           0        7167
+ 19:19:18 up 11 min,  0 user,  load average: 0.51, 1.35, 1.07
+[   48.891646] hv_balloon: Max. dynamic memory size: 16384 MB
+[  131.037279] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:3 across:4456444k SS
+[  153.475822] kvm: kvm [3106]: vcpu0, guest rIP: 0xffffffff8c203a51 Unhandled WRMSR(0xc0010007) = 0xffff
+19:19:38
+Mem:           15983        6464        1591          46        8320        9519
+Swap:           7167           0        7167
+ 19:19:38 up 12 min,  0 user,  load average: 0.36, 1.26, 1.05
+[   48.891646] hv_balloon: Max. dynamic memory size: 16384 MB
+[  131.037279] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:3 across:4456444k SS
+[  153.475822] kvm: kvm [3106]: vcpu0, guest rIP: 0xffffffff8c203a51 Unhandled WRMSR(0xc0010007) = 0xffff
+19:19:58
+Mem:           15983        6468        1587          46        8320        9515
+Swap:           7167           0        7167
+ 19:19:58 up 12 min,  0 user,  load average: 0.26, 1.18, 1.03
+[   48.891646] hv_balloon: Max. dynamic memory size: 16384 MB
+[  131.037279] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:3 across:4456444k SS
+[  153.475822] kvm: kvm [3106]: vcpu0, guest rIP: 0xffffffff8c203a51 Unhandled WRMSR(0xc0010007) = 0xffff
+19:20:18
+Mem:           15983        6468        1587          46        8320        9515
+Swap:           7167           0        7167
+ 19:20:18 up 12 min,  0 user,  load average: 0.18, 1.10, 1.00
+[   48.891646] hv_balloon: Max. dynamic memory size: 16384 MB
+[  131.037279] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:3 across:4456444k SS
+[  153.475822] kvm: kvm [3106]: vcpu0, guest rIP: 0xffffffff8c203a51 Unhandled WRMSR(0xc0010007) = 0xffff
+19:20:38
+Mem:           15983        6468        1587          46        8320        9515
+Swap:           7167           0        7167
+ 19:20:38 up 13 min,  0 user,  load average: 0.27, 1.06, 0.99
+[   48.891646] hv_balloon: Max. dynamic memory size: 16384 MB
+[  131.037279] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:3 across:4456444k SS
+[  153.475822] kvm: kvm [3106]: vcpu0, guest rIP: 0xffffffff8c203a51 Unhandled WRMSR(0xc0010007) = 0xffff
+19:20:58
+Mem:           15983        6469        1586          46        8320        9514
+Swap:           7167           0        7167
+ 19:20:58 up 13 min,  0 user,  load average: 0.20, 0.99, 0.97
+[   48.891646] hv_balloon: Max. dynamic memory size: 16384 MB
+[  131.037279] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:3 across:4456444k SS
+[  153.475822] kvm: kvm [3106]: vcpu0, guest rIP: 0xffffffff8c203a51 Unhandled WRMSR(0xc0010007) = 0xffff
+19:21:18
+Mem:           15983        6469        1586          46        8321        9514
+Swap:           7167           0        7167
+ 19:21:18 up 13 min,  0 user,  load average: 0.21, 0.95, 0.96
+[   48.891646] hv_balloon: Max. dynamic memory size: 16384 MB
+[  131.037279] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:3 across:4456444k SS
+[  153.475822] kvm: kvm [3106]: vcpu0, guest rIP: 0xffffffff8c203a51 Unhandled WRMSR(0xc0010007) = 0xffff
+19:21:38
+Mem:           15983        6467        1587          46        8321        9516
+Swap:           7167           0        7167
+ 19:21:38 up 14 min,  0 user,  load average: 0.22, 0.90, 0.94
+[   48.891646] hv_balloon: Max. dynamic memory size: 16384 MB
+[  131.037279] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:3 across:4456444k SS
+[  153.475822] kvm: kvm [3106]: vcpu0, guest rIP: 0xffffffff8c203a51 Unhandled WRMSR(0xc0010007) = 0xffff
+19:21:58
+Mem:           15983        6467        1587          46        8322        9516
+Swap:           7167           0        7167
+ 19:21:58 up 14 min,  0 user,  load average: 0.28, 0.87, 0.93
+[   48.891646] hv_balloon: Max. dynamic memory size: 16384 MB
+[  131.037279] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:3 across:4456444k SS
+[  153.475822] kvm: kvm [3106]: vcpu0, guest rIP: 0xffffffff8c203a51 Unhandled WRMSR(0xc0010007) = 0xffff
+19:22:18
+Mem:           15983        6634        1417          84        8363        9349
+Swap:           7167           0        7167
+ 19:22:18 up 14 min,  0 user,  load average: 1.16, 1.03, 0.98
+[   48.891646] hv_balloon: Max. dynamic memory size: 16384 MB
+[  131.037279] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:3 across:4456444k SS
+[  153.475822] kvm: kvm [3106]: vcpu0, guest rIP: 0xffffffff8c203a51 Unhandled WRMSR(0xc0010007) = 0xffff
+19:22:38
+Mem:           15983        6809        1237          84        8368        9174
+Swap:           7167           0        7167
+ 19:22:38 up 15 min,  0 user,  load average: 1.35, 1.08, 1.00
+[   48.891646] hv_balloon: Max. dynamic memory size: 16384 MB
+[  131.037279] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:3 across:4456444k SS
+[  153.475822] kvm: kvm [3106]: vcpu0, guest rIP: 0xffffffff8c203a51 Unhandled WRMSR(0xc0010007) = 0xffff
+19:22:58
+Mem:           15983        6810        1230          85        8374        9172
+Swap:           7167           0        7167
+ 19:22:58 up 15 min,  0 user,  load average: 0.97, 1.01, 0.98
+[   48.891646] hv_balloon: Max. dynamic memory size: 16384 MB
+[  131.037279] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:3 across:4456444k SS
+[  153.475822] kvm: kvm [3106]: vcpu0, guest rIP: 0xffffffff8c203a51 Unhandled WRMSR(0xc0010007) = 0xffff
+19:23:18
+Mem:           15983        6830        1205          85        8380        9153
+Swap:           7167           0        7167
+ 19:23:18 up 15 min,  0 user,  load average: 1.17, 1.04, 0.99
+[   48.891646] hv_balloon: Max. dynamic memory size: 16384 MB
+[  131.037279] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:3 across:4456444k SS
+[  153.475822] kvm: kvm [3106]: vcpu0, guest rIP: 0xffffffff8c203a51 Unhandled WRMSR(0xc0010007) = 0xffff
+19:23:38
+Mem:           15983        6828        1206          85        8380        9155
+Swap:           7167           0        7167
+ 19:23:38 up 16 min,  0 user,  load average: 1.08, 1.02, 0.98
+[   48.891646] hv_balloon: Max. dynamic memory size: 16384 MB
+[  131.037279] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:3 across:4456444k SS
+[  153.475822] kvm: kvm [3106]: vcpu0, guest rIP: 0xffffffff8c203a51 Unhandled WRMSR(0xc0010007) = 0xffff
+19:23:58
+Mem:           15983        6829        1205          85        8381        9154
+Swap:           7167           0        7167
+ 19:23:58 up 16 min,  0 user,  load average: 1.88, 1.19, 1.04
+[   48.891646] hv_balloon: Max. dynamic memory size: 16384 MB
+[  131.037279] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:3 across:4456444k SS
+[  153.475822] kvm: kvm [3106]: vcpu0, guest rIP: 0xffffffff8c203a51 Unhandled WRMSR(0xc0010007) = 0xffff
+19:24:18
+Mem:           15983        6832        1196          85        8387        9151
+Swap:           7167           0        7167
+ 19:24:18 up 16 min,  0 user,  load average: 1.93, 1.25, 1.06
+[   48.891646] hv_balloon: Max. dynamic memory size: 16384 MB
+[  131.037279] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:3 across:4456444k SS
+[  153.475822] kvm: kvm [3106]: vcpu0, guest rIP: 0xffffffff8c203a51 Unhandled WRMSR(0xc0010007) = 0xffff
+19:24:38
+Mem:           15983        6847        1180          85        8387        9136
+Swap:           7167           0        7167
+ 19:24:38 up 17 min,  0 user,  load average: 2.73, 1.48, 1.14
+[   48.891646] hv_balloon: Max. dynamic memory size: 16384 MB
+[  131.037279] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:3 across:4456444k SS
+[  153.475822] kvm: kvm [3106]: vcpu0, guest rIP: 0xffffffff8c203a51 Unhandled WRMSR(0xc0010007) = 0xffff
+19:24:58
+Mem:           15983        6848        1179          85        8388        9135
+Swap:           7167           0        7167
+ 19:24:59 up 17 min,  0 user,  load average: 1.95, 1.38, 1.12
+[   48.891646] hv_balloon: Max. dynamic memory size: 16384 MB
+[  131.037279] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:3 across:4456444k SS
+[  153.475822] kvm: kvm [3106]: vcpu0, guest rIP: 0xffffffff8c203a51 Unhandled WRMSR(0xc0010007) = 0xffff
+19:25:19
+Mem:           15983        6848        1179          85        8388        9135
+Swap:           7167           0        7167
+ 19:25:19 up 17 min,  0 user,  load average: 2.04, 1.45, 1.14
+[   48.891646] hv_balloon: Max. dynamic memory size: 16384 MB
+[  131.037279] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:3 across:4456444k SS
+[  153.475822] kvm: kvm [3106]: vcpu0, guest rIP: 0xffffffff8c203a51 Unhandled WRMSR(0xc0010007) = 0xffff

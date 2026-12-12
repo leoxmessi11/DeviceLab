@@ -1,0 +1,638 @@
+{
+ "vivo": {
+  "device": {
+   "manufacturer": "Google",
+   "brand": "google",
+   "model": "sdk_gphone64_x86_64",
+   "device": "emu64xa",
+   "product": "sdk_gphone64_x86_64",
+   "hardware": "ranchu",
+   "board": "goldfish_x86_64",
+   "fingerprint": "google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.050/12077443:userdebug/dev-keys",
+   "android_version": "14",
+   "sdk": 34,
+   "security_patch": "2023-09-05",
+   "abis": [
+    "x86_64",
+    "arm64-v8a"
+   ],
+   "cpu_cores": 3,
+   "kernel": "6.1.23-android14-4-00257-g7e35917775b8-ab9964412",
+   "vm": "2.1.0",
+   "soc": "AOSP ranchu",
+   "features": [
+    "touchscreen.multitouch=true",
+    "camera.any=true",
+    "microphone=true",
+    "location.gps=true",
+    "bluetooth=true",
+    "bluetooth_le=true",
+    "wifi=true",
+    "telephony=true",
+    "fingerprint=true",
+    "biometrics.face=true",
+    "nfc=false",
+    "sensor.accelerometer=true",
+    "sensor.gyroscope=true",
+    "sensor.compass=true",
+    "sensor.light=true",
+    "sensor.proximity=true",
+    "sensor.stepcounter=false",
+    "sensor.heartrate=false"
+   ],
+   "ms": 2
+  },
+  "profile": "vivo X200 Pro profile",
+  "started": 1797102998798,
+  "app": "DeviceLab Probe 1.0 (native Android app)",
+  "pid": 9980,
+  "environment": {
+   "kind": "Android emulator (virtual phone)",
+   "is_emulator": true,
+   "emulator_signs": [
+    "hardware is 'ranchu' (the Android Emulator's virtual board)",
+    "product 'sdk_gphone64_x86_64' is Google's emulator system image"
+   ],
+   "native_app": true,
+   "runtime": "native Android app (Java on ART)",
+   "browser": false,
+   "note": "Read from Android's own Build values; the app does not change them.",
+   "ms": 0
+  },
+  "display": {
+   "window_px": "1260x2800",
+   "panel_px": "1080x2400",
+   "density_dpi": 480,
+   "scale": 3,
+   "xdpi": 420,
+   "ydpi": 420,
+   "dp": "420x933",
+   "refresh_hz": 60.000004,
+   "orientation": "portrait",
+   "ms": 0
+  },
+  "memory_storage_battery": {
+   "memory_total_mb": 3922,
+   "memory_available_mb": 2417,
+   "low_ram": false,
+   "memory_class_mb": 192,
+   "storage_total_mb": 5939,
+   "storage_free_mb": 4800,
+   "battery_percent": 44,
+   "battery_status": 3,
+   "battery_plugged": 0,
+   "battery_temperature_c": 25,
+   "battery_technology": "Li-ion",
+   "ms": 2
+  },
+  "gpu": {
+   "egl": "1.0",
+   "vendor": "Google (Google Inc.)",
+   "renderer": "Android Emulator OpenGL ES Translator (Google SwiftShader)",
+   "version": "OpenGL ES 3.0 (OpenGL ES 3.0 SwiftShader 4.0.0.1)",
+   "ms": 5
+  },
+  "locale": {
+   "locale": "hi-IN",
+   "app_locales": "hi-IN",
+   "system_locales": "hi-IN",
+   "time_zone": "Asia/Kolkata",
+   "utc_offset_min": 330,
+   "ms": 1
+  },
+  "session": {
+   "session_id": "df13d499-d762-4a22-ad07-2618630f107e",
+   "new_session": true,
+   "runs_with_this_session": 1,
+   "first_seen": 1797102998813,
+   "database_rows": 1,
+   "stored_in": "this app's private storage on this device only",
+   "ms": 110
+  },
+  "network": {
+   "internet": true,
+   "validated": true,
+   "not_metered": true,
+   "down_kbps": 30000,
+   "up_kbps": 12000,
+   "transports": [
+    "wifi"
+   ],
+   "interface": "wlan0",
+   "device_addresses": [
+    "fe80::e42:e8a0:d5a7:839d/64",
+    "10.0.2.16/24",
+    "fec0::175:27b2:10ba:e715/64",
+    "fec0::a598:b498:d848:8e3f/64"
+   ],
+   "dns_servers": [
+    "10.0.2.3"
+   ],
+   "private_dns": false,
+   "mobile_network_name": "T-Mobile",
+   "server_round_trips_ms": [
+    8,
+    4,
+    4,
+    20,
+    15
+   ],
+   "server_saw": {
+    "ok": true,
+    "d": "vivo",
+    "client_ip": "127.0.0.1",
+    "http_version": "HTTP/1.1",
+    "headers": {
+     "X-DeviceLab-Test": "native-probe",
+     "User-Agent": "Dalvik/2.1.0 (Linux; U; Android 14; sdk_gphone64_x86_64 Build/UE1A.230829.050)",
+     "Host": "localhost:8765",
+     "Connection": "Keep-Alive",
+     "Accept-Encoding": "gzip"
+    },
+    "server_time": 1797102999.1591973,
+    "tls": "none: this test server speaks plain HTTP on this computer"
+   },
+   "result": "PASS",
+   "ms": 59
+  },
+  "sensors": {
+   "all_sensors": [
+    {
+     "name": "Goldfish 3-axis Accelerometer",
+     "vendor": "The Android Open Source Project",
+     "type": "android.sensor.accelerometer",
+     "max_range": 39.300102,
+     "resolution": 0.0002480159,
+     "power_ma": 3,
+     "wake_up": false
+    },
+    {
+     "name": "Goldfish 3-axis Gyroscope",
+     "vendor": "The Android Open Source Project",
+     "type": "android.sensor.gyroscope",
+     "max_range": 16.46,
+     "resolution": 0.001,
+     "power_ma": 3,
+     "wake_up": false
+    },
+    {
+     "name": "Goldfish 3-axis Magnetic field sensor",
+     "vendor": "The Android Open Source Project",
+     "type": "android.sensor.magnetic_field",
+     "max_range": 2000,
+     "resolution": 0.5,
+     "power_ma": 6.7,
+     "wake_up": false
+    },
+    {
+     "name": "Goldfish Orientation sensor",
+     "vendor": "The Android Open Source Project",
+     "type": "android.sensor.orientation",
+     "max_range": 360,
+     "resolution": 1,
+     "power_ma": 9.7,
+     "wake_up": false
+    },
+    {
+     "name": "Goldfish Ambient Temperature sensor",
+     "vendor": "The Android Open Source Project",
+     "type": "android.sensor.ambient_temperature",
+     "max_range": 80,
+     "resolution": 1,
+     "power_ma": 0.001,
+     "wake_up": false
+    },
+    {
+     "name": "Goldfish Proximity sensor",
+     "vendor": "The Android Open Source Project",
+     "type": "android.sensor.proximity",
+     "max_range": 1,
+     "resolution": 1,
+     "power_ma": 20,
+     "wake_up": true
+    },
+    {
+     "name": "Goldfish Light sensor",
+     "vendor": "The Android Open Source Project",
+     "type": "android.sensor.light",
+     "max_range": 40000,
+     "resolution": 1,
+     "power_ma": 20,
+     "wake_up": false
+    },
+    {
+     "name": "Goldfish Pressure sensor",
+     "vendor": "The Android Open Source Project",
+     "type": "android.sensor.pressure",
+     "max_range": 800,
+     "resolution": 1,
+     "power_ma": 20,
+     "wake_up": false
+    },
+    {
+     "name": "Goldfish Humidity sensor",
+     "vendor": "The Android Open Source Project",
+     "type": "android.sensor.relative_humidity",
+     "max_range": 100,
+     "resolution": 1,
+     "power_ma": 20,
+     "wake_up": false
+    },
+    {
+     "name": "Goldfish 3-axis Magnetic field sensor (uncalibrated)",
+     "vendor": "The Android Open Source Project",
+     "type": "android.sensor.magnetic_field_uncalibrated",
+     "max_range": 2000,
+     "resolution": 0.5,
+     "power_ma": 6.7,
+     "wake_up": false
+    },
+    {
+     "name": "Goldfish 3-axis Gyroscope (uncalibrated)",
+     "vendor": "The Android Open Source Project",
+     "type": "android.sensor.gyroscope_uncalibrated",
+     "max_range": 16.46,
+     "resolution": 0.001,
+     "power_ma": 3,
+     "wake_up": false
+    },
+    {
+     "name": "Goldfish 3-axis Accelerometer Uncalibrated",
+     "vendor": "The Android Open Source Project",
+     "type": "android.sensor.accelerometer_uncalibrated",
+     "max_range": 39.300102,
+     "resolution": 0.0002480159,
+     "power_ma": 3,
+     "wake_up": false
+    },
+    {
+     "name": "Game Rotation Vector Sensor",
+     "vendor": "AOSP",
+     "type": "android.sensor.game_rotation_vector",
+     "max_range": 1,
+     "resolution": 5.9604645e-08,
+     "power_ma": 12.7,
+     "wake_up": false
+    },
+    {
+     "name": "GeoMag Rotation Vector Sensor",
+     "vendor": "AOSP",
+     "type": "android.sensor.geomagnetic_rotation_vector",
+     "max_range": 1,
+     "resolution": 5.9604645e-08,
+     "power_ma": 12.7,
+     "wake_up": false
+    },
+    {
+     "name": "Gravity Sensor",
+     "vendor": "AOSP",
+     "type": "android.sensor.gravity",
+     "max_range": 19.6133,
+     "resolution": 0.0002480159,
+     "power_ma": 12.7,
+     "wake_up": false
+    },
+    {
+     "name": "Linear Acceleration Sensor",
+     "vendor": "AOSP",
+     "type": "android.sensor.linear_acceleration",
+     "max_range": 19.6133,
+     "resolution": 0.0002480159,
+     "power_ma": 12.7,
+     "wake_up": false
+    },
+    {
+     "name": "Rotation Vector Sensor",
+     "vendor": "AOSP",
+     "type": "android.sensor.rotation_vector",
+     "max_range": 1,
+     "resolution": 5.9604645e-08,
+     "power_ma": 12.7,
+     "wake_up": false
+    },
+    {
+     "name": "Orientation Sensor",
+     "vendor": "AOSP",
+     "type": "android.sensor.orientation",
+     "max_range": 360,
+     "resolution": 0.00390625,
+     "power_ma": 12.7,
+     "wake_up": false
+    }
+   ],
+   "readings": {
+    "light": {
+     "values": [
+      104
+     ],
+     "accuracy": 3,
+     "sensor": "Goldfish Light sensor"
+    },
+    "proximity": {
+     "values": [
+      1
+     ],
+     "accuracy": 3,
+     "sensor": "Goldfish Proximity sensor"
+    },
+    "temperature": {
+     "values": [
+      -2147483.648
+     ],
+     "accuracy": 3,
+     "sensor": "Goldfish Ambient Temperature sensor"
+    },
+    "humidity": {
+     "values": [
+      0
+     ],
+     "accuracy": 3,
+     "sensor": "Goldfish Humidity sensor"
+    },
+    "accelerometer": {
+     "values": [
+      0.4,
+      9.5,
+      0.8
+     ],
+     "accuracy": 2,
+     "sensor": "Goldfish 3-axis Accelerometer"
+    },
+    "gravity": {
+     "values": [
+      0.411,
+      9.763,
+      0.822
+     ],
+     "accuracy": 2,
+     "sensor": "Gravity Sensor"
+    },
+    "linear_acceleration": {
+     "values": [
+      -0.011,
+      -0.263,
+      -0.022
+     ],
+     "accuracy": 2,
+     "sensor": "Linear Acceleration Sensor"
+    },
+    "gyroscope": {
+     "values": [
+      0,
+      0,
+      0
+     ],
+     "accuracy": 2,
+     "sensor": "Goldfish 3-axis Gyroscope"
+    },
+    "magnetic_field": {
+     "values": [
+      14,
+      -5,
+      30
+     ],
+     "accuracy": 3,
+     "sensor": "Goldfish 3-axis Magnetic field sensor"
+    },
+    "pressure": {
+     "values": [
+      1013.25
+     ],
+     "accuracy": 3,
+     "sensor": "Goldfish Pressure sensor"
+    },
+    "rotation_vector": {
+     "values": [
+      0.161,
+      0.657,
+      0.722,
+      0.145,
+      0
+     ],
+     "accuracy": 3,
+     "sensor": "Rotation Vector Sensor"
+    }
+   },
+   "not_on_this_device": [
+    "step_counter",
+    "heart_rate"
+   ],
+   "no_value_in_4s": [],
+   "result": "PASS",
+   "ms": 223
+  },
+  "permissions": {
+   "camera": {
+    "permission": {
+     "android.permission.CAMERA": "granted"
+    },
+    "available": true,
+    "cameras": [
+     "1:back"
+    ],
+    "camera_used": "1",
+    "size": "1280x720",
+    "jpeg_bytes": 22707,
+    "mean_brightness_0_255": 225,
+    "saved_as": "files/camera.jpg (in the app's private storage)",
+    "result": "PASS",
+    "ms": 346
+   },
+   "microphone": {
+    "permission": {
+     "android.permission.RECORD_AUDIO": "granted"
+    },
+    "available": true,
+    "samples": 16000,
+    "seconds": 1,
+    "rms": 4.1,
+    "peak": 8,
+    "result": "PASS",
+    "ms": 1079
+   },
+   "location": {
+    "permission": {
+     "android.permission.ACCESS_FINE_LOCATION": "granted",
+     "android.permission.ACCESS_COARSE_LOCATION": "granted"
+    },
+    "location_on": true,
+    "providers": [
+     "passive",
+     "network",
+     "fused",
+     "gps"
+    ],
+    "provider": "gps",
+    "latitude": 19.076,
+    "longitude": 72.8777,
+    "accuracy_m": 5,
+    "age_s": 0,
+    "marked_mock_by_android": false,
+    "result": "PASS",
+    "ms": 4451
+   },
+   "photos_media": {
+    "permission": {
+     "android.permission.READ_MEDIA_IMAGES": "granted"
+    },
+    "photos_visible": 1,
+    "test_photo": {
+     "name": "devicelab-test-vivo.png",
+     "width": 64,
+     "height": 48,
+     "bytes": 157,
+     "read_bytes": 157
+    },
+    "result": "PASS",
+    "ms": 18
+   },
+   "contacts": {
+    "permission": {
+     "android.permission.READ_CONTACTS": "granted",
+     "android.permission.WRITE_CONTACTS": "granted"
+    },
+    "wrote_test_contact": "DeviceLab Test Contact vivo",
+    "test_contact_found": 1,
+    "contacts_on_device": 1,
+    "note": "Only a test contact made by this app is written and read.",
+    "result": "PASS",
+    "ms": 99
+   },
+   "notifications": {
+    "permission": {
+     "android.permission.POST_NOTIFICATIONS": "granted"
+    },
+    "enabled": true,
+    "shown_by_android": true,
+    "result": "PASS",
+    "ms": 1003
+   },
+   "bluetooth": {
+    "permission": {
+     "android.permission.BLUETOOTH_CONNECT": "granted",
+     "android.permission.BLUETOOTH_SCAN": "granted"
+    },
+    "feature_bluetooth": true,
+    "feature_ble": true,
+    "enabled": true,
+    "adapter_name": "sdk_gphone64_x86_64",
+    "paired_devices": 0,
+    "result": "PASS",
+    "ms": 5
+   },
+   "nearby_devices": {
+    "permission": {
+     "android.permission.NEARBY_WIFI_DEVICES": "granted",
+     "android.permission.BLUETOOTH_SCAN": "granted"
+    },
+    "wifi_on": true,
+    "wifi_scan_started": true,
+    "wifi_networks": [
+     "AndroidWifi (-50 dBm)"
+    ],
+    "bluetooth_scan": "ran 4 s",
+    "bluetooth_devices_seen": 0,
+    "result": "PASS",
+    "ms": 7030
+   },
+   "files_storage": {
+    "permission": "none needed for the app's own files and for adding to Downloads",
+    "private_file_round_trip": true,
+    "downloads_file": "content://media/external/downloads/1000000019",
+    "downloads_round_trip": true,
+    "restriction": "Other apps' files open only through Android's file picker, chosen by a person.",
+    "result": "PASS",
+    "ms": 16
+   },
+   "motion_sensors": {
+    "permission": {
+     "android.permission.ACTIVITY_RECOGNITION": "granted",
+     "android.permission.BODY_SENSORS": "granted"
+    },
+    "accelerometer": {
+     "values": [
+      0.4,
+      9.5,
+      0.8
+     ],
+     "accuracy": 2,
+     "sensor": "Goldfish 3-axis Accelerometer"
+    },
+    "gyroscope": {
+     "values": [
+      0,
+      0,
+      0
+     ],
+     "accuracy": 2,
+     "sensor": "Goldfish 3-axis Gyroscope"
+    },
+    "step_counter": null,
+    "result": "PARTIAL",
+    "why": "motion values arrive, but this device has no step counter",
+    "ms": 1
+   },
+   "health_data": {
+    "permission": {
+     "android.permission.health.READ_STEPS": "granted",
+     "android.permission.health.WRITE_STEPS": "granted",
+     "android.permission.health.READ_HEART_RATE": "granted",
+     "android.permission.health.WRITE_HEART_RATE": "granted",
+     "android.permission.health.READ_SLEEP": "granted",
+     "android.permission.health.WRITE_SLEEP": "granted",
+     "android.permission.health.READ_EXERCISE": "granted",
+     "android.permission.health.WRITE_EXERCISE": "granted"
+    },
+    "test_records_written": 4,
+    "steps_records_read": 1,
+    "heart_rate_records_read": 1,
+    "sleep_records_read": 1,
+    "exercise_records_read": 1,
+    "note": "Test records written by this app and read back; no other app's health data is read.",
+    "result": "PASS",
+    "ms": 110
+   },
+   "background_activity": {
+    "permission": "none (Android decides when the job runs)",
+    "job_scheduled": true,
+    "runs_after_s": "15 to 40",
+    "earlier_runs": 0,
+    "result": "NOT TESTED",
+    "why": "scheduled now; the lab checks later, with the app in the background, whether Android ran it",
+    "ms": 2
+   },
+   "biometric": {
+    "permission": {
+     "android.permission.USE_BIOMETRIC": "granted"
+    },
+    "fingerprint_hardware": true,
+    "face_hardware": true,
+    "biometric_status": "ready",
+    "screen_lock_status": "ready",
+    "result": "PARTIAL",
+    "why": "a fingerprint is ready, but a real check needs the prompt to be answered by a finger",
+    "ms": 6
+   },
+   "clipboard": {
+    "permission": "none; Android shows a 'copied' notice and blocks reading in the background",
+    "wrote": "DeviceLab clipboard test vivo 1797103013382",
+    "read_back": "DeviceLab clipboard test vivo 1797103013382",
+    "app_had_focus": true,
+    "result": "PASS",
+    "ms": 46
+   }
+  },
+  "summary": {
+   "PASS": 11,
+   "PARTIAL": 2,
+   "NOT TESTED": 1
+  },
+  "finished": 1797103013431,
+  "_server": {
+   "client_ip": "127.0.0.1",
+   "received": 1797103013.7759583,
+   "user_agent": "Dalvik/2.1.0 (Linux; U; Android 14; sdk_gphone64_x86_64 Build/UE1A.230829.050)",
+   "test_header": "native-probe"
+  }
+ }
+}
