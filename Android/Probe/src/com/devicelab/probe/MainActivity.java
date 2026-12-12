@@ -58,6 +58,7 @@ public class MainActivity extends Activity {
         row.addView(button("Health", () -> askPermissions(HEALTH)));
         row.addView(button("Run tests", this::runAll));
         row.addView(button("Clear pad", () -> pad.clear()));
+        row.addView(button("Fingerprint", this::fingerprint));
         root.addView(row);
         pad = new TouchPad(this);
         root.addView(pad, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
@@ -111,6 +112,7 @@ public class MainActivity extends Activity {
         else if ("run".equals(step)) runAll();
         else if ("clear".equals(step)) pad.clear();
         else if ("net".equals(step)) netCheck(i.getStringExtra("target"));
+        else if ("bio".equals(step)) fingerprint();
         else if ("job".equals(step)) say("Background job: " + Probes.background(this));
     }
 
@@ -133,6 +135,35 @@ public class MainActivity extends Activity {
     }
 
     /** Error handling: one network check against any address; a failure must be reported, never crash the app. */
+    /**
+     * Android's own fingerprint prompt (BiometricPrompt, strong biometrics only). Every answer Android gives is written
+     * to biometric.jsonl: a finger that is not enrolled gives "failed", an enrolled one "succeeded". The app cannot
+     * tell a real finger from the emulator's virtual sensor; the lab's report says which one was used.
+     */
+    void fingerprint() {
+        android.hardware.biometrics.BiometricPrompt bp = new android.hardware.biometrics.BiometricPrompt.Builder(this)
+                .setTitle("DeviceLab fingerprint test")
+                .setSubtitle("Touch the fingerprint sensor")
+                .setAllowedAuthenticators(android.hardware.biometrics.BiometricManager.Authenticators.BIOMETRIC_STRONG)
+                .setNegativeButton("Cancel", getMainExecutor(), (d, w) -> bio("cancelled", 0, "Cancel pressed"))
+                .build();
+        bio("prompt shown", 0, null);
+        bp.authenticate(new android.os.CancellationSignal(), getMainExecutor(),
+                new android.hardware.biometrics.BiometricPrompt.AuthenticationCallback() {
+                    @Override public void onAuthenticationError(int code, CharSequence msg) { bio("error", code, String.valueOf(msg)); }
+                    @Override public void onAuthenticationHelp(int code, CharSequence msg) { bio("help", code, String.valueOf(msg)); }
+                    @Override public void onAuthenticationFailed() { bio("failed", 0, "not recognised"); }
+                    @Override public void onAuthenticationSucceeded(android.hardware.biometrics.BiometricPrompt.AuthenticationResult r) {
+                        bio("succeeded", r.getAuthenticationType(), r.getAuthenticationType() == 2 ? "biometric" : "type " + r.getAuthenticationType());
+                    }
+                });
+    }
+
+    private void bio(String event, int code, String text) {
+        J.append(this, "biometric.jsonl", J.o("t", System.currentTimeMillis(), "event", event, "code", code, "text", text));
+        say("Fingerprint: " + event + (text == null ? "" : " (" + text + ")"));
+    }
+
     private void netCheck(String target) {
         String server = target != null ? target : prefs().getString("server", "http://localhost:8765");
         new Thread(() -> {

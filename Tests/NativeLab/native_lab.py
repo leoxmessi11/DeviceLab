@@ -271,6 +271,100 @@ class Device:
                                   "--where \"_display_name='%s'\"" % name, timeout=60)[1].strip()[:300]
         self.data["photo_setup"] = steps
 
+    # ---- 2b. fingerprint (the emulator's virtual sensor)
+    def enrolled_fingers(self):
+        out = self.sh("dumpsys fingerprint", timeout=30)[1]
+        return sum(int(x) for x in re.findall(r'"count"\s*:\s*(\d+)', out))
+
+    def enroll_fingerprint(self):
+        """Enrols one test fingerprint the way a person would, through Android's own Settings screens: a test PIN
+        first (Android requires one), then the enrolment screens, pressing the emulator's virtual sensor
+        (adb emu finger touch 1) whenever Android asks for a finger. The Settings app is shown in English (its own
+        per-app language) so the lab can read its buttons; the rest of the phone keeps the profile's language."""
+        rec = {"pin": "1234 (test PIN set with locksettings)", "rounds": []}
+        self.data["fingerprint_enrolment"] = rec
+        rec["set_pin"] = self.sh("locksettings set-pin 1234", timeout=30)[1].strip()[:200]
+        self.sh("cmd locale set-app-locales com.android.settings --user 0 --locales en-US")
+        self.sh("am force-stop com.android.settings")
+        rec["start"] = self.sh("am start -a android.settings.FINGERPRINT_ENROLL", timeout=30)[1].strip()[:200]
+        time.sleep(4)
+        touches = 0
+        for k in range(45):
+            if self.enrolled_fingers() > 0 and "com.android.settings" not in self.sh("dumpsys window | grep mCurrentFocus", timeout=30)[1]:
+                break
+            root = self.ui()
+            nodes = list(root.iter("node")) if root is not None else []
+            texts = [n.get("text") for n in nodes if n.get("text")]
+            low = " ".join(texts).lower()
+            step = {"texts": texts[:12]}
+            if self.answer_not_responding(nodes):
+                step["did"] = "answered 'not responding' with Wait"
+            elif any(n.get("class") == "android.widget.EditText" or "password_entry" in (n.get("resource-id") or "") for n in nodes):
+                self.sh("input text 1234"); self.sh("input keyevent 66")
+                step["did"] = "typed the test PIN"
+                time.sleep(3)
+            elif re.search(r"touch the sensor|lift, then touch|put your finger|place your finger|keep lifting|touch & hold|lift your finger|touch it again|sensor on the back", low):
+                self.adb("emu", "finger", "touch", "1"); time.sleep(1.2)
+                self.adb("emu", "finger", "remove", "1"); time.sleep(1.2)
+                touches += 1
+                step["did"] = "pressed the virtual sensor with finger 1 (press %d)" % touches
+            else:
+                target = None
+                for want in ("More", "I agree", "Agree", "Next", "Continue", "Start", "Done", "OK"):
+                    target = next((n for n in nodes if (n.get("text") or "").strip().lower() == want.lower() and n.get("enabled") != "false"), None)
+                    if target is not None:
+                        break
+                if target is not None and self.center(target):
+                    self.sh("input tap %d %d" % self.center(target))
+                    step["did"] = "tapped '%s'" % target.get("text")
+                    time.sleep(2.5)
+                else:
+                    # the sensor screen sometimes shows only a picture: press the sensor anyway
+                    self.adb("emu", "finger", "touch", "1"); time.sleep(1.2)
+                    self.adb("emu", "finger", "remove", "1"); time.sleep(1.2)
+                    touches += 1
+                    step["did"] = "no button found; pressed the virtual sensor (press %d)" % touches
+            rec["rounds"].append(step)
+            if k in (0, 3, 8):
+                self.screenshot("fingerprint-enrol-%d" % k)
+        rec["virtual_sensor_presses"] = touches
+        rec["enrolled_fingers"] = self.enrolled_fingers()
+        self.screenshot("fingerprint-enrolled")
+        self.sh("input keyevent 3")
+        rec["settings_language_reset"] = self.sh("cmd locale set-app-locales com.android.settings --user 0 --locales ''")[1].strip()[:200]
+        return rec["enrolled_fingers"] > 0
+
+    def fingerprint_test(self):
+        """Android's own fingerprint prompt in the app: first a finger that is not enrolled (must be refused),
+        then the enrolled one (must be accepted)."""
+        enrolled = self.data.get("fingerprint_enrolled")
+        app = self.data.get("biometric_in_app") or {}
+        if not enrolled:
+            self.check("Permission: biometric", app.get("result", "PARTIAL"),
+                       dict({k: v for k, v in app.items() if k not in ("result", "ms")},
+                            lab_enrolment=self.data.get("fingerprint_enrolment"),
+                            why="the lab could not enrol a test fingerprint, so Android's prompt was not tried"), row="Permission testing")
+            return
+        before = len(self.app_jsonl("biometric.jsonl"))
+        self.start_app("--es step", "bio"); time.sleep(4)
+        shot = self.screenshot("fingerprint-prompt")
+        self.adb("emu", "finger", "touch", "2"); time.sleep(1.5); self.adb("emu", "finger", "remove", "2"); time.sleep(2.5)
+        mid = self.app_jsonl("biometric.jsonl")[before:]
+        self.adb("emu", "finger", "touch", "1"); time.sleep(1.5); self.adb("emu", "finger", "remove", "1"); time.sleep(3)
+        ev = self.app_jsonl("biometric.jsonl")[before:]
+        names = [e.get("event") for e in ev]
+        refused = "failed" in [e.get("event") for e in mid]
+        accepted = "succeeded" in names[len(mid):]
+        ok = "prompt shown" in names and refused and accepted
+        self.data["fingerprint_test"] = ev
+        self.check("Permission: biometric", "PASS" if ok else ("PARTIAL" if accepted or refused else "FAIL"),
+                   {"android_status_in_app": app.get("biometric_status"), "prompt": "Android's BiometricPrompt, strong biometrics only",
+                    "unenrolled_finger_2": "refused" if refused else "not refused",
+                    "enrolled_finger_1": "accepted" if accepted else "not accepted",
+                    "events": ["%s %s" % (e.get("event"), e.get("text") or "") for e in ev][:10], "screenshot": shot,
+                    "sensor": "the emulator's virtual fingerprint sensor, pressed by the lab (adb emu finger touch); no person, no real finger"},
+                   row="Permission testing")
+
     # ---- 3. app and permissions
     def install(self):
         code, out = self.adb("install", "-r", self.lab.apk, timeout=240)
@@ -501,6 +595,10 @@ class Device:
         by = self.data.get("runtime_granted_by", {})
         health_by = (self.data.get("health_permission_path") or {}).get("granted_by")
         for name, o in perms.items():
+            if name == "biometric":
+                # the app can only read whether a fingerprint is set up; the lab tries Android's prompt itself
+                self.data["biometric_in_app"] = o
+                continue
             if name == "background_activity" and o.get("result") == "NOT TESTED":
                 # the app can only schedule the job; whether Android runs it in the background is checked by the lab
                 # in the lifecycle step ("Permission: background activity" there), so it is not counted twice
@@ -788,8 +886,19 @@ class Device:
             http(base, None, method="DELETE", timeout=60)
 
     # ---- whole device
+    def enrol_safe(self):
+        try:
+            self.data["fingerprint_enrolled"] = self.enroll_fingerprint()
+        except Exception as e:  # noqa: BLE001
+            self.data["fingerprint_enrolled"] = False
+            self.data.setdefault("fingerprint_enrolment", {})["error"] = str(e)
+        self.check("Fingerprint enrolment through Android's Settings (virtual sensor)", "PASS" if self.data["fingerprint_enrolled"] else "FAIL",
+                   {k: v for k, v in (self.data.get("fingerprint_enrolment") or {}).items() if k != "rounds"} | {
+                       "screens": [r.get("did") for r in (self.data.get("fingerprint_enrolment") or {}).get("rounds", [])][:30]},
+                   row="Permission testing")
+
     def run_all(self):
-        steps = [("create", self.create), ("boot", self.boot), ("configure", self.configure), ("install", self.install),
+        steps = [("create", self.create), ("boot", self.boot), ("configure", self.configure), ("fingerprint enrolment", self.enrol_safe), ("install", self.install),
                  ("permissions", self.permissions)]
         try:
             for name, f in steps:
@@ -813,7 +922,8 @@ class Device:
             self.data["app_log_tail"] = self.sh("logcat -d -t 300 | grep -iE 'devicelab|AndroidRuntime|ANR'", timeout=40)[1][-4000:]
             self.times["end"] = time.time()
             return
-        for name, f in [("touch", self.touch), ("lifecycle", self.lifecycle), ("errors and session", self.errors_and_session), ("chrome", self.chrome)]:
+        for name, f in [("touch", self.touch), ("fingerprint", self.fingerprint_test), ("lifecycle", self.lifecycle),
+                        ("errors and session", self.errors_and_session), ("chrome", self.chrome)]:
             try:
                 self.answer_not_responding()
                 f()

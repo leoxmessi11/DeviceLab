@@ -117,7 +117,7 @@ def main():
     devices = []
     for did, d in lab["devices"].items():
         imgs = {}
-        for kind in ("after-tests", "touch", "chrome", "landscape", "health-prompt"):
+        for kind in ("after-tests", "touch", "chrome", "landscape", "health-prompt", "fingerprint-prompt", "fingerprint-enrolled"):
             src = os.path.join(a.results, "native-%s-%s.png" % (did, kind))
             if os.path.exists(src) and os.path.getsize(src) > 1000:
                 name = "%s-%s.jpg" % (did, kind)
