@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Touch research</title>
+<meta name="claude:search" content="A short touch study page: tap dots, swipe cards, scroll a list and type a sentence while the page records how each gesture moved and when. It then shows what it recorded and saves the session for comparison with automated and simulated runs. Also called a gesture recorder or interaction study.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#dff1f7);--soft:light-dark(#b9dfeb,#0e3646);--hot:#ff2e7e;--card:light-dark(#fff,#0b2d3b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+h1,h2{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700;line-height:1.05;margin:0 0 10px}
+h1{font-size:clamp(34px,8vw,52px)}h2{font-size:clamp(24px,6vw,34px)}
+.scr{position:fixed;inset:0;display:none;touch-action:none}
+.scr.on{display:block}
+.pad{padding:max(18px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) 18px max(18px,env(safe-area-inset-left))}
+.hint{position:absolute;left:0;right:0;top:0;pointer-events:none}
+.hint p{margin:0;max-width:34em}
+button,.btn{font:600 17px Inter,system-ui,sans-serif;min-height:52px;padding:0 26px;border:0;border-radius:26px;background:var(--hot);color:#fff;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+#intro{display:none;flex-direction:column;justify-content:space-between}
+#intro.on{display:flex}
+#intro .art{flex:1;display:grid;place-items:center;min-height:0}
+#intro svg{width:min(70vw,320px);height:auto;max-height:42vh}
+#intro .go{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+label{display:flex;gap:10px;align-items:flex-start;font-size:15px;max-width:30em}
+input[type=checkbox]{width:24px;height:24px;flex:none;accent-color:var(--hot)}
+.small{font-size:13px;opacity:.75}
+.dot{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:var(--hot);box-shadow:0 0 0 10px color-mix(in srgb,var(--hot) 25%,transparent);pointer-events:none}
+#cardbox{position:absolute;left:50%;top:52%;width:min(72vw,300px);aspect-ratio:3/4;transform:translate(-50%,-50%);pointer-events:none}
+.card{position:absolute;inset:0;border-radius:22px;background:var(--card);box-shadow:0 18px 40px rgb(0 0 0/.18);display:grid;place-items:center;font:700 64px "Space Grotesk",system-ui;color:var(--hot);transition:transform .25s}
+#feed{touch-action:pan-y;overflow-y:auto;-webkit-overflow-scrolling:touch}
+#feed .item{margin:0 18px 12px;padding:16px;border-radius:16px;background:var(--card);display:flex;gap:14px;align-items:center}
+#feed .item i{width:44px;height:44px;border-radius:12px;flex:none;background:var(--soft)}
+#feed .top{padding:max(18px,env(safe-area-inset-top)) 18px 6px}
+#typing form{display:grid;gap:14px;max-width:520px}
+#typing input{font:16px Inter,system-ui;padding:14px;border-radius:14px;border:2px solid var(--soft);background:var(--card);color:var(--ink);-webkit-user-select:text;user-select:text}
+#done{overflow-y:auto;touch-action:pan-y}
+.rows{display:grid;gap:8px;margin:14px 0 18px;max-width:560px}
+.rows div{display:flex;justify-content:space-between;gap:12px;padding:10px 14px;border-radius:12px;background:var(--card)}
+.rows b{font-weight:600;text-align:end}
+.bar{position:absolute;left:0;bottom:0;height:6px;background:var(--hot);transition:width .3s}
+@media (prefers-reduced-motion:reduce){.card,.bar{transition:none}}
+</style>
+</head>
+<body>
+<div id="intro" class="scr pad">
+  <div>
+    <h1>Touch research</h1>
+    <p id="introText">Four short tasks: tap the dots, swipe the cards, scroll a list, type a sentence. The page records how each touch moved and when, and nothing else you type besides that sentence.</p>
+  </div>
+  <div class="art" aria-hidden="true">
+    <svg viewBox="0 0 320 300"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff2e7e"/><stop offset="1" stop-color="#ff7aa8"/></linearGradient></defs>
+      <rect x="92" y="18" width="136" height="264" rx="26" fill="#06222e"/><rect x="102" y="40" width="116" height="220" rx="12" fill="#dff1f7"/>
+      <path d="M118 210 C140 150 170 190 196 96" fill="none" stroke="url(#g)" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 13"/>
+      <circle cx="118" cy="210" r="11" fill="#ff2e7e"/><circle cx="196" cy="96" r="17" fill="none" stroke="#ff2e7e" stroke-width="5"/>
+      <path d="M232 150 c18 -6 40 4 44 22 l10 46 c4 20 -8 38 -28 42 l-18 3 c-14 2 -26 -6 -31 -18 l-24 -58 c-3 -8 5 -14 12 -9 l17 13 -14 -54 c-2 -9 10 -13 14 -4z" fill="#f4c7a5" stroke="#06222e" stroke-width="3"/>
+    </svg>
+  </div>
+  <div class="go">
+    <label id="humanRow"><input type="checkbox" id="human"> I am a person, doing these tasks myself with my own finger.</label>
+    <button id="start" type="button">Start</button>
+    <span id="saved" class="small"></span>
+  </div>
+</div>
+
+<div id="taps" class="scr"><div class="hint pad"><h2>Tap the dot</h2><p id="tapCount">1 of 8</p></div><div id="dot" class="dot"></div><div class="bar" id="tapBar"></div></div>
+
+<div id="swipes" class="scr"><div class="hint pad"><h2>Swipe the card left</h2><p id="swipeCount">1 of 4</p></div><div id="cardbox"></div></div>
+
+<div id="feed" class="scr"><div class="top"><h2>Scroll to the end</h2><p>The next task starts when you reach the bottom.</p></div><div id="items"></div><div style="height:30vh"></div></div>
+
+<div id="typing" class="scr pad">
+  <h2>Type this sentence</h2>
+  <form id="typeForm" autocomplete="off"><p><b id="phrase">the quick brown fox jumps</b></p>
+    <input id="typeIn" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Type the sentence">
+    <button id="typeNext" type="submit">Next</button></form>
+</div>
+
+<div id="done" class="scr pad">
+  <h2>Recorded</h2>
+  <p id="doneLine">Saving…</p>
+  <div class="rows" id="rows"></div>
+  <p class="small">These are the page's own measurements. Whether a session came from a person is decided later, by comparing many sessions, never from one label alone.</p>
+  <button id="again" type="button">Do it again</button>
+</div>
+
+<script>
+{
+const Q = new URLSearchParams(location.search);
+const MODE = Q.get('mode') || '';          // set by the lab for automated runs: scripted, simulated, replay
+const DEV = Q.get('d') || 'artifact';
+const T0 = performance.now();
+const now = () => Math.round((performance.now() - T0) * 10) / 10;
+const r1 = v => Math.round(v * 10) / 10;
+const TAPS = [[.25,.32],[.75,.28],[.5,.5],[.2,.7],[.8,.66],[.4,.86],[.66,.42],[.3,.56]];
+const SWIPES = 4, PHRASE = 'the quick brown fox jumps';
+let S, step = 'intro', tapK = 0, swipeK = 0, live = null;
+
+const $ = id => document.getElementById(id);
+function env() {
+  const ua = navigator.userAgentData;
+  return {ua: navigator.userAgent, platform: navigator.platform, vendor: navigator.vendor, uaData: ua ? {mobile: ua.mobile, platform: ua.platform} : null,
+    maxTouchPoints: navigator.maxTouchPoints, screen: [screen.width, screen.height], dpr: devicePixelRatio, viewport: [innerWidth, innerHeight],
+    webdriver: navigator.webdriver === true, language: navigator.language, tz: Intl.DateTimeFormat().resolvedOptions().timeZone,
+    cores: navigator.hardwareConcurrency || null, memory: navigator.deviceMemory || null,
+    coarse: matchMedia('(pointer: coarse)').matches, hoverNone: matchMedia('(hover: none)').matches, inFrame: window.top !== window};
+}
+function fresh() {
+  const id = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2)).slice(0, 12);
+  return {id, device: DEV, mode: MODE || 'unspecified', declared: MODE || 'unspecified', startedAt: new Date().toISOString(), env: env(),
+    gestures: [], scroll: [], keys: [], steps: [], calib: null};
+}
+S = fresh();
+
+// ---- recording: every pointer event, whatever the task
+const open = new Map();
+function onPointer(e) {
+  const t = now();
+  if (e.type === 'pointerdown') {
+    open.set(e.pointerId, {task: step, type: e.pointerType, trusted: e.isTrusted, t0: t, pts: [[0, r1(e.clientX), r1(e.clientY), Math.round(e.pressure * 100) / 100, r1(e.width), r1(e.height)]]});
+    if (step === 'taps') open.get(e.pointerId).target = TAPS[tapK].map((f, i) => r1(f * (i ? innerHeight : innerWidth)));
+    if (!S.calib) { S.calib = {x: r1(e.clientX), y: r1(e.clientY), dpr: devicePixelRatio, vw: innerWidth, vh: innerHeight}; tell('calib', S.calib); }
+    return;
+  }
+  const g = open.get(e.pointerId);
+  if (!g) return;
+  if (!e.isTrusted) g.trusted = false;
+  g.pts.push([r1(t - g.t0), r1(e.clientX), r1(e.clientY), Math.round(e.pressure * 100) / 100, r1(e.width), r1(e.height)]);
+  if (e.type === 'pointerup' || e.type === 'pointercancel') {
+    g.end = e.type === 'pointerup' ? 'up' : 'cancel';
+    open.delete(e.pointerId);
+    S.gestures.push(g);
+    act(g);
+  }
+}
+['pointerdown', 'pointermove', 'pointerup', 'pointercancel'].forEach(n => document.addEventListener(n, onPointer, {capture: true, passive: true}));
+// touch radius and force (iPhone reports these on Touch objects)
+document.addEventListener('touchstart', e => { const g = open.get([...open.keys()].pop()); const c = e.changedTouches[0]; if (g && c) g.touch = {rx: r1(c.radiusX || 0), ry: r1(c.radiusY || 0), force: Math.round((c.force || 0) * 1000) / 1000}; }, {capture: true, passive: true});
+$('feed').addEventListener('scroll', e => { S.scroll.push([now(), Math.round($('feed').scrollTop), e.isTrusted]); checkFeed(); }, {passive: true});
+$('typeIn').addEventListener('keydown', e => S.keys.push([now(), 'down', e.isTrusted, e.key && e.key.length === 1 ? 'char' : e.key]));
+$('typeIn').addEventListener('input', e => S.keys.push([now(), 'input', e.isTrusted, e.inputType || '', $('typeIn').value.length]));
+
+// ---- tasks
+function show(id) {
+  step = id; S.steps.push([now(), id]); tell('step', {step: id});
+  document.querySelectorAll('.scr').forEach(s => s.classList.toggle('on', s.id === id));
+  if (id === 'taps') placeDot();
+  if (id === 'swipes') drawCards();
+  if (id === 'typing') { $('typeIn').value = ''; const r = $('typeIn').getBoundingClientRect(); tell('layout', {input: [r.left + r.width / 2, r.top + r.height / 2]}); }
+}
+function placeDot() {
+  const [fx, fy] = TAPS[tapK];
+  $('dot').style.left = fx * 100 + '%'; $('dot').style.top = fy * 100 + '%';
+  $('tapCount').textContent = (tapK + 1) + ' of ' + TAPS.length;
+  $('tapBar').style.width = (tapK / TAPS.length * 100) + '%';
+}
+function drawCards() {
+  $('cardbox').innerHTML = Array.from({length: SWIPES - swipeK}, (_, k) => '<div class="card" style="transform:translateY(' + (k * -8) + 'px) scale(' + (1 - k * .03) + ')">' + (SWIPES - k) + '</div>').reverse().join('');
+  $('swipeCount').textContent = Math.min(swipeK + 1, SWIPES) + ' of ' + SWIPES;
+}
+function act(g) {
+  const a = g.pts[0], b = g.pts[g.pts.length - 1];
+  if (step === 'taps' && g.end === 'up') {
+    const [tx, ty] = g.target;
+    g.hit = Math.hypot(b[1] - tx, b[2] - ty) <= 48;
+    if (g.hit && ++tapK >= TAPS.length) show('swipes'); else if (g.hit) placeDot();
+  } else if (step === 'swipes' && g.end === 'up') {
+    g.swipe = b[1] - a[1] < -60 && Math.abs(b[1] - a[1]) > Math.abs(b[2] - a[2]);
+    if (g.swipe) { const top = $('cardbox').lastElementChild; if (top) top.style.transform = 'translateX(-140%) rotate(-12deg)'; swipeK++; setTimeout(() => swipeK >= SWIPES ? show('feed') : drawCards(), 260); }
+  }
+}
+$('items').innerHTML = Array.from({length: 40}, (_, k) => '<div class="item"><i></i><div><b>Item ' + (k + 1) + '</b><br><span class="small">A row to scroll past</span></div></div>').join('');
+function checkFeed() { const f = $('feed'); if (step === 'feed' && f.scrollTop + f.clientHeight >= f.scrollHeight - 4) show('typing'); }
+$('typeForm').addEventListener('submit', e => { e.preventDefault(); $('typeIn').blur(); finish(); });
+
+// ---- start: with no mode, a person ticks the box; the lab's automated runs carry their mode in the address
+if (MODE) { $('humanRow').hidden = true; $('introText').textContent = 'Automated run: ' + MODE + '. Tap anywhere to begin.'; $('intro').addEventListener('pointerup', () => step === 'intro' && begin()); }
+$('start').addEventListener('click', e => { e.stopPropagation(); begin(); });
+function begin() {
+  if (!MODE) S.declared = $('human').checked ? 'human' : 'unspecified';
+  show('taps');
+  if (MODE === 'simulated') simulate();
+}
+$('again').addEventListener('click', () => { S = fresh(); tapK = 0; swipeK = 0; $('feed').scrollTop = 0; show('intro'); });
+
+// ---- summary and saving
+function summary() {
+  const g = S.gestures, taps = g.filter(x => x.task === 'taps' && x.end === 'up');
+  const dur = taps.map(x => x.pts[x.pts.length - 1][0]);
+  const keys = S.keys.filter(k => k[1] === 'input');
+  return {gestures: g.length, trusted: g.filter(x => x.trusted).length, pointerTypes: [...new Set(g.map(x => x.type))].join(', '),
+    tapMeanMs: dur.length ? Math.round(dur.reduce((s, v) => s + v, 0) / dur.length) : null, tapHits: taps.filter(x => x.hit).length + ' of ' + taps.length,
+    scrollEvents: S.scroll.length, keyInputs: keys.length, typed: $('typeIn').value.trim().toLowerCase() === PHRASE ? 'matches' : 'differs',
+    seconds: Math.round(now() / 1000), webdriver: S.env.webdriver};
+}
+async function finish() {
+  S.finishedAt = new Date().toISOString(); S.summary = summary(); show('done');
+  const s = S.summary;
+  $('rows').innerHTML = [['Gestures', s.gestures], ['Trusted by the browser', s.trusted + ' of ' + s.gestures], ['Pointer kind', s.pointerTypes || 'none'],
+    ['Average tap', s.tapMeanMs == null ? '–' : s.tapMeanMs + ' ms'], ['Dots hit', s.tapHits], ['Scroll events', s.scrollEvents], ['Typing events', s.keyInputs],
+    ['Sentence', s.typed], ['Browser says automated', s.webdriver ? 'yes' : 'no'], ['Declared by', S.declared === 'human' ? 'the person (ticked)' : S.declared]]
+    .map(([k, v]) => '<div><span>' + k + '</span><b>' + String(v).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';') + '</b></div>').join('');
+  $('doneLine').textContent = 'Saving…';
+  try { await save(S); $('doneLine').textContent = 'Saved as session ' + S.id + '.'; }
+  catch (e) { $('doneLine').textContent = 'Not saved: ' + (e && e.message || e); }
+  tell('saved', {id: S.id});
+}
+let dbp = null;
+function db() { if (!dbp) dbp = window.claude && window.claude.use ? window.claude.use('db') : Promise.resolve(null); return dbp; }
+async function save(s) {
+  if (location.protocol.startsWith('http') && !window.claude) {
+    const r = await fetch('/research/save?d=' + encodeURIComponent(DEV) + '&mode=' + encodeURIComponent(s.mode), {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify(s)});
+    if (!r.ok) throw new Error('server answered ' + r.status);
+    return;
+  }
+  const d = await db();
+  if (!d) throw new Error('no storage here (sign in to Claude to save)');
+  const head = Object.assign({}, s, {gestures: undefined, scroll: undefined, keys: undefined, parts: ['taps', 'swipes', 'feed', 'typing']});
+  await d.doc('sessions/' + s.id).set(JSON.parse(JSON.stringify(head)));
+  for (const p of ['taps', 'swipes', 'feed', 'typing'])
+    await d.doc('sessions/' + s.id + '/parts/' + p).set({gestures: s.gestures.filter(x => x.task === p), scroll: p === 'feed' ? s.scroll : [], keys: p === 'typing' ? s.keys : []});
+}
+function tell(kind, data) {
+  if (!MODE || window.claude) return;
+  fetch('/research/event?d=' + encodeURIComponent(DEV) + '&mode=' + MODE, {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify({kind, t: now(), data})}).catch(() => {});
+}
+(async () => { const d = await db(); if (!d) return; try { const q = await d.collection('sessions').get(); $('saved').textContent = q.docs.length ? q.docs.length + ' saved session' + (q.docs.length > 1 ? 's' : '') : ''; } catch (e) {} })();
+
+// ---- simulated mode: the page makes its own events (isTrusted false), so it is never mistaken for input
+const wait = ms => new Promise(r => setTimeout(r, ms));
+function fire(type, x, y) { const el = document.elementFromPoint(x, y) || document.body; el.dispatchEvent(new PointerEvent(type, {clientX: x, clientY: y, pointerId: 7, pointerType: 'touch', isPrimary: true, bubbles: true, pressure: type === 'pointerup' ? 0 : .5})); }
+async function stroke(x1, y1, x2, y2, ms, n) { fire('pointerdown', x1, y1); for (let k = 1; k <= n; k++) { await wait(ms / n); fire('pointermove', x1 + (x2 - x1) * k / n, y1 + (y2 - y1) * k / n); } fire('pointerup', x2, y2); }
+async function simulate() {
+  await wait(600);
+  while (step === 'taps') { const [fx, fy] = TAPS[tapK]; await stroke(fx * innerWidth, fy * innerHeight, fx * innerWidth, fy * innerHeight, 80, 1); await wait(400); }
+  while (step === 'swipes') { await stroke(innerWidth * .8, innerHeight * .5, innerWidth * .2, innerHeight * .5, 300, 10); await wait(500); }
+  const f = $('feed');
+  while (step === 'feed') { f.scrollTop += 120; await wait(60); }
+  const inp = $('typeIn');
+  for (const c of PHRASE) { inp.value += c; inp.dispatchEvent(new InputEvent('input', {inputType: 'insertText', data: c, bubbles: true})); await wait(90); }
+  $('typeForm').requestSubmit();
+}
+show('intro');
+}
+</script>
+</body>
+</html>

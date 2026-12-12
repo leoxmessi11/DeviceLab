@@ -22,6 +22,43 @@ COLLECTED = {}         # device tag -> list of JS fingerprint posts
 USERS = {}             # username -> {password, display}
 SESSIONS = {}          # sid -> username
 EVENTS = []            # account / form / upload events
+RESEARCH = {"sessions": [], "events": []}   # touch research page: saved sessions and live progress events
+CLIP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "clip.mp4")   # 6 s test pattern + 440 Hz tone, made once with ffmpeg (make_clip)
+RESEARCH_PAGE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "Research", "research.html")
+
+def make_clip():
+    """A 6-second 480x270 test pattern with a tone, H.264 + AAC, made by ffmpeg if it is installed."""
+    if os.path.exists(CLIP):
+        return True
+    import shutil, subprocess
+    if not shutil.which("ffmpeg"):
+        return False
+    r = subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "lavfi", "-i", "testsrc=duration=6:size=480x270:rate=30",
+                        "-f", "lavfi", "-i", "sine=frequency=440:duration=6", "-c:v", "libx264", "-pix_fmt", "yuv420p",
+                        "-c:a", "aac", "-shortest", "-movflags", "+faststart", CLIP], capture_output=True)
+    return r.returncode == 0
+
+COMPAT_VIDEO = """<h1>Video</h1><video id=v src="/media/clip.mp4" muted playsinline autoplay controls width=320></video><p id=state>loading</p>
+<script>
+const v = document.getElementById('v'), t0 = performance.now(), ev = [];
+['loadedmetadata','canplay','playing','pause','ended','error','stalled','waiting'].forEach(n => v.addEventListener(n, () => ev.push([n, Math.round(performance.now() - t0)])));
+v.play().catch(e => ev.push(['play() refused: ' + e.name, Math.round(performance.now() - t0)]));
+setTimeout(() => { const q = v.getVideoPlaybackQuality ? v.getVideoPlaybackQuality() : {};
+  window.__video = {currentTime: v.currentTime, duration: v.duration, width: v.videoWidth, height: v.videoHeight, readyState: v.readyState, paused: v.paused,
+    error: v.error ? v.error.code : null, frames: q.totalVideoFrames || null, dropped: q.droppedVideoFrames || null, events: ev,
+    canPlay: {h264: v.canPlayType('video/mp4; codecs="avc1.42E01E"'), vp9: v.canPlayType('video/webm; codecs="vp9"'), av1: v.canPlayType('video/mp4; codecs="av01.0.05M.08"')}};
+  document.getElementById('state').textContent = 'measured'; }, 5000);
+</script>"""
+
+COMPAT_LONG = """<h1>Long page</h1><p id=pos>0</p><button id=tapme style="font-size:20px;padding:14px">Tap me</button><p id=lat>-</p>
+""" + "".join("<p>Row %d of a long page to scroll through.</p>" % k for k in range(1, 121)) + """
+<script>
+addEventListener('scroll', () => { document.getElementById('pos').textContent = Math.round(scrollY); }, {passive: true});
+window.__taps = [];
+document.getElementById('tapme').addEventListener('pointerdown', e => { const t = e.timeStamp;
+  requestAnimationFrame(() => requestAnimationFrame(() => { const ms = performance.now() - t; window.__taps.push({type: e.pointerType, trusted: e.isTrusted, toFrameMs: Math.round(ms)});
+    document.getElementById('lat').textContent = 'input to frame: ' + Math.round(ms) + ' ms'; })); });
+</script>"""
 
 def _png():
     import struct, zlib
@@ -206,6 +243,26 @@ class Handler(BaseHTTPRequestHandler):
         parsed, q = self._record()
         p = parsed.path
         d = q.get("d", "?")
+        if p == "/media/clip.mp4":
+            if not make_clip():
+                return self._send(404, "no ffmpeg here, so no test video", "text/plain")
+            with open(CLIP, "rb") as f:
+                return self._send(200, f.read(), "video/mp4")
+        if p == "/compat/video":
+            return self._send(200, page("Video", COMPAT_VIDEO))
+        if p == "/compat/long":
+            return self._send(200, page("Long page", COMPAT_LONG))
+        if p == "/research":
+            with open(RESEARCH_PAGE, "rb") as f:
+                return self._send(200, f.read())
+        if p == "/research/events":
+            with LOCK:
+                ev = [e for e in RESEARCH["events"] if e["d"] == d and (not q.get("mode") or e["mode"] == q["mode"])]
+            return self._json(ev)
+        if p == "/research/sessions":
+            with LOCK:
+                ss = [x for x in RESEARCH["sessions"] if q.get("d") in (None, x.get("device"))]
+            return self._json(ss)
         if p in ("/", "/probe"):
             np = q.get("np", "")
             body = (f"<h1>Probe device {html.escape(d)}</h1><p id='status'>loading</p>"
@@ -452,6 +509,20 @@ class Handler(BaseHTTPRequestHandler):
             return fake_appium(self, "POST", urllib.parse.urlparse(self.path).path, data)
         parsed, q = self._record(body)
         p = parsed.path
+        if p in ("/research/save", "/research/event"):
+            try: data = json.loads(body or b"{}")
+            except Exception: return self._json({"ok": False, "error": "not JSON"}, 400)
+            d, mode = q.get("d", "?"), q.get("mode", "")
+            with LOCK:
+                if p == "/research/event":
+                    RESEARCH["events"].append({"d": d, "mode": mode, "server_t": time.time(), **data})
+                else:
+                    data["_server"] = {"client_ip": self.client_address[0], "user_agent": self.headers.get("User-Agent"), "received": time.time()}
+                    RESEARCH["sessions"].append(data)
+                    os.makedirs(os.path.join(RESULTS, "research"), exist_ok=True)
+                    with open(os.path.join(RESULTS, "research", "%s-%s-%s.json" % (d, mode or "unspecified", str(data.get("id", "x"))[:12])), "w") as f:
+                        json.dump(data, f)
+            return self._json({"ok": True})
         if p == "/qa/owner":
             try: data = json.loads(body or b"{}")
             except Exception: data = {}

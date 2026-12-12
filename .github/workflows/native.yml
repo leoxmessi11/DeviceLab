@@ -101,7 +101,7 @@ jobs:
           CREATED=$(GH_TOKEN="${{ secrets.GITHUB_TOKEN }}" gh run view "$GITHUB_RUN_ID" -R "${{ github.repository }}" --json createdAt -q .createdAt)
           START_AT=$(( $(date -d "$CREATED" +%s) + 540 ))
           echo "run created $CREATED; in-app tests start at $(date -u -d @$START_AT +%T)" | tee out/shared-start.txt
-          timeout 3900 python3 app/Tests/NativeLab/native_lab.py --start-tests-at "$START_AT" --apk out/devicelab-probe.apk --out out --chromedriver http://127.0.0.1:9515 \
+          timeout 3900 python3 app/Tests/NativeLab/native_lab.py --start-tests-at "$START_AT" --apk out/devicelab-probe.apk --out out --chromedriver http://127.0.0.1:9515 --human-sessions app/Docs/qa/research/human-sessions.json \
             --only "${{ matrix.device }}" --memory 4096 --cores 3 \
             > out/native-lab-console.txt 2>&1
           echo "$?" > out/native-lab-exit.txt

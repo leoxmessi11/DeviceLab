@@ -15,7 +15,8 @@ import sys
 
 ROWS = ["Genuine execution environment", "Correct operating system", "Browser engine", "Device information",
         "Network connectivity", "Server traffic logging", "Independent sessions", "Physical interaction",
-        "Permission testing", "Sensor testing", "Application lifecycle", "Concurrent operation"]
+        "Permission testing", "Sensor testing", "Application lifecycle", "Concurrent operation",
+        "Application compatibility", "Interaction research"]
 
 
 def row_status(results):

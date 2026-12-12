@@ -956,6 +956,275 @@ class Device:
         finally:
             http(base, None, method="DELETE", timeout=60)
 
+    # ---- 7. application compatibility, through the lab's own test website in Chrome (ChromeDriver = standard automated testing)
+    def compat(self):
+        if not self.lab.chromedriver:
+            self.check("Application compatibility in Chrome", "NOT TESTED", "ChromeDriver was not given", row="Application compatibility")
+            return
+        caps = {"capabilities": {"alwaysMatch": {"goog:chromeOptions": {"androidPackage": "com.android.chrome", "androidDeviceSerial": self.serial}}}}
+        s = http(self.lab.chromedriver + "/session", caps, timeout=240)
+        sid = (s.get("value") or {}).get("sessionId")
+        if not sid:
+            self.check("Application compatibility: Chrome session", "FAIL", json.dumps(s)[:300], row="Application compatibility")
+            return
+        base = self.lab.chromedriver + "/session/" + sid
+        R = "Application compatibility"
+        def js(script, args=None):
+            return (http(base + "/execute/sync", {"script": script, "args": args or []}) or {}).get("value")
+        def go(path):
+            http(base + "/url", {"url": "http://localhost:8765" + path}, timeout=120)
+            time.sleep(1)
+        def text(css):
+            return js("var e = document.querySelector(arguments[0]); return e ? e.textContent : null", [css])
+        def fill_submit(path, fields, button):
+            go(path)
+            for k, v in fields.items():
+                js("document.getElementById(arguments[0]).value = arguments[1]; return 1", [k, v])
+            el = (http(base + "/element", {"using": "css selector", "value": "#" + button}).get("value") or {})
+            eid = next(iter(el.values()), None)
+            http(base + "/element/%s/click" % eid, {})
+            time.sleep(1.5)
+        user, pw = "lab-" + self.p["id"], "pw-" + self.p["id"]
+        out = {}
+        try:
+            # login and session
+            fill_submit("/register", {"username": user, "password": pw}, "submit")
+            out["register"] = text("#msg")
+            fill_submit("/login", {"username": user, "password": "wrong"}, "submit")
+            out["wrong_password"] = text("#msg")
+            fill_submit("/login", {"username": user, "password": pw}, "submit")
+            out["login"] = text("#msg")
+            go("/page2"); go("/account")
+            out["after_navigating_away"] = text("#who")
+            cookie_names = js("return document.cookie")  # sid is HttpOnly: a page script must not see it
+            out["session_cookie_hidden_from_scripts"] = "sid=" not in (cookie_names or "")
+            fill_submit("/account", {"display_input": "Display " + self.p["id"]}, "save")
+            out["settings"] = text("#msg")
+            go("/account")
+            el = (http(base + "/element", {"using": "css selector", "value": "#logout"}).get("value") or {})
+            http(base + "/element/%s/click" % next(iter(el.values()), None), {})
+            time.sleep(1.5)
+            go("/account")
+            out["after_sign_out"] = text("#who")
+            ok = (out["register"] or "").startswith("Account created") and "Wrong" in (out["wrong_password"] or "") and \
+                 (out["login"] or "").startswith("Signed in") and (out["after_navigating_away"] or "").startswith("Signed in") and \
+                 (out["settings"] or "").startswith("Saved") and out["after_sign_out"] == "Not signed in" and out["session_cookie_hidden_from_scripts"]
+            self.check("Compatibility: sign-up, wrong password, sign-in, session kept across pages, settings, sign-out",
+                       "PASS" if ok else "FAIL", out, row=R)
+            # navigation: links, back, forward, refresh
+            go("/links")
+            el = (http(base + "/element", {"using": "css selector", "value": "a[href*='page2']"}).get("value") or {})
+            nav = []
+            if el:
+                http(base + "/element/%s/click" % next(iter(el.values())), {}); time.sleep(1.5)
+                nav.append(js("return location.pathname"))
+                http(base + "/back", {}); time.sleep(1.5); nav.append(js("return location.pathname"))
+                http(base + "/forward", {}); time.sleep(1.5); nav.append(js("return location.pathname"))
+                http(base + "/refresh", {}); time.sleep(1.5); nav.append(js("return location.pathname"))
+            self.check("Compatibility: link, back, forward, refresh", "PASS" if nav == ["/page2", "/links", "/page2", "/page2"] else "FAIL",
+                       {"paths_after_each_step": nav}, row=R)
+            # scrolling and touch responsiveness, with real touch input from ChromeDriver
+            go("/compat/long")
+            vh = js("return innerHeight") or 600
+            http(base + "/actions", {"actions": [{"type": "pointer", "id": "f", "parameters": {"pointerType": "touch"}, "actions": [
+                {"type": "pointerMove", "duration": 0, "x": 150, "y": int(vh * 0.8)}, {"type": "pointerDown", "button": 0},
+                {"type": "pointerMove", "duration": 400, "x": 150, "y": int(vh * 0.2)}, {"type": "pointerUp", "button": 0}]}]})
+            time.sleep(1.5)
+            scrolled = js("return scrollY") or 0
+            js("scrollTo(0, 0); return 1"); time.sleep(0.5)
+            el = (http(base + "/element", {"using": "css selector", "value": "#tapme"}).get("value") or {})
+            rect = js("var r = document.getElementById('tapme').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]")
+            for _ in range(3):
+                http(base + "/actions", {"actions": [{"type": "pointer", "id": "f", "parameters": {"pointerType": "touch"}, "actions": [
+                    {"type": "pointerMove", "duration": 0, "x": int(rect[0]), "y": int(rect[1])}, {"type": "pointerDown", "button": 0},
+                    {"type": "pause", "duration": 60}, {"type": "pointerUp", "button": 0}]}]})
+                time.sleep(0.8)
+            taps = js("return window.__taps") or []
+            self.check("Compatibility: a touch swipe scrolls the page", "PASS" if scrolled > 50 else "FAIL", {"scrollY_after_swipe": scrolled}, row=R)
+            lat = [t.get("toFrameMs") for t in taps]
+            self.check("Compatibility: touch responsiveness (time from touch to the next drawn frame)",
+                       "PASS" if len(lat) == 3 and max(lat) < 500 else ("PARTIAL" if lat else "FAIL"),
+                       {"input_to_frame_ms": lat, "note": "measured inside the page from the touch's own timestamp to two animation frames later; emulator, no GPU"}, row=R)
+            # media playback
+            go("/compat/video")
+            t0 = time.time()
+            while time.time() - t0 < 30 and not js("return window.__video || null"):
+                time.sleep(1)
+            v = js("return window.__video || null") or {}
+            out["video"] = v
+            self.screenshot("video")
+            self.check("Compatibility: video playback (H.264 test clip with sound, muted autoplay)",
+                       "PASS" if (v.get("currentTime") or 0) > 1 and not v.get("error") and (v.get("width") or 0) == 480 else "FAIL", v, row=R)
+            # network communication from page scripts
+            res = http(base + "/execute/async", {"script": """var cb = arguments[arguments.length - 1]; var t = performance.now();
+                fetch('/health').then(r => r.text().then(b => ({status: r.status, ms: Math.round(performance.now() - t), bytes: b.length})))
+                .then(a => fetch('/collect?d=""" + self.p["id"] + """-compat', {method: 'POST', headers: {'content-type': 'application/json'}, body: '{"compat":1}'})
+                .then(r => ({get: a, post: r.status}))).catch(e => ({error: String(e)})).then(cb);""", "args": []}, timeout=60).get("value") or {}
+            self.check("Compatibility: page scripts send and receive over the network (GET and POST)",
+                       "PASS" if (res.get("get") or {}).get("status") == 200 and res.get("post") == 200 else "FAIL", res, row=R)
+            # permission handling: a website asks for location; Android and Chrome each ask; the lab answers
+            go("/compat/long")
+            js("""window.__geo = null; navigator.geolocation.getCurrentPosition(p => window.__geo = {lat: p.coords.latitude, lon: p.coords.longitude},
+                  e => window.__geo = {error: e.code + ' ' + e.message}, {timeout: 40000}); return 1""")
+            answered = self.answer_prompts(["com.android.chrome", "permissioncontroller"], ["permission_allow_foreground_only_button", "permission_allow_button"],
+                                           ["Allow this time", "While visiting the site", "Allow", "Continue", "While using the app", "Only this time"], rounds=12)
+            t0 = time.time()
+            while time.time() - t0 < 45 and not js("return window.__geo"):
+                time.sleep(2)
+            geo = js("return window.__geo") or {}
+            self.check("Compatibility: a website's location request goes through Chrome's and Android's own prompts",
+                       "PASS" if "lat" in geo else "FAIL", {"prompts": answered, "result": geo,
+                       "note": "location is the emulator's set position, not a real place"}, row=R)
+            self.data["compat"] = out
+        finally:
+            http(base, None, method="DELETE", timeout=60)
+
+    # ---- 8. interaction research: the touch research page in Chrome, driven three ways (never by a person)
+    def research_events(self, mode, kind):
+        ev = http(SITE + "/research/events?d=%s&mode=%s" % (self.p["id"], mode)) or []
+        return [e for e in ev if e.get("kind") == kind] if isinstance(ev, list) else []
+
+    def research_open(self, mode):
+        self.sh("am force-stop com.android.chrome")
+        self.sh("rm -f /data/local/tmp/chrome-command-line")   # left by ChromeDriver; it would mark Chrome as automated
+        self.sh("am start -a android.intent.action.VIEW -n com.android.chrome/com.google.android.apps.chrome.Main -d '%s/research?d=%s&mode=%s'"
+                % ("http://localhost:8765", self.p["id"], mode))
+        t0 = time.time()
+        while time.time() - t0 < 40 and not self.research_events(mode, "step"):
+            self.answer_prompts(["com.android.chrome"], [], ["Accept & continue", "No thanks", "Use without an account", "Got it", "No, thanks"], rounds=2)
+            time.sleep(2)
+        time.sleep(2)
+        W, H = self.p["width"], self.p["height"]
+        self.sh("input tap %d %d" % (W // 2, H // 2))       # start: also tells the page where its coordinates sit on the screen
+        t0 = time.time()
+        while time.time() - t0 < 15 and not self.research_events(mode, "calib"):
+            time.sleep(1)
+        c = self.research_events(mode, "calib")
+        if not c:
+            raise RuntimeError("the research page did not see the start tap (%s)" % mode)
+        c = c[0]["data"]
+        dpr = c["dpr"]
+        return {"dpr": dpr, "ox": W / 2 - c["x"] * dpr, "oy": H / 2 - c["y"] * dpr, "vw": c["vw"], "vh": c["vh"]}
+
+    def research_step(self, mode):
+        s = self.research_events(mode, "step")
+        return s[-1]["data"]["step"] if s else None
+
+    def research_wait_step(self, mode, want, seconds=20):
+        t0 = time.time()
+        while time.time() - t0 < seconds and self.research_step(mode) != want:
+            time.sleep(0.5)
+        return self.research_step(mode) == want
+
+    def research(self):
+        R = "Interaction research"
+        TAPS = [[.25, .32], [.75, .28], [.5, .5], [.2, .7], [.8, .66], [.4, .86], [.66, .42], [.3, .56]]
+        done = {}
+        # a) standard automated testing: adb input, like UI Automator or Appium would send
+        mode = "scripted"
+        try:
+            m = self.research_open(mode)
+            px = lambda fx, fy: (m["ox"] + fx * m["vw"] * m["dpr"], m["oy"] + fy * m["vh"] * m["dpr"])
+            for fx, fy in TAPS:
+                self.sh("input tap %d %d" % px(fx, fy)); time.sleep(0.6)
+            self.research_wait_step(mode, "swipes", 5)
+            for _ in range(4):
+                a, b = px(.8, .5), px(.2, .5)
+                self.sh("input swipe %d %d %d %d 300" % (a[0], a[1], b[0], b[1])); time.sleep(0.8)
+            self.research_wait_step(mode, "feed", 5)
+            for _ in range(15):
+                if self.research_step(mode) != "feed":
+                    break
+                a, b = px(.5, .8), px(.5, .25)
+                self.sh("input swipe %d %d %d %d 250" % (a[0], a[1], b[0], b[1])); time.sleep(1.2)
+            if self.research_wait_step(mode, "typing", 5):
+                lay = self.research_events(mode, "layout")
+                ix, iy = lay[-1]["data"]["input"] if lay else (m["vw"] / 2, m["vh"] * .3)
+                self.sh("input tap %d %d" % (m["ox"] + ix * m["dpr"], m["oy"] + iy * m["dpr"])); time.sleep(1.5)
+                self.sh("input text 'the%squick%sbrown%sfox%sjumps'"); time.sleep(1)
+                self.sh("input keyevent 66")
+            done[mode] = self.research_wait_step(mode, "done", 15)
+        except Exception as e:  # noqa: BLE001
+            done[mode] = "stopped: %s" % e
+        time.sleep(3)
+        self.screenshot("research-scripted")
+        # b) simulated: the page makes its own events (the lab only taps Start)
+        mode = "simulated"
+        try:
+            self.research_open(mode)
+            done[mode] = self.research_wait_step(mode, "done", 60)
+        except Exception as e:  # noqa: BLE001
+            done[mode] = "stopped: %s" % e
+        time.sleep(3)
+        # c) replay: a person's recorded session (from the iPhone research page) played back through the touchscreen driver
+        mode = "replay"
+        human = self.lab.human_sessions
+        if not human:
+            done[mode] = "no recorded human session was given (--human-sessions)"
+        else:
+            src = human[self.i % len(human)]
+            try:
+                m = self.research_open(mode)
+                dev = self.touch_device()
+                hv, hh = src["env"]["viewport"]
+                def to_screen(x, y):
+                    return (m["ox"] + x / hv * m["vw"] * m["dpr"], m["oy"] + y / hh * m["vh"] * m["dpr"])
+                played = 0
+                for task in ("taps", "swipes", "feed"):
+                    gs = [g for g in src["gestures"] if g.get("task") == task]
+                    if task in ("swipes", "feed") and not self.research_wait_step(mode, task, 8):
+                        break
+                    for rnd in range(3 if task == "feed" else 1):
+                        for k, g in enumerate(gs):
+                            if self.research_step(mode) != task:
+                                break
+                            path, prev = [], 0
+                            for pt in g["pts"]:
+                                x, y = to_screen(pt[1], pt[2])
+                                path.append((x, y, max(1, pt[0] - prev))); prev = pt[0]
+                            if len(path) == 1:
+                                path.append((path[0][0], path[0][1], 1))
+                            self.driver_stroke(dev, path); played += 1
+                            nxt = gs[k + 1]["t0"] if k + 1 < len(gs) else None
+                            end = g["t0"] + g["pts"][-1][0]
+                            time.sleep(min(3.0, max(0.2, ((nxt - end) / 1000.0) if nxt else 0.5)))
+                if self.research_wait_step(mode, "typing", 5):
+                    lay = self.research_events(mode, "layout")
+                    ix, iy = lay[-1]["data"]["input"] if lay else (m["vw"] / 2, m["vh"] * .3)
+                    self.sh("input tap %d %d" % (m["ox"] + ix * m["dpr"], m["oy"] + iy * m["dpr"])); time.sleep(1.5)
+                    ins = [k for k in src.get("keys", []) if k[1] == "input"]
+                    cmds, prev = [], ins[0][0] if ins else 0
+                    for ch, k in zip("the quick brown fox jumps", ins or [[0]] * 25):
+                        cmds.append("sleep %.3f" % (max(0.0, min(2.0, (k[0] - prev) / 1000.0)))); prev = k[0]
+                        cmds.append("input text '%s'" % ("%s" if ch == " " else ch))
+                    self.sh("; ".join(cmds), timeout=120)
+                    self.sh("input keyevent 66")
+                done[mode] = self.research_wait_step(mode, "done", 15)
+                self.data["research_replay"] = {"source_session": src.get("id"), "gestures_played": played,
+                                                "note": "a person's recorded gestures, scaled to this screen and replayed with their timing; typing timing is approximate (each key is a separate command)"}
+            except Exception as e:  # noqa: BLE001
+                done[mode] = "stopped: %s" % e
+        time.sleep(3)
+        self.sh("input keyevent 3")
+        sessions = http(SITE + "/research/sessions?d=" + self.p["id"]) or []
+        sessions = sessions if isinstance(sessions, list) else []
+        self.data["research_sessions"] = sessions
+        by = {s.get("mode"): s for s in sessions}
+        for mode, what in (("scripted", "standard automated testing (adb input, like UI Automator)"), ("simulated", "simulated by the page's own script"),
+                           ("replay", "replay of a person's recorded session through the touchscreen driver")):
+            s = by.get(mode)
+            if mode == "replay" and not self.lab.human_sessions:
+                self.check("Research page session: " + what, "NOT TESTED", done.get(mode), row=R)
+                continue
+            if not s:
+                self.check("Research page session: " + what, "FAIL", {"finished": done.get(mode)}, row=R)
+                continue
+            sm = s.get("summary") or {}
+            trusted_ok = (sm.get("trusted", 0) <= 1) if mode == "simulated" else sm.get("trusted") == sm.get("gestures")
+            self.check("Research page session: " + what, "PASS" if done.get(mode) is True and sm.get("gestures") and trusted_ok and not sm.get("webdriver") else "PARTIAL",
+                       {"finished": done.get(mode), "summary": sm, "declared": s.get("declared"),
+                        "note": "trusted = the browser's own isTrusted flag; only the start tap of a simulated run is real input"}, row=R)
+
     # ---- whole device
     def enrol_safe(self):
         try:
@@ -1001,7 +1270,8 @@ class Device:
             self.times["end"] = time.time()
             return
         for name, f in [("touch", self.touch), ("fingerprint", self.fingerprint_test), ("physical activity", self.activity_test), ("lifecycle", self.lifecycle),
-                        ("errors and session", self.errors_and_session), ("chrome", self.chrome)]:
+                        ("errors and session", self.errors_and_session), ("chrome", self.chrome),
+                        ("compatibility", self.compat), ("interaction research", self.research)]:
             try:
                 self.answer_not_responding()
                 f()
@@ -1019,6 +1289,10 @@ class Lab:
         self.adb = os.path.join(self.sdk, "platform-tools", "adb")
         self.apk, self.out, self.boot_seconds = a.apk, a.out, a.boot_seconds
         self.chromedriver = a.chromedriver
+        self.human_sessions = []
+        if a.human_sessions and os.path.exists(a.human_sessions):
+            with open(a.human_sessions) as f:
+                self.human_sessions = [x for x in json.load(f) if x.get("declared") == "human" and x.get("gestures")]
         os.makedirs(self.out, exist_ok=True)
         profiles = [dict(p) for p in PROFILES]
         if a.device5:
@@ -1183,6 +1457,7 @@ def main():
     ap.add_argument("--start-tests-at", type=float, help="clock time (seconds since 1970) at which every machine starts the in-app tests")
     ap.add_argument("--memory", type=int, default=1280, help="memory per emulator in MB")
     ap.add_argument("--cores", type=int, default=1, help="processor cores per emulator")
+    ap.add_argument("--human-sessions", help="JSON list of sessions recorded by a person on the touch research page (for the replay test)")
     ap.add_argument("--merge", nargs="+", help="combine the native-lab.json files of phones that ran on separate machines")
     a = ap.parse_args()
     if a.merge:
