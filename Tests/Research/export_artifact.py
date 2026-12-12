@@ -40,10 +40,11 @@ def main():
         if sid not in parts:
             print("no parts given for", sid, "- skipped")
             continue
-        s["gestures"], s["scroll"], s["keys"] = [], [], []
+        s["gestures"], s["touches"], s["scroll"], s["keys"] = [], [], [], []
         for task in ("taps", "swipes", "feed", "typing"):
             p = parts[sid].get(task) or {}
             s["gestures"] += p.get("gestures") or []
+            s["touches"] += p.get("touches") or []
             s["scroll"] += p.get("scroll") or []
             s["keys"] += p.get("keys") or []
         s["gestures"].sort(key=lambda g: g.get("t0", 0))

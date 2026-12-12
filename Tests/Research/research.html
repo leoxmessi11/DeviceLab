@@ -117,7 +117,7 @@ function env() {
 function fresh() {
   const id = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2)).slice(0, 12);
   return {id, device: DEV, mode: MODE || 'unspecified', declared: MODE || 'unspecified', startedAt: new Date().toISOString(), env: env(),
-    gestures: [], scroll: [], keys: [], steps: [], calib: null};
+    gestures: [], touches: [], scroll: [], keys: [], steps: [], calib: null};
 }
 S = fresh();
 
@@ -134,7 +134,7 @@ function onPointer(e) {
   const g = open.get(e.pointerId);
   if (!g) return;
   if (!e.isTrusted) g.trusted = false;
-  g.pts.push([r1(t - g.t0), r1(e.clientX), r1(e.clientY), Math.round(e.pressure * 100) / 100, r1(e.width), r1(e.height)]);
+  if (e.type !== 'pointercancel') g.pts.push([r1(t - g.t0), r1(e.clientX), r1(e.clientY), Math.round(e.pressure * 100) / 100, r1(e.width), r1(e.height)]);
   if (e.type === 'pointerup' || e.type === 'pointercancel') {
     g.end = e.type === 'pointerup' ? 'up' : 'cancel';
     open.delete(e.pointerId);
@@ -145,6 +145,16 @@ function onPointer(e) {
 ['pointerdown', 'pointermove', 'pointerup', 'pointercancel'].forEach(n => document.addEventListener(n, onPointer, {capture: true, passive: true}));
 // touch radius and force (iPhone reports these on Touch objects)
 document.addEventListener('touchstart', e => { const g = open.get([...open.keys()].pop()); const c = e.changedTouches[0]; if (g && c) g.touch = {rx: r1(c.radiusX || 0), ry: r1(c.radiusY || 0), force: Math.round((c.force || 0) * 1000) / 1000}; }, {capture: true, passive: true});
+let rawT = null;
+function onTouch(e) {
+  const c = e.changedTouches[0]; if (!c) return;
+  const t = now();
+  if (e.type === 'touchstart') { rawT = {task: step, trusted: e.isTrusted, t0: t, pts: [[0, r1(c.clientX), r1(c.clientY), Math.round((c.force || 0) * 1000) / 1000, r1(c.radiusX || 0), r1(c.radiusY || 0)]]}; return; }
+  if (!rawT) return;
+  rawT.pts.push([r1(t - rawT.t0), r1(c.clientX), r1(c.clientY), Math.round((c.force || 0) * 1000) / 1000, r1(c.radiusX || 0), r1(c.radiusY || 0)]);
+  if (e.type === 'touchend' || e.type === 'touchcancel') { S.touches.push(rawT); rawT = null; }
+}
+['touchstart', 'touchmove', 'touchend', 'touchcancel'].forEach(n => document.addEventListener(n, onTouch, {capture: true, passive: true}));
 $('feed').addEventListener('scroll', e => { S.scroll.push([now(), Math.round($('feed').scrollTop), e.isTrusted]); checkFeed(); }, {passive: true});
 $('typeIn').addEventListener('keydown', e => S.keys.push([now(), 'down', e.isTrusted, e.key && e.key.length === 1 ? 'char' : e.key]));
 $('typeIn').addEventListener('input', e => { S.keys.push([now(), 'input', e.isTrusted, e.inputType || '', $('typeIn').value.length]); $('typeNext').disabled = !$('typeIn').value.trim(); });
@@ -226,10 +236,10 @@ async function save(s) {
   }
   const d = await db();
   if (!d) throw new Error('no storage here (sign in to Claude to save)');
-  const head = Object.assign({}, s, {gestures: undefined, scroll: undefined, keys: undefined, parts: ['taps', 'swipes', 'feed', 'typing']});
+  const head = Object.assign({}, s, {gestures: undefined, touches: undefined, scroll: undefined, keys: undefined, parts: ['taps', 'swipes', 'feed', 'typing']});
   await d.doc('sessions/' + s.id).set(JSON.parse(JSON.stringify(head)));
   for (const p of ['taps', 'swipes', 'feed', 'typing'])
-    await d.doc('sessions/' + s.id + '/parts/' + p).set({gestures: s.gestures.filter(x => x.task === p), scroll: p === 'feed' ? s.scroll : [], keys: p === 'typing' ? s.keys : []});
+    await d.doc('sessions/' + s.id + '/parts/' + p).set({gestures: s.gestures.filter(x => x.task === p), touches: (s.touches || []).filter(x => x.task === p), scroll: p === 'feed' ? s.scroll : [], keys: p === 'typing' ? s.keys : []});
 }
 function tell(kind, data) {
   if (!MODE || window.claude) return;

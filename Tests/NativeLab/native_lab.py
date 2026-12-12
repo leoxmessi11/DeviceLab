@@ -1065,13 +1065,14 @@ class Device:
             # permission handling: a website asks for location; Android and Chrome each ask; the lab answers
             go("/compat/long")
             js("""window.__geo = null; navigator.geolocation.getCurrentPosition(p => window.__geo = {lat: p.coords.latitude, lon: p.coords.longitude},
-                  e => window.__geo = {error: e.code + ' ' + e.message}, {timeout: 40000}); return 1""")
+                  e => window.__geo = {error: e.code + ' ' + e.message}, {timeout: 45000, enableHighAccuracy: true, maximumAge: 0}); return 1""")
             answered = []
             t0 = time.time()
             while time.time() - t0 < 50 and not js("return window.__geo"):
                 # Chrome asks for the site, then Android asks for Chrome; buttons are found by their ids, which do not change with the language
                 answered += self.tap_ids(["permission_allow_foreground_only_button", "permission_allow_one_time_button", "permission_allow_button",
                                           "positive_button"], seconds=3)
+                self.adb("emu", "geo", "fix", str(self.p["lon"]), str(self.p["lat"]))   # the emulator's GPS sends a fix (test position)
                 time.sleep(1)
             geo = js("return window.__geo") or {}
             self.check("Compatibility: a website's location request goes through Chrome's and Android's own prompts",
@@ -1191,8 +1192,22 @@ class Device:
                 def to_screen(x, y):
                     return (m["ox"] + x / hv * m["vw"] * m["dpr"], m["oy"] + y / hh * m["vh"] * m["dpr"])
                 played = 0
+                feed_note = None
                 for task in ("taps", "swipes", "feed"):
                     gs = [g for g in src["gestures"] if g.get("task") == task]
+                    if task == "feed":
+                        gs = [g for g in src.get("touches") or [] if g.get("task") == "feed"]
+                        if not gs:
+                            # older recordings kept only the start of each scroll (the browser takes the finger over), so
+                            # the list is scrolled by the lab's own script here, and the session says so
+                            feed_note = "the recording has no full scroll paths: the list was scrolled by adb input swipe (scripted), not replayed"
+                            if self.research_wait_step(mode, "feed", 8):
+                                for _ in range(15):
+                                    if self.research_step(mode) != "feed":
+                                        break
+                                    a2, b2 = to_screen(hv * .5, hh * .8), to_screen(hv * .5, hh * .25)
+                                    self.sh("input swipe %d %d %d %d 250" % (a2[0], a2[1], b2[0], b2[1])); time.sleep(1.2)
+                            continue
                     if task in ("swipes", "feed") and not self.research_wait_step(mode, task, 8):
                         break
                     for rnd in range(3 if task == "feed" else 1):
@@ -1200,7 +1215,7 @@ class Device:
                             if self.research_step(mode) != task:
                                 break
                             path, prev = [], 0
-                            for pt in g["pts"]:
+                            for pt in [q for q in g["pts"] if q[1] or q[2]]:
                                 x, y = to_screen(pt[1], pt[2])
                                 path.append((x, y, max(1, pt[0] - prev))); prev = pt[0]
                             if len(path) == 1:
@@ -1219,12 +1234,14 @@ class Device:
                     self.sh("; ".join(cmds), timeout=120)
                     self.sh("input keyevent 66")
                 done[mode] = self.research_wait_step(mode, "done", 15)
-                self.data["research_replay"] = {"source_session": src.get("id"), "gestures_played": played,
+                self.data["research_replay"] = {"source_session": src.get("id"), "gestures_played": played, "feed": feed_note or "replayed from the recorded touch paths",
                                                 "note": "a person's recorded gestures, scaled to this screen and replayed with their timing; typing timing is approximate (each key is a separate command)"}
             except Exception as e:  # noqa: BLE001
                 done[mode] = "stopped: %s" % e
         time.sleep(3)
+        self.screenshot("research-last")
         self.sh("input keyevent 3")
+        self.data["research_steps"] = {m: [(e.get("t"), (e.get("data") or {}).get("step")) for e in self.research_events(m, "step")] for m in ("scripted", "simulated", "replay")}
         sessions = http(SITE + "/research/sessions?d=" + self.p["id"]) or []
         sessions = sessions if isinstance(sessions, list) else []
         self.data["research_sessions"] = sessions
@@ -1236,7 +1253,7 @@ class Device:
                 self.check("Research page session: " + what, "NOT TESTED", done.get(mode), row=R)
                 continue
             if not s:
-                self.check("Research page session: " + what, "FAIL", {"finished": done.get(mode)}, row=R)
+                self.check("Research page session: " + what, "FAIL", {"finished": done.get(mode), "page_steps": self.data["research_steps"].get(mode)}, row=R)
                 continue
             sm = s.get("summary") or {}
             trusted_ok = (sm.get("trusted", 0) <= 1) if mode == "simulated" else sm.get("trusted") == sm.get("gestures")
