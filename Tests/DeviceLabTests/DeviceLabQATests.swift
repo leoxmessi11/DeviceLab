@@ -277,7 +277,8 @@ final class DeviceLabQATests: XCTestCase {
         let newTab = runtime.newTab()
         newTab.open(Fixture.url("/page3"))
         let opened = await Env.wait(6) { newTab.urlText.contains("/page3") && !newTab.isLoading }
-        QA.expect("Interactivity", "Open a new tab", opened && runtime.tabs.count == before + 1 && runtime.activeTabID == newTab.id, "\(runtime.tabs.count) tabs")
+        QA.expect("Interactivity", "Open a new tab", opened && runtime.tabs.count == before + 1 && runtime.activeTabID == newTab.id,
+                  "\(runtime.tabs.count) tabs (before \(before)); new tab at '\(newTab.urlText)', still loading: \(newTab.isLoading), in front: \(runtime.activeTabID == newTab.id), error: \(newTab.lastError ?? "none")")
         runtime.closeTab(newTab.id)
         QA.expect("Interactivity", "Close a tab", runtime.tabs.count == before, "\(runtime.tabs.count) tabs")
         try await Env.load(id, "/form")
