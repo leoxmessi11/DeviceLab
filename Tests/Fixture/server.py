@@ -370,6 +370,22 @@ class Handler(BaseHTTPRequestHandler):
                     "<button id=btn type=button onclick=\"document.getElementById('state').textContent='clicked'\">Press me</button><p id=state>idle</p>"
                     f"<script>console.error('net-test console error'); fetch('/img.png?d={d}&via=fetch').catch(function () {{}});</script>")
             return self._send(200, page("Net test " + d, body))
+        if p == "/layout-test":
+            # A responsive page: two columns from 400 CSS px up, one column below. The page reports what the
+            # browser really laid out (its own measurements), so the website records the layout each device got.
+            tag = json.dumps(d)
+            body = ("<style>.grid{display:grid;grid-template-columns:1fr;gap:8px}.card{background:#e8eef7;padding:10px;border-radius:8px}"
+                    "@media (min-width:400px){.grid{grid-template-columns:1fr 1fr}}img.fluid{max-width:100%;height:auto;display:block}</style>"
+                    f"<h1>Layout test {html.escape(d)}</h1><div class=grid><div class=card id=c1>One</div><div class=card id=c2>Two</div></div>"
+                    "<img class=fluid src='/img.png?layout=1' width=1200 height=300 alt='wide picture'>"
+                    "<script>window.addEventListener('load', function () {"
+                    f" var d = {tag}; var a = document.getElementById('c1').getBoundingClientRect(), b = document.getElementById('c2').getBoundingClientRect();"
+                    " var o = {kind: 'layout', innerWidth: window.innerWidth, clientWidth: document.documentElement.clientWidth,"
+                    "   scrollWidth: document.documentElement.scrollWidth, dpr: window.devicePixelRatio, wide: matchMedia('(min-width: 400px)').matches,"
+                    "   columns: Math.abs(a.top - b.top) < 2 ? 2 : 1, imageWidth: Math.round(document.querySelector('img.fluid').getBoundingClientRect().width),"
+                    "   ua: navigator.userAgent};"
+                    " navigator.sendBeacon('/collect?d=' + encodeURIComponent(d), JSON.stringify(o)); });</script>")
+            return self._send(200, page("Layout test " + d, body))
         if p == "/touch-test":
             # For native-touch checks: every event the page sees is reported to this website, so the website
             # (not the tool that did the tapping) is the witness of what arrived and whether it was trusted.

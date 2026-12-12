@@ -740,6 +740,28 @@ final class Lab {
                pointerCoarseEverywhere ? touchLines.joined(separator: " | ")
                : "Genuine Chrome on the emulator reports: \(touchLines.joined(separator: " | ")). A physical phone's touchscreen is normally reported as a coarse pointer; the emulator's input device is not. Websites that choose their layout by (pointer: coarse) may behave differently here than on a handset. Verifying the handset value needs a physical phone.")
 
+        // Website compatibility at each profile's screen: a responsive page (two columns from 400 CSS px up) in every
+        // genuine Chrome. The page reports the layout the browser really made; the website records it.
+        var layoutsRight = !live.isEmpty, layoutLines: [String] = []
+        for member in live {
+            let tag = "layout\(member.number)"
+            if let url = URL(string: site + "/layout-test?d=\(tag)") { _ = try? await member.session?.open(url, timeout: 60) }
+            let report = (await siteResults(tag, wait: 20)).page ?? [:]
+            let spec = member.config.spec
+            let ratio = Double(Int((spec.devicePixelRatio * 160).rounded())) / 160
+            let want = Int((Double(spec.resolutionWidthPx) / ratio).rounded())
+            let inner = Int(JSONValue.double(report["innerWidth"]) ?? 0), scroll = Int(JSONValue.double(report["scrollWidth"]) ?? 0)
+            let client = Int(JSONValue.double(report["clientWidth"]) ?? 0), columns = Int(JSONValue.double(report["columns"]) ?? 0)
+            let image = Int(JSONValue.double(report["imageWidth"]) ?? 0)
+            let wantColumns = want >= 400 ? 2 : 1
+            let right = abs(inner - want) <= 1 && columns == wantColumns && JSONValue.bool(report["wide"]) == (wantColumns == 2) && scroll <= client && image > 0 && image <= client
+            if !right { layoutsRight = false }
+            if let png = try? await member.session?.screenshotPNG() { try? png.write(to: URL(fileURLWithPath: "\(outDir)/fleet-D\(member.number)-layout.png")) }
+            layoutLines.append("D\(member.number) \(spec.name): width \(inner) CSS px (profile \(want)) → \(columns) column(s) (expected \(wantColumns)), page width \(scroll) of \(client) (no sideways scrolling: \(scroll <= client)), wide picture shrunk to \(image) px")
+        }
+        expect(area, "Website compatibility: the same responsive page lays out by each profile's width in the genuine Chrome", layoutsRight,
+               layoutLines.joined(separator: " | ") + ". Pictures: fleet-D2…D5-layout.png.", verified: "no: the browsers' own layout, reported by the page to the website")
+
         // Pictures and logs, one set per system.
         var files: [String] = []
         var allFiles = !live.isEmpty
