@@ -111,6 +111,7 @@ def features(s):
     f["tap_gap_ms_median"] = med(gaps)
     f["tap_gap_cv"] = cv(gaps)
     f["tap_gaps"] = gaps
+    f["tap_spots"] = [(x["pts"][-1][1] / vw, x["pts"][-1][2] / vh) for x in taps]
     f["contact_sizes"] = len({(p[4], p[5]) for x in g for p in x["pts"]})
     f["pressures"] = len({p[3] for x in g for p in x["pts"]})
     f["swipe_ms_median"] = med([x["pts"][-1][0] for x in swipes])
@@ -148,11 +149,14 @@ def matches_library(f, library):
                     break
         if f["swipe_shapes"] and same >= max(2, math.ceil(len(f["swipe_shapes"]) * 0.75)):
             why.append("%d of %d swipes have the same shape and length as swipes of session %s" % (same, len(f["swipe_shapes"]), lib_id))
-        a, b = f["tap_gaps"], lf["tap_gaps"]
-        if len(a) >= 5 and len(a) == len(b):
-            rel = st.mean(abs(x - y) / max(abs(y), 50) for x, y in zip(a, b))
-            if rel < 0.2:
-                why.append("the pauses between its %d taps follow session %s's within %.0f%% on average" % (len(a) + 1, lib_id, rel * 100))
+        # Rhythm alone is not enough: a person repeating the task keeps a steady rhythm too (seen in the recorded
+        # iPhone sessions). A replay also puts every tap on the same spot, to a fraction of a pixel.
+        pa, pb = f["tap_spots"], lf["tap_spots"]
+        if len(pa) >= 5 and len(pa) == len(pb):
+            d = [math.hypot(x[0] - y[0], x[1] - y[1]) for x, y in zip(pa, pb)]
+            near = sum(1 for v in d if v < 0.004)
+            if near >= math.ceil(len(d) * 0.75):
+                why.append("%d of its %d taps land on the same spot as in session %s (within 0.4%% of the screen)" % (near, len(d), lib_id))
         if len(why) > len(best[1]):
             best = (lib_id, why)
     return best
@@ -197,7 +201,7 @@ def analyse(sessions):
         rows.append({"id": s["id"], "device": s.get("device"), "declared": declared, "predicted": cls, "reasons": why,
                      "agrees": None if expect is None else expect == cls,
                      "browser": ((s.get("env") or {}).get("ua") or "")[:140], "viewport": (s.get("env") or {}).get("viewport"),
-                     "features": {k: (round(v, 3) if isinstance(v, float) else v) for k, v in f.items() if k not in ("swipe_shapes", "tap_gaps")}})
+                     "features": {k: (round(v, 3) if isinstance(v, float) else v) for k, v in f.items() if k not in ("swipe_shapes", "tap_gaps", "tap_spots")}})
     matrix = {d: {c: 0 for c in CLASSES} for d in sorted({r["declared"] for r in rows})}
     for r in rows:
         matrix[r["declared"]][r["predicted"]] += 1
