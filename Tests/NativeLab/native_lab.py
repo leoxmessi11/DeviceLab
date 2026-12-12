@@ -904,8 +904,15 @@ class Device:
             for name, f in steps:
                 self.times[name + "_start"] = time.time()
                 f()
+            if self.lab.start_tests_at:
+                # phones on separate machines: all start their in-app tests at one agreed clock time
+                wait = self.lab.start_tests_at - time.time()
+                self.times["waited_for_shared_start_s"] = round(max(0.0, wait), 1)
+                self.times["shared_start_at"] = self.lab.start_tests_at
+                if 0 < wait < 1500:
+                    time.sleep(wait)
             try:
-                # all phones start their in-app tests together, so they really run at the same time
+                # all phones on this machine start their in-app tests together, so they really run at the same time
                 self.lab.barrier.wait(timeout=1200)
             except threading.BrokenBarrierError:
                 pass
@@ -957,6 +964,7 @@ class Lab:
         else:
             self.devices = [Device(self, p, k) for k, p in enumerate(profiles[: a.count])]
         self.only = a.only
+        self.start_tests_at = a.start_tests_at
         self.barrier = threading.Barrier(len(self.devices))
         self.ui_slots = threading.Semaphore(2)
 
@@ -1101,6 +1109,7 @@ def main():
     ap.add_argument("--chromedriver", help="URL of a running ChromeDriver 113, e.g. http://127.0.0.1:9515")
     ap.add_argument("--device5", help="JSON to change device 5's profile")
     ap.add_argument("--only", help="run just this profile id on this machine (one machine per phone)")
+    ap.add_argument("--start-tests-at", type=float, help="clock time (seconds since 1970) at which every machine starts the in-app tests")
     ap.add_argument("--memory", type=int, default=1280, help="memory per emulator in MB")
     ap.add_argument("--cores", type=int, default=1, help="processor cores per emulator")
     ap.add_argument("--merge", nargs="+", help="combine the native-lab.json files of phones that ran on separate machines")

@@ -22,6 +22,7 @@ on:
 
 permissions:
   contents: write
+  actions: read   # to read when this run was created (the shared start time)
 
 jobs:
   phone:
@@ -96,7 +97,11 @@ jobs:
           # a record of memory and kernel messages every 20 s, to see what the machine went through
           ( while true; do { date -u +%T; free -m | sed -n 2,3p; uptime; sudo dmesg 2>/dev/null | tail -3; } >> out/machine-monitor.txt; sleep 20; done ) &
           echo $! > monitor.pid
-          timeout 3900 python3 app/Tests/NativeLab/native_lab.py --apk out/devicelab-probe.apk --out out --chromedriver http://127.0.0.1:9515 \
+          # one agreed clock time for the in-app tests on all five machines: 9 minutes after the run was created
+          CREATED=$(GH_TOKEN="${{ secrets.GITHUB_TOKEN }}" gh run view "$GITHUB_RUN_ID" -R "${{ github.repository }}" --json createdAt -q .createdAt)
+          START_AT=$(( $(date -d "$CREATED" +%s) + 540 ))
+          echo "run created $CREATED; in-app tests start at $(date -u -d @$START_AT +%T)" | tee out/shared-start.txt
+          timeout 3900 python3 app/Tests/NativeLab/native_lab.py --start-tests-at "$START_AT" --apk out/devicelab-probe.apk --out out --chromedriver http://127.0.0.1:9515 \
             --only "${{ matrix.device }}" --memory 4096 --cores 3 \
             > out/native-lab-console.txt 2>&1
           echo "$?" > out/native-lab-exit.txt
