@@ -1,0 +1,3 @@
+Building for debugging...
+[Pre-planning 1 / 37]
+[Planning deferred tasks]

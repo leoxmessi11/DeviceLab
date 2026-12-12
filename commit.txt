@@ -1,0 +1,1 @@
+887b7dd0ba7a905489ed55f07e97980425ce906d Lab: the page reports typed letters in automated runs; the lab checks them and retries typing once (recorded); test history for the last four runs
