@@ -1,0 +1,4470 @@
+[
+ {
+  "t": 1797102570.478792,
+  "method": "GET",
+  "path": "/health",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "curl/8.5.0",
+   "Accept": "*/*"
+  }
+ },
+ {
+  "t": 1797102999.16896,
+  "method": "GET",
+  "path": "/native/hello",
+  "query": {
+   "d": "device5",
+   "n": "0"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "X-DeviceLab-Test": "native-probe",
+   "User-Agent": "Dalvik/2.1.0 (Linux; U; Android 14; sdk_gphone64_x86_64 Build/UE1A.230829.050)",
+   "Host": "localhost:8765",
+   "Connection": "Keep-Alive",
+   "Accept-Encoding": "gzip"
+  }
+ },
+ {
+  "t": 1797102999.1816406,
+  "method": "GET",
+  "path": "/native/hello",
+  "query": {
+   "d": "device5",
+   "n": "1"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "X-DeviceLab-Test": "native-probe",
+   "User-Agent": "Dalvik/2.1.0 (Linux; U; Android 14; sdk_gphone64_x86_64 Build/UE1A.230829.050)",
+   "Host": "localhost:8765",
+   "Connection": "Keep-Alive",
+   "Accept-Encoding": "gzip"
+  }
+ },
+ {
+  "t": 1797102999.1943512,
+  "method": "GET",
+  "path": "/native/hello",
+  "query": {
+   "d": "device5",
+   "n": "2"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "X-DeviceLab-Test": "native-probe",
+   "User-Agent": "Dalvik/2.1.0 (Linux; U; Android 14; sdk_gphone64_x86_64 Build/UE1A.230829.050)",
+   "Host": "localhost:8765",
+   "Connection": "Keep-Alive",
+   "Accept-Encoding": "gzip"
+  }
+ },
+ {
+  "t": 1797102999.201491,
+  "method": "GET",
+  "path": "/native/hello",
+  "query": {
+   "d": "device5",
+   "n": "3"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "X-DeviceLab-Test": "native-probe",
+   "User-Agent": "Dalvik/2.1.0 (Linux; U; Android 14; sdk_gphone64_x86_64 Build/UE1A.230829.050)",
+   "Host": "localhost:8765",
+   "Connection": "Keep-Alive",
+   "Accept-Encoding": "gzip"
+  }
+ },
+ {
+  "t": 1797102999.20662,
+  "method": "GET",
+  "path": "/native/hello",
+  "query": {
+   "d": "device5",
+   "n": "4"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "X-DeviceLab-Test": "native-probe",
+   "User-Agent": "Dalvik/2.1.0 (Linux; U; Android 14; sdk_gphone64_x86_64 Build/UE1A.230829.050)",
+   "Host": "localhost:8765",
+   "Connection": "Keep-Alive",
+   "Accept-Encoding": "gzip"
+  }
+ },
+ {
+  "t": 1797103013.0727258,
+  "method": "POST",
+  "path": "/native/report",
+  "query": {
+   "d": "device5"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Content-Type": "application/json",
+   "X-DeviceLab-Test": "native-probe",
+   "User-Agent": "Dalvik/2.1.0 (Linux; U; Android 14; sdk_gphone64_x86_64 Build/UE1A.230829.050)",
+   "Host": "localhost:8765",
+   "Connection": "Keep-Alive",
+   "Accept-Encoding": "gzip",
+   "Content-Length": "12044"
+  }
+ },
+ {
+  "t": 1797103312.019319,
+  "method": "GET",
+  "path": "/inspect",
+  "query": {
+   "d": "device5-chrome"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "none",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "de-DE,de;q=0.9,en-US;q=0.8,en;q=0.7"
+  }
+ },
+ {
+  "t": 1797103312.1803796,
+  "method": "POST",
+  "path": "/collect",
+  "query": {
+   "d": "device5-chrome",
+   "kind": "lifecycle"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "97",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/inspect?d=device5-chrome",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "de-DE,de;q=0.9,en-US;q=0.8,en;q=0.7"
+  },
+  "body": "{\"d\":\"device5-chrome\",\"kind\":\"lifecycle\",\"at\":1797103311934,\"event\":\"pageshow\",\"persisted\":false}"
+ },
+ {
+  "t": 1797103312.2509573,
+  "method": "POST",
+  "path": "/collect",
+  "query": {
+   "d": "device5-chrome",
+   "kind": "lifecycle"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "76",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/inspect?d=device5-chrome",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "de-DE,de;q=0.9,en-US;q=0.8,en;q=0.7"
+  },
+  "body": "{\"d\":\"device5-chrome\",\"kind\":\"lifecycle\",\"at\":1797103311940,\"event\":\"focus\"}"
+ },
+ {
+  "t": 1797103312.251606,
+  "method": "POST",
+  "path": "/collect",
+  "query": {
+   "d": "device5-chrome",
+   "kind": "lifecycle"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "76",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/inspect?d=device5-chrome",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "de-DE,de;q=0.9,en-US;q=0.8,en;q=0.7"
+  },
+  "body": "{\"d\":\"device5-chrome\",\"kind\":\"lifecycle\",\"at\":1797103311935,\"event\":\"focus\"}"
+ },
+ {
+  "t": 1797103313.512657,
+  "method": "GET",
+  "path": "/favicon.ico",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Accept": "image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "no-cors",
+   "Sec-Fetch-Dest": "image",
+   "Referer": "http://localhost:8765/inspect?d=device5-chrome",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "de-DE,de;q=0.9,en-US;q=0.8,en;q=0.7"
+  }
+ },
+ {
+  "t": 1797103313.5435712,
+  "method": "GET",
+  "path": "/sw.js",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Cache-Control": "max-age=0",
+   "Accept": "*/*",
+   "Service-Worker": "script",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "same-origin",
+   "Sec-Fetch-Dest": "serviceworker",
+   "Referer": "http://localhost:8765/inspect?d=device5-chrome",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "de-DE,de;q=0.9,en-US;q=0.8,en;q=0.7",
+   "Cookie": "inspect_device5-chrome=v1797103313308"
+  }
+ },
+ {
+  "t": 1797103316.2606897,
+  "method": "POST",
+  "path": "/collect",
+  "query": {
+   "d": "device5-chrome",
+   "kind": "lifecycle"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "75",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/inspect?d=device5-chrome",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "de-DE,de;q=0.9,en-US;q=0.8,en;q=0.7",
+   "Cookie": "inspect_device5-chrome=v1797103313308; inspect_first=1797103313354"
+  },
+  "body": "{\"d\":\"device5-chrome\",\"kind\":\"lifecycle\",\"at\":1797103316051,\"event\":\"blur\"}"
+ },
+ {
+  "t": 1797103321.2627666,
+  "method": "POST",
+  "path": "/collect",
+  "query": {
+   "d": "device5-chrome",
+   "kind": "inspect"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "4626",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/inspect?d=device5-chrome",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "de-DE,de;q=0.9,en-US;q=0.8,en;q=0.7",
+   "Cookie": "inspect_device5-chrome=v1797103313308; inspect_first=1797103313354"
+  }
+ },
+ {
+  "t": 1797103322.6061912,
+  "method": "POST",
+  "path": "/collect",
+  "query": {
+   "d": "device5-chrome",
+   "kind": "scroll"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "135",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/inspect?d=device5-chrome",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "de-DE,de;q=0.9,en-US;q=0.8,en;q=0.7",
+   "Cookie": "inspect_device5-chrome=v1797103313308; inspect_first=1797103313354"
+  },
+  "body": "{\"d\":\"device5-chrome\",\"kind\":\"scroll\",\"at\":1797103322397,\"events\":1,\"distancePx\":18.285715103149414,\"direction\":\"down\",\"speedPxPerS\":2}"
+ },
+ {
+  "t": 1797103322.9613338,
+  "method": "POST",
+  "path": "/collect",
+  "query": {
+   "d": "device5-chrome",
+   "kind": "lifecycle"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "76",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/inspect?d=device5-chrome",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "de-DE,de;q=0.9,en-US;q=0.8,en;q=0.7",
+   "Cookie": "inspect_device5-chrome=v1797103313308; inspect_first=1797103313354"
+  },
+  "body": "{\"d\":\"device5-chrome\",\"kind\":\"lifecycle\",\"at\":1797103322753,\"event\":\"focus\"}"
+ },
+ {
+  "t": 1797103323.5290043,
+  "method": "POST",
+  "path": "/collect",
+  "query": {
+   "d": "device5-chrome",
+   "kind": "interaction"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "299",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/inspect?d=device5-chrome",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "de-DE,de;q=0.9,en-US;q=0.8,en;q=0.7",
+   "Cookie": "inspect_device5-chrome=v1797103313308; inspect_first=1797103313354"
+  },
+  "body": "{\"d\":\"device5-chrome\",\"kind\":\"interaction\",\"at\":1797103323320,\"gesture\":{\"n\":1,\"type\":\"touch\",\"isTrusted\":true,\"origin\":\"automation\",\"webdriver\":true,\"points\":[[46,393,0,0.5],[366,413,42000,0.5]],\"durationMs\":557000,\"kind\":\"swipe right\",\"pathPx\":321,\"straightPx\":321,\"speedPxPerS\":1,\"pointCount\":2}}"
+ },
+ {
+  "t": 1797103325.0497673,
+  "method": "POST",
+  "path": "/collect",
+  "query": {
+   "d": "device5-chrome",
+   "kind": "interaction"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "402",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/inspect?d=device5-chrome",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "de-DE,de;q=0.9,en-US;q=0.8,en;q=0.7",
+   "Cookie": "inspect_device5-chrome=v1797103313308; inspect_first=1797103313354"
+  },
+  "body": "{\"d\":\"device5-chrome\",\"kind\":\"interaction\",\"at\":1797103324835,\"gesture\":{\"n\":2,\"type\":\"touch\",\"isTrusted\":false,\"origin\":\"simulated\",\"webdriver\":true,\"points\":[[36,393,0,0.5],[56,393,0,0.5],[76,393,0,0.5],[96,393,0,0.5],[116,393,0,0.5],[136,393,0,0.5],[156,393,0,0.5],[176,393,0,0.5],[196,393,0,0.5]],\"durationMs\":0,\"kind\":\"swipe right\",\"pathPx\":160,\"straightPx\":160,\"speedPxPerS\":null,\"pointCount\":9}}"
+ },
+ {
+  "t": 1797103329.7182689,
+  "method": "POST",
+  "path": "/collect",
+  "query": {
+   "d": "device5-chrome",
+   "kind": "typing"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "138",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/inspect?d=device5-chrome",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "de-DE,de;q=0.9,en-US;q=0.8,en;q=0.7",
+   "Cookie": "inspect_device5-chrome=v1797103313308; inspect_first=1797103313354"
+  },
+  "body": "{\"d\":\"device5-chrome\",\"kind\":\"typing\",\"at\":1797103329486,\"keys\":9,\"trusted\":9,\"gapsMs\":[16,16,0,0,5,0,0,0],\"meanGapMs\":5,\"webdriver\":true}"
+ },
+ {
+  "t": 1797103330.1379042,
+  "method": "POST",
+  "path": "/collect",
+  "query": {
+   "d": "device5-chrome",
+   "kind": "scroll"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "135",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/inspect?d=device5-chrome",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "de-DE,de;q=0.9,en-US;q=0.8,en;q=0.7",
+   "Cookie": "inspect_device5-chrome=v1797103313308; inspect_first=1797103313354"
+  },
+  "body": "{\"d\":\"device5-chrome\",\"kind\":\"scroll\",\"at\":1797103329893,\"events\":1,\"distancePx\":95.61904716491699,\"direction\":\"down\",\"speedPxPerS\":13}"
+ },
+ {
+  "t": 1797103332.3616405,
+  "method": "POST",
+  "path": "/collect",
+  "query": {
+   "d": "device5-chrome",
+   "kind": "lifecycle"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "88",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/inspect?d=device5-chrome",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "de-DE,de;q=0.9,en-US;q=0.8,en;q=0.7",
+   "Cookie": "inspect_device5-chrome=v1797103313308; inspect_first=1797103313354"
+  },
+  "body": "{\"d\":\"device5-chrome\",\"kind\":\"lifecycle\",\"at\":1797103332141,\"event\":\"visibility hidden\"}"
+ },
+ {
+  "t": 1797103333.5756805,
+  "method": "POST",
+  "path": "/collect",
+  "query": {
+   "d": "device5-chrome",
+   "kind": "lifecycle"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "89",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/inspect?d=device5-chrome",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "de-DE,de;q=0.9,en-US;q=0.8,en;q=0.7",
+   "Cookie": "inspect_device5-chrome=v1797103313308; inspect_first=1797103313354"
+  },
+  "body": "{\"d\":\"device5-chrome\",\"kind\":\"lifecycle\",\"at\":1797103333360,\"event\":\"visibility visible\"}"
+ },
+ {
+  "t": 1797103336.5540621,
+  "method": "GET",
+  "path": "/report",
+  "query": {
+   "d": "device5-chrome"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103340.1816266,
+  "method": "GET",
+  "path": "/register",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "none",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "de-DE,de;q=0.9,en-US;q=0.8,en;q=0.7"
+  }
+ },
+ {
+  "t": 1797103340.330679,
+  "method": "GET",
+  "path": "/favicon.ico",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Accept": "image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "no-cors",
+   "Sec-Fetch-Dest": "image",
+   "Referer": "http://localhost:8765/register",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "de-DE,de;q=0.9,en-US;q=0.8,en;q=0.7"
+  }
+ },
+ {
+  "t": 1797103341.8030133,
+  "method": "POST",
+  "path": "/register",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "40",
+   "Cache-Control": "max-age=0",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "Origin": "http://localhost:8765",
+   "Content-Type": "application/x-www-form-urlencoded",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Referer": "http://localhost:8765/register",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "de-DE,de;q=0.9,en-US;q=0.8,en;q=0.7"
+  },
+  "body": "username=lab-device5&password=pw-device5"
+ },
+ {
+  "t": 1797103343.3971162,
+  "method": "GET",
+  "path": "/login",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "none",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "de-DE,de;q=0.9,en-US;q=0.8,en;q=0.7",
+   "Cookie": "sid=afcbd2fd877e00bbd36effc3"
+  }
+ },
+ {
+  "t": 1797103344.887823,
+  "method": "POST",
+  "path": "/login",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "35",
+   "Cache-Control": "max-age=0",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "Origin": "http://localhost:8765",
+   "Content-Type": "application/x-www-form-urlencoded",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Referer": "http://localhost:8765/login",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "de-DE,de;q=0.9,en-US;q=0.8,en;q=0.7",
+   "Cookie": "sid=afcbd2fd877e00bbd36effc3"
+  },
+  "body": "username=lab-device5&password=wrong"
+ },
+ {
+  "t": 1797103346.4697137,
+  "method": "GET",
+  "path": "/login",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "none",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "de-DE,de;q=0.9,en-US;q=0.8,en;q=0.7",
+   "Cookie": "sid=afcbd2fd877e00bbd36effc3"
+  }
+ },
+ {
+  "t": 1797103347.9536552,
+  "method": "POST",
+  "path": "/login",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "40",
+   "Cache-Control": "max-age=0",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "Origin": "http://localhost:8765",
+   "Content-Type": "application/x-www-form-urlencoded",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Referer": "http://localhost:8765/login",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "de-DE,de;q=0.9,en-US;q=0.8,en;q=0.7",
+   "Cookie": "sid=afcbd2fd877e00bbd36effc3"
+  },
+  "body": "username=lab-device5&password=pw-device5"
+ },
+ {
+  "t": 1797103349.6323323,
+  "method": "GET",
+  "path": "/page2",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "none",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "de-DE,de;q=0.9,en-US;q=0.8,en;q=0.7",
+   "Cookie": "sid=7b0ba3f0e843d84803ccf8b3"
+  }
+ },
+ {
+  "t": 1797103350.730529,
+  "method": "GET",
+  "path": "/account",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "none",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "de-DE,de;q=0.9,en-US;q=0.8,en;q=0.7",
+   "Cookie": "sid=7b0ba3f0e843d84803ccf8b3"
+  }
+ },
+ {
+  "t": 1797103351.9204483,
+  "method": "GET",
+  "path": "/account",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Cache-Control": "max-age=0",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "none",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "de-DE,de;q=0.9,en-US;q=0.8,en;q=0.7",
+   "Cookie": "sid=7b0ba3f0e843d84803ccf8b3"
+  }
+ },
+ {
+  "t": 1797103353.4312506,
+  "method": "POST",
+  "path": "/account",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "23",
+   "Cache-Control": "max-age=0",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "Origin": "http://localhost:8765",
+   "Content-Type": "application/x-www-form-urlencoded",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Referer": "http://localhost:8765/account",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "de-DE,de;q=0.9,en-US;q=0.8,en;q=0.7",
+   "Cookie": "sid=7b0ba3f0e843d84803ccf8b3"
+  },
+  "body": "display=Display+device5"
+ },
+ {
+  "t": 1797103355.0663347,
+  "method": "GET",
+  "path": "/account",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "none",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "de-DE,de;q=0.9,en-US;q=0.8,en;q=0.7",
+   "Cookie": "sid=7b0ba3f0e843d84803ccf8b3"
+  }
+ },
+ {
+  "t": 1797103356.4140296,
+  "method": "POST",
+  "path": "/logout",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "0",
+   "Cache-Control": "max-age=0",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "Origin": "http://localhost:8765",
+   "Content-Type": "application/x-www-form-urlencoded",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Referer": "http://localhost:8765/account",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "de-DE,de;q=0.9,en-US;q=0.8,en;q=0.7",
+   "Cookie": "sid=7b0ba3f0e843d84803ccf8b3"
+  },
+  "body": ""
+ },
+ {
+  "t": 1797103358.0589445,
+  "method": "GET",
+  "path": "/account",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "none",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "de-DE,de;q=0.9,en-US;q=0.8,en;q=0.7"
+  }
+ },
+ {
+  "t": 1797103359.2144802,
+  "method": "GET",
+  "path": "/links",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "none",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "de-DE,de;q=0.9,en-US;q=0.8,en;q=0.7"
+  }
+ },
+ {
+  "t": 1797103360.621924,
+  "method": "GET",
+  "path": "/page2",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Referer": "http://localhost:8765/links",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "de-DE,de;q=0.9,en-US;q=0.8,en;q=0.7"
+  }
+ },
+ {
+  "t": 1797103362.3537655,
+  "method": "GET",
+  "path": "/links",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "none",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "de-DE,de;q=0.9,en-US;q=0.8,en;q=0.7"
+  }
+ },
+ {
+  "t": 1797103364.0002575,
+  "method": "GET",
+  "path": "/page2",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-Dest": "document",
+   "Referer": "http://localhost:8765/links",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "de-DE,de;q=0.9,en-US;q=0.8,en;q=0.7"
+  }
+ },
+ {
+  "t": 1797103365.6401224,
+  "method": "GET",
+  "path": "/page2",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Cache-Control": "max-age=0",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Referer": "http://localhost:8765/links",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "de-DE,de;q=0.9,en-US;q=0.8,en;q=0.7"
+  }
+ },
+ {
+  "t": 1797103367.3209896,
+  "method": "GET",
+  "path": "/compat/long",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "none",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "de-DE,de;q=0.9,en-US;q=0.8,en;q=0.7"
+  }
+ },
+ {
+  "t": 1797103373.9657648,
+  "method": "GET",
+  "path": "/compat/video",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "none",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "de-DE,de;q=0.9,en-US;q=0.8,en;q=0.7"
+  }
+ },
+ {
+  "t": 1797103374.1707332,
+  "method": "GET",
+  "path": "/media/clip.mp4",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "Accept-Encoding": "identity;q=1, *;q=0",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Accept": "*/*",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "no-cors",
+   "Sec-Fetch-Dest": "video",
+   "Referer": "http://localhost:8765/compat/video",
+   "Accept-Language": "de-DE,de;q=0.9,en-US;q=0.8,en;q=0.7",
+   "Range": "bytes=0-"
+  }
+ },
+ {
+  "t": 1797103381.0232122,
+  "method": "GET",
+  "path": "/health",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Accept": "*/*",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/compat/video",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "de-DE,de;q=0.9,en-US;q=0.8,en;q=0.7"
+  }
+ },
+ {
+  "t": 1797103381.315729,
+  "method": "POST",
+  "path": "/collect",
+  "query": {
+   "d": "device5-compat"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "12",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/compat/video",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "de-DE,de;q=0.9,en-US;q=0.8,en;q=0.7"
+  },
+  "body": "{\"compat\":1}"
+ },
+ {
+  "t": 1797103381.737386,
+  "method": "GET",
+  "path": "/compat/long",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "none",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-User": "?1",
+   "Sec-Fetch-Dest": "document",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "de-DE,de;q=0.9,en-US;q=0.8,en;q=0.7"
+  }
+ },
+ {
+  "t": 1797103395.3069015,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103396.6980476,
+  "method": "GET",
+  "path": "/research",
+  "query": {
+   "d": "device5",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "cross-site",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-Dest": "document",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "de-DE,de;q=0.9,en-US;q=0.8,en;q=0.7"
+  }
+ },
+ {
+  "t": 1797103397.212242,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "device5",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "48",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=device5&mode=scripted",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "de-DE,de;q=0.9,en-US;q=0.8,en;q=0.7"
+  },
+  "body": "{\"kind\":\"step\",\"t\":20.1,\"data\":{\"step\":\"intro\"}}"
+ },
+ {
+  "t": 1797103397.4026806,
+  "method": "GET",
+  "path": "/favicon.ico",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Accept": "image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "no-cors",
+   "Sec-Fetch-Dest": "image",
+   "Referer": "http://localhost:8765/research?d=device5&mode=scripted",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "de-DE,de;q=0.9,en-US;q=0.8,en;q=0.7"
+  }
+ },
+ {
+  "t": 1797103402.5494897,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103404.570835,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103404.5742986,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "device5",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "86",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=device5&mode=scripted",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "de-DE,de;q=0.9,en-US;q=0.8,en;q=0.7"
+  },
+  "body": "{\"kind\":\"calib\",\"t\":7381.8,\"data\":{\"x\":205.7,\"y\":352.4,\"dpr\":2.625,\"vw\":412,\"vh\":786}}"
+ },
+ {
+  "t": 1797103404.5746975,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "device5",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "49",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=device5&mode=scripted",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "de-DE,de;q=0.9,en-US;q=0.8,en;q=0.7"
+  },
+  "body": "{\"kind\":\"step\",\"t\":7383.5,\"data\":{\"step\":\"taps\"}}"
+ },
+ {
+  "t": 1797103405.5720782,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103405.5728314,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103409.9285045,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "device5",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "52",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=device5&mode=scripted",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "de-DE,de;q=0.9,en-US;q=0.8,en;q=0.7"
+  },
+  "body": "{\"kind\":\"step\",\"t\":12737.4,\"data\":{\"step\":\"swipes\"}}"
+ },
+ {
+  "t": 1797103410.5290248,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103410.529739,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103414.4684548,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "device5",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "50",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=device5&mode=scripted",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "de-DE,de;q=0.9,en-US;q=0.8,en;q=0.7"
+  },
+  "body": "{\"kind\":\"step\",\"t\":17279.6,\"data\":{\"step\":\"feed\"}}"
+ },
+ {
+  "t": 1797103415.0012918,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103415.0020266,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103415.002622,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103416.5076709,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103418.0596683,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103419.5816638,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103420.1467183,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "device5",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "85",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=device5&mode=scripted",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "de-DE,de;q=0.9,en-US;q=0.8,en;q=0.7"
+  },
+  "body": "{\"kind\":\"layout\",\"t\":22918.1,\"data\":{\"input\":[206.09524536132812,399.5892868041992]}}"
+ },
+ {
+  "t": 1797103420.147278,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "device5",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "52",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=device5&mode=scripted",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "de-DE,de;q=0.9,en-US;q=0.8,en;q=0.7"
+  },
+  "body": "{\"kind\":\"step\",\"t\":22914.7,\"data\":{\"step\":\"typing\"}}"
+ },
+ {
+  "t": 1797103421.0975587,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103421.098219,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103421.0987573,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103427.2877061,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103427.7913203,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103428.2924345,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103428.7936106,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103429.294783,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103429.7959306,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103430.297048,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103430.7982552,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103431.2993736,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103431.8005934,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103432.3017366,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103432.802833,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103433.3039782,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103433.8051016,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103434.3062634,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103434.8074884,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103435.3086293,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103435.8097262,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103436.3108294,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103436.8119671,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103437.3130736,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103437.8142314,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103438.3153033,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103438.816411,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103439.3175704,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103439.8189156,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103440.320041,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103440.8211925,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103441.3223226,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103441.8235495,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103442.324725,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103446.0957344,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103447.2669451,
+  "method": "GET",
+  "path": "/research",
+  "query": {
+   "d": "device5",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "cross-site",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-Dest": "document",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "de-DE,de;q=0.9,en-US;q=0.8,en;q=0.7"
+  }
+ },
+ {
+  "t": 1797103447.4629903,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "device5",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "48",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=device5&mode=simulated",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "de-DE,de;q=0.9,en-US;q=0.8,en;q=0.7"
+  },
+  "body": "{\"kind\":\"step\",\"t\":65.7,\"data\":{\"step\":\"intro\"}}"
+ },
+ {
+  "t": 1797103447.5472193,
+  "method": "GET",
+  "path": "/favicon.ico",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Accept": "image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "no-cors",
+   "Sec-Fetch-Dest": "image",
+   "Referer": "http://localhost:8765/research?d=device5&mode=simulated",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "de-DE,de;q=0.9,en-US;q=0.8,en;q=0.7"
+  }
+ },
+ {
+  "t": 1797103453.3450038,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103455.3649755,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103455.3669536,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "device5",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "84",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=device5&mode=simulated",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "de-DE,de;q=0.9,en-US;q=0.8,en;q=0.7"
+  },
+  "body": "{\"kind\":\"calib\",\"t\":8023,\"data\":{\"x\":205.7,\"y\":352.4,\"dpr\":2.625,\"vw\":412,\"vh\":786}}"
+ },
+ {
+  "t": 1797103455.367256,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "device5",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "49",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=device5&mode=simulated",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "de-DE,de;q=0.9,en-US;q=0.8,en;q=0.7"
+  },
+  "body": "{\"kind\":\"step\",\"t\":8024.6,\"data\":{\"step\":\"taps\"}}"
+ },
+ {
+  "t": 1797103456.3665924,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103456.367269,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103456.3678498,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103456.8688867,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103457.369959,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103457.8710938,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103458.3722281,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103458.87335,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103459.3744748,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103459.5331752,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "device5",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "52",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=device5&mode=simulated",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "de-DE,de;q=0.9,en-US;q=0.8,en;q=0.7"
+  },
+  "body": "{\"kind\":\"step\",\"t\":12189.8,\"data\":{\"step\":\"swipes\"}}"
+ },
+ {
+  "t": 1797103459.8755662,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103460.3797264,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103460.8815756,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103461.3829153,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103461.8841708,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103462.3852184,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103462.8863015,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103462.996267,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "device5",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "50",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=device5&mode=simulated",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "de-DE,de;q=0.9,en-US;q=0.8,en;q=0.7"
+  },
+  "body": "{\"kind\":\"step\",\"t\":15653.6,\"data\":{\"step\":\"feed\"}}"
+ },
+ {
+  "t": 1797103463.3892798,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103463.8947232,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103464.39844,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103464.89984,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103464.9866738,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "device5",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "52",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=device5&mode=simulated",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "de-DE,de;q=0.9,en-US;q=0.8,en;q=0.7"
+  },
+  "body": "{\"kind\":\"step\",\"t\":17636.9,\"data\":{\"step\":\"typing\"}}"
+ },
+ {
+  "t": 1797103464.994572,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "device5",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "85",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=device5&mode=simulated",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "de-DE,de;q=0.9,en-US;q=0.8,en;q=0.7"
+  },
+  "body": "{\"kind\":\"layout\",\"t\":17647.6,\"data\":{\"input\":[206.09524536132812,371.5892868041992]}}"
+ },
+ {
+  "t": 1797103465.4045281,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103465.9209309,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103466.42373,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103466.9296892,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103467.4317098,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103467.5333388,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "device5",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "50",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=device5&mode=simulated",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "de-DE,de;q=0.9,en-US;q=0.8,en;q=0.7"
+  },
+  "body": "{\"kind\":\"step\",\"t\":20191.6,\"data\":{\"step\":\"done\"}}"
+ },
+ {
+  "t": 1797103467.5364041,
+  "method": "POST",
+  "path": "/research/save",
+  "query": {
+   "d": "device5",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "5746",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=device5&mode=simulated",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "de-DE,de;q=0.9,en-US;q=0.8,en;q=0.7"
+  }
+ },
+ {
+  "t": 1797103467.541262,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "device5",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "57",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=device5&mode=simulated",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "de-DE,de;q=0.9,en-US;q=0.8,en;q=0.7"
+  },
+  "body": "{\"kind\":\"saved\",\"t\":20199.4,\"data\":{\"id\":\"1b4985b1-65b\"}}"
+ },
+ {
+  "t": 1797103467.9328752,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103467.933988,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103471.2787752,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103472.5024924,
+  "method": "GET",
+  "path": "/research",
+  "query": {
+   "d": "device5",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Upgrade-Insecure-Requests": "1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+   "Sec-Fetch-Site": "cross-site",
+   "Sec-Fetch-Mode": "navigate",
+   "Sec-Fetch-Dest": "document",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "de-DE,de;q=0.9,en-US;q=0.8,en;q=0.7"
+  }
+ },
+ {
+  "t": 1797103472.6283836,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "device5",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "48",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=device5&mode=replay",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "de-DE,de;q=0.9,en-US;q=0.8,en;q=0.7"
+  },
+  "body": "{\"kind\":\"step\",\"t\":17.7,\"data\":{\"step\":\"intro\"}}"
+ },
+ {
+  "t": 1797103473.001308,
+  "method": "GET",
+  "path": "/favicon.ico",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "sec-ch-ua-platform": "\"Android\"",
+   "Accept": "image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "no-cors",
+   "Sec-Fetch-Dest": "image",
+   "Referer": "http://localhost:8765/research?d=device5&mode=replay",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "de-DE,de;q=0.9,en-US;q=0.8,en;q=0.7"
+  }
+ },
+ {
+  "t": 1797103478.023686,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103480.0433583,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103480.0453548,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "device5",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "86",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=device5&mode=replay",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "de-DE,de;q=0.9,en-US;q=0.8,en;q=0.7"
+  },
+  "body": "{\"kind\":\"calib\",\"t\":7432.9,\"data\":{\"x\":205.7,\"y\":352.4,\"dpr\":2.625,\"vw\":412,\"vh\":786}}"
+ },
+ {
+  "t": 1797103480.0457296,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "device5",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "49",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=device5&mode=replay",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "de-DE,de;q=0.9,en-US;q=0.8,en;q=0.7"
+  },
+  "body": "{\"kind\":\"step\",\"t\":7433.9,\"data\":{\"step\":\"taps\"}}"
+ },
+ {
+  "t": 1797103481.0448222,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103481.0454686,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103481.2789955,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103482.2342346,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103483.0707824,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103483.903759,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103484.8537858,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103486.035547,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103486.7998397,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103487.9000788,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103488.6111865,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "device5",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "52",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=device5&mode=replay",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "de-DE,de;q=0.9,en-US;q=0.8,en;q=0.7"
+  },
+  "body": "{\"kind\":\"step\",\"t\":16000.4,\"data\":{\"step\":\"swipes\"}}"
+ },
+ {
+  "t": 1797103489.1296866,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103489.1304562,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103489.1311886,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103490.4871821,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103491.6994767,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103492.8802538,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103493.9990077,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103494.0469105,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "device5",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "48",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=device5&mode=replay",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "de-DE,de;q=0.9,en-US;q=0.8,en;q=0.7"
+  },
+  "body": "{\"kind\":\"step\",\"t\":21433,\"data\":{\"step\":\"feed\"}}"
+ },
+ {
+  "t": 1797103495.4001377,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103495.4007804,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103495.4012678,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103496.8936806,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103498.410275,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103499.956647,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103500.4127727,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "device5",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "52",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=device5&mode=replay",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "de-DE,de;q=0.9,en-US;q=0.8,en;q=0.7"
+  },
+  "body": "{\"kind\":\"step\",\"t\":27789.5,\"data\":{\"step\":\"typing\"}}"
+ },
+ {
+  "t": 1797103500.4135864,
+  "method": "POST",
+  "path": "/research/event",
+  "query": {
+   "d": "device5",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "localhost:8765",
+   "Connection": "keep-alive",
+   "Content-Length": "85",
+   "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+   "sec-ch-ua-platform": "\"Android\"",
+   "sec-ch-ua-mobile": "?1",
+   "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+   "content-type": "application/json",
+   "Accept": "*/*",
+   "Origin": "http://localhost:8765",
+   "Sec-Fetch-Site": "same-origin",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "Referer": "http://localhost:8765/research?d=device5&mode=replay",
+   "Accept-Encoding": "gzip, deflate, br",
+   "Accept-Language": "de-DE,de;q=0.9,en-US;q=0.8,en;q=0.7"
+  },
+  "body": "{\"kind\":\"layout\",\"t\":27795.7,\"data\":{\"input\":[206.09524536132812,399.5892868041992]}}"
+ },
+ {
+  "t": 1797103501.496306,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103501.4973128,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103501.4981015,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103517.482929,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103517.9842217,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103518.4853125,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103518.9865751,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103519.4877667,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103519.988979,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103520.4900885,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103520.991215,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103521.4923558,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103521.993494,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103522.4946299,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103522.9957683,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103523.4969208,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103523.9980662,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103524.4992332,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103525.000434,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103525.5015984,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103526.002935,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103526.5040572,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103527.005476,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103527.506726,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103528.007866,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103528.508999,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103529.010147,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103529.511325,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103530.0125072,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103530.513643,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103531.0147974,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103531.5159523,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103532.0170627,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103532.5181842,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103535.8590426,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "scripted"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103535.8599792,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "simulated"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103535.8607335,
+  "method": "GET",
+  "path": "/research/events",
+  "query": {
+   "d": "device5",
+   "mode": "replay"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103535.8614762,
+  "method": "GET",
+  "path": "/research/sessions",
+  "query": {
+   "d": "device5"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103535.8632216,
+  "method": "GET",
+  "path": "/report",
+  "query": {
+   "d": "device5"
+  },
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Accept-Encoding": "identity",
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "Python-urllib/3.12",
+   "Content-Type": "application/json",
+   "Connection": "close"
+  }
+ },
+ {
+  "t": 1797103542.0650365,
+  "method": "GET",
+  "path": "/native/all",
+  "query": {},
+  "client_ip": "127.0.0.1",
+  "headers": {
+   "Host": "127.0.0.1:8765",
+   "User-Agent": "curl/8.5.0",
+   "Accept": "*/*"
+  }
+ }
+]

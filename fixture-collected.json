@@ -1,0 +1,788 @@
+{
+ "device5-chrome": [
+  {
+   "d": "device5-chrome",
+   "kind": "lifecycle",
+   "at": 1797103311934,
+   "event": "pageshow",
+   "persisted": false,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "localhost:8765",
+     "Connection": "keep-alive",
+     "Content-Length": "97",
+     "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+     "sec-ch-ua-platform": "\"Android\"",
+     "sec-ch-ua-mobile": "?1",
+     "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+     "content-type": "application/json",
+     "Accept": "*/*",
+     "Origin": "http://localhost:8765",
+     "Sec-Fetch-Site": "same-origin",
+     "Sec-Fetch-Mode": "cors",
+     "Sec-Fetch-Dest": "empty",
+     "Referer": "http://localhost:8765/inspect?d=device5-chrome",
+     "Accept-Encoding": "gzip, deflate, br",
+     "Accept-Language": "de-DE,de;q=0.9,en-US;q=0.8,en;q=0.7"
+    }
+   }
+  },
+  {
+   "d": "device5-chrome",
+   "kind": "lifecycle",
+   "at": 1797103311940,
+   "event": "focus",
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "localhost:8765",
+     "Connection": "keep-alive",
+     "Content-Length": "76",
+     "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+     "sec-ch-ua-platform": "\"Android\"",
+     "sec-ch-ua-mobile": "?1",
+     "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+     "content-type": "application/json",
+     "Accept": "*/*",
+     "Origin": "http://localhost:8765",
+     "Sec-Fetch-Site": "same-origin",
+     "Sec-Fetch-Mode": "cors",
+     "Sec-Fetch-Dest": "empty",
+     "Referer": "http://localhost:8765/inspect?d=device5-chrome",
+     "Accept-Encoding": "gzip, deflate, br",
+     "Accept-Language": "de-DE,de;q=0.9,en-US;q=0.8,en;q=0.7"
+    }
+   }
+  },
+  {
+   "d": "device5-chrome",
+   "kind": "lifecycle",
+   "at": 1797103311935,
+   "event": "focus",
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "localhost:8765",
+     "Connection": "keep-alive",
+     "Content-Length": "76",
+     "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+     "sec-ch-ua-platform": "\"Android\"",
+     "sec-ch-ua-mobile": "?1",
+     "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+     "content-type": "application/json",
+     "Accept": "*/*",
+     "Origin": "http://localhost:8765",
+     "Sec-Fetch-Site": "same-origin",
+     "Sec-Fetch-Mode": "cors",
+     "Sec-Fetch-Dest": "empty",
+     "Referer": "http://localhost:8765/inspect?d=device5-chrome",
+     "Accept-Encoding": "gzip, deflate, br",
+     "Accept-Language": "de-DE,de;q=0.9,en-US;q=0.8,en;q=0.7"
+    }
+   }
+  },
+  {
+   "d": "device5-chrome",
+   "kind": "lifecycle",
+   "at": 1797103316051,
+   "event": "blur",
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "localhost:8765",
+     "Connection": "keep-alive",
+     "Content-Length": "75",
+     "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+     "sec-ch-ua-platform": "\"Android\"",
+     "sec-ch-ua-mobile": "?1",
+     "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+     "content-type": "application/json",
+     "Accept": "*/*",
+     "Origin": "http://localhost:8765",
+     "Sec-Fetch-Site": "same-origin",
+     "Sec-Fetch-Mode": "cors",
+     "Sec-Fetch-Dest": "empty",
+     "Referer": "http://localhost:8765/inspect?d=device5-chrome",
+     "Accept-Encoding": "gzip, deflate, br",
+     "Accept-Language": "de-DE,de;q=0.9,en-US;q=0.8,en;q=0.7",
+     "Cookie": "inspect_device5-chrome=v1797103313308; inspect_first=1797103313354"
+    }
+   }
+  },
+  {
+   "d": "device5-chrome",
+   "kind": "inspect",
+   "at": 1797103321053,
+   "inspect": {
+    "href": "http://localhost:8765/inspect?d=device5-chrome",
+    "secureContext": true,
+    "browser": {
+     "userAgent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+     "appVersion": "5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+     "platform": "Linux x86_64",
+     "vendor": "Google Inc.",
+     "language": "de-DE",
+     "languages": [
+      "de-DE",
+      "de",
+      "en-US",
+      "en"
+     ],
+     "cookieEnabled": true,
+     "doNotTrack": null,
+     "webdriver": true,
+     "pdfViewerEnabled": false,
+     "hardwareConcurrency": 3,
+     "deviceMemory": 4,
+     "maxTouchPoints": 5,
+     "onLine": true,
+     "globalPrivacyControl": null,
+     "clientHints": {
+      "brands": [
+       {
+        "brand": "Google Chrome",
+        "version": "113"
+       },
+       {
+        "brand": "Chromium",
+        "version": "113"
+       },
+       {
+        "brand": "Not-A.Brand",
+        "version": "24"
+       }
+      ],
+      "mobile": true,
+      "platform": "Android"
+     },
+     "clientHintsHigh": {
+      "architecture": "",
+      "bitness": "",
+      "brands": [
+       {
+        "brand": "Google Chrome",
+        "version": "113"
+       },
+       {
+        "brand": "Chromium",
+        "version": "113"
+       },
+       {
+        "brand": "Not-A.Brand",
+        "version": "24"
+       }
+      ],
+      "fullVersionList": [
+       {
+        "brand": "Google Chrome",
+        "version": "113.0.5672.136"
+       },
+       {
+        "brand": "Chromium",
+        "version": "113.0.5672.136"
+       },
+       {
+        "brand": "Not-A.Brand",
+        "version": "24.0.0.0"
+       }
+      ],
+      "mobile": true,
+      "model": "sdk_gphone64_x86_64",
+      "platform": "Android",
+      "platformVersion": "14.0.0",
+      "wow64": false
+     },
+     "engine": "Blink",
+     "engineEvidence": {
+      "chromeObject": true,
+      "webkitCSS": false,
+      "mozCSS": false
+     },
+     "os": "Android 14"
+    },
+    "screen": {
+     "width": 412,
+     "height": 915,
+     "availWidth": 412,
+     "availHeight": 915,
+     "colorDepth": 24,
+     "devicePixelRatio": 2.625,
+     "innerWidth": 412,
+     "innerHeight": 786,
+     "orientation": "portrait-primary",
+     "pointer": "fine",
+     "hover": false,
+     "touchEvents": true,
+     "prefersDark": false,
+     "reducedMotion": true
+    },
+    "time": {
+     "timeZone": "Europe/Berlin",
+     "offsetMin": -60,
+     "locale": "de",
+     "date": "Sat Dec 12 2026 20:21:52 GMT+0100 (Mitteleurop\u00e4ische Normalzeit)"
+    },
+    "canvas": {
+     "hash": "d1984814f3d74b4072725205"
+    },
+    "webgl": {
+     "available": true,
+     "vendor": "WebKit",
+     "renderer": "WebKit WebGL",
+     "unmaskedVendor": "Google (Google Inc.)",
+     "unmaskedRenderer": "Android Emulator OpenGL ES Translator (Google SwiftShader)",
+     "version": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+     "extensions": 20,
+     "maxTexture": 4096
+    },
+    "audio": {
+     "available": true,
+     "sampleRate": 44100,
+     "sum": 172.671651,
+     "hash": "63e0ff3d499107a02f098bac"
+    },
+    "fonts": {
+     "found": [
+      "Arial",
+      "Helvetica",
+      "Times New Roman",
+      "Courier New",
+      "Georgia",
+      "Verdana"
+     ],
+     "tested": 14
+    },
+    "css": {
+     "grid": true,
+     "container": true,
+     "has": true,
+     "backdrop": true,
+     "subgrid": false,
+     "dvh": true,
+     "p3": false
+    },
+    "apis": {
+     "navigator": [
+      "serviceWorker",
+      "bluetooth",
+      "usb",
+      "xr",
+      "gpu",
+      "wakeLock",
+      "share",
+      "clipboard",
+      "credentials",
+      "storage",
+      "locks",
+      "mediaDevices",
+      "geolocation",
+      "permissions",
+      "getBattery",
+      "vibrate",
+      "connection",
+      "userActivation",
+      "virtualKeyboard",
+      "contacts"
+     ],
+     "missing": [
+      "serial",
+      "hid",
+      "nfc"
+     ],
+     "window": [
+      "PaymentRequest",
+      "Notification",
+      "DeviceMotionEvent",
+      "DeviceOrientationEvent",
+      "Accelerometer",
+      "Gyroscope",
+      "IdleDetector",
+      "BarcodeDetector",
+      "webkitSpeechRecognition",
+      "RTCPeerConnection",
+      "WebTransport",
+      "WebSocket"
+     ]
+    },
+    "storage": {
+     "cookieSet": true,
+     "allCookieNames": [
+      "inspect_device5-chrome"
+     ],
+     "localStorage": true,
+     "sessionStorage": true,
+     "indexedDB": "round trip ok",
+     "cacheAPI": "round trip ok",
+     "serviceWorker": "registered (scope http://localhost:8765/)",
+     "quotaMB": 3564,
+     "persisted": false,
+     "earlierVisitCookie": null
+    },
+    "permissions": {
+     "geolocation": "prompt",
+     "notifications": "prompt",
+     "camera": "prompt",
+     "microphone": "prompt",
+     "accelerometer": "granted",
+     "gyroscope": "granted",
+     "magnetometer": "granted",
+     "clipboard-read": "prompt",
+     "clipboard-write": "granted",
+     "persistent-storage": "prompt",
+     "midi": "granted",
+     "background-sync": "granted"
+    },
+    "media": {
+     "h264": "supported, power-efficient",
+     "vp9": "supported, power-efficient",
+     "av1": "supported",
+     "devices": [
+      "audioinput:(label hidden until permission)",
+      "videoinput:(label hidden until permission)",
+      "audiooutput:(label hidden until permission)"
+     ]
+    },
+    "network": {
+     "connection": {
+      "effectiveType": "4g",
+      "rtt": 0,
+      "downlink": 2.9,
+      "saveData": false,
+      "type": "wifi"
+     },
+     "httpProtocol": "http/1.0",
+     "ttfbMs": 2,
+     "loadMs": 125,
+     "transferBytes": 19406,
+     "webrtc": {
+      "candidates": [
+       {
+        "type": "host",
+        "protocol": "udp",
+        "address": "10.0.2.16"
+       },
+       {
+        "type": "host",
+        "protocol": "udp",
+        "address": "fec0::f900:e3c6:7b83:e10c"
+       }
+      ],
+      "note": "no STUN server is used, so only this device's own (host) candidates appear"
+     }
+    },
+    "battery": {
+     "level": 0.45,
+     "charging": false
+    },
+    "sensors": {
+     "deviceMotion": {
+      "x": 0.5,
+      "y": 9.5,
+      "z": 1,
+      "interval": 16
+     },
+     "deviceOrientation": {
+      "alpha": 296.40000000000003,
+      "beta": 83.30000000000001,
+      "gamma": -26.6
+     }
+    },
+    "geolocation": {
+     "error": "no answer within 5 s (a permission prompt may be open)"
+    },
+    "timing": {
+     "inspectMs": 9225,
+     "historyLength": 2,
+     "referrer": null,
+     "visibility": "visible"
+    }
+   },
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "localhost:8765",
+     "Connection": "keep-alive",
+     "Content-Length": "4626",
+     "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+     "sec-ch-ua-platform": "\"Android\"",
+     "sec-ch-ua-mobile": "?1",
+     "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+     "content-type": "application/json",
+     "Accept": "*/*",
+     "Origin": "http://localhost:8765",
+     "Sec-Fetch-Site": "same-origin",
+     "Sec-Fetch-Mode": "cors",
+     "Sec-Fetch-Dest": "empty",
+     "Referer": "http://localhost:8765/inspect?d=device5-chrome",
+     "Accept-Encoding": "gzip, deflate, br",
+     "Accept-Language": "de-DE,de;q=0.9,en-US;q=0.8,en;q=0.7",
+     "Cookie": "inspect_device5-chrome=v1797103313308; inspect_first=1797103313354"
+    }
+   }
+  },
+  {
+   "d": "device5-chrome",
+   "kind": "scroll",
+   "at": 1797103322397,
+   "events": 1,
+   "distancePx": 18.285715103149414,
+   "direction": "down",
+   "speedPxPerS": 2,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "localhost:8765",
+     "Connection": "keep-alive",
+     "Content-Length": "135",
+     "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+     "sec-ch-ua-platform": "\"Android\"",
+     "sec-ch-ua-mobile": "?1",
+     "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+     "content-type": "application/json",
+     "Accept": "*/*",
+     "Origin": "http://localhost:8765",
+     "Sec-Fetch-Site": "same-origin",
+     "Sec-Fetch-Mode": "cors",
+     "Sec-Fetch-Dest": "empty",
+     "Referer": "http://localhost:8765/inspect?d=device5-chrome",
+     "Accept-Encoding": "gzip, deflate, br",
+     "Accept-Language": "de-DE,de;q=0.9,en-US;q=0.8,en;q=0.7",
+     "Cookie": "inspect_device5-chrome=v1797103313308; inspect_first=1797103313354"
+    }
+   }
+  },
+  {
+   "d": "device5-chrome",
+   "kind": "lifecycle",
+   "at": 1797103322753,
+   "event": "focus",
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "localhost:8765",
+     "Connection": "keep-alive",
+     "Content-Length": "76",
+     "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+     "sec-ch-ua-platform": "\"Android\"",
+     "sec-ch-ua-mobile": "?1",
+     "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+     "content-type": "application/json",
+     "Accept": "*/*",
+     "Origin": "http://localhost:8765",
+     "Sec-Fetch-Site": "same-origin",
+     "Sec-Fetch-Mode": "cors",
+     "Sec-Fetch-Dest": "empty",
+     "Referer": "http://localhost:8765/inspect?d=device5-chrome",
+     "Accept-Encoding": "gzip, deflate, br",
+     "Accept-Language": "de-DE,de;q=0.9,en-US;q=0.8,en;q=0.7",
+     "Cookie": "inspect_device5-chrome=v1797103313308; inspect_first=1797103313354"
+    }
+   }
+  },
+  {
+   "d": "device5-chrome",
+   "kind": "interaction",
+   "at": 1797103323320,
+   "gesture": {
+    "n": 1,
+    "type": "touch",
+    "isTrusted": true,
+    "origin": "automation",
+    "webdriver": true,
+    "points": [
+     [
+      46,
+      393,
+      0,
+      0.5
+     ],
+     [
+      366,
+      413,
+      42000,
+      0.5
+     ]
+    ],
+    "durationMs": 557000,
+    "kind": "swipe right",
+    "pathPx": 321,
+    "straightPx": 321,
+    "speedPxPerS": 1,
+    "pointCount": 2
+   },
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "localhost:8765",
+     "Connection": "keep-alive",
+     "Content-Length": "299",
+     "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+     "sec-ch-ua-platform": "\"Android\"",
+     "sec-ch-ua-mobile": "?1",
+     "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+     "content-type": "application/json",
+     "Accept": "*/*",
+     "Origin": "http://localhost:8765",
+     "Sec-Fetch-Site": "same-origin",
+     "Sec-Fetch-Mode": "cors",
+     "Sec-Fetch-Dest": "empty",
+     "Referer": "http://localhost:8765/inspect?d=device5-chrome",
+     "Accept-Encoding": "gzip, deflate, br",
+     "Accept-Language": "de-DE,de;q=0.9,en-US;q=0.8,en;q=0.7",
+     "Cookie": "inspect_device5-chrome=v1797103313308; inspect_first=1797103313354"
+    }
+   }
+  },
+  {
+   "d": "device5-chrome",
+   "kind": "interaction",
+   "at": 1797103324835,
+   "gesture": {
+    "n": 2,
+    "type": "touch",
+    "isTrusted": false,
+    "origin": "simulated",
+    "webdriver": true,
+    "points": [
+     [
+      36,
+      393,
+      0,
+      0.5
+     ],
+     [
+      56,
+      393,
+      0,
+      0.5
+     ],
+     [
+      76,
+      393,
+      0,
+      0.5
+     ],
+     [
+      96,
+      393,
+      0,
+      0.5
+     ],
+     [
+      116,
+      393,
+      0,
+      0.5
+     ],
+     [
+      136,
+      393,
+      0,
+      0.5
+     ],
+     [
+      156,
+      393,
+      0,
+      0.5
+     ],
+     [
+      176,
+      393,
+      0,
+      0.5
+     ],
+     [
+      196,
+      393,
+      0,
+      0.5
+     ]
+    ],
+    "durationMs": 0,
+    "kind": "swipe right",
+    "pathPx": 160,
+    "straightPx": 160,
+    "speedPxPerS": null,
+    "pointCount": 9
+   },
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "localhost:8765",
+     "Connection": "keep-alive",
+     "Content-Length": "402",
+     "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+     "sec-ch-ua-platform": "\"Android\"",
+     "sec-ch-ua-mobile": "?1",
+     "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+     "content-type": "application/json",
+     "Accept": "*/*",
+     "Origin": "http://localhost:8765",
+     "Sec-Fetch-Site": "same-origin",
+     "Sec-Fetch-Mode": "cors",
+     "Sec-Fetch-Dest": "empty",
+     "Referer": "http://localhost:8765/inspect?d=device5-chrome",
+     "Accept-Encoding": "gzip, deflate, br",
+     "Accept-Language": "de-DE,de;q=0.9,en-US;q=0.8,en;q=0.7",
+     "Cookie": "inspect_device5-chrome=v1797103313308; inspect_first=1797103313354"
+    }
+   }
+  },
+  {
+   "d": "device5-chrome",
+   "kind": "typing",
+   "at": 1797103329486,
+   "keys": 9,
+   "trusted": 9,
+   "gapsMs": [
+    16,
+    16,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0
+   ],
+   "meanGapMs": 5,
+   "webdriver": true,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "localhost:8765",
+     "Connection": "keep-alive",
+     "Content-Length": "138",
+     "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+     "sec-ch-ua-platform": "\"Android\"",
+     "sec-ch-ua-mobile": "?1",
+     "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+     "content-type": "application/json",
+     "Accept": "*/*",
+     "Origin": "http://localhost:8765",
+     "Sec-Fetch-Site": "same-origin",
+     "Sec-Fetch-Mode": "cors",
+     "Sec-Fetch-Dest": "empty",
+     "Referer": "http://localhost:8765/inspect?d=device5-chrome",
+     "Accept-Encoding": "gzip, deflate, br",
+     "Accept-Language": "de-DE,de;q=0.9,en-US;q=0.8,en;q=0.7",
+     "Cookie": "inspect_device5-chrome=v1797103313308; inspect_first=1797103313354"
+    }
+   }
+  },
+  {
+   "d": "device5-chrome",
+   "kind": "scroll",
+   "at": 1797103329893,
+   "events": 1,
+   "distancePx": 95.61904716491699,
+   "direction": "down",
+   "speedPxPerS": 13,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "localhost:8765",
+     "Connection": "keep-alive",
+     "Content-Length": "135",
+     "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+     "sec-ch-ua-platform": "\"Android\"",
+     "sec-ch-ua-mobile": "?1",
+     "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+     "content-type": "application/json",
+     "Accept": "*/*",
+     "Origin": "http://localhost:8765",
+     "Sec-Fetch-Site": "same-origin",
+     "Sec-Fetch-Mode": "cors",
+     "Sec-Fetch-Dest": "empty",
+     "Referer": "http://localhost:8765/inspect?d=device5-chrome",
+     "Accept-Encoding": "gzip, deflate, br",
+     "Accept-Language": "de-DE,de;q=0.9,en-US;q=0.8,en;q=0.7",
+     "Cookie": "inspect_device5-chrome=v1797103313308; inspect_first=1797103313354"
+    }
+   }
+  },
+  {
+   "d": "device5-chrome",
+   "kind": "lifecycle",
+   "at": 1797103332141,
+   "event": "visibility hidden",
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "localhost:8765",
+     "Connection": "keep-alive",
+     "Content-Length": "88",
+     "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+     "sec-ch-ua-platform": "\"Android\"",
+     "sec-ch-ua-mobile": "?1",
+     "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+     "content-type": "application/json",
+     "Accept": "*/*",
+     "Origin": "http://localhost:8765",
+     "Sec-Fetch-Site": "same-origin",
+     "Sec-Fetch-Mode": "cors",
+     "Sec-Fetch-Dest": "empty",
+     "Referer": "http://localhost:8765/inspect?d=device5-chrome",
+     "Accept-Encoding": "gzip, deflate, br",
+     "Accept-Language": "de-DE,de;q=0.9,en-US;q=0.8,en;q=0.7",
+     "Cookie": "inspect_device5-chrome=v1797103313308; inspect_first=1797103313354"
+    }
+   }
+  },
+  {
+   "d": "device5-chrome",
+   "kind": "lifecycle",
+   "at": 1797103333360,
+   "event": "visibility visible",
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "localhost:8765",
+     "Connection": "keep-alive",
+     "Content-Length": "89",
+     "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+     "sec-ch-ua-platform": "\"Android\"",
+     "sec-ch-ua-mobile": "?1",
+     "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+     "content-type": "application/json",
+     "Accept": "*/*",
+     "Origin": "http://localhost:8765",
+     "Sec-Fetch-Site": "same-origin",
+     "Sec-Fetch-Mode": "cors",
+     "Sec-Fetch-Dest": "empty",
+     "Referer": "http://localhost:8765/inspect?d=device5-chrome",
+     "Accept-Encoding": "gzip, deflate, br",
+     "Accept-Language": "de-DE,de;q=0.9,en-US;q=0.8,en;q=0.7",
+     "Cookie": "inspect_device5-chrome=v1797103313308; inspect_first=1797103313354"
+    }
+   }
+  }
+ ],
+ "device5-compat": [
+  {
+   "compat": 1,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "localhost:8765",
+     "Connection": "keep-alive",
+     "Content-Length": "12",
+     "sec-ch-ua": "\"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"",
+     "sec-ch-ua-platform": "\"Android\"",
+     "sec-ch-ua-mobile": "?1",
+     "User-Agent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+     "content-type": "application/json",
+     "Accept": "*/*",
+     "Origin": "http://localhost:8765",
+     "Sec-Fetch-Site": "same-origin",
+     "Sec-Fetch-Mode": "cors",
+     "Sec-Fetch-Dest": "empty",
+     "Referer": "http://localhost:8765/compat/video",
+     "Accept-Encoding": "gzip, deflate, br",
+     "Accept-Language": "de-DE,de;q=0.9,en-US;q=0.8,en;q=0.7"
+    }
+   }
+  }
+ ]
+}
