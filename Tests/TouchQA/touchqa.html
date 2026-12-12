@@ -93,7 +93,7 @@ function up(e) {
   if (cur && cur.onUp) cur.onUp(g, e);
 }
 addEventListener('pointerup', up, true); addEventListener('pointercancel', up, true);
-addEventListener('contextmenu', e => { e.preventDefault(); const g = cur && cur.gestures[cur.gestures.length - 1]; if (g) { g.contextmenu = true; g.contextmenuAt = r1(e.timeStamp - g.t0); } }, true);
+addEventListener('contextmenu', e => { e.preventDefault(); const g = cur && cur.gestures[cur.gestures.length - 1]; if (g) { g.contextmenu = true; g.contextmenuAt = r1(now() - g.t0); g.contextmenuStamp = r1(e.timeStamp - g.t0); } }, true);
 
 // ---- tasks: each shows one view and reports what the page saw
 const T = {};
@@ -113,7 +113,7 @@ T.fling = () => {
   const l = $('list');
   if (!l.children.length) for (let k = 1; k <= 300; k++) { const d = document.createElement('div'); d.textContent = 'Row ' + k; l.appendChild(d); }
   l.scrollTop = 0; cur.scroll = [];
-  cur.onFrame = ts => { const s = l.scrollTop; const a = cur.scroll; if (!a.length || a[a.length - 1][1] !== s) a.push([r1(ts - cur.t0), r1(s)]); };
+  cur.onFrame = ts => cur.scroll.push([r1(ts - cur.t0), r1(l.scrollTop)]);
   return () => ({list: rect(l)});
 };
 T.hswipe = () => {
@@ -129,7 +129,7 @@ T.hswipe = () => {
 };
 T.typing = () => {
   const b = $('box'); b.value = ''; cur.keys = [];
-  b.oninput = e => cur.keys.push([r1(e.timeStamp), e.inputType, b.value.length]);
+  b.oninput = e => { cur.keys.push([r1(e.timeStamp), e.inputType, b.value.length]); tell('typed', {n: cur.n, len: b.value.length, value: b.value}); };
   setTimeout(() => b.focus(), 50);
   return () => ({box: rect(b)});
 };

@@ -273,7 +273,7 @@ class TouchQA:
             d = g["dist"] * h
             y0, y1 = (y + h * .8, y + h * .8 - d) if g["dir"] > 0 else (y + h * .2, y + h * .2 + d)
             self.stroke([(0, x + w / 2, y0), (g["ms"], x + w / 2, y1)], g["source"], "%s %d px in %d ms" % (g["kind"], d, g["ms"]))
-            time.sleep(3.5)   # long enough for a fling to come to rest
+            time.sleep(3.5)   # flings on these emulators stop about 1.3 s after release (run 49021262704)
 
     def t_hswipe(self, p, lay):
         x, y, w, h = lay["rects"]["strip"]
@@ -284,8 +284,9 @@ class TouchQA:
             self.stroke([(s["ms"] * k / n, a + (b - a) * k / n, cy) for k in range(n + 1)], s["source"], "swipe %+d px" % s["dx_css"])
             time.sleep(1.0)
 
-    def t_typing(self, p, lay):
-        with self.d.no_keyboard():
+    def t_typing(self, p, lay, n):
+        self.typing_attempts = []
+        for attempt in (1, 2):
             x, y, w, h = lay["rects"]["box"]
             self.tap(x + w / 2, y + h / 2, "os-input/adb"); time.sleep(1.2)
             for kind, v in p["steps"]:
@@ -294,8 +295,18 @@ class TouchQA:
                 else:
                     for _ in range(v):
                         self.d.sh("input keyevent 67")
-                self.log.append({"at": round(time.time(), 3), "what": "%s %s" % (kind, v), "source": "os-input/adb (key events)"})
+                self.log.append({"at": round(time.time(), 3), "what": "%s %s (attempt %d)" % (kind, v, attempt), "source": "os-input/adb (key events)"})
                 time.sleep(.8)
+            typed = [e["data"] for e in self.events("typed") if e["data"].get("n") == n]
+            self.typing_attempts.append({"attempt": attempt, "page_saw_letters": typed[-1]["len"] if typed else 0, "value": typed[-1]["value"] if typed else ""})
+            if typed and typed[-1]["value"] == p["expect"]:
+                break
+            # keep evidence of the miss, then show the task again (empty box) for the second attempt
+            self.d.screenshot("touchqa-typing-miss-%d" % attempt)
+            self.typing_attempts[-1]["focus"] = self.d.sh("dumpsys window | grep -E 'mCurrentFocus|mFocusedApp'", timeout=30)[1].strip()[:300]
+            if attempt == 1:
+                n, lay = self.cmd("typing", p)
+                self.typing_n = n
 
     def t_nav(self, p, lay):
         x, y, w, h = lay["rects"]["go"]
@@ -383,9 +394,16 @@ class TouchQA:
         timings, layouts = {}, {}
         for task in self.P["order"]:
             t0 = time.time()
-            n, lay = self.cmd(task, self.P[task] if task != "pad" else {})
-            layouts[task] = lay["rects"]
-            getattr(self, "t_" + task)(self.P[task], lay)
+            if task == "typing":
+                # the on-screen keyboard is turned off before the box gets focus, so no keyboard comes and goes mid-test
+                with self.d.no_keyboard():
+                    n, lay = self.cmd(task, self.P[task])
+                    layouts[task] = lay["rects"]
+                    self.t_typing(self.P[task], lay, n)
+            else:
+                n, lay = self.cmd(task, self.P[task] if task != "pad" else {})
+                layouts[task] = lay["rects"]
+                getattr(self, "t_" + task)(self.P[task], lay)
             time.sleep(1)
             timings[task] = round(time.time() - t0, 1)
         self.cmd("end")
@@ -394,7 +412,7 @@ class TouchQA:
         self.d.sh("settings put system font_scale 1.0; settings put secure long_press_timeout 400; settings put system user_rotation 0")
         self.d.sh("input keyevent 3")
         return {"seed": self.seed, "plan_hash": self.P["hash"], "order": self.P["order"], "config": conf, "calib": self.m,
-                "sent": self.log, "results": results, "layouts": layouts, "pad_sent": getattr(self, "pad_sent", []), "task_seconds": timings,
+                "sent": self.log, "results": results, "layouts": layouts, "typing_attempts": getattr(self, "typing_attempts", []), "pad_sent": getattr(self, "pad_sent", []), "task_seconds": timings,
                 "saved": bool(saved), "plan": {k: v for k, v in self.P.items() if k not in ("pad",)},
                 "pad_plan": [{k: v for k, v in it.items() if k != "human"} | ({"from_session": it["human"]["session"]} if "human" in it else {})
                              for it in self.P["pad"]["paths"]]}
@@ -476,39 +494,46 @@ def judge(out):
     r = R.get("fling")
     if r:
         gl = P["fling"]["gestures"]
-        sc = r.get("scroll", [])
+        sc = r.get("scroll", [])          # [ms since the task began, scrollTop], one per frame
         t0 = r["t0"]
         gs = r["gestures"]
+        listh = out.get("list_h_css") or 0
+
+        def at(t):
+            return interp([(a, b, 0) for a, b in sc], t)[0] if sc else 0
         rows = []
         for k, (g, pg) in enumerate(zip(gl, gs)):
             start = pg["t0"] - t0
-            end = gs[k + 1]["t0"] - t0 if k + 1 < len(gs) else 1e9
-            seg = [s for s in sc if start - 50 <= s[0] < end]
-            before = [s for s in sc if s[0] < start]
-            base = before[-1][1] if before else 0
-            if not seg:
-                rows.append({"kind": g["kind"], "moved": 0}); continue
-            finger_css = g["dist"] * (r.get("listh") or 0)
-            during = [s for s in seg if s[0] <= start + g["ms"] + 20]
-            moved_contact = abs((during[-1][1] if during else base) - base)
-            total = abs(seg[-1][1] - base)
-            rest_at = seg[-1][0] - start
-            v = [(b[1] - a[1]) / max(1, b[0] - a[0]) for a, b in zip(seg, seg[1:]) if b[0] > start + g["ms"]]
-            dec = [abs(b) <= abs(a) + .05 for a, b in zip(v, v[1:])]
-            rows.append({"kind": g["kind"], "finger_ms": g["ms"], "dir": g["dir"], "moved_during_contact_css": round(moved_contact, 1),
-                         "moved_total_css": round(total, 1), "came_to_rest_after_ms": round(rest_at), "peak_speed_css_per_ms": round(max((abs(x) for x in v), default=0), 2),
-                         "slowing_share": round(sum(dec) / len(dec), 2) if dec else None})
-        r_list = out.get("list_h_css")
-        for row, g in zip(rows, gl):
-            fd = g["dist"] * (r_list or 0)
-            row["finger_css"] = round(fd, 1)
+            nxt = gs[k + 1]["t0"] - t0 if k + 1 < len(gs) else (sc[-1][0] if sc else start)
+            seg = [x for x in sc if start <= x[0] < nxt]
+            finger = g["dist"] * listh
+            row = {"kind": g["kind"], "dir": g["dir"], "finger_ms": g["ms"], "finger_css": round(finger, 1)}
+            if len(seg) < 3:
+                row.update({"ok": False, "why": "no scroll recorded"}); rows.append(row); continue
+            base, release = at(start), start + g["ms"]
+            changes = [b[0] for a, b in zip(seg, seg[1:]) if b[1] != a[1]]
+            last = changes[-1] if changes else start
+            bins = []
+            t = release
+            while t + 100 <= last:
+                bins.append(abs(at(t + 100) - at(t))); t += 100
+            slow = [b2 <= b1 * 1.05 + .5 for b1, b2 in zip(bins, bins[1:])]
+            row.update({"moved_during_contact_css": round(abs(at(release) - base), 1), "moved_total_css": round(abs(seg[-1][1] - base), 1),
+                        "stopped_after_ms": round(last - start), "still_before_next_gesture_ms": round(nxt - last),
+                        "speed_per_100ms_css": [round(b, 1) for b in bins[:12]], "slowing_share": round(sum(slow) / len(slow), 2) if slow else None})
             if g["kind"] == "drag":
-                row["ok"] = fd > 0 and .8 <= row.get("moved_total_css", 0) / fd <= 1.25
+                row["ok"] = finger > 0 and .8 <= row["moved_total_css"] / finger <= 1.25
             else:
-                row["ok"] = row.get("moved_total_css", 0) > 1.5 * fd and (row.get("slowing_share") or 0) >= .7 and row.get("came_to_rest_after_ms", 1e9) < 3400
+                row["ok"] = (row["moved_total_css"] > 1.5 * finger and len(bins) >= 4 and (row["slowing_share"] or 0) >= .7
+                             and row["still_before_next_gesture_ms"] >= 300)
+                if len(bins) < 4:
+                    row["why"] = "too few 100 ms steps after release to judge slowing down"
+            rows.append(row)
         good = len(rows) == len(gl) and all(x.get("ok") for x in rows)
-        checks.append(("Scrolling: slow drags follow the finger (0.8 to 1.25 x), flings carry on, slow down and stop",
-                       "PASS" if good else ("PARTIAL" if any(x.get("ok") for x in rows) else "FAIL"), {"gestures": rows}))
+        checks.append(("Scrolling: slow drags follow the finger (0.8 to 1.25 x), flings carry on, slow down and stop before the next touch",
+                       "PASS" if good else ("PARTIAL" if any(x.get("ok") for x in rows) else "FAIL"),
+                       {"gestures": rows, "rule": "drag: total 0.8-1.25 x finger; fling: total > 1.5 x finger, at least 70% of 100 ms steps no faster than the one before, "
+                                                  "and the list still for at least 300 ms before the next touch"}))
 
     r = R.get("hswipe")
     if r:
@@ -526,9 +551,12 @@ def judge(out):
 
     r = R.get("typing")
     if r:
-        checks.append(("Keyboard input with a correction (typed 'tesr', deleted one letter, typed 't case')",
-                       "PASS" if r.get("value") == P["typing"]["expect"] else "FAIL",
-                       {"expected": P["typing"]["expect"], "box_value": r.get("value"), "input_events": len(r.get("keys", []))}))
+        att = out.get("typing_attempts") or []
+        ok = r.get("value") == P["typing"]["expect"]
+        res = "FAIL" if not ok else ("PASS" if len(att) <= 1 else "PARTIAL")
+        checks.append(("Keyboard input with a correction (typed 'tesr', deleted one letter, typed 't case')", res,
+                       {"expected": P["typing"]["expect"], "box_value": r.get("value"), "input_events": len(r.get("keys", [])), "attempts": att,
+                        "rule": "PASS only when the first attempt gives the expected text; a second attempt that works is PARTIAL"}))
 
     r = R.get("nav")
     if r:
