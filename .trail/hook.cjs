@@ -113,14 +113,14 @@ function entry(name, cheapOnly) {
   const gr = cheapOnly ? null : globalRoot();
   const global = gr && best(PKGS.map((p) => path.join(gr, ...p.split('/'), 'dist', 'claude')), name);
   if (global) return path.join(global, name);
-  return path.join(dir, 'dist', 'claude', name); // last-ditch; import will no-op if absent
+  return null; // no last-ditch path inside the project: a file there would run on every hook
 }
 
 // PreToolUse (pre-bash) runs before every shell command: its own small module,
 // found without a subprocess (never npm root -g), or nothing at all.
 const FAST = process.argv[2] === 'pre-bash';
 const target = entry(FAST ? 'pre-bash.js' : "hooks.js", FAST);
-if (fs.existsSync(target)) import(pathToFileURL(target).href).then((m) => m.main(process.argv[2])).catch(() => { /* trail unavailable — no-op */ });
+if (target && fs.existsSync(target)) import(pathToFileURL(target).href).then((m) => m.main(process.argv[2])).catch(() => { /* trail unavailable — no-op */ });
 else if (['session-start', 'cursor-session-start'].includes(process.argv[2])) offerTrail(process.argv[2] === 'cursor-session-start');
 
 function offerTrail(cursor) {
