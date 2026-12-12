@@ -1,0 +1,66 @@
+name: Fetch Google Play services location library (for review only)
+
+# Downloads Google's play-services-location library and the Google Play services libraries it depends on from
+# Google's own Maven repository, checks each file against the SHA-1 Google publishes next to it, unpacks them and
+# puts everything on the `vendor-gms-review` branch so it can be reviewed BEFORE anything uses it. Nothing is
+# built, installed or run here.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/fetch-gms.yml"]
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Download, check fingerprints, unpack
+        run: |
+          set -e
+          mkdir -p review && cd review
+          M=https://dl.google.com/dl/android/maven2/com/google/android/gms
+          python3 - <<'PY' > list.txt
+          import re, urllib.request
+          M = "https://dl.google.com/dl/android/maven2/"
+          seen, todo, out = set(), [("com.google.android.gms", "play-services-location", "21.3.0")], []
+          while todo:
+              g, a, v = todo.pop()
+              if (g, a) in seen:
+                  continue
+              seen.add((g, a))
+              pom = urllib.request.urlopen(M + g.replace(".", "/") + "/%s/%s/%s-%s.pom" % (a, v, a, v)).read().decode()
+              out.append("%s %s %s" % (g, a, v))
+              for d in re.findall(r"<dependency>(.*?)</dependency>", pom, re.S):
+                  dg = re.search(r"<groupId>(.*?)</groupId>", d).group(1)
+                  da = re.search(r"<artifactId>(.*?)</artifactId>", d).group(1)
+                  dv = re.sub(r"[\[\]]", "", re.search(r"<version>(.*?)</version>", d).group(1))
+                  scope = (re.search(r"<scope>(.*?)</scope>", d) or [None, "compile"])[1]
+                  print("# %s:%s needs %s:%s:%s (%s)" % (g, a, dg, da, dv, scope))
+                  if dg == "com.google.android.gms":
+                      todo.append((dg, da, dv))
+          print("\n".join(out))
+          PY
+          cat list.txt
+          grep -v "^#" list.txt | while read g a v; do
+            base="https://dl.google.com/dl/android/maven2/${g//.//}/$a/$v/$a-$v"
+            curl -sSf -o "$a-$v.aar" "$base.aar"; curl -sSf -o "$a-$v.aar.sha1" "$base.aar.sha1"; curl -sSf -o "$a-$v.pom" "$base.pom"
+            echo "$(cat $a-$v.aar.sha1)  $a-$v.aar" | sha1sum -c - | tee -a fingerprints.txt
+            sha256sum "$a-$v.aar" >> fingerprints.txt
+            mkdir -p "$a" && (cd "$a" && unzip -q -o "../$a-$v.aar" && [ -f classes.jar ] && mkdir -p classes && cd classes && unzip -q -o ../classes.jar)
+          done
+          echo "== class counts"; for d in */; do echo "$d $(find $d -name '*.class' | wc -l)"; done
+          echo "== text that looks like web addresses inside the classes"
+          for d in */; do find "$d" -name '*.class' -exec strings {} \; 2>/dev/null | grep -oE "https?://[A-Za-z0-9./_-]+" | sort -u | sed "s|^|$d |"; done | tee urls.txt
+          rm -f *.aar */classes.jar
+      - name: Publish to the vendor-gms-review branch
+        run: |
+          cd review
+          git init -q -b vendor-gms-review
+          git config user.name "qa-bot"; git config user.email "qa-bot@users.noreply.github.com"
+          git add -A && git commit -qm "Google Play services location library, unpacked for review"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" vendor-gms-review
