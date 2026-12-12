@@ -57,6 +57,15 @@ PROFILES = [
      "locale": "de-DE", "tz": "Europe/Berlin", "city": "Berlin", "lat": 52.5200, "lon": 13.4050, "os_of_real_phone": "(configurable)"},
 ]
 
+# IANA "link" names: the same zone under its older name (browsers' ICU data still reports some old names)
+TZ_ALIASES = {"Asia/Calcutta": "Asia/Kolkata", "Asia/Saigon": "Asia/Ho_Chi_Minh", "Asia/Katmandu": "Asia/Kathmandu",
+              "Asia/Rangoon": "Asia/Yangon", "Europe/Kiev": "Europe/Kyiv", "America/Buenos_Aires": "America/Argentina/Buenos_Aires"}
+
+
+def same_tz(a, b):
+    return a is not None and TZ_ALIASES.get(a, a) == TZ_ALIASES.get(b, b)
+
+
 LOCK = threading.Lock()
 LOG = []
 
@@ -463,7 +472,7 @@ class Device:
         self.check("Screen of the virtual phone is the profile's", "PASS" if ok_screen else "FAIL",
                    "app sees window %s px at %s dpi (scale %s), %s dp; profile %dx%d at %d dpi. Set with Android's wm size/density on the emulator." % (
                        panel, disp.get("density_dpi"), disp.get("scale"), disp.get("dp"), p["width"], p["height"], p["density"]), row="Device information")
-        ok_tz = loc.get("time_zone") == p["tz"]
+        ok_tz = same_tz(loc.get("time_zone"), p["tz"])
         ok_lang = (loc.get("app_locales") or "").lower() == p["locale"].lower()
         self.check("Language and time zone are the profile's", "PASS" if ok_tz and ok_lang else ("PARTIAL" if ok_tz or ok_lang else "FAIL"),
                    "app language %s (profile %s, set with Android's per-app language); time zone %s (profile %s)" % (
@@ -492,6 +501,11 @@ class Device:
         by = self.data.get("runtime_granted_by", {})
         health_by = (self.data.get("health_permission_path") or {}).get("granted_by")
         for name, o in perms.items():
+            if name == "background_activity" and o.get("result") == "NOT TESTED":
+                # the app can only schedule the job; whether Android runs it in the background is checked by the lab
+                # in the lifecycle step ("Permission: background activity" there), so it is not counted twice
+                self.data["background_scheduled_by_app"] = o
+                continue
             ev = {k: v for k, v in o.items() if k not in ("result", "ms")}
             asked = list((o.get("permission") or {}).keys()) if isinstance(o.get("permission"), dict) else []
             ev["how_granted"] = {a.split(".")[-1]: (health_by if ".health." in a else by.get(a.split(".")[-1], "not asked")) for a in asked}
@@ -557,6 +571,12 @@ class Device:
     def touch_device(self):
         out = self.sh("getevent -pl", timeout=30)[1]
         blocks = re.split(r"\nadd device \d+: ", "\n" + out)
+        # the emulator makes one virtual touchscreen per possible display (virtio_input_multi_touch_1 .. _11);
+        # the main screen's is the lowest number, so try that one first
+        def order(b):
+            m = re.search(r'name:\s+"[^"]*?(\d+)"', b)
+            return int(m.group(1)) if m else 999
+        blocks = sorted((b for b in blocks if "ABS_MT_POSITION_X" in b), key=order)
         for b in blocks:
             if "ABS_MT_POSITION_X" in b:
                 path = b.split("\n")[0].strip()
@@ -648,7 +668,7 @@ class Device:
                     "pids": self.data["lifecycle"]["pids"]}, row="Application lifecycle")
         jobs = jobs[jobs_before:]
         bg = [j for j in jobs if not j.get("app_in_foreground")]
-        self.check("Background job run by Android's scheduler while the app was in the background",
+        self.check("Permission: background activity (a job Android's scheduler ran while the app was in the background)",
                    "PASS" if bg else ("PARTIAL" if jobs else "FAIL"),
                    "job runs: %s" % json.dumps(jobs)[:400] if jobs else "Android did not run the job within the waiting time",
                    row="Permission testing")
@@ -714,8 +734,8 @@ class Device:
                        "screen %sx%s CSS px at %sx; expected width %d (profile %d px / %s)" % (scr.get("width"), scr.get("height"),
                        scr.get("devicePixelRatio"), css_w, self.p["width"], self.p["density"] / 160.0), row="Device information")
             self.check("Chrome's language and time zone are the profile's",
-                       "PASS" if ins.get("time", {}).get("timeZone") == self.p["tz"] and (b.get("language") or "").lower().startswith(self.p["locale"][:2].lower()) else "PARTIAL",
-                       "navigator.language %s, languages %s, time zone %s (profile %s, %s)" % (b.get("language"), b.get("languages"),
+                       "PASS" if same_tz(ins.get("time", {}).get("timeZone"), self.p["tz"]) and (b.get("language") or "").lower().startswith(self.p["locale"][:2].lower()) else "PARTIAL",
+                       "navigator.language %s, languages %s, time zone %s (profile %s, %s; an older IANA name of the same zone, such as Asia/Calcutta for Asia/Kolkata, counts as the same)" % (b.get("language"), b.get("languages"),
                        ins.get("time", {}).get("timeZone"), self.p["locale"], self.p["tz"]), row="Device information")
             st = ins.get("storage") or {}
             self.check("Chrome storage works on this phone (cookies, localStorage, IndexedDB, Cache, service worker)",
