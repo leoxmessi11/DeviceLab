@@ -157,7 +157,7 @@ function onTouch(e) {
 ['touchstart', 'touchmove', 'touchend', 'touchcancel'].forEach(n => document.addEventListener(n, onTouch, {capture: true, passive: true}));
 $('feed').addEventListener('scroll', e => { S.scroll.push([now(), Math.round($('feed').scrollTop), e.isTrusted]); checkFeed(); }, {passive: true});
 $('typeIn').addEventListener('keydown', e => S.keys.push([now(), 'down', e.isTrusted, e.key && e.key.length === 1 ? 'char' : e.key]));
-$('typeIn').addEventListener('input', e => { S.keys.push([now(), 'input', e.isTrusted, e.inputType || '', $('typeIn').value.length]); $('typeNext').disabled = !$('typeIn').value.trim(); });
+$('typeIn').addEventListener('input', e => { S.keys.push([now(), 'input', e.isTrusted, e.inputType || '', $('typeIn').value.length]); $('typeNext').disabled = !$('typeIn').value.trim(); if (MODE) tell('typed', {len: $('typeIn').value.length}); });
 $('typeSkip').addEventListener('click', () => { S.typingSkipped = true; finish(); });
 
 // ---- tasks

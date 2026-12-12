@@ -1156,6 +1156,24 @@ class Device:
             time.sleep(0.5)
         return self.research_step(mode) == want
 
+    def research_type(self, mode, m, command):
+        """Types into the page's text box with the keyboard off, checks the page saw the letters, retries once if not."""
+        notes = []
+        with self.no_keyboard():
+            for attempt in (1, 2):
+                lay = self.research_events(mode, "layout")
+                if lay:   # tap the box (the Next button stays disabled while the box is empty, so a near miss does nothing)
+                    ix, iy = lay[-1]["data"]["input"]
+                    self.sh("input tap %d %d" % (m["ox"] + ix * m["dpr"], m["oy"] + iy * m["dpr"])); time.sleep(1.5)
+                before = len(self.research_events(mode, "typed"))
+                self.sh(command, timeout=120); time.sleep(1.5)
+                got = self.research_events(mode, "typed")[before:]
+                notes.append({"attempt": attempt, "letters_the_page_saw": (got[-1]["data"]["len"] if got else 0)})
+                if got and got[-1]["data"]["len"] >= 20:
+                    break
+            self.sh("input keyevent 66"); time.sleep(1.5)
+        self.data.setdefault("research_typing", {})[mode] = notes
+
     def research(self):
         R = "Interaction research"
         TAPS = [[.25, .32], [.75, .28], [.5, .5], [.2, .7], [.8, .66], [.4, .86], [.66, .42], [.3, .56]]
@@ -1179,9 +1197,7 @@ class Device:
                 self.sh("input swipe %d %d %d %d 250" % (a[0], a[1], b[0], b[1])); time.sleep(1.2)
             if self.research_wait_step(mode, "typing", 5):
                 time.sleep(1.5)   # the page puts the cursor in the box itself in automated runs (a tap could land on the button)
-                with self.no_keyboard():
-                    self.sh("input text 'the%squick%sbrown%sfox%sjumps'"); time.sleep(1)
-                    self.sh("input keyevent 66"); time.sleep(1)
+                self.research_type(mode, m, "input text 'the%squick%sbrown%sfox%sjumps'")
             done[mode] = self.research_wait_step(mode, "done", 15)
         except Exception as e:  # noqa: BLE001
             done[mode] = "stopped: %s" % e
@@ -1248,9 +1264,7 @@ class Device:
                     for ch, k in zip("the quick brown fox jumps", ins or [[0]] * 25):
                         cmds.append("sleep %.3f" % (max(0.0, min(2.0, (k[0] - prev) / 1000.0)))); prev = k[0]
                         cmds.append("input text '%s'" % ("%s" if ch == " " else ch))
-                    with self.no_keyboard():
-                        self.sh("; ".join(cmds), timeout=120); time.sleep(1)
-                        self.sh("input keyevent 66"); time.sleep(1)
+                    self.research_type(mode, m, "; ".join(cmds))
                 done[mode] = self.research_wait_step(mode, "done", 15)
                 self.data["research_replay"] = {"source_session": src.get("id"), "gestures_played": played, "feed": feed_note or "replayed from the recorded touch paths",
                                                 "note": "a person's recorded gestures, scaled to this screen and replayed with their timing; typing timing is approximate (each key is a separate command)"}

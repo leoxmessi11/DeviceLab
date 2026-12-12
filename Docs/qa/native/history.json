@@ -89,5 +89,49 @@
   },
   "what_happened": "Physical activity (ACTIVITY_RECOGNITION) now tested through Google Play services' activity recognition, since the emulator has no step counter: refused without the permission (SecurityException), accepted with it, reported 'still' on all five; during the lab's simulated walking rhythm Samsung, Xiaomi and vivo reported 'on foot' / 'walking enter', Pixel and Device 5 'unknown'. Only genuine human touch remains NOT TESTED.",
   "fix": "None possible without a person and a physical phone."
+ },
+ {
+  "run": "49005947520",
+  "result": "FAIL (13)",
+  "totals": {
+   "PASS": 222,
+   "FAIL": 13,
+   "NOT TESTED": 10
+  },
+  "what_happened": "First run with the touch research page and compatibility checks. Sign-up, sign-in, session, navigation, scrolling, touch response, video and network passed on all five. The research page stopped on 4 phones: Chrome showed its welcome screen in the phone's own language and the lab looked for English button names. Website location failed on all five (English button names, checked too early).",
+  "fix": "Chrome's buttons found by their ids (the same in every language); welcome screens skipped with Chrome's own --disable-fre flag; the page puts the cursor in the typing box in automated runs."
+ },
+ {
+  "run": "49008148832",
+  "result": "FAIL (11)",
+  "totals": {
+   "PASS": 229,
+   "FAIL": 11,
+   "NOT TESTED": 5
+  },
+  "what_happened": "Scripted and simulated sessions now ran on the phones. Replays of the 5 iPhone sessions stopped at the scrolling list: the browser takes over a scroll, so the page had only kept its first points. Location was allowed but Chrome got no position fix in 45 s.",
+  "fix": "The page also records raw touch paths (they continue after the browser takes over); older recordings get the list scrolled by script, and the replay session says so. The emulator's GPS sends fixes during the location test."
+ },
+ {
+  "run": "49010245844",
+  "result": "FAIL (2)",
+  "totals": {
+   "PASS": 238,
+   "FAIL": 2,
+   "NOT TESTED": 5
+  },
+  "what_happened": "Location passed on all five; replays finished on 4. The analyser placed 18 of 18 sessions correctly. Xiaomi stopped at typing: its Chinese pinyin keyboard held the typed letters back.",
+  "fix": "The on-screen keyboard is switched off only while the lab types, then switched back on."
+ },
+ {
+  "run": "49012256275",
+  "result": "FAIL (3)",
+  "totals": {
+   "PASS": 237,
+   "FAIL": 3,
+   "NOT TESTED": 5
+  },
+  "what_happened": "Xiaomi typing fixed; replays finished on all five; 17 of 17 sessions placed correctly. The single-command scripted typing did not finish on 3 phones: Enter was sent after the keyboard came back.",
+  "fix": "Enter is sent while the keyboard is still off, after waiting for Chrome to reconnect the text box."
  }
 ]
