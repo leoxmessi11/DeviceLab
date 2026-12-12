@@ -115,11 +115,12 @@ final class DeviceBridgeClient {
         session = WebDriverClient.transport(certificatePin: link.certificatePin, timeout: 60)
     }
 
-    private func call(_ method: String, _ path: String, body: [String: Any] = [:]) async throws -> (status: Int, data: Data) {
+    private func call(_ method: String, _ path: String, body: [String: Any] = [:], timeout: TimeInterval? = nil) async throws -> (status: Int, data: Data) {
         guard link.url != nil, let url = URL(string: link.root + path) else { throw LabError("The bridge address is not valid.") }
         if let problem = link.transportProblem ?? link.pinProblem { throw LabError(problem) }
         var request = URLRequest(url: url)
         request.httpMethod = method
+        if let timeout { request.timeoutInterval = timeout }
         request.setValue("Basic " + Data("devicelab:\(link.key)".utf8).base64EncodedString(), forHTTPHeaderField: "Authorization")
         if method == "POST" {
             request.setValue("application/json", forHTTPHeaderField: "Content-Type")
@@ -193,7 +194,9 @@ final class DeviceBridgeClient {
     func touch(_ id: String, _ command: String, _ body: [String: Any] = [:], get: Bool = false, wait: TimeInterval = 420) async throws -> [String: Any] {
         let deadline = Date().addingTimeInterval(wait)
         while true {
-            let (status, data) = try await call(get ? "GET" : "POST", "/d/\(id)/touch/\(command)", body: body)
+            // Apple's XCUITest waits up to a minute for Safari to become idle before it types or taps, so one
+            // touch command can take well over a minute on a busy machine. Allow it the time it needs.
+            let (status, data) = try await call(get ? "GET" : "POST", "/d/\(id)/touch/\(command)", body: body, timeout: 240)
             let json = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any] ?? [:]
             if status == 200 { return json }
             let message = (json["value"] as? [String: Any])?["message"] as? String ?? json["error"] as? String ?? "HTTP \(status)"

@@ -1057,7 +1057,7 @@ def make_handler(bridge):
                 return self.reply(503, webdriver_error("touch agent starting", "The touch agent is starting (the first start builds it with Xcode and takes a few minutes). Ask again shortly."),
                                   extra={"Retry-After": "5"})
             status, content_type, data = forward("127.0.0.1", entry["port"], self.command, "/" + command, body, self.headers.get("Content-Type"),
-                                                 timeout=120, extra_headers={"x-agent-token": entry["token"]})
+                                                 timeout=230, extra_headers={"x-agent-token": entry["token"]})
             return self.reply(status, data, content_type)
 
     return Handler
