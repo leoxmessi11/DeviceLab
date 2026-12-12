@@ -81,7 +81,7 @@ Only this connected-phone test can show the maker's real hardware. The lab never
   fingerprint and genuine human touch are NOT TESTED.
 - The emulators' microphones are virtual: recording works (the app checks the samples) but no real sound comes in.
 - The emulators have no step counter, so the motion check is PARTIAL.
-- Biometric checks need an enrolled finger and a person; the app reports only what Android says is available.
+- Fingerprint: the lab sets a test PIN (1234) and enrols one fingerprint through Android's Settings screens with the emulator's virtual sensor, then checks Android's fingerprint prompt (an unknown finger is refused, the enrolled one accepted). A real finger on a real sensor is not tested.
 - Health Connect permissions are granted on Health Connect's own screen if the lab's script can complete it. If it
   can't, the lab uses `pm grant`, and the report says which was used.
 - The test website uses plain HTTP on the test machine, so there is no TLS to inspect. Every report says so.

@@ -46,5 +46,27 @@
   },
   "what_happened": "All five phones finished on five machines at the same time. Driver-level touches now reach the app and are labelled 'touchscreen, origin not proven'. Remaining PARTIAL: no step counter and no enrolled fingerprint on the emulator. NOT TESTED: genuine human touch (no person, no physical phone).",
   "fix": "None needed for these: they are limits of emulators and of having no person, recorded as such."
+ },
+ {
+  "run": "48989371329",
+  "result": "PASS (no FAIL)",
+  "totals": {
+   "PASS": 185,
+   "PARTIAL": 5,
+   "NOT TESTED": 5
+  },
+  "what_happened": "Fingerprint now tested for real: a test PIN and one fingerprint enrolled through Android's Settings screens with the emulator's virtual sensor; Android's prompt refused an unenrolled finger and accepted the enrolled one, on all five phones. The phones' in-app test runs did not overlap (each machine started them at a slightly different time).",
+  "fix": "All five machines start the in-app tests at one agreed clock time (9 minutes after the run was created)."
+ },
+ {
+  "run": "48990472401",
+  "result": "PASS (no FAIL)",
+  "totals": {
+   "PASS": 185,
+   "PARTIAL": 5,
+   "NOT TESTED": 5
+  },
+  "what_happened": "All five machines ran together for 486 s and the five in-app test runs overlapped for 19.5 s. Left: motion sensors PARTIAL (the emulator has no step counter, so the ACTIVITY_RECOGNITION part cannot run) and genuine human touch NOT TESTED (needs a person and a physical phone).",
+  "fix": "None possible here without hardware: these stay as they are, recorded honestly."
  }
 ]

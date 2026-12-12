@@ -362,6 +362,7 @@ class Device:
                     "unenrolled_finger_2": "refused" if refused else "not refused",
                     "enrolled_finger_1": "accepted" if accepted else "not accepted",
                     "events": ["%s %s" % (e.get("event"), e.get("text") or "") for e in ev][:10], "screenshot": shot,
+                    "screenshot_note": "Android blanks screenshots of its fingerprint prompt (a secure window), so that picture is black; the events above are Android's own answers",
                     "sensor": "the emulator's virtual fingerprint sensor, pressed by the lab (adb emu finger touch); no person, no real finger"},
                    row="Permission testing")
 
