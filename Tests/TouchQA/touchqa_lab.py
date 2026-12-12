@@ -176,7 +176,9 @@ def fidelity(spec_css, seen):
             "path_dev_mean_px": round(statistics.mean(spatial), 2), "path_dev_max_px": round(max(spatial), 1),
             "shape_error_mean_px": round(statistics.mean(timed), 2),
             "duration_specified_ms": round(T, 1), "duration_seen_ms": round(D, 1), "duration_ratio": round(D / T, 3),
-            "sample_gap_specified_ms": pctl(sgaps, .5), "sample_gap_seen_ms": pctl(gaps, .5)}
+            "sample_gap_specified_ms": pctl(sgaps, .5), "sample_gap_seen_ms": pctl(gaps, .5),
+            # a stall: the longest wait between two samples, beyond the longest wait the lab specified
+            "largest_gap_seen_ms": round(max(gaps), 1) if gaps else None, "stall_ms": round(max(0.0, (max(gaps) if gaps else 0) - (max(sgaps) if sgaps else 0)), 1)}
 
 
 def path_between(a, b):
@@ -585,7 +587,7 @@ def judge(out):
                        "PASS" if ok else ("PARTIAL" if reg else "FAIL"),
                        {"paths": [{"id": f["id"], "run": f["run"], "source": f["source"], **{k: f["fidelity"].get(k) for k in
                                    ("registered", "path_dev_mean_px", "path_dev_max_px", "shape_error_mean_px", "end_error_px", "duration_ratio",
-                                    "sample_gap_specified_ms", "sample_gap_seen_ms", "points_specified", "points_seen")}} for f in fid],
+                                    "sample_gap_specified_ms", "sample_gap_seen_ms", "stall_ms", "points_specified", "points_seen")}} for f in fid],
                         "rule": "PASS needs every path registered and mean distance from the drawn line at most 2 CSS px; timing is reported, not graded"}))
         rep = out.get("repeatability") or []
         if rep:
