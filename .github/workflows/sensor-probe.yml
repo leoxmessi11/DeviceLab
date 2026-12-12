@@ -23,7 +23,7 @@ jobs:
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install emulator platform-tools "system-images;android-34;google_apis;x86_64" > /dev/null 2>&1
-          sudo apt-get install -y --no-install-recommends libpulse0 > /dev/null 2>&1
+          sudo apt-get update > /dev/null 2>&1; sudo apt-get install -y --no-install-recommends libpulse0 > /dev/null 2>&1 || true
           "$ANDROID_HOME/emulator/emulator" -version | head -1
       - name: Sensors the emulator knows about
         run: |
