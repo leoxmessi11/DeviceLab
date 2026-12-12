@@ -156,7 +156,7 @@ class Device:
         cfg = os.path.join(home, self.avd + ".avd", "config.ini")
         keep = [l for l in open(cfg).read().splitlines() if not l.split("=")[0].strip() in
                 ("hw.ramSize", "disk.dataPartition.size", "hw.camera.back", "hw.camera.front", "hw.gps", "hw.audioInput", "hw.keyboard")]
-        keep += ["hw.ramSize=1536", "disk.dataPartition.size=2G", "hw.camera.back=emulated", "hw.camera.front=none",
+        keep += ["hw.ramSize=1280", "disk.dataPartition.size=2G", "hw.camera.back=emulated", "hw.camera.front=none",
                  "hw.gps=yes", "hw.audioInput=yes", "hw.keyboard=no"]
         open(cfg, "w").write("\n".join(keep) + "\n")
 
@@ -165,7 +165,7 @@ class Device:
         log = open(os.path.join(self.lab.out, "emulator-%s.log" % self.p["id"]), "w")
         self.proc = subprocess.Popen([emulator, "-avd", self.avd, "-port", str(self.port), "-no-window", "-no-audio",
                                       "-no-boot-anim", "-no-snapshot", "-no-metrics", "-gpu", "swiftshader_indirect",
-                                      "-memory", "1536", "-cores", "1"], stdout=log, stderr=subprocess.STDOUT)
+                                      "-memory", "1280", "-cores", "1"], stdout=log, stderr=subprocess.STDOUT)
         t0 = time.time()
         while time.time() - t0 < self.lab.boot_seconds:
             if self.proc.poll() is not None:

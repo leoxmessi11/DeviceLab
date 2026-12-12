@@ -49,7 +49,9 @@ jobs:
             "system-images;android-34;google_apis;x86_64" 2>&1 | tr '\r' '\n' | grep -v '^\[' | tail -8
           sudo apt-get update 2>&1 | tail -1
           sudo apt-get install -y --no-install-recommends libpulse0 2>&1 | grep -E "newly installed|Setting up" | head
-          java -version; df -h / /mnt | tail -2
+          # extra swap space on the large second disk, so five emulators do not run the machine out of memory
+          sudo fallocate -l 8G /mnt/lab.swap && sudo chmod 600 /mnt/lab.swap && sudo mkswap /mnt/lab.swap && sudo swapon /mnt/lab.swap
+          java -version; df -h / /mnt | tail -2; free -m
           true
 
       - name: Build the native app (Google's aapt2, javac, d8, apksigner)
@@ -85,20 +87,26 @@ jobs:
           if [ "$(cat out/apk-build-exit.txt)" != 0 ]; then echo "not run: the app did not build" > out/native-lab.log; exit 0; fi
           export PATH="$ANDROID_HOME/platform-tools:$PATH"
           adb start-server
+          # a record of memory and kernel messages every 20 s, to see what the machine went through
+          ( while true; do { date -u +%T; free -m | sed -n 2,3p; uptime; sudo dmesg 2>/dev/null | tail -3; } >> out/machine-monitor.txt; sleep 20; done ) &
+          echo $! > monitor.pid
           timeout 5400 python3 app/Tests/NativeLab/native_lab.py --apk out/devicelab-probe.apk --out out --chromedriver http://127.0.0.1:9515 \
             > out/native-lab-console.txt 2>&1
           echo "$?" > out/native-lab-exit.txt
-          { free -m | head -2; uptime; adb devices -l; } > out/machine-after.txt 2>&1
+          kill "$(cat monitor.pid)" 2>/dev/null
+          { free -m | head -3; uptime; adb devices -l; sudo dmesg | grep -iE "oom|killed process" | tail -20; } > out/machine-after.txt 2>&1
           grep -E "LAB \[(FAIL|PARTIAL|NOT TESTED)\]|LAB SUMMARY" out/native-lab-console.txt | cut -c1-400 | tail -80
           curl -s http://127.0.0.1:8765/native/all > out/fixture-native-all.json
           true
 
       - name: Publish results to the ci-results-native branch
-        if: ${{ !cancelled() }}
+        if: always()
         run: |
           set +e
           cd "$GITHUB_WORKSPACE/out"
           cp ../commit.txt . || true
+          [ -f native-lab.log ] || grep -E "LAB " native-lab-console.txt > native-lab.log 2>/dev/null
+          sudo dmesg 2>/dev/null | grep -iE "oom|killed process|out of memory" | tail -30 > kernel-memory-messages.txt
           for f in emulator-*.log chromedriver.log; do [ -f "$f" ] && { tail -c 150000 "$f" > "$f.txt"; rm "$f"; }; done
           rm -f devicelab-test-*.png
           git init -q -b ci-results-native

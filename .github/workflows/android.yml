@@ -18,6 +18,8 @@ on:
       - "Tests/**"
       - "!Tests/NativeLab/**"
       - "!Tests/Fixture/inspect_page.py"
+      - "!Tests/Report/make_native_dashboard.py"
+      - "!Tests/Report/native_dashboard.html"
       - ".github/workflows/android.yml"
   workflow_dispatch:
 
