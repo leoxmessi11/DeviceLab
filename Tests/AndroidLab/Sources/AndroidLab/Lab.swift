@@ -1437,6 +1437,44 @@ final class Lab {
             record(area, "The link opened in an app", app.isEmpty ? "FAIL" : "PASS", "app in front: \(app)")
         } catch { expect(area, "Opens a link in the phone's own browser", false, error.localizedDescription) }
 
+        // A real finger tap and a finger swipe on a web page in the genuine Chrome for Android. The website records every
+        // event it receives (and whether the browser marked it as trusted), so the website is the witness, not this program.
+        let touchTag = "phonetouch\(deviceID)"
+        do {
+            if let url = URL(string: "\(site)/touch-test?d=\(touchTag)") { try await phone.openLink(url) }
+            let ready = await waitForEvent(touchTag, seconds: 40) { ($0["type"] as? String) == "ready" }
+            if let hello = ready.found {
+                record(area, "Touch: the genuine Chrome opens the touch test page", "PASS",
+                       "page reported \(hello["innerWidth"] ?? "?")×\(hello["innerHeight"] ?? "?") CSS px at pixel ratio \(hello["dpr"] ?? "?"); \((hello["ua"] as? String ?? "").prefix(90))")
+            } else {
+                record(area, "Touch: the genuine Chrome opens the touch test page", "FAIL", "the website never saw the page")
+            }
+            try? await Task.sleep(nanoseconds: 2_000_000_000)
+            let items = try await phone.elements()
+            if let button = items.first(where: { $0.resourceID == "tbtn" || $0.resourceID.hasSuffix(":id/tbtn") }) ?? items.first(where: { $0.shownText == "Tap me" }) {
+                try await phone.tap(xFraction: button.x, yFraction: button.y)
+                let click = await waitForEvent(touchTag) { ($0["type"] as? String) == "click" && ($0["target"] as? String) == "tbtn" }
+                let kinds = click.all.filter { ["touchstart", "pointerdown", "pointerup", "touchend", "click"].contains($0["type"] as? String ?? "") && ($0["target"] as? String) == "tbtn" }
+                let names = Set(kinds.compactMap { $0["type"] as? String })
+                let pointer = click.all.last { ($0["type"] as? String) == "pointerdown" }?["pointerType"] as? String ?? "none"
+                expect(area, "Touch: a finger tap through Android's own input reaches the web page as a real touch",
+                       click.found != nil && names.isSuperset(of: ["touchstart", "touchend", "click"]) && kinds.allSatisfy { JSONValue.bool($0["trusted"]) } && pointer == "touch",
+                       "tapped the page's button at screen fraction (\(String(format: "%.3f", button.x)), \(String(format: "%.3f", button.y))); website saw: \(kinds.map { "\($0["type"] as? String ?? "")(\(JSONValue.bool($0["trusted"]) ? "trusted" : "NOT trusted"))" }.joined(separator: ", ")); pointer type \(pointer)",
+                       verified: "no: the website's own record of the events")
+            } else {
+                expect(area, "Touch: a finger tap through Android's own input reaches the web page as a real touch", false,
+                       "the page's button was not on the screen: \(items.map(\.shownText).filter { !$0.isEmpty }.prefix(10).joined(separator: " · "))")
+            }
+            try await phone.swipe(.up)
+            let scrolled = await waitForEvent(touchTag) { ($0["type"] as? String) == "scroll" && (JSONValue.double($0["scrollY"]) ?? 0) > 20 }
+            let moves = await touchEvents(touchTag)
+            let swipeTouch = moves.contains { ($0["type"] as? String) == "touchstart" && ($0["target"] as? String) != "tbtn" && JSONValue.bool($0["trusted"]) }
+            expect(area, "Touch: a finger swipe scrolls the web page", scrolled.found != nil && swipeTouch,
+                   "website saw scroll position \(scrolled.found?["scrollY"] ?? "none"); a trusted touchstart outside the button: \(swipeTouch)",
+                   verified: "no: the website's own record of the events")
+            if let png = try? await phone.screenshotPNG() { try? png.write(to: URL(fileURLWithPath: "\(outDir)/phone-screen-touch.png")) }
+        } catch { expect(area, "Touch on a web page in Chrome", false, error.localizedDescription) }
+
         // Typing with the phone's keyboard into a web form.
         do {
             if let url = URL(string: "\(site)/form?d=\(tag)") { try await phone.openLink(url) }
