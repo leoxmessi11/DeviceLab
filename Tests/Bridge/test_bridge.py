@@ -87,6 +87,7 @@ class FakeDriver(BaseHTTPRequestHandler):
     """A pretend WebDriver server that remembers every request."""
     seen = []
     counter = [0]
+    busy = [0]  # how many new-session requests answer "already in use" first
 
     def log_message(self, *args):
         pass
@@ -95,6 +96,15 @@ class FakeDriver(BaseHTTPRequestHandler):
         length = int(self.headers.get("Content-Length") or 0)
         body = json.loads(self.rfile.read(length) or b"{}") if length else None
         FakeDriver.seen.append((self.command, self.path, body, self.headers.get("Authorization")))
+        if self.command == "POST" and self.path == "/session" and FakeDriver.busy[0] > 0:
+            FakeDriver.busy[0] -= 1
+            data = json.dumps({"value": {"error": "unknown error", "message": "unknown error: Device emulator-5554 is already in use"}}).encode()
+            self.send_response(500)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(data)))
+            self.end_headers()
+            self.wfile.write(data)
+            return
         if self.command == "POST" and self.path == "/session":
             FakeDriver.counter[0] += 1
             value = {"sessionId": "sess%04d-aaaa-bbbb" % FakeDriver.counter[0], "capabilities": body["capabilities"]["alwaysMatch"]}
@@ -366,6 +376,22 @@ class TheBridge(unittest.TestCase):
         status, answer = self.rig.call("POST", "/d/%s/%s/session" % (serial, route), body or {"capabilities": {"alwaysMatch": {}}})
         self.assertEqual(status, 200, answer)
         return answer["value"]["sessionId"]
+
+    def test_a_phone_still_held_by_a_dead_session_is_tried_again(self):
+        self.rig.bridge.busy_wait = 0.05
+        FakeDriver.busy[0] = 2
+        sid = self.new_session("emulator-5554")
+        self.assertTrue(sid.startswith("sess"))
+        tries = [c for c in FakeDriver.seen if c[0] == "POST" and c[1] == "/session"]
+        self.assertEqual(len(tries), 3)
+
+    def test_a_phone_held_for_too_long_is_reported(self):
+        self.rig.bridge.busy_wait = 0.05
+        FakeDriver.busy[0] = 9
+        status, answer = self.rig.call("POST", "/d/emulator-5554/chrome/session", {"capabilities": {"alwaysMatch": {}}})
+        FakeDriver.busy[0] = 0
+        self.assertEqual(status, 500)
+        self.assertIn("already in use", answer["value"]["message"])
 
     # --- the screen of a virtual phone
     def test_a_virtual_phone_gets_a_profiles_screen_and_reports_it(self):

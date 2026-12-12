@@ -22,7 +22,7 @@ What it does:
 
 ## Honest status
 
-* Tested automatically: the bridge's own 59 tests, four Android emulators at once on a test machine with 4 processor
+* Tested automatically: the bridge's own 61 tests, four Android emulators at once on a test machine with 4 processor
   cores and 16 GB of memory (on a machine with 2 cores and 7.7 GB two ran, and the bridge refused a third for lack
   of memory, as designed; count about 2 GB of free memory and one core each), the iOS Simulator on a test Mac.
 * **Not tested: any physical phone.** No handset was ever connected to the test machines. The code paths are

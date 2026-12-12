@@ -973,6 +973,7 @@ class Bridge:
         self.sessions = {}   # session id -> {"device", "route", "since", "upstream"}
         self.failures = {}   # client address -> [times of wrong keys]
         self.started = clock()
+        self.busy_wait = 3.0  # seconds between tries when a driver still holds a phone for a session that is gone
 
     # --- who may talk to the bridge
     def address_allowed(self, address):
@@ -1291,6 +1292,14 @@ def make_handler(bridge):
                     return self.reply(400, webdriver_error("invalid argument", "The request is not JSON."))
                 body = json.dumps(bind_capabilities(asked, route, device)).encode()
             status, content_type, data = forward(host, port, self.command, base + rest, body, self.headers.get("Content-Type"))
+            # A phone that was unplugged (or an emulator that was stopped) and came back: ChromeDriver can still hold it
+            # for the session that died with it for a few seconds ("Device ... is already in use"). Wait and try again.
+            tries = 0
+            while creating and route == "chrome" and status >= 500 and b"already in use" in data and tries < 4:
+                tries += 1
+                bridge.inventory.note(device_id, "the driver still holds the phone for an old session; try %d again in %.0f s" % (tries + 1, bridge.busy_wait))
+                time.sleep(bridge.busy_wait)
+                status, content_type, data = forward(host, port, self.command, base + rest, body, self.headers.get("Content-Type"))
             if creating and 200 <= status < 300:
                 try:
                     value = json.loads(data).get("value") or {}
