@@ -1,0 +1,1 @@
+bc3068266d64dc3fa8e33a20d264627e8b778bce Lab: keyboard off while the lab types (a pinyin keyboard held the keys back on the Xiaomi profile); analyser: screen size from the first touch when the page reported 0; behaviour analysis in the merge job

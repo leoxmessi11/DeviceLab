@@ -1,0 +1,32 @@
+KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"
+crw-rw-rw- 1 root kvm 10, 232 Dec 12 18:50 /dev/kvm
+4
+               total        used        free      shared  buff/cache   available
+Mem:           15983        1239       13690          43        1384       14744
+/dev/root       145G   41G  104G  29% /
+/dev/root       145G   41G  104G  29% /
+yes: standard output: Broken pipe
+Reading package lists...
+0 upgraded, 8 newly installed, 0 to remove and 162 not upgraded.
+Setting up libmpg123-0t64:amd64 (1.32.5-1ubuntu1.1) ...
+Setting up libopus0:amd64 (1.4-1build1) ...
+Setting up libasyncns0:amd64 (0.8-6build4) ...
+Setting up libflac12t64:amd64 (1.4.3+ds-2.1ubuntu2) ...
+Setting up libmp3lame0:amd64 (3.100-6build1) ...
+Setting up libvorbisenc2:amd64 (1.3.7-1build3) ...
+Setting up libsndfile1:amd64 (1.2.2-1ubuntu5.24.04.3) ...
+Setting up libpulse0:amd64 (1:16.1+dfsg1-2ubuntu10.1) ...
+=============================         ] 77% Unzipping... x86_64/data/misc/gcec[==============================         ] 77% Unzipping... x86_64/data/misc/mode[==============================         ] 77% Unzipping... x86_64/data/misc/pixe[==============================         ] 78% Unzipping... x86_64/data/misc/pixe[=======================================] 100% Unzipping... x86_64/data/misc/pix
+
+
+created emulator devicelab-2 (for DeviceLab device 2, Samsung Galaxy S25 Ultra)
+created emulator devicelab-3 (for DeviceLab device 3, vivo X200 Pro)
+created emulator devicelab-4 (for DeviceLab device 4, Google Pixel 9 Pro)
+created emulator devicelab-5 (for DeviceLab device 5, Xiaomi 15 Ultra)
+Done: devicelab-2, devicelab-3, devicelab-4, devicelab-5
+devicelab-2
+devicelab-3
+devicelab-4
+devicelab-5
+/dev/root       145G   46G   99G  32% /
+/dev/root       145G   46G   99G  32% /

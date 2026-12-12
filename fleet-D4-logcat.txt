@@ -1,0 +1,252 @@
+--------- beginning of system
+12-12 18:59:11.626   513  1673 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 99013. pid: 7518
+--------- beginning of main
+12-12 18:59:11.626  7518  7518 W SystemServiceRegistry: No service published for: virtualdevice
+12-12 18:59:11.626  7518  7518 I cr_ChildProcessService: Creating new ChildProcessService pid=7518
+12-12 18:59:11.630  7518  7532 E cr_ChromiumAndroidLinker: ReserveAddressWithHint: Address range starting at 0x74e9166b9000 was not free to use
+12-12 18:59:11.631  7518  7532 I cr_LibraryLoader: Loading monochrome_64 from within /data/app/~~tftUsM7Lt47IB6ZJLzPFMg==/com.android.chrome-qC4B7LYhoiqMmKpfpyjT_Q==/Chrome.apk
+12-12 18:59:11.631  7518  7532 I cr_Linker: loadLibraryImplLocked: monochrome_64, relroMode=2
+12-12 18:59:11.639  7518  7532 E cr_ChromiumAndroidLinker: RelroIsIdentical: Incoming RELRO size does not match RELRO of the loaded library
+12-12 18:59:11.639  7518  7532 E cr_ChromiumAndroidLinker: CompareRelroAndReplaceItBy: RELRO is not identical
+12-12 18:59:11.640  7518  7532 I cr_LibraryLoader: Successfully loaded native library
+12-12 18:59:11.641  7518  7532 I cr_CachingUmaRecorder: Flushed 11 samples from 11 histograms.
+12-12 18:59:11.641  7518  7518 W ThreadPoolForeg: type=1400 audit(0.0:83): avc:  denied  { setattr } for  name="sets.json" dev="dm-40" ino=336571 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c149,c256,c512,c768 tclass=file permissive=0
+12-12 18:59:11.656  7518  7532 I chromium: [INFO:child_process_service.cc(69)] ChildProcessService: Exiting child process.
+12-12 18:59:11.657   513  1785 I ActivityManager: Killing 7518:com.android.chrome:sandboxed_process1:org.chromium.content.app.SandboxedProcessService1:20/u0a149i13 (adj 0): isolated not needed
+12-12 18:59:11.645  7518  7518 W ThreadPoolForeg: type=1400 audit(0.0:84): avc:  denied  { setattr } for  name="manifest.json" dev="dm-40" ino=336572 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c149,c256,c512,c768 tclass=file permissive=0
+--------- beginning of kernel
+12-12 18:59:11.953     0     0 I binder  : undelivered transaction 695632, process died.
+12-12 18:59:11.954     0     0 I binder  : undelivered transaction 695633, process died.
+12-12 18:59:11.955     0     0 I binder  : undelivered transaction 695631, process died.
+12-12 18:59:11.666   513   551 I libprocessgroup: Successfully killed process cgroup uid 99013 pid 7518 in 8ms
+12-12 18:59:11.667  6544  6544 W chromium: [WARNING:compositor_view.cc(341)] Child process died (type=6) pid=7518)
+12-12 18:59:11.671   513   533 D DisplayManagerService: Drop pending events for gone uid 99013
+12-12 18:59:11.674   513   557 E KernelCpuSpeedReader: Failed to read cpu-freq: /sys/devices/system/cpu/cpu1/cpufreq/stats/time_in_state: open failed: ENOENT (No such file or directory)
+12-12 18:59:11.649  7518  7518 W ThreadPoolForeg: type=1400 audit(0.0:85): avc:  denied  { setattr } for  name="LICENSE" dev="dm-40" ino=336573 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c149,c256,c512,c768 tclass=file permissive=0
+12-12 18:59:11.682   324   324 I Zygote  : Process 7518 exited cleanly (0)
+12-12 18:59:11.649  7518  7518 W ThreadPoolForeg: type=1400 audit(0.0:86): avc:  denied  { setattr } for  name="verified_contents.json" dev="dm-40" ino=336575 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c149,c256,c512,c768 tclass=file permissive=0
+12-12 18:59:13.277  3046  4462 I DialerOmtpVvmCarrierConfigHelper: com.android.voicemail.impl.OmtpVvmCarrierConfigHelper.handleEvent:527 OmtpEvent:CONFIG_STATUS_SMS_TIME_OUT PhoneAccountHandle: [ComponentName: com.android.phone/com.android.services.telephony.TelephonyConnectionService subId: 1] [CONTEXT enable_persistent_logger=true ]
+12-12 18:59:13.279  3046  3046 I DialerRetryPolicy: com.android.voicemail.impl.scheduling.RetryPolicy.onCompleted:118 discarding deferred status [CONTEXT enable_persistent_logger=true ]
+12-12 18:59:13.289  3046  3046 I DialerTaskExecutor: com.android.voicemail.impl.scheduling.TaskExecutor.prepareStop:371 no more tasks, stopping service if no task are added in 5000 millis [CONTEXT enable_persistent_logger=true ]
+12-12 18:59:13.290  3046  3046 I DialerLogcatLoggingBindings: com.android.dialer.logging.logcat.LogcatLoggingBindings.logImpression:41 Impression: VVM_AUTO_RETRY_ACTIVATION
+12-12 18:59:13.290  3046  3046 I DialerTaskReceiver: com.android.voicemail.impl.scheduling.TaskReceiver.onReceive:68 task received [CONTEXT enable_persistent_logger=true ]
+12-12 18:59:13.291  3046  3046 I DialerTaskReceiver: com.android.voicemail.impl.scheduling.TaskReceiver.onReceive:73 TaskExecutor already running [CONTEXT enable_persistent_logger=true ]
+12-12 18:59:13.291  3046  3046 I DialerTasks: com.android.voicemail.impl.scheduling.Tasks.createTask:59 Task.createTask create task:com.android.voicemail.impl.ActivationTask [CONTEXT enable_persistent_logger=true ]
+12-12 18:59:13.291  3046  3046 I DialerRetryPolicy: com.android.voicemail.impl.scheduling.RetryPolicy.onCreate:81 retry #3 for com.android.voicemail.impl.ActivationTask@c251dad queued, executing in 5000 [CONTEXT enable_persistent_logger=true ]
+12-12 18:59:13.314  3046  3046 I DialerTaskExecutor: com.android.voicemail.impl.scheduling.TaskExecutor.addTask:299 com.android.voicemail.impl.ActivationTask@c251dad added [CONTEXT enable_persistent_logger=true ]
+12-12 18:59:13.314  3046  3046 I DialerTaskExecutor: com.android.voicemail.impl.scheduling.TaskExecutor.runNextTask:345 minimal wait time:4977 [CONTEXT enable_persistent_logger=true ]
+12-12 18:59:13.315  3046  3046 I DialerTaskExecutor: com.android.voicemail.impl.scheduling.TaskExecutor.sleep:355 sleep for 4977 millis [CONTEXT enable_persistent_logger=true ]
+12-12 18:59:13.542   513  1673 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 99014; state: DISABLED
+12-12 18:59:13.542   513   543 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10149; state: ENABLED
+12-12 18:59:13.565   324   324 D Zygote  : Forked child process 7549
+12-12 18:59:13.570   513   543 I ActivityManager: Start proc 7549:com.android.chrome:sandboxed_process1:org.chromium.content.app.SandboxedProcessService1:21/u0i14 for service {com.android.chrome/org.chromium.content.app.SandboxedProcessService1:21}
+12-12 18:59:13.593  7549  7549 I cessService1:21: Using CollectorTypeCC GC.
+12-12 18:59:13.599  7549  7549 W cessService1:21: Unexpected CPU variant for x86: x86_64.
+12-12 18:59:13.599  7549  7549 W cessService1:21: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-12 18:59:13.601  7549  7549 E cessService1:21: Not starting debugger since process cannot load the jdwp agent.
+12-12 18:59:13.642   513   615 D ActivityManager: freezing 1986 com.google.android.contacts
+12-12 18:59:13.643   513   615 D ActivityManager: freezing 2220 com.google.android.apps.wallpaper
+12-12 18:59:13.643   513   615 D ActivityManager: freezing 1947 com.google.process.gapps
+12-12 18:59:13.652  7549  7549 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 99014; state: ENABLED
+12-12 18:59:13.652  7549  7549 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 99014; state: ENABLED
+12-12 18:59:13.657  7549  7549 W ziparchive: Unable to open '/data/app/~~EbKowoSvcZrxfnkb3XAcPw==/com.google.android.trichromelibrary_567263637-g_uEs31kB6U4Nr7GpYCUyA==/TrichromeLibrary.dm': No such file or directory
+12-12 18:59:13.658  7549  7549 W ziparchive: Unable to open '/data/app/~~EbKowoSvcZrxfnkb3XAcPw==/com.google.android.trichromelibrary_567263637-g_uEs31kB6U4Nr7GpYCUyA==/TrichromeLibrary.dm': No such file or directory
+12-12 18:59:13.658  7549  7549 W cessService1:21: Entry not found
+12-12 18:59:13.658  7549  7549 D nativeloader: Configuring clns-6 for other apk /data/app/~~EbKowoSvcZrxfnkb3XAcPw==/com.google.android.trichromelibrary_567263637-g_uEs31kB6U4Nr7GpYCUyA==/TrichromeLibrary.apk. target_sdk_version=34, uses_libraries=ALL, library_path=/data/app/~~tftUsM7Lt47IB6ZJLzPFMg==/com.android.chrome-qC4B7LYhoiqMmKpfpyjT_Q==/lib/x86_64:/data/app/~~tftUsM7Lt47IB6ZJLzPFMg==/com.android.chrome-qC4B7LYhoiqMmKpfpyjT_Q==/Chrome.apk!/lib/x86_64:/data/app/~~EbKowoSvcZrxfnkb3XAcPw==/com.google.android.trichromelibrary_567263637-g_uEs31kB6U4Nr7GpYCUyA==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.android.chrome
+12-12 18:59:13.666  7549  7549 D nativeloader: Configuring clns-7 for other apk /data/app/~~tftUsM7Lt47IB6ZJLzPFMg==/com.android.chrome-qC4B7LYhoiqMmKpfpyjT_Q==/Chrome.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~tftUsM7Lt47IB6ZJLzPFMg==/com.android.chrome-qC4B7LYhoiqMmKpfpyjT_Q==/lib/x86_64:/data/app/~~tftUsM7Lt47IB6ZJLzPFMg==/com.android.chrome-qC4B7LYhoiqMmKpfpyjT_Q==/Chrome.apk!/lib/x86_64:/data/app/~~EbKowoSvcZrxfnkb3XAcPw==/com.google.android.trichromelibrary_567263637-g_uEs31kB6U4Nr7GpYCUyA==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.android.chrome
+12-12 18:59:13.672  7549  7549 I LoadedApk: No resource references to update in package com.google.android.trichromelibrary
+12-12 18:59:13.676  7549  7549 I cr_SplitCompatApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=true processName=com.android.chrome:sandboxed_process1:org.chromium.content.app.SandboxedProcessService1:21 isIsolated=true
+12-12 18:59:13.679  7549  7549 W SystemServiceRegistry: No service published for: uimode
+12-12 18:59:13.682   513  1673 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 99014. pid: 7549
+12-12 18:59:13.682  7549  7549 W SystemServiceRegistry: No service published for: virtualdevice
+12-12 18:59:13.685  7549  7549 I cr_ChildProcessService: Creating new ChildProcessService pid=7549
+12-12 18:59:13.703  7549  7563 E cr_ChromiumAndroidLinker: ReserveAddressWithHint: Address range starting at 0x74e9166b9000 was not free to use
+12-12 18:59:13.704  7549  7563 I cr_LibraryLoader: Loading monochrome_64 from within /data/app/~~tftUsM7Lt47IB6ZJLzPFMg==/com.android.chrome-qC4B7LYhoiqMmKpfpyjT_Q==/Chrome.apk
+12-12 18:59:13.709  7549  7563 I cr_Linker: loadLibraryImplLocked: monochrome_64, relroMode=2
+12-12 18:59:13.739  7549  7563 E cr_ChromiumAndroidLinker: RelroIsIdentical: Incoming RELRO size does not match RELRO of the loaded library
+12-12 18:59:13.739  7549  7563 E cr_ChromiumAndroidLinker: CompareRelroAndReplaceItBy: RELRO is not identical
+12-12 18:59:13.742  7549  7563 I cr_LibraryLoader: Successfully loaded native library
+12-12 18:59:13.743  7549  7563 I cr_CachingUmaRecorder: Flushed 11 samples from 11 histograms.
+12-12 18:59:13.757  7549  7549 W ThreadPoolForeg: type=1400 audit(0.0:87): avc:  denied  { setattr } for  name="LICENSE.txt" dev="dm-40" ino=336581 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c149,c256,c512,c768 tclass=file permissive=0
+12-12 18:59:13.833  7549  7563 I chromium: [INFO:child_process_service.cc(69)] ChildProcessService: Exiting child process.
+12-12 18:59:13.773  7549  7549 W ThreadPoolForeg: type=1400 audit(0.0:88): avc:  denied  { setattr } for  name=46696C746572696E672052756C6573 dev="dm-40" ino=336582 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c149,c256,c512,c768 tclass=file permissive=0
+12-12 18:59:14.167     0     0 I binder_alloc: 7549: binder_alloc_buf, no vma
+12-12 18:59:13.773  7549  7549 W ThreadPoolForeg: type=1400 audit(0.0:89): avc:  denied  { setattr } for  name="manifest.json" dev="dm-40" ino=336583 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c149,c256,c512,c768 tclass=file permissive=0
+12-12 18:59:14.188     0     0 I binder  : cannot allocate buffer: vma cleared, target dead or dying
+12-12 18:59:14.188     0     0 I binder  : 513:1785 transaction async to 7549:0 failed 695868/29189/-3, size 740-8 line 3406
+12-12 18:59:13.924   513  1785 E IPCThreadState: Binder transaction failure: 695868/29189/-3
+12-12 18:59:13.924   513  1785 W ActivityManager: Exception when unbinding service com.android.chrome/org.chromium.content.app.SandboxedProcessService1:21
+12-12 18:59:13.924   513  1785 W ActivityManager: android.os.DeadObjectException
+12-12 18:59:13.924   513  1785 W ActivityManager: 	at android.os.BinderProxy.transactNative(Native Method)
+12-12 18:59:13.924   513  1785 W ActivityManager: 	at android.os.BinderProxy.transact(BinderProxy.java:584)
+12-12 18:59:13.924   513  1785 W ActivityManager: 	at android.app.IApplicationThread$Stub$Proxy.scheduleUnbindService(IApplicationThread.java:1419)
+12-12 18:59:13.924   513  1785 W ActivityManager: 	at com.android.server.am.ActiveServices.removeConnectionLocked(ActiveServices.java:5896)
+12-12 18:59:13.924   513  1785 W ActivityManager: 	at com.android.server.am.ActiveServices.unbindServiceLocked(ActiveServices.java:3970)
+12-12 18:59:13.924   513  1785 W ActivityManager: 	at com.android.server.am.ActivityManagerService.unbindService(ActivityManagerService.java:13426)
+12-12 18:59:13.924   513  1785 W ActivityManager: 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:2907)
+12-12 18:59:13.924   513  1785 W ActivityManager: 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2720)
+12-12 18:59:13.924   513  1785 W ActivityManager: 	at android.os.Binder.execTransactInternal(Binder.java:1339)
+12-12 18:59:13.924   513  1785 W ActivityManager: 	at android.os.Binder.execTransact(Binder.java:1275)
+12-12 18:59:13.925  6544  6544 W chromium: [WARNING:compositor_view.cc(341)] Child process died (type=6) pid=7549)
+12-12 18:59:13.935   513  1785 I ActivityManager: Killing 7549:com.android.chrome:sandboxed_process1:org.chromium.content.app.SandboxedProcessService1:21/u0a149i14 (adj 905): isolated not needed
+12-12 18:59:13.773  7549  7549 W ThreadPoolForeg: type=1400 audit(0.0:90): avc:  denied  { setattr } for  name="verified_contents.json" dev="dm-40" ino=336585 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c149,c256,c512,c768 tclass=file permissive=0
+12-12 18:59:13.937   513   551 I libprocessgroup: Successfully killed process cgroup uid 99014 pid 7549 in 0ms
+12-12 18:59:13.950   513   533 D DisplayManagerService: Drop pending events for gone uid 99014
+12-12 18:59:13.958   324   324 I Zygote  : Process 7549 exited cleanly (0)
+12-12 18:59:13.974   513   557 E KernelCpuSpeedReader: Failed to read cpu-freq: /sys/devices/system/cpu/cpu1/cpufreq/stats/time_in_state: open failed: ENOENT (No such file or directory)
+12-12 18:59:15.056   513  1785 D OomAdjuster: Not killing cached processes
+12-12 18:59:16.069   513  1785 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 99015; state: DISABLED
+12-12 18:59:16.070   513   543 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10149; state: ENABLED
+12-12 18:59:16.091   324   324 D Zygote  : Forked child process 7570
+12-12 18:59:16.093   513   543 I ActivityManager: Start proc 7570:com.android.chrome:sandboxed_process1:org.chromium.content.app.SandboxedProcessService1:22/u0i15 for service {com.android.chrome/org.chromium.content.app.SandboxedProcessService1:22}
+12-12 18:59:16.110  7570  7570 I cessService1:22: Using CollectorTypeCC GC.
+12-12 18:59:16.110  7570  7570 W cessService1:22: Unexpected CPU variant for x86: x86_64.
+12-12 18:59:16.110  7570  7570 W cessService1:22: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-12 18:59:16.112  7570  7570 E cessService1:22: Not starting debugger since process cannot load the jdwp agent.
+12-12 18:59:16.137  7570  7570 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 99015; state: ENABLED
+12-12 18:59:16.137  7570  7570 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 99015; state: ENABLED
+12-12 18:59:16.146  7570  7570 W ziparchive: Unable to open '/data/app/~~EbKowoSvcZrxfnkb3XAcPw==/com.google.android.trichromelibrary_567263637-g_uEs31kB6U4Nr7GpYCUyA==/TrichromeLibrary.dm': No such file or directory
+12-12 18:59:16.146  7570  7570 W ziparchive: Unable to open '/data/app/~~EbKowoSvcZrxfnkb3XAcPw==/com.google.android.trichromelibrary_567263637-g_uEs31kB6U4Nr7GpYCUyA==/TrichromeLibrary.dm': No such file or directory
+12-12 18:59:16.146  7570  7570 W cessService1:22: Entry not found
+12-12 18:59:16.147  7570  7570 D nativeloader: Configuring clns-6 for other apk /data/app/~~EbKowoSvcZrxfnkb3XAcPw==/com.google.android.trichromelibrary_567263637-g_uEs31kB6U4Nr7GpYCUyA==/TrichromeLibrary.apk. target_sdk_version=34, uses_libraries=ALL, library_path=/data/app/~~tftUsM7Lt47IB6ZJLzPFMg==/com.android.chrome-qC4B7LYhoiqMmKpfpyjT_Q==/lib/x86_64:/data/app/~~tftUsM7Lt47IB6ZJLzPFMg==/com.android.chrome-qC4B7LYhoiqMmKpfpyjT_Q==/Chrome.apk!/lib/x86_64:/data/app/~~EbKowoSvcZrxfnkb3XAcPw==/com.google.android.trichromelibrary_567263637-g_uEs31kB6U4Nr7GpYCUyA==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.android.chrome
+12-12 18:59:16.155  7570  7570 D nativeloader: Configuring clns-7 for other apk /data/app/~~tftUsM7Lt47IB6ZJLzPFMg==/com.android.chrome-qC4B7LYhoiqMmKpfpyjT_Q==/Chrome.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~tftUsM7Lt47IB6ZJLzPFMg==/com.android.chrome-qC4B7LYhoiqMmKpfpyjT_Q==/lib/x86_64:/data/app/~~tftUsM7Lt47IB6ZJLzPFMg==/com.android.chrome-qC4B7LYhoiqMmKpfpyjT_Q==/Chrome.apk!/lib/x86_64:/data/app/~~EbKowoSvcZrxfnkb3XAcPw==/com.google.android.trichromelibrary_567263637-g_uEs31kB6U4Nr7GpYCUyA==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.android.chrome
+12-12 18:59:16.166  7570  7570 I LoadedApk: No resource references to update in package com.google.android.trichromelibrary
+12-12 18:59:16.167  7570  7570 I cr_SplitCompatApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=true processName=com.android.chrome:sandboxed_process1:org.chromium.content.app.SandboxedProcessService1:22 isIsolated=true
+12-12 18:59:16.175  7570  7570 W SystemServiceRegistry: No service published for: uimode
+12-12 18:59:16.176   513  1785 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 99015. pid: 7570
+12-12 18:59:16.177  7570  7570 W SystemServiceRegistry: No service published for: virtualdevice
+12-12 18:59:16.177  7570  7570 I cr_ChildProcessService: Creating new ChildProcessService pid=7570
+12-12 18:59:16.183  7570  7584 E cr_ChromiumAndroidLinker: ReserveAddressWithHint: Address range starting at 0x74e9166b9000 was not free to use
+12-12 18:59:16.184  7570  7584 I cr_LibraryLoader: Loading monochrome_64 from within /data/app/~~tftUsM7Lt47IB6ZJLzPFMg==/com.android.chrome-qC4B7LYhoiqMmKpfpyjT_Q==/Chrome.apk
+12-12 18:59:16.184  7570  7584 I cr_Linker: loadLibraryImplLocked: monochrome_64, relroMode=2
+12-12 18:59:16.196  7570  7584 E cr_ChromiumAndroidLinker: RelroIsIdentical: Incoming RELRO size does not match RELRO of the loaded library
+12-12 18:59:16.197  7570  7584 E cr_ChromiumAndroidLinker: CompareRelroAndReplaceItBy: RELRO is not identical
+12-12 18:59:16.198  7570  7584 I cr_LibraryLoader: Successfully loaded native library
+12-12 18:59:16.199  7570  7584 I cr_CachingUmaRecorder: Flushed 11 samples from 11 histograms.
+12-12 18:59:16.205  7570  7570 W ThreadPoolForeg: type=1400 audit(0.0:91): avc:  denied  { setattr } for  name="AD" dev="dm-40" ino=336592 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c149,c256,c512,c768 tclass=file permissive=0
+12-12 18:59:16.499     0     0 W audit   : audit_lost=4 audit_rate_limit=5 audit_backlog_limit=64
+12-12 18:59:16.500     0     0 E audit   : rate limit exceeded
+12-12 18:59:16.209  7570  7570 W ThreadPoolForeg: type=1400 audit(0.0:92): avc:  denied  { setattr } for  name="AE" dev="dm-40" ino=336593 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c149,c256,c512,c768 tclass=file permissive=0
+12-12 18:59:16.209  7570  7570 W ThreadPoolForeg: type=1400 audit(0.0:93): avc:  denied  { setattr } for  name="AF" dev="dm-40" ino=336594 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c149,c256,c512,c768 tclass=file permissive=0
+12-12 18:59:16.209  7570  7570 W ThreadPoolForeg: type=1400 audit(0.0:94): avc:  denied  { setattr } for  name="AG" dev="dm-40" ino=336595 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c149,c256,c512,c768 tclass=file permissive=0
+12-12 18:59:16.209  7570  7570 W ThreadPoolForeg: type=1400 audit(0.0:95): avc:  denied  { setattr } for  name="AL" dev="dm-40" ino=336596 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c149,c256,c512,c768 tclass=file permissive=0
+12-12 18:59:16.213  7570  7570 W ThreadPoolForeg: type=1400 audit(0.0:96): avc:  denied  { setattr } for  name="AM" dev="dm-40" ino=336597 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c149,c256,c512,c768 tclass=file permissive=0
+12-12 18:59:16.284  7570  7584 I chromium: [INFO:child_process_service.cc(69)] ChildProcessService: Exiting child process.
+12-12 18:59:16.284   513  1673 I ActivityManager: Killing 7570:com.android.chrome:sandboxed_process1:org.chromium.content.app.SandboxedProcessService1:22/u0a149i15 (adj 0): isolated not needed
+12-12 18:59:16.213  7570  7570 W ThreadPoolForeg: type=1400 audit(0.0:97): avc:  denied  { setattr } for  name="AO" dev="dm-40" ino=336598 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c149,c256,c512,c768 tclass=file permissive=0
+12-12 18:59:16.584     0     0 I binder  : undelivered transaction 696002, process died.
+12-12 18:59:16.585     0     0 I binder  : undelivered transaction 696003, process died.
+12-12 18:59:16.586     0     0 I binder  : undelivered transaction 696001, process died.
+12-12 18:59:16.294   513   551 I libprocessgroup: Successfully killed process cgroup uid 99015 pid 7570 in 9ms
+12-12 18:59:16.297  6544  6544 W chromium: [WARNING:compositor_view.cc(341)] Child process died (type=6) pid=7570)
+12-12 18:59:16.303   513   533 D DisplayManagerService: Drop pending events for gone uid 99015
+12-12 18:59:16.213  7570  7570 W ThreadPoolForeg: type=1400 audit(0.0:98): avc:  denied  { setattr } for  name="AR" dev="dm-40" ino=336599 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c149,c256,c512,c768 tclass=file permissive=0
+12-12 18:59:16.316   513   557 E KernelCpuSpeedReader: Failed to read cpu-freq: /sys/devices/system/cpu/cpu1/cpufreq/stats/time_in_state: open failed: ENOENT (No such file or directory)
+12-12 18:59:16.317   324   324 I Zygote  : Process 7570 exited cleanly (0)
+12-12 18:59:16.213  7570  7570 W ThreadPoolForeg: type=1400 audit(0.0:99): avc:  denied  { setattr } for  name="AS" dev="dm-40" ino=336600 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c149,c256,c512,c768 tclass=file permissive=0
+12-12 18:59:16.526  3843  5050 W ContentCaptureEvent: Text is not a SpannableString.
+12-12 18:59:16.529  6544  6629 D EGL_emulation: app_time_stats: avg=2629.91ms min=53.07ms max=12270.46ms count=5
+12-12 18:59:16.791   513  1572 D ConnectivityService: requestNetwork for uid/pid:10128/3046 activeRequest: null callbackRequest: 163 [NetworkRequest [ REQUEST id=164, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10128 RequestorUid: 10128 RequestorPkg: com.google.android.dialer UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-12 18:59:16.803   513   769 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=164, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10128 RequestorUid: 10128 RequestorPkg: com.google.android.dialer UnderlyingNetworks: Null] ]
+12-12 18:59:16.803   513   769 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=164, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10128 RequestorUid: 10128 RequestorPkg: com.google.android.dialer UnderlyingNetworks: Null] ]
+12-12 18:59:16.804   513   769 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=164, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10128 RequestorUid: 10128 RequestorPkg: com.google.android.dialer UnderlyingNetworks: Null] ]
+12-12 18:59:16.804   513   769 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=164, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10128 RequestorUid: 10128 RequestorPkg: com.google.android.dialer UnderlyingNetworks: Null] ]
+12-12 18:59:16.827   513   776 D ConnectivityService: NetReassign [164 : null → 100] [c 1] [a 0] [i 24]
+12-12 18:59:16.829  3046  3046 I DialerConstellationSyncWorker: com.android.dialer.businessvoice.control.worker.ConstellationSyncWorker.startWork:66 starting work
+12-12 18:59:16.834  3046  3096 I DialerCountryCodeProvider: com.android.dialer.businessvoice.verifiedcall.impl.i18n.CountryCodeProvider.getSimCountryCodeInternal:85 returning Redacted-2-chars
+12-12 18:59:16.835  3046  3096 I DialerCachedVerifiedNumberProvider: com.android.dialer.businessvoice.verifiedcall.impl.constellation.CachedVerifiedNumberProvider.refreshConstellationInfo:190 Retrieving constellation info and refreshing the cache.
+12-12 18:59:16.946  5784  5784 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-12 18:59:16.949  5784  5784 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-12 18:59:16.951  5784  5784 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-12 18:59:16.955  5784  6888 E constellation: [api_verify_phone_operation] Failed to generate Client Signature
+12-12 18:59:16.955  5784  6888 E constellation: acwp: Stored private key deleted
+12-12 18:59:16.955  5784  6888 E constellation: 	at acos.e(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-12 18:59:16.955  5784  6888 E constellation: 	at acos.d(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+12-12 18:59:16.955  5784  6888 E constellation: 	at acoa.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):22)
+12-12 18:59:16.955  5784  6888 E constellation: 	at acoa.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):12)
+12-12 18:59:16.955  5784  6888 E constellation: 	at avsy.eo(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+12-12 18:59:16.955  5784  6888 E constellation: 	at avtf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):14)
+12-12 18:59:16.955  5784  6888 E constellation: 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-12 18:59:16.955  5784  6888 E constellation: 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-12 18:59:16.955  5784  6888 E constellation: 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-12 18:59:16.955  5784  6888 E constellation: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-12 18:59:16.955  5784  6888 E constellation: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-12 18:59:16.955  5784  6888 E constellation: 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-12 18:59:16.955  5784  6888 E constellation: 	at java.lang.Thread.run(Thread.java:1012)
+12-12 18:59:16.960  3046  3102 W DialerVerifiedNumberProvider: com.android.dialer.businessvoice.verifiedcall.impl.constellation.VerifiedNumberProvider.lambda$getConstellationResponse$1:155 Failed to get constellation token.
+12-12 18:59:16.960  3046  3102 W DialerVerifiedNumberProvider: nkq: 5004: 
+12-12 18:59:16.960  3046  3102 W DialerVerifiedNumberProvider: 	at nov.au(PG:1)
+12-12 18:59:16.960  3046  3102 W DialerVerifiedNumberProvider: 	at nnf.g(PG:2)
+12-12 18:59:16.960  3046  3102 W DialerVerifiedNumberProvider: 	at npo.a(Unknown Source:2)
+12-12 18:59:16.960  3046  3102 W DialerVerifiedNumberProvider: 	at npy.dm(PG:9)
+12-12 18:59:16.960  3046  3102 W DialerVerifiedNumberProvider: 	at ncz.onTransact(PG:4)
+12-12 18:59:16.960  3046  3102 W DialerVerifiedNumberProvider: 	at android.os.Binder.execTransactInternal(Binder.java:1344)
+12-12 18:59:16.960  3046  3102 W DialerVerifiedNumberProvider: 	at android.os.Binder.execTransact(Binder.java:1275)
+12-12 18:59:16.985  3046  3096 W DialerConstellationSyncWorker: com.android.dialer.businessvoice.control.worker.ConstellationSyncWorker.lambda$syncConstellation$2:110 Constellation api request failed, status code: 5004
+12-12 18:59:16.986  3046  3095 I WM-WorkerWrapper: Worker result RETRY for Work [ id=bdd051db-9abf-4673-97b9-aa1ef3c0bf7d, tags={ com.google.apps.tiktok.contrib.work.TikTokListenableWorker, TikTokWorker#com.android.dialer.businessvoice.control.worker.ConstellationSyncWorker } ]
+12-12 18:59:17.463  3843  5050 W ContentCaptureEvent: Text is not a SpannableString.
+12-12 18:59:17.463  3843  5050 W ContentCaptureEvent: Text is not a SpannableString.
+12-12 18:59:17.559  5710  5723 W Icing   : isOptedInForAppHistory: empty Account Name encountered
+12-12 18:59:18.293  3046  4462 I DialerTaskExecutor: com.android.voicemail.impl.scheduling.TaskExecutor$WorkerThreadHandler.handleMessage:221 executing task com.android.voicemail.impl.ActivationTask@c251dad [CONTEXT enable_persistent_logger=true ]
+12-12 18:59:18.295  3046  3046 I DialerLogcatLoggingBindings: com.android.dialer.logging.logcat.LogcatLoggingBindings.logImpression:41 Impression: VVM_ACTIVATION_STARTED
+12-12 18:59:18.297  3046  4462 I DialerPreOMigrationHandler: com.android.voicemail.impl.PreOMigrationHandler.migrate:76 ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, 1, UserHandle{0} already migrated [CONTEXT enable_persistent_logger=true ]
+12-12 18:59:18.303  3046  4462 I DialerOmtpVvmCarrierConfigHelper: com.android.voicemail.impl.OmtpVvmCarrierConfigHelper.isCarrierAppInstalled:637 carrier app not installed in this device [CONTEXT ratelimit_period="1 MINUTES [skipped: 4]" ]
+12-12 18:59:18.303  3046  4462 I DialerVoicemailStatus: com.android.voicemail.impl.VoicemailStatus$Editor.apply:112 enter
+12-12 18:59:18.305  3046  4462 I DialerVoicemailStatusDataServiceImpl: com.android.dialer.voicemailstatus.dataservice.impl.VoicemailStatusDataServiceImpl.insertOrUpdateVoicemailStatus:196 enter
+12-12 18:59:18.312  3046  7592 I DialerRestVoicemailEnabledFn: com.android.dialer.voicemail.service.impl.vvmclients.rest.RestVoicemailEnabledFn.isEnabled:51 disabled by flag [CONTEXT ratelimit_period="1 MINUTES [skipped: 23]" ]
+12-12 18:59:18.312  3046  7592 I DialerCvvmEnabledFn: com.android.dialer.voicemail.service.impl.vvmclients.omtp.protocol.cvvm.CvvmEnabledFn.isEnabled:37 disabled by flag [CONTEXT ratelimit_period="1 MINUTES [skipped: 11]" ]
+12-12 18:59:18.321  3046  7592 W Settings: Setting airplane_mode_on has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+12-12 18:59:18.322  3046  7592 I DialerVoicemailStatusDataServiceImpl: com.android.dialer.voicemailstatus.dataservice.impl.VoicemailStatusDataServiceImpl.lambda$insertOrUpdateVoicemailStatus$5:213 merged status: # kee@6600c263
+12-12 18:59:18.323  3046  4462 I DialerActivationTask: com.android.voicemail.impl.ActivationTask.onExecuteInBackgroundThread:292 VVM content provider configured - vvm_type_cvvm PhoneAccountHandle: [ComponentName: com.android.phone/com.android.services.telephony.TelephonyConnectionService subId: 1] [CONTEXT enable_persistent_logger=true ]
+12-12 18:59:18.323  3046  4462 I DialerActivationTask: com.android.voicemail.impl.ActivationTask.updateVoicemailsWithIccId:477 conversion disabled [CONTEXT enable_persistent_logger=true ]
+12-12 18:59:18.324  3046  4462 I DialerOmtpVvmCarrierConfigHelper: com.android.voicemail.impl.OmtpVvmCarrierConfigHelper.handleEvent:527 OmtpEvent:CONFIG_ACTIVATING PhoneAccountHandle: [ComponentName: com.android.phone/com.android.services.telephony.TelephonyConnectionService subId: 1] [CONTEXT enable_persistent_logger=true ]
+12-12 18:59:18.324  3046  4462 I DialerVoicemailStatus: com.android.voicemail.impl.VoicemailStatus$Editor.apply:112 enter
+12-12 18:59:18.324  3046  4462 I DialerVoicemailStatusDataServiceImpl: com.android.dialer.voicemailstatus.dataservice.impl.VoicemailStatusDataServiceImpl.insertOrUpdateVoicemailStatus:196 enter
+12-12 18:59:18.332  3046  7593 W Settings: Setting airplane_mode_on has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+12-12 18:59:18.332  3046  7593 I DialerVoicemailStatusDataServiceImpl: com.android.dialer.voicemailstatus.dataservice.impl.VoicemailStatusDataServiceImpl.lambda$insertOrUpdateVoicemailStatus$5:213 merged status: # kee@6600c263
+12-12 18:59:18.334  3046  4462 I DialerActivationTask: com.android.voicemail.impl.ActivationTask.onExecuteInBackgroundThread:339 sending an activation request [CONTEXT enable_persistent_logger=true ]
+12-12 18:59:18.336  1057  2793 D SmsNumberUtils: enter filterDestAddr. destAddr="[BajqU4K5_YhSYbs-7QUn0dOwcmI]"
+12-12 18:59:18.336  1057  2793 D SmsNumberUtils: destAddr is not formatted.
+12-12 18:59:18.336  1057  2793 D SmsNumberUtils: leave filterDestAddr, new destAddr="[BajqU4K5_YhSYbs-7QUn0dOwcmI]"
+12-12 18:59:18.346  3046  4462 I DialerLogcatLoggingBindings: com.android.dialer.logging.logcat.LogcatLoggingBindings.logImpression:46 Impression: CVVM_SEND_VVM_SMS
+12-12 18:59:18.381   849   849 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-12 18:59:18.847  3046  3046 I DialerStatusSmsFetcher: com.android.voicemail.impl.sms.StatusSmsFetcher.onReceive:106 Request SMS successfully sent [CONTEXT enable_persistent_logger=true ]
+12-12 18:59:19.330  5784  7596 I ChimeraConfigurator: Starting update, reason: 4 urgentFeatures: vision.ocr:-1
+12-12 18:59:19.427  5784  7596 I ChimeraConfigurator: Detected pending changes for urgent request: [vision.ocr]. Pending module sets: container:2318189190800+mlkit.ocr.common,tflite_dynamite:2640104055100800+tflite_dynamite,vision_ocr:2316024025100000+vision.ocr
+12-12 18:59:19.447  5784  7596 I GmsDebugLogger: [73] 1801
+12-12 18:59:19.453  5784  7596 W ZappDownloader: No successful module downloads for requested features [vision.ocr].
+12-12 18:59:19.453  5784  7596 I GmsDebugLogger: [30] [VisionOcrDynamite.integ:231602402100000],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitOcrCommon.optional:231818100800]
+12-12 18:59:19.459  5784  7596 W ChimeraConfigService: Retry attempt was throttled. [CONTEXT service_id=264 ]
+12-12 18:59:19.459  5784  7596 I GmsDebugLogger: [83] 1 [vision.ocr]
+12-12 18:59:19.463  5784  7594 W Vision  : Request for optional module download of ocr failed. Request again.
+12-12 18:59:19.463  5784  7594 W Vision  : Would have logged:
+12-12 18:59:19.463  5784  7594 W Vision  : # dsae@37884fe7
+12-12 18:59:19.463  5784  7594 I Vision  : Schedule retrying download ocr at 350121 with backoff 40 seconds
+12-12 18:59:19.489  5710  6867 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.tapandpay.gcmtask.TapAndPayGcmTaskService started execution. cause:4 exec_start_elapsed_seconds: 350 [CONTEXT service_id=218 ]
+12-12 18:59:19.494  5710  7599 V NFC     : this device does not have NFC support
+12-12 18:59:19.495  5710  7599 W TapAndPay: NfcAdapter is null while obtaining CardEmulation instance. [CONTEXT service_id=79 ]
+12-12 18:59:19.495  5710  7599 W TapAndPay: java.lang.NullPointerException: NfcAdapter is null
+12-12 18:59:19.495  5710  7599 W TapAndPay: 	at android.nfc.cardemulation.CardEmulation.getInstance(CardEmulation.java:152)
+12-12 18:59:19.495  5710  7599 W TapAndPay: 	at cdoy.<init>(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-12 18:59:19.495  5710  7599 W TapAndPay: 	at com.google.android.gms.tapandpay.hce.task.TapAndPayAidRegistrationTaskOperation.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):5)
+12-12 18:59:19.495  5710  7599 W TapAndPay: 	at com.google.android.gms.tapandpay.gcmtask.TapAndPayGcmTaskChimeraService.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-12 18:59:19.495  5710  7599 W TapAndPay: 	at avzs.call(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-12 18:59:19.495  5710  7599 W TapAndPay: 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-12 18:59:19.495  5710  7599 W TapAndPay: 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-12 18:59:19.495  5710  7599 W TapAndPay: 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-12 18:59:19.495  5710  7599 W TapAndPay: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-12 18:59:19.495  5710  7599 W TapAndPay: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-12 18:59:19.495  5710  7599 W TapAndPay: 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-12 18:59:19.495  5710  7599 W TapAndPay: 	at java.lang.Thread.run(Thread.java:1012)
+12-12 18:59:19.504  5710  6867 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.tapandpay.gcmtask.TapAndPayGcmTaskService finished executing. cause:4 result: 3 elapsed_millis: 35 uptime_millis: 35 exec_start_elapsed_seconds: 350 [CONTEXT service_id=218 ]
+12-12 18:59:20.122   849   849 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-12 18:59:21.704   513   615 D ActivityManager: freezing 1452 android.process.acore
+12-12 18:59:22.887   513   541 D OomAdjuster: Not killing cached processes
+12-12 18:59:23.127   849   849 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-12 18:59:23.814  7602  7602 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-12 18:59:23.815  7602  7602 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-12 18:59:23.817   386   400 W ServiceManagerCppClient: Permission failure: android.permission.CAPTURE_BLACKOUT_CONTENT from uid=2000 pid=7602
+12-12 18:59:23.817   386   400 D PermissionCache: checking android.permission.CAPTURE_BLACKOUT_CONTENT for uid=2000 => denied (399 us)
+12-12 18:59:23.828   122   122 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-12 18:59:23.828  7602  7603 I Gralloc4: mapper 4.x is not supported
+12-12 18:59:24.110     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.

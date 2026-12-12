@@ -1,0 +1,245 @@
+--------- beginning of main
+12-12 18:59:24.108  3340  6321 E PhenotypeFlagCommitter: Retrieving snapshot for com.google.android.gms.playlog.uploader failed
+12-12 18:59:24.108  3340  6321 E PhenotypeFlagCommitter: java.util.concurrent.TimeoutException: Timed out waiting for Task
+12-12 18:59:24.108  3340  6321 E PhenotypeFlagCommitter: 	at cfsz.o(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-12 18:59:24.108  3340  6321 E PhenotypeFlagCommitter: 	at bwch.e(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-12 18:59:24.108  3340  6321 E PhenotypeFlagCommitter: 	at bwch.j(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-12 18:59:24.108  3340  6321 E PhenotypeFlagCommitter: 	at bwch.h(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-12 18:59:24.108  3340  6321 E PhenotypeFlagCommitter: 	at com.google.android.gms.clearcut.init.ClearcutInitChimeraIntentService.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):5)
+12-12 18:59:24.108  3340  6321 E PhenotypeFlagCommitter: 	at zdm.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-12 18:59:24.108  3340  6321 E PhenotypeFlagCommitter: 	at com.google.android.gms.clearcut.init.DefaultPriorityClearcutInitChimeraIntentService.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-12 18:59:24.108  3340  6321 E PhenotypeFlagCommitter: 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-12 18:59:24.108  3340  6321 E PhenotypeFlagCommitter: 	at zhv.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-12 18:59:24.108  3340  6321 E PhenotypeFlagCommitter: 	at hjm.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+12-12 18:59:24.108  3340  6321 E PhenotypeFlagCommitter: 	at hjl.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):11)
+12-12 18:59:24.108  3340  6321 E PhenotypeFlagCommitter: 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-12 18:59:24.108  3340  6321 E PhenotypeFlagCommitter: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-12 18:59:24.108  3340  6321 E PhenotypeFlagCommitter: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-12 18:59:24.108  3340  6321 E PhenotypeFlagCommitter: 	at java.lang.Thread.run(Thread.java:1012)
+12-12 18:59:24.108  3340  4225 I ModuleSetMgr: Download of container feature cameraconnectivity_impl is disabled.
+12-12 18:59:24.118  3340  6321 I NewModuleOp: Schedule LanguageProfileGcmTaskChimeraService tasks. [CONTEXT service_id=167 ]
+12-12 18:59:24.119  3340  6321 I LPGcmTaskChimeraService: Scheduling sync task. [CONTEXT service_id=167 ]
+12-12 18:59:24.123  3340  4225 I ModuleSetMgr: Download of container feature dck_management is disabled.
+12-12 18:59:24.129  3340  6321 I GmsSyncPolicyEngine: Periodic sync 2 disabled by policy, cancelled.
+12-12 18:59:24.129  3340  4225 I ModuleSetMgr: Download of container feature easyunlock is disabled.
+12-12 18:59:24.131   868   939 D StylusManager: Stylus InputDevice changed: 11 virtio_input_multi_touch_8
+12-12 18:59:24.135  3340  6321 I GmsSyncPolicyEngine: Periodic sync 6 disabled
+12-12 18:59:24.141  3340  4225 I ModuleSetMgr: Download of container feature enterprise is disabled.
+12-12 18:59:24.143  3340  4225 I ModuleSetMgr: Download of container feature enterprise_zt_mp_complete is disabled.
+12-12 18:59:24.146  3340  4225 I ModuleSetMgr: Download of container feature fast_pair is disabled.
+12-12 18:59:24.147  6116  6243 W SearchServiceCore: Abort, client detached.
+12-12 18:59:24.148  6116  6243 W SearchServiceCore: Abort, client detached.
+12-12 18:59:24.151  3340  4225 I ModuleSetMgr: Download of container feature game_platform is disabled.
+12-12 18:59:24.151   868   939 D StylusManager: Stylus InputDevice changed: 10 virtio_input_multi_touch_7
+12-12 18:59:24.163  3340  4225 I ModuleSetMgr: Download of container feature games is disabled.
+12-12 18:59:24.163  3340  4225 I ModuleSetMgr: Download of container feature growth_upgradeparty is disabled.
+12-12 18:59:24.164  3340  4225 I ModuleSetMgr: Download of container feature tflite_dynamite is disabled.
+12-12 18:59:24.167  3340  4225 I ModuleSetMgr: Download of container feature homegraph is disabled.
+12-12 18:59:24.172  3340  4225 I ModuleSetMgr: Download of container feature magictether is disabled.
+12-12 18:59:24.172   868   939 D StylusManager: Stylus InputDevice changed: 7 virtio_input_multi_touch_4
+12-12 18:59:24.179  3340  4225 I ModuleSetMgr: Download of container feature maps_core is disabled.
+12-12 18:59:24.186  3340  4225 I ModuleSetMgr: Download of container feature mlkit.docscan.crop is disabled.
+12-12 18:59:24.224  4296  4438 I Bugle   : BroadcastReceiverAsyncWorkTracker: Acknowledging broadcast of bdxy@32f4fdd
+12-12 18:59:24.236  6116  6116 I BgTaskExecutorImpl: Starting PERIODIC background task GELLER_PKG_REFRESH_TASK.
+12-12 18:59:24.237  6116  6243 W SearchServiceCore: Abort, client detached.
+12-12 18:59:24.281  6116  6116 I BgTaskExecutorImpl: Starting PERIODIC background task CLEAR_DATA_DETECTOR.
+12-12 18:59:24.291  6116  6317 I FirstRunClassifier: First run of com.google.android.googlequicksearchbox on this device detected
+--------- beginning of system
+12-12 18:59:24.294   521   782 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-12 18:59:24.295   521   782 D PackageManager: Clear ephemeral installer activity
+12-12 18:59:24.301  3340  6321 W MagicTether: [MagicTetherInitializer] Invalid account list. [CONTEXT service_id=276 ]
+12-12 18:59:24.301  3340  4225 I ModuleSetMgr: Download of container feature mlkit.docscan.enhance is disabled.
+12-12 18:59:24.317  3340  6145 I Google Maps Android API: Validating conditions for requesting maps_core feature. [CONTEXT service_id=71 ]
+12-12 18:59:24.318  3340  6145 I Google Maps Android API: Is maps_core feature installed? 1 [CONTEXT service_id=71 ]
+12-12 18:59:24.318  3340  6145 I Google Maps Android API: cutoffSize=2147483648, internalFreeBytes=5395689472
+12-12 18:59:24.318  3340  6145 I Google Maps Android API: Eligible to request maps_core feature. [CONTEXT service_id=71 ]
+12-12 18:59:24.319  3340  4225 I ModuleSetMgr: Download of container feature multipackage_debug is disabled.
+12-12 18:59:24.375  3340  6391 I LSRModuleInit: Attempting to change container components state to enabled: true [CONTEXT service_id=277 ]
+12-12 18:59:24.375  3340  6145 I Google Maps Android API: maps_core feature request succeeded. [CONTEXT service_id=71 ]
+12-12 18:59:24.376  3340  6145 I MS_Utils: version of com.google.android.apps.maps = 1066937505
+12-12 18:59:24.395  3340  3340 W ProviderHelper: Unknown dynamite feature providerinstaller.dynamite
+12-12 18:59:24.395  3340  3340 I DynamiteModule: Considering local module com.google.android.gms.providerinstaller.dynamite:1 and remote module com.google.android.gms.providerinstaller.dynamite:0
+12-12 18:59:24.395  3340  3340 I DynamiteModule: Selected local version of com.google.android.gms.providerinstaller.dynamite
+12-12 18:59:24.403  5498  6076 I LockboxIntentOp: Completed task: true [CONTEXT service_id=26 ]
+12-12 18:59:24.414  3340  4225 I ModuleSetMgr: Download of container feature payse is disabled.
+12-12 18:59:24.416  3340  4225 I ModuleSetMgr: Download of container feature permissions_debug is disabled.
+12-12 18:59:24.419  6116  6243 W SearchServiceCore: Abort, client detached.
+12-12 18:59:24.420  6116  6243 W SearchServiceCore: Abort, client detached.
+12-12 18:59:24.427  3340  4225 I ModuleSetMgr: Download of container feature play_cloud_search is disabled.
+12-12 18:59:24.454  3340  4225 I ModuleSetMgr: Download of container feature semanticlocation_debug is disabled.
+12-12 18:59:24.499  4136  4136 W binder:4136_6: type=1400 audit(0.0:36): avc:  denied  { read } for  name="u:object_r:system_adbd_prop:s0" dev="tmpfs" ino=292 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:system_adbd_prop:s0 tclass=file permissive=0 app=com.google.android.gms
+12-12 18:59:24.514  4136  5204 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-12 18:59:24.522  4136  5204 W libc    : Access denied finding property "service.adb.tls.port"
+12-12 18:59:24.511  4136  4136 W binder:4136_6: type=1400 audit(0.0:37): avc:  denied  { read } for  name="u:object_r:adbd_prop:s0" dev="tmpfs" ino=60 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:adbd_prop:s0 tclass=file permissive=0 app=com.google.android.gms
+12-12 18:59:24.532   321  6415 I resolv  : GetAddrInfoHandler::run: {100 983140 100 983140 10087 0}
+12-12 18:59:24.537   321  6416 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10130 0}
+12-12 18:59:24.538  4136  5204 D TrafficStats: tagSocket(119) with statsTag=0x1809, statsUid=-1
+12-12 18:59:24.540  4136  5204 D TrafficStats: tagSocket(119) with statsTag=0x1809, statsUid=-1
+12-12 18:59:24.541  4136  5204 D TrafficStats: tagSocket(119) with statsTag=0x1809, statsUid=-1
+12-12 18:59:24.545  4136  5204 W SystemServiceRegistry: No service published for: persistent_data_block
+12-12 18:59:24.555   321  6424 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-12 18:59:24.555   321  6424 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x70b69722b370
+12-12 18:59:24.555   321  6424 I resolv  : doQuery: rcode=0, ancount=8, return value=161
+12-12 18:59:24.556   321  6423 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-12 18:59:24.556   321  6423 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x70b67722aed0
+12-12 18:59:24.556   321  6423 I resolv  : doQuery: rcode=0, ancount=8, return value=257
+12-12 18:59:24.558  1913  6402 D TrafficStats: tagSocket(80) with statsTag=0xffffff01, statsUid=10129
+12-12 18:59:24.559  3340  4225 I ModuleSetMgr: Download of container feature tflite_delegate_edgetpu is disabled.
+12-12 18:59:24.559  3340  4225 I ModuleSetMgr: Download of container feature tflite_delegate_test is disabled.
+12-12 18:59:24.559  3340  4225 I ModuleSetMgr: Download of container feature tflite_gpu_dynamite is disabled.
+12-12 18:59:24.559  3340  4225 I ModuleSetMgr: Download of container feature userstatus_impl is disabled.
+12-12 18:59:24.559  3340  4225 I ModuleSetMgr: Download of container feature usonia_iam is disabled.
+12-12 18:59:24.585  3340  4225 I ModuleSetMgr: Download of container feature vision.face is disabled.
+12-12 18:59:24.596  3340  6145 I MdiSyncModule: initializing module...
+12-12 18:59:24.596  3340  6321 W MDM     : [332] aywf.d: Q+ devices does not need device admin.
+12-12 18:59:24.597  3340  6321 I MlBenchmarkInstaller: Intent: android.intent.action.BOOT_COMPLETED [CONTEXT service_id=340 ]
+12-12 18:59:24.601  3340  6321 I MlBenchmarkInstaller: onInitRuntimeState(), intent action=android.intent.action.BOOT_COMPLETED [CONTEXT service_id=340 ]
+12-12 18:59:24.601  3340  6321 I MlBenchmarkInstaller: Feature is disabled. [CONTEXT service_id=340 ]
+12-12 18:59:24.602  3340  6391 W ChimeraUtils: Module com.google.android.gms.mobiledataplan missing resource null(0)
+12-12 18:59:24.607  3340  6391 I Nearby  : is blocked device type false, isAuto=false, isIot=false, isLatchsky=false, isChinaWearable=false, isTv=false, isWearable=false (supportWearOs=false), isChromeOsDevice=false (supportChromeOs=false) [CONTEXT service_id=49 ]
+12-12 18:59:24.624   521   556 D ActivityManager: sync unfroze 1093 com.android.settings for 3
+12-12 18:59:24.625  3340  6391 I NearbyDiscovery: Trigger rescan contextual cards [CONTEXT service_id=265 ]
+12-12 18:59:24.636  3340  6391 I NearbyDiscovery: FastPair: HeadsetPieceImage, grant permission files:0 [CONTEXT service_id=265 ]
+12-12 18:59:24.640  3340  6055 I NearbyFastPair: onInitRuntimeState isEnableWearableListener: false [CONTEXT service_id=265 ]
+12-12 18:59:24.643  3340  6055 I NearbyFastPair: FastPairInitIntentOperation: check the Footprints sync tasks. [CONTEXT service_id=265 ]
+12-12 18:59:24.643  3340  6055 I NearbyFastPair: TaskSchedulerUtils cancelTask TAG_FOOTPRINTS_PERIODIC_SCHEDULE success. [CONTEXT service_id=265 ]
+12-12 18:59:24.643  3340  6055 I NearbyFastPair: TSS cancel footprints recon sync [CONTEXT service_id=265 ]
+12-12 18:59:24.644  3340  6055 I NearbyFastPair: TaskSchedulerUtils cancelTask TAG_FOOTPRINTS_RECON_SYNC_SCHEDULE success. [CONTEXT service_id=265 ]
+12-12 18:59:24.644  3340  6055 I NearbyFastPair: TSS scheduleFootprintsOneOffSync: not enable [CONTEXT service_id=265 ]
+12-12 18:59:24.650  3340  3678 I NearbySharing: onBindSlice failed since shareTargets is empty [CONTEXT service_id=194 ]
+12-12 18:59:24.653  3340  6051 I NearbySharing: Runtime state initialization complete. Sharing is enabled. [CONTEXT service_id=194 ]
+12-12 18:59:24.653  3340  6051 W libc    : Access denied finding property "ro.hardware.chipname"
+12-12 18:59:24.664  3340  3678 I NearbySharing: Granted slice and Uri permissions to android [CONTEXT service_id=194 ]
+12-12 18:59:24.665  3340  6051 W ChipsetHelper: Unknown chipset! [CONTEXT service_id=301 ]
+12-12 18:59:24.665  3340  6051 I NnApiDriverManager: Registering application with chipset 'unknown' [CONTEXT service_id=301 ]
+12-12 18:59:24.668  3340  4225 I ModuleSetMgr: Download of container feature vision.ica is disabled.
+12-12 18:59:24.704  3340  3526 I FastPair: FastPair: provider is called with method [getCardList]
+12-12 18:59:24.740  4057  6428 W RankingPostProcessor: A card with invalid score: content://com.android.settings.slices/intent/screen_timeout
+12-12 18:59:24.740  4057  6428 W RankingPostProcessor: A card with invalid score: content://com.google.android.settings.intelligence.modules.contextualcards.slices/suggestion/com.google.android.as/com.google.intelligence.sense.ambientmusic.AmbientMusicSetupWizardActivity
+12-12 18:59:24.740  4057  6428 W RankingPostProcessor: A card with invalid score: content://com.google.android.settings.intelligence.modules.contextualcards.slices/suggestion/com.android.settings/com.android.settings.notification.zen.ZenSuggestionActivity
+12-12 18:59:24.746  3340  4225 I ModuleSetMgr: Download of container feature vision.ocr is disabled.
+12-12 18:59:24.761  1913  6414 D DownloadManager: [4] Starting
+12-12 18:59:24.784  3340  6145 I MdiSyncModule: module initialization completed
+12-12 18:59:24.788   521  2106 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-12 18:59:24.790   521  2106 D PackageManager: Clear ephemeral installer activity
+12-12 18:59:24.791   521  2106 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-12 18:59:24.791   521  2106 D PackageManager: Clear ephemeral installer activity
+12-12 18:59:24.804   521   627 D CompatibilityChangeReporter: Compat change id reported: 218533173; UID 10131; state: DISABLED
+12-12 18:59:24.805   521   627 D CompatibilityChangeReporter: Compat change id reported: 262645982; UID 10131; state: DISABLED
+12-12 18:59:24.811   521   627 D CompatibilityChangeReporter: Compat change id reported: 171306433; UID 10131; state: ENABLED
+12-12 18:59:24.811  3340  6145 I Pay     : Requested check of feature migrations. [CONTEXT service_id=198 ]
+12-12 18:59:24.811   521   627 D CompatibilityChangeReporter: Compat change id reported: 226439802; UID 10131; state: DISABLED
+12-12 18:59:24.827   880   895 I PermissionControllerServiceImpl: Updating user sensitive for uid 10131
+12-12 18:59:24.830  3340  6051 I NnApiDriverManager: Registering application with GPU 'Android Emulator OpenGL ES Translator (Google SwiftShader)' by 'Google (Google Inc.)' [CONTEXT service_id=301 ]
+12-12 18:59:24.846  1092  1092 D CarrierSvcBindHelper: onPackageModified: com.google.android.googlequicksearchbox
+12-12 18:59:24.847  1092  1092 D CarrierSvcBindHelper: No carrier app for: 0
+12-12 18:59:24.850   521   650 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS
+12-12 18:59:24.857   868   939 D StylusManager: Stylus InputDevice changed: 14 virtio_input_multi_touch_11
+12-12 18:59:24.862  2832  3259 I GsaVoiceInteractionSrv: hotwordModel is null :  false
+12-12 18:59:24.919  1065  1065 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-12 18:59:24.920  1065  1065 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-12 18:59:24.921   868   939 D StylusManager: Stylus InputDevice changed: 13 virtio_input_multi_touch_10
+12-12 18:59:24.925   521   639 I RoleService: Granting default roles...
+12-12 18:59:24.943   868   868 D ControlsListingControllerImpl: ServiceConfig reloaded, count: 0
+12-12 18:59:24.943   868   939 D StylusManager: Stylus InputDevice changed: 12 virtio_input_multi_touch_9
+12-12 18:59:24.953   868   939 D StylusManager: Stylus InputDevice changed: 9 virtio_input_multi_touch_6
+12-12 18:59:24.954  1092  1319 D ImsResolver: maybeAddedImsService, packageName: com.google.android.googlequicksearchbox
+12-12 18:59:24.954   880  2074 E RoleControllerServiceImpl: Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+12-12 18:59:24.958   880  2074 I Role    : com.google.android.gms not qualified for android.app.role.SYSTEM_CALL_STREAMING due to missing RequiredComponent{mIntentFilterData=IntentFilterData{mAction='android.telecom.CallStreamingService', mCategories='[]', mDataScheme='null', mDataType='null'}, mMinTargetSdkVersion=1, mFlags='0', mPermission='android.permission.BIND_CALL_STREAMING_SERVICE', mQueryFlags=0, mMetaData=[]}
+12-12 18:59:24.958   880  2074 E RoleControllerServiceImpl: Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.SYSTEM_CALL_STREAMING
+12-12 18:59:24.960  5498  5678 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.chimera.container.ConfigService started execution. cause:5 exec_start_elapsed_seconds: 272 [CONTEXT service_id=218 ]
+12-12 18:59:24.961   880  2074 W Role    : Default holder doesn't have required signing certificate: com.google.android.apps.work.clouddpc:23962F4B43B9857638EA66F4D419518EAE282491ACDA4B94707BD59003C45E58
+12-12 18:59:24.968   868   939 D StylusManager: Stylus InputDevice changed: 6 virtio_input_multi_touch_3
+12-12 18:59:24.976   868   939 D StylusManager: Stylus InputDevice changed: 4 virtio_input_multi_touch_1
+12-12 18:59:25.001  3340  6391 W PeoplePU: getComponentEnabledSetting failed.
+12-12 18:59:25.001  3340  6391 W PeoplePU: java.lang.IllegalArgumentException: Unknown component: ComponentInfo{com.google.android.syncadapters.contacts/com.google.android.syncadapters.contacts.ProxyGalProvider}
+12-12 18:59:25.001  3340  6391 W PeoplePU: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3061)
+12-12 18:59:25.001  3340  6391 W PeoplePU: 	at android.os.Parcel.createException(Parcel.java:3041)
+12-12 18:59:25.001  3340  6391 W PeoplePU: 	at android.os.Parcel.readException(Parcel.java:3024)
+12-12 18:59:25.001  3340  6391 W PeoplePU: 	at android.os.Parcel.readException(Parcel.java:2966)
+12-12 18:59:25.001  3340  6391 W PeoplePU: 	at android.content.pm.IPackageManager$Stub$Proxy.getComponentEnabledSetting(IPackageManager.java:6034)
+12-12 18:59:25.001  3340  6391 W PeoplePU: 	at android.app.ApplicationPackageManager.getComponentEnabledSetting(ApplicationPackageManager.java:3097)
+12-12 18:59:25.001  3340  6391 W PeoplePU: 	at bvox.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+12-12 18:59:25.001  3340  6391 W PeoplePU: 	at buru.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-12 18:59:25.001  3340  6391 W PeoplePU: 	at com.google.android.gms.people.api.init.PeopleModuleInitIntentOperation.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):5)
+12-12 18:59:25.001  3340  6391 W PeoplePU: 	at zdm.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-12 18:59:25.001  3340  6391 W PeoplePU: 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-12 18:59:25.001  3340  6391 W PeoplePU: 	at zhv.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-12 18:59:25.001  3340  6391 W PeoplePU: 	at hjm.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+12-12 18:59:25.001  3340  6391 W PeoplePU: 	at hjl.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):11)
+12-12 18:59:25.001  3340  6391 W PeoplePU: 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-12 18:59:25.001  3340  6391 W PeoplePU: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-12 18:59:25.001  3340  6391 W PeoplePU: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-12 18:59:25.001  3340  6391 W PeoplePU: 	at java.lang.Thread.run(Thread.java:1012)
+12-12 18:59:25.001  3340  6391 W PeoplePU: Caused by: android.os.RemoteException: Remote stack trace:
+12-12 18:59:25.001  3340  6391 W PeoplePU: 	at com.android.server.pm.ComputerEngine.getComponentEnabledSettingInternal(ComputerEngine.java:5159)
+12-12 18:59:25.001  3340  6391 W PeoplePU: 	at com.android.server.pm.ComputerEngine.getComponentEnabledSetting(ComputerEngine.java:5141)
+12-12 18:59:25.001  3340  6391 W PeoplePU: 	at com.android.server.pm.IPackageManagerBase.getComponentEnabledSetting(IPackageManagerBase.java:388)
+12-12 18:59:25.001  3340  6391 W PeoplePU: 	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:3012)
+12-12 18:59:25.001  3340  6391 W PeoplePU: 	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onTransact(PackageManagerService.java:6334)
+12-12 18:59:25.001  3340  6391 W PeoplePU: 
+12-12 18:59:25.025   880   895 I PermissionControllerServiceImpl: Updating user sensitive for uid 10154
+12-12 18:59:25.042   521   650 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS
+12-12 18:59:25.069  1092  1092 D CarrierSvcBindHelper: onPackageModified: com.google.android.contacts
+12-12 18:59:25.071  1092  1092 D CarrierSvcBindHelper: No carrier app for: 0
+12-12 18:59:25.243   868   939 D StylusManager: Stylus InputDevice changed: 5 virtio_input_multi_touch_2
+12-12 18:59:25.298  6116  6290 W A       : [Download] response code: 400
+12-12 18:59:25.357  5498  6088 I LSR     : Handling LSR module init in persistent process [CONTEXT service_id=277 ]
+12-12 18:59:25.357  5498  6252 I Nearby  : [MBleClient] Start ble scanning from NearbyDirect:BluetoothAdapterWrapper, context tag = nearby_messages [CONTEXT service_id=49 ]
+12-12 18:59:25.358  5498  5498 I NearbySharing: ReceiveSurfaceService started [CONTEXT service_id=194 ]
+12-12 18:59:25.375  1092  1319 D ImsResolver: maybeAddedImsService, packageName: com.google.android.contacts
+12-12 18:59:25.377  1092  1092 D CarrierSvcBindHelper: onPackageModified: com.google.android.gms
+12-12 18:59:25.391   880   895 I PermissionControllerServiceImpl: Updating user sensitive for uid 10130
+12-12 18:59:25.395  1092  1092 D CarrierSvcBindHelper: No carrier app for: 0
+12-12 18:59:25.419  5498  5678 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.gass.chimera.SchedulePeriodicTasksService started execution. cause:5 exec_start_elapsed_seconds: 272 [CONTEXT service_id=218 ]
+12-12 18:59:25.428   521   650 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS
+12-12 18:59:25.465  1065  1065 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-12 18:59:25.487  1065  1065 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-12 18:59:25.492  1065  1065 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-12 18:59:25.494  1065  1065 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-12 18:59:25.540  6433  6433 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-12 18:59:25.541  6433  6433 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-12 18:59:25.544   386   400 W ServiceManagerCppClient: Permission failure: android.permission.CAPTURE_BLACKOUT_CONTENT from uid=2000 pid=6433
+12-12 18:59:25.544   386   400 D PermissionCache: checking android.permission.CAPTURE_BLACKOUT_CONTENT for uid=2000 => denied (474 us)
+12-12 18:59:25.569   122   122 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-12 18:59:25.569  6433  6434 I Gralloc4: mapper 4.x is not supported
+--------- beginning of kernel
+12-12 18:59:25.925     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-12 18:59:25.609  6116  6360 I A       : Attempting to cache the data for corpora [].
+12-12 18:59:25.700   521   546 W Looper  : Slow dispatch took 105ms android.fg h=android.os.Handler c=<recycled PooledLambda@dec8805> m=0
+12-12 18:59:25.778  1092  1319 D ImsResolver: maybeAddedImsService, packageName: com.google.android.gms
+12-12 18:59:25.792   521   546 W Looper  : Slow delivery took 210ms android.fg h=android.os.Handler c=<recycled PooledLambda@76d6826> m=0
+12-12 18:59:25.805  3340  3508 D SharedPreferencesImpl: Time required to fsync /data/user/0/com.google.android.gms/shared_prefs/AppDataSearch-main-icing-settings.xml: [<1: 0, <2: 0, <4: 1, <8: 1, <16: 3, <32: 2, <64: 5, <128: 9, <256: 6, <512: 3, <1024: 1, <2048: 0, <4096: 0, <8192: 0, <16384: 0, >=16384: 0]
+12-12 18:59:25.914  4296  4451 I Bugle   : BroadcastReceiverAsyncWorkTracker: Acknowledging broadcast of bdxy@32f4fdd
+12-12 18:59:25.951   868   868 D ControlsListingControllerImpl: ServiceConfig reloaded, count: 0
+12-12 18:59:25.952   868   868 D ControlsListingControllerImpl: ServiceConfig reloaded, count: 0
+12-12 18:59:25.972  3340  3340 I MlBenchmarkInstaller: Feature unrequest success = true [CONTEXT service_id=340 ]
+12-12 18:59:25.973  3340  6391 I PeopleGalProvider: Gal directories started.
+12-12 18:59:25.984  3340  6391 I PeopleGalProvider: Method 1 completed.
+12-12 18:59:25.984  3340  6391 I PeopleGalProvider: Method 1 finished successfully.
+12-12 18:59:25.996  1065  1065 D BluetoothPbapService:  onChange on contact uri 
+12-12 18:59:26.013  3340  6391 I GalProviderController: setting component enabled=1 for com.google.android.gms.people.service.galprovider.PeopleGalProvider
+12-12 18:59:26.044  3340  6391 I GalProviderController: Setting component enabled succeeds.
+12-12 18:59:26.054  3340  5203 I PeopleGalProvider: Gal directories started.
+12-12 18:59:26.055  3340  5203 I PeopleGalProvider: Method 1 completed.
+12-12 18:59:26.055  3340  5203 I PeopleGalProvider: Method 1 finished successfully.
+12-12 18:59:26.067   521   639 I RoleService: Granting default roles...
+12-12 18:59:26.090   868   939 W Looper  : Slow delivery took 1235ms SysUiBg h=android.hardware.input.InputManagerGlobal$InputDeviceListenerDelegate c=null m=3
+12-12 18:59:26.095   521   546 W Looper  : Slow dispatch took 160ms android.fg h=android.os.Handler c=<recycled PooledLambda@42f847b> m=0
+12-12 18:59:26.107  3340  6391 I PeopleGalProvider: Gal directories started.
+12-12 18:59:26.107  3340  6391 I PeopleGalProvider: Method 1 completed.
+12-12 18:59:26.108  3340  6391 I PeopleGalProvider: Method 1 finished successfully.
+12-12 18:59:26.110  3340  6391 I DeletedNullContactsCleanup: Scheduling the service.
+12-12 18:59:26.112  3340  6391 I BackupAndSyncValidation: Scheduling the service.
+12-12 18:59:26.134  3340  6391 I PeopleInitIntentOp: Not initializing debuggability [CONTEXT service_id=5 ]
+12-12 18:59:26.136  1065  6435 D BluetoothPbapUtils: primaryVersionCounter = 0, secondaryVersionCounter=0
+12-12 18:59:26.166  5498  6252 I Nearby  : [MBleClient] M hardware scan: 1 clients, scanMode= LOW_LATENCY, filters size = 5 [CONTEXT service_id=49 ]
+12-12 18:59:26.170  5498  6252 D BluetoothAdapter: isLeEnabled(): ON
+12-12 18:59:26.172  1065  1074 D BtGatt.GattService: registerScanner() - UUID=d2ae6a11-9d39-4d9b-bb89-ceeaab0be0c4
+12-12 18:59:26.173  1065  1074 I bt_stack: [INFO:le_scanning_manager.cc(155)] RegisterScanner in shim layer
+12-12 18:59:26.173  1065  1214 D BtGatt.GattService: onScannerRegistered() - UUID=d2ae6a11-9d39-4d9b-bb89-ceeaab0be0c4, scannerId=2, status=0
+12-12 18:59:26.185  3340  6321 W ChimeraUtils: Module com.google.android.gms.phonesky_recovery missing resource null(0)
+12-12 18:59:26.231  5498  5498 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.usagereporting.service.START pkg=com.google.android.gms }
+12-12 18:59:26.237  5498  5498 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.usagereporting.service.START pkg=com.google.android.gms }
+12-12 18:59:26.240  5498  6076 W MagicTether: [TetherListenerService] Invalid account list. [CONTEXT service_id=276 ]
+12-12 18:59:26.276   868   939 D StylusManager: Stylus InputDevice changed: 8 virtio_input_multi_touch_5

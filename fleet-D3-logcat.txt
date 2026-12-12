@@ -1,0 +1,219 @@
+--------- beginning of system
+12-12 18:59:00.417   514   548 E KernelCpuSpeedReader: Failed to read cpu-freq: /sys/devices/system/cpu/cpu1/cpufreq/stats/time_in_state: open failed: ENOENT (No such file or directory)
+--------- beginning of main
+12-12 18:59:00.418  6589  6589 I Zygote  : Process 7163 exited cleanly (0)
+12-12 18:59:00.648  6522  6582 D EGL_emulation: app_time_stats: avg=657.55ms min=177.24ms max=1137.86ms count=2
+12-12 18:59:00.738  1567  4300 W ContentCaptureEvent: Text is not a SpannableString.
+12-12 18:59:02.002  1567  1588 W ContentCaptureEvent: Text is not a SpannableString.
+12-12 18:59:02.002  1567  1588 W ContentCaptureEvent: Text is not a SpannableString.
+12-12 18:59:02.011   833   833 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-12 18:59:02.015  6522  6582 D EGL_emulation: app_time_stats: avg=340.48ms min=110.46ms max=545.10ms count=4
+12-12 18:59:02.017   833   903 D EGL_emulation: app_time_stats: avg=1759.43ms min=1759.43ms max=1759.43ms count=1
+12-12 18:59:02.509  6522  6602 D ContentCaptureSession: createContentCaptureSession(Context[id=LocusId[40_chars], hasExtras]: parent=-544328577, child=927807777
+12-12 18:59:02.918   514   945 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 90019; state: DISABLED
+12-12 18:59:02.919   514   542 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10150; state: ENABLED
+12-12 18:59:03.012  6589  6589 D Zygote  : Forked child process 7181
+12-12 18:59:03.051  7181  7181 I cessService0:18: Using CollectorTypeCC GC.
+12-12 18:59:03.057   514   542 W ActivityManager: Slow operation: 139ms so far, now at startProcess: returned from zygote!
+12-12 18:59:03.058   514   542 W ActivityManager: Slow operation: 140ms so far, now at startProcess: done updating battery stats
+12-12 18:59:03.076   514   542 W ActivityManager: Slow operation: 158ms so far, now at startProcess: building log message
+12-12 18:59:03.077   514   542 I ActivityManager: Start proc 7181:com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:18/u0ai19 for  {com.android.chrome/org.chromium.content.app.SandboxedProcessService0:18}
+12-12 18:59:03.077   514   542 W ActivityManager: Slow operation: 159ms so far, now at startProcess: starting to update pids map
+12-12 18:59:03.078   514   542 W ActivityManager: Slow operation: 160ms so far, now at startProcess: done updating pids map
+12-12 18:59:03.104  7181  7181 W cessService0:18: Unexpected CPU variant for x86: x86_64.
+12-12 18:59:03.104  7181  7181 W cessService0:18: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-12 18:59:03.110  7181  7181 E cessService0:18: Not starting debugger since process cannot load the jdwp agent.
+12-12 18:59:03.111  5712  6342 W Icing   : isOptedInForAppHistory: empty Account Name encountered
+12-12 18:59:03.139  7181  7181 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 90019; state: ENABLED
+12-12 18:59:03.139  7181  7181 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 90019; state: ENABLED
+12-12 18:59:03.150  7181  7181 I LoadedApk: No resource references to update in package com.google.android.trichromelibrary
+12-12 18:59:03.156  7181  7181 I cr_SplitCompatApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=true processName=com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:18 isIsolated=true
+12-12 18:59:03.157  7181  7181 W SystemServiceRegistry: No service published for: uimode
+12-12 18:59:03.159   514   945 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 90019. pid: 7181
+12-12 18:59:03.159  7181  7181 W SystemServiceRegistry: No service published for: virtualdevice
+12-12 18:59:03.160  7181  7181 I cr_ChildProcessService: Creating new ChildProcessService pid=7181
+12-12 18:59:03.167   514  1173 D OomAdjuster: Not killing cached processes
+12-12 18:59:03.204  7181  7192 I cr_LibraryLoader: Successfully loaded native library
+12-12 18:59:03.208  7181  7192 I cr_CachingUmaRecorder: Flushed 10 samples from 10 histograms.
+12-12 18:59:03.228  7181  7181 W ThreadPoolForeg: type=1400 audit(0.0:88): avc:  denied  { setattr } for  name="download_file_types.pb" dev="dm-40" ino=336168 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c150,c256,c512,c768 tclass=file permissive=0
+12-12 18:59:03.272  7181  7181 I cr_ChildProcessService: Destroying ChildProcessService pid=7181
+12-12 18:59:03.272   514   945 I ActivityManager: Killing 7181:com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:18/u0a150i-8981 (adj 0): isolated not needed
+12-12 18:59:03.282   514   543 I libprocessgroup: Successfully killed process cgroup uid 90019 pid 7181 in 9ms
+12-12 18:59:03.244  7181  7181 W ThreadPoolForeg: type=1400 audit(0.0:89): avc:  denied  { setattr } for  name="download_file_types.pb" dev="dm-40" ino=336168 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c150,c256,c512,c768 tclass=file permissive=0
+--------- beginning of kernel
+12-12 18:59:03.523     0     0 I binder  : undelivered transaction 763927, process died.
+12-12 18:59:03.307  6522  6522 W chromium: [WARNING:compositor_view.cc(341)] Child process died (type=6) pid=7181)
+12-12 18:59:03.316   514   532 D DisplayManagerService: Drop pending events for gone uid 90019
+12-12 18:59:03.323   514   548 E KernelCpuSpeedReader: Failed to read cpu-freq: /sys/devices/system/cpu/cpu1/cpufreq/stats/time_in_state: open failed: ENOENT (No such file or directory)
+12-12 18:59:03.244  7181  7181 W ThreadPoolForeg: type=1400 audit(0.0:90): avc:  denied  { setattr } for  name="manifest.json" dev="dm-40" ino=336169 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c150,c256,c512,c768 tclass=file permissive=0
+12-12 18:59:03.344  6589  6589 I Zygote  : Process 7181 exited due to signal 9 (Killed)
+12-12 18:59:03.248  7181  7181 W ThreadPoolForeg: type=1400 audit(0.0:91): avc:  denied  { setattr } for  name="verified_contents.json" dev="dm-40" ino=336309 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c150,c256,c512,c768 tclass=file permissive=0
+12-12 18:59:06.370   514  2179 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 90020; state: DISABLED
+12-12 18:59:06.371   514   542 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10150; state: ENABLED
+12-12 18:59:06.386  6589  6589 D Zygote  : Forked child process 7202
+12-12 18:59:06.395  7202  7202 I cessService0:19: Using CollectorTypeCC GC.
+12-12 18:59:06.396   514   542 I ActivityManager: Start proc 7202:com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:19/u0ai20 for  {com.android.chrome/org.chromium.content.app.SandboxedProcessService0:19}
+12-12 18:59:06.398  7202  7202 W cessService0:19: Unexpected CPU variant for x86: x86_64.
+12-12 18:59:06.398  7202  7202 W cessService0:19: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-12 18:59:06.402  7202  7202 E cessService0:19: Not starting debugger since process cannot load the jdwp agent.
+12-12 18:59:06.424  7202  7202 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 90020; state: ENABLED
+12-12 18:59:06.424  7202  7202 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 90020; state: ENABLED
+12-12 18:59:06.431  7202  7202 I LoadedApk: No resource references to update in package com.google.android.trichromelibrary
+12-12 18:59:06.433  7202  7202 I cr_SplitCompatApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=true processName=com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:19 isIsolated=true
+12-12 18:59:06.434  7202  7202 W SystemServiceRegistry: No service published for: uimode
+12-12 18:59:06.435   514  2179 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 90020. pid: 7202
+12-12 18:59:06.435  7202  7202 W SystemServiceRegistry: No service published for: virtualdevice
+12-12 18:59:06.436  7202  7202 I cr_ChildProcessService: Creating new ChildProcessService pid=7202
+12-12 18:59:06.441  7202  7212 I cr_LibraryLoader: Successfully loaded native library
+12-12 18:59:06.442  7202  7212 I cr_CachingUmaRecorder: Flushed 10 samples from 10 histograms.
+12-12 18:59:06.444  7202  7202 W ThreadPoolForeg: type=1400 audit(0.0:92): avc:  denied  { setattr } for  name=5072656C6F61642044617461 dev="dm-40" ino=336312 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c150,c256,c512,c768 tclass=file permissive=0
+12-12 18:59:06.465  7202  7212 I chromium: [INFO:child_process_service.cc(69)] ChildProcessService: Exiting child process.
+12-12 18:59:06.452  7202  7202 W ThreadPoolForeg: type=1400 audit(0.0:93): avc:  denied  { setattr } for  name="manifest.json" dev="dm-40" ino=336313 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c150,c256,c512,c768 tclass=file permissive=0
+12-12 18:59:06.695     0     0 I binder_alloc: 7202: binder_alloc_buf, no vma
+12-12 18:59:06.696     0     0 I binder  : cannot allocate buffer: vma cleared, target dead or dying
+12-12 18:59:06.696     0     0 I binder  : 514:2179 transaction async to 7202:0 failed 764102/29189/-3, size 740-8 line 3406
+12-12 18:59:06.487   514  2179 E IPCThreadState: Binder transaction failure: 764102/29189/-3
+12-12 18:59:06.487   514  2179 W ActivityManager: Exception when unbinding service com.android.chrome/org.chromium.content.app.SandboxedProcessService0:19
+12-12 18:59:06.487   514  2179 W ActivityManager: android.os.DeadObjectException
+12-12 18:59:06.487   514  2179 W ActivityManager: 	at android.os.BinderProxy.transactNative(Native Method)
+12-12 18:59:06.487   514  2179 W ActivityManager: 	at android.os.BinderProxy.transact(BinderProxy.java:584)
+12-12 18:59:06.487   514  2179 W ActivityManager: 	at android.app.IApplicationThread$Stub$Proxy.scheduleUnbindService(IApplicationThread.java:1419)
+12-12 18:59:06.487   514  2179 W ActivityManager: 	at com.android.server.am.ActiveServices.removeConnectionLocked(ActiveServices.java:5896)
+12-12 18:59:06.487   514  2179 W ActivityManager: 	at com.android.server.am.ActiveServices.unbindServiceLocked(ActiveServices.java:3970)
+12-12 18:59:06.487   514  2179 W ActivityManager: 	at com.android.server.am.ActivityManagerService.unbindService(ActivityManagerService.java:13426)
+12-12 18:59:06.487   514  2179 W ActivityManager: 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:2907)
+12-12 18:59:06.487   514  2179 W ActivityManager: 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2720)
+12-12 18:59:06.487   514  2179 W ActivityManager: 	at android.os.Binder.execTransactInternal(Binder.java:1339)
+12-12 18:59:06.487   514  2179 W ActivityManager: 	at android.os.Binder.execTransact(Binder.java:1275)
+12-12 18:59:06.452  7202  7202 W ThreadPoolForeg: type=1400 audit(0.0:94): avc:  denied  { setattr } for  name="verified_contents.json" dev="dm-40" ino=336315 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c150,c256,c512,c768 tclass=file permissive=0
+12-12 18:59:06.488   514  2179 I ActivityManager: Killing 7202:com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:19/u0a150i-8980 (adj 905): isolated not needed
+12-12 18:59:06.490   514   543 I libprocessgroup: Successfully killed process cgroup uid 90020 pid 7202 in 0ms
+12-12 18:59:06.491  6522  6522 W chromium: [WARNING:compositor_view.cc(341)] Child process died (type=6) pid=7202)
+12-12 18:59:06.491   514   532 D DisplayManagerService: Drop pending events for gone uid 90020
+12-12 18:59:06.495   514   945 W ProcessStats: Tracking association SourceState{b99aa0b com.google.android.googlequicksearchbox:search/10132 ImpBg #14307} whose proc state 6 is better than process ProcessState{25f600 com.google.android.gms/10131 pkg=com.google.android.gms} proc state 9 (189 skipped)
+12-12 18:59:06.497   514   548 E KernelCpuSpeedReader: Failed to read cpu-freq: /sys/devices/system/cpu/cpu1/cpufreq/stats/time_in_state: open failed: ENOENT (No such file or directory)
+12-12 18:59:06.497  6589  6589 I Zygote  : Process 7202 exited cleanly (0)
+12-12 18:59:08.485  5712  5938 I NearbyDiscovery: FastPair: isDestroyable: Scanner is alive. [CONTEXT service_id=265 ]
+12-12 18:59:08.485  5712  5938 I NearbyDiscovery: DiscoveryService: Skip stopSelf(), fast pair controller is not destroyable. [CONTEXT service_id=265 ]
+12-12 18:59:09.745   514  2179 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 90021; state: DISABLED
+12-12 18:59:09.745   514   542 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10150; state: ENABLED
+12-12 18:59:09.753  6589  6589 D Zygote  : Forked child process 7220
+12-12 18:59:09.756  7220  7220 I cessService0:20: Using CollectorTypeCC GC.
+12-12 18:59:09.756  7220  7220 W cessService0:20: Unexpected CPU variant for x86: x86_64.
+12-12 18:59:09.756  7220  7220 W cessService0:20: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-12 18:59:09.758  7220  7220 E cessService0:20: Not starting debugger since process cannot load the jdwp agent.
+12-12 18:59:09.764   514   542 I ActivityManager: Start proc 7220:com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:20/u0ai21 for  {com.android.chrome/org.chromium.content.app.SandboxedProcessService0:20}
+12-12 18:59:09.770  7220  7220 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 90021; state: ENABLED
+12-12 18:59:09.771  7220  7220 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 90021; state: ENABLED
+12-12 18:59:09.775  7220  7220 I LoadedApk: No resource references to update in package com.google.android.trichromelibrary
+12-12 18:59:09.776  7220  7220 I cr_SplitCompatApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=true processName=com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:20 isIsolated=true
+12-12 18:59:09.777  7220  7220 W SystemServiceRegistry: No service published for: uimode
+12-12 18:59:09.778   514  2179 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 90021. pid: 7220
+12-12 18:59:09.778  7220  7220 W SystemServiceRegistry: No service published for: virtualdevice
+12-12 18:59:09.779  7220  7220 I cr_ChildProcessService: Creating new ChildProcessService pid=7220
+12-12 18:59:09.781   514  2179 D OomAdjuster: Not killing cached processes
+12-12 18:59:09.786  7220  7230 I cr_LibraryLoader: Successfully loaded native library
+12-12 18:59:09.787  7220  7230 I cr_CachingUmaRecorder: Flushed 10 samples from 10 histograms.
+12-12 18:59:09.792  7220  7220 W ThreadPoolForeg: type=1400 audit(0.0:95): avc:  denied  { setattr } for  name="client_model.pb" dev="dm-40" ino=336318 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c150,c256,c512,c768 tclass=file permissive=0
+12-12 18:59:09.814  7220  7230 I chromium: [INFO:child_process_service.cc(69)] ChildProcessService: Exiting child process.
+12-12 18:59:09.817   514   945 I ActivityManager: Killing 7220:com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:20/u0a150i-8979 (adj 0): isolated not needed
+12-12 18:59:09.817   514   543 I libprocessgroup: Successfully killed process cgroup uid 90021 pid 7220 in 0ms
+12-12 18:59:09.800  7220  7220 W ThreadPoolForeg: type=1400 audit(0.0:96): avc:  denied  { setattr } for  name="visual_model.tflite" dev="dm-40" ino=336319 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c150,c256,c512,c768 tclass=file permissive=0
+12-12 18:59:09.808  7220  7220 W ThreadPoolForeg: type=1400 audit(0.0:97): avc:  denied  { setattr } for  name="manifest.json" dev="dm-40" ino=336320 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c150,c256,c512,c768 tclass=file permissive=0
+12-12 18:59:09.839  6522  6522 W chromium: [WARNING:compositor_view.cc(341)] Child process died (type=6) pid=7220)
+12-12 18:59:09.844  6589  6589 I Zygote  : Process 7220 exited cleanly (0)
+12-12 18:59:09.845   514   532 D DisplayManagerService: Drop pending events for gone uid 90021
+12-12 18:59:09.849   514   548 E KernelCpuSpeedReader: Failed to read cpu-freq: /sys/devices/system/cpu/cpu1/cpufreq/stats/time_in_state: open failed: ENOENT (No such file or directory)
+12-12 18:59:10.052     0     0 I binder  : undelivered transaction 764249, process died.
+12-12 18:59:10.053     0     0 I binder  : undelivered transaction 764250, process died.
+12-12 18:59:10.055     0     0 I binder  : undelivered transaction 764248, process died.
+12-12 18:59:09.808  7220  7220 W ThreadPoolForeg: type=1400 audit(0.0:98): avc:  denied  { setattr } for  name="verified_contents.json" dev="dm-40" ino=336322 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c150,c256,c512,c768 tclass=file permissive=0
+12-12 18:59:11.968   833   833 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-12 18:59:13.188   514  2179 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 90022; state: DISABLED
+12-12 18:59:13.188   514   542 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10150; state: ENABLED
+12-12 18:59:13.194  6589  6589 D Zygote  : Forked child process 7248
+12-12 18:59:13.196   514   542 I ActivityManager: Start proc 7248:com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:21/u0ai22 for  {com.android.chrome/org.chromium.content.app.SandboxedProcessService0:21}
+12-12 18:59:13.198  7248  7248 I cessService0:21: Using CollectorTypeCC GC.
+12-12 18:59:13.198  7248  7248 W cessService0:21: Unexpected CPU variant for x86: x86_64.
+12-12 18:59:13.198  7248  7248 W cessService0:21: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-12 18:59:13.200  7248  7248 E cessService0:21: Not starting debugger since process cannot load the jdwp agent.
+12-12 18:59:13.213  7248  7248 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 90022; state: ENABLED
+12-12 18:59:13.213  7248  7248 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 90022; state: ENABLED
+12-12 18:59:13.215  7248  7248 I LoadedApk: No resource references to update in package com.google.android.trichromelibrary
+12-12 18:59:13.216  7248  7248 I cr_SplitCompatApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=true processName=com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:21 isIsolated=true
+12-12 18:59:13.217  7248  7248 W SystemServiceRegistry: No service published for: uimode
+12-12 18:59:13.218   514  2179 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 90022. pid: 7248
+12-12 18:59:13.218  7248  7248 W SystemServiceRegistry: No service published for: virtualdevice
+12-12 18:59:13.218  7248  7248 I cr_ChildProcessService: Creating new ChildProcessService pid=7248
+12-12 18:59:13.222  7248  7258 I cr_LibraryLoader: Successfully loaded native library
+12-12 18:59:13.223  7248  7258 I cr_CachingUmaRecorder: Flushed 10 samples from 10 histograms.
+12-12 18:59:13.224  7248  7248 W ThreadPoolForeg: type=1400 audit(0.0:99): avc:  denied  { setattr } for  name="AD" dev="dm-40" ino=336325 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c150,c256,c512,c768 tclass=file permissive=0
+12-12 18:59:13.449     0     0 W audit   : audit_lost=1 audit_rate_limit=5 audit_backlog_limit=64
+12-12 18:59:13.450     0     0 E audit   : rate limit exceeded
+12-12 18:59:13.228  7248  7248 W ThreadPoolForeg: type=1400 audit(0.0:100): avc:  denied  { setattr } for  name="AE" dev="dm-40" ino=336326 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c150,c256,c512,c768 tclass=file permissive=0
+12-12 18:59:13.228  7248  7248 W ThreadPoolForeg: type=1400 audit(0.0:101): avc:  denied  { setattr } for  name="AF" dev="dm-40" ino=336327 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c150,c256,c512,c768 tclass=file permissive=0
+12-12 18:59:13.228  7248  7248 W ThreadPoolForeg: type=1400 audit(0.0:102): avc:  denied  { setattr } for  name="AG" dev="dm-40" ino=336328 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c150,c256,c512,c768 tclass=file permissive=0
+12-12 18:59:13.228  7248  7248 W ThreadPoolForeg: type=1400 audit(0.0:103): avc:  denied  { setattr } for  name="AL" dev="dm-40" ino=336329 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c150,c256,c512,c768 tclass=file permissive=0
+12-12 18:59:13.232  7248  7248 W ThreadPoolForeg: type=1400 audit(0.0:104): avc:  denied  { setattr } for  name="AM" dev="dm-40" ino=336330 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c150,c256,c512,c768 tclass=file permissive=0
+12-12 18:59:13.298  7248  7258 I chromium: [INFO:child_process_service.cc(69)] ChildProcessService: Exiting child process.
+12-12 18:59:13.300   514  2179 I ActivityManager: Killing 7248:com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:21/u0a150i-8978 (adj 0): isolated not needed
+12-12 18:59:13.300   514   543 I libprocessgroup: Successfully killed process cgroup uid 90022 pid 7248 in 0ms
+12-12 18:59:13.232  7248  7248 W ThreadPoolForeg: type=1400 audit(0.0:105): avc:  denied  { setattr } for  name="AO" dev="dm-40" ino=336331 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c150,c256,c512,c768 tclass=file permissive=0
+12-12 18:59:13.520     0     0 I binder  : undelivered transaction 764423, process died.
+12-12 18:59:13.522     0     0 I binder  : undelivered transaction 764424, process died.
+12-12 18:59:13.523     0     0 I binder  : undelivered transaction 764422, process died.
+12-12 18:59:13.308  6522  6522 W chromium: [WARNING:compositor_view.cc(341)] Child process died (type=6) pid=7248)
+12-12 18:59:13.313   514   532 D DisplayManagerService: Drop pending events for gone uid 90022
+12-12 18:59:13.236  7248  7248 W ThreadPoolForeg: type=1400 audit(0.0:106): avc:  denied  { setattr } for  name="AR" dev="dm-40" ino=336332 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c150,c256,c512,c768 tclass=file permissive=0
+12-12 18:59:13.318   514   548 E KernelCpuSpeedReader: Failed to read cpu-freq: /sys/devices/system/cpu/cpu1/cpufreq/stats/time_in_state: open failed: ENOENT (No such file or directory)
+12-12 18:59:13.318  6589  6589 I Zygote  : Process 7248 exited cleanly (0)
+12-12 18:59:15.231  6522  6582 D EGL_emulation: app_time_stats: avg=13216.02ms min=13216.02ms max=13216.02ms count=1
+12-12 18:59:15.231  1567  1609 W ContentCaptureEvent: Text is not a SpannableString.
+12-12 18:59:15.365   514   945 D OomAdjuster: Not killing cached processes
+12-12 18:59:15.976  1567  1609 W ContentCaptureEvent: Text is not a SpannableString.
+12-12 18:59:15.976  1567  1609 W ContentCaptureEvent: Text is not a SpannableString.
+12-12 18:59:16.029  5712  6299 W Icing   : isOptedInForAppHistory: empty Account Name encountered
+12-12 18:59:16.825   514   945 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 90023; state: DISABLED
+12-12 18:59:16.826   514   542 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10150; state: ENABLED
+12-12 18:59:16.866  6589  6589 D Zygote  : Forked child process 7265
+12-12 18:59:16.878  7265  7265 I cessService0:22: Using CollectorTypeCC GC.
+12-12 18:59:16.879  7265  7265 W cessService0:22: Unexpected CPU variant for x86: x86_64.
+12-12 18:59:16.879  7265  7265 W cessService0:22: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-12 18:59:16.886   514   542 W ActivityManager: Slow operation: 61ms so far, now at startProcess: returned from zygote!
+12-12 18:59:16.887   514   542 W ActivityManager: Slow operation: 62ms so far, now at startProcess: done updating battery stats
+12-12 18:59:16.887   514   542 W ActivityManager: Slow operation: 62ms so far, now at startProcess: building log message
+12-12 18:59:16.887   514   542 I ActivityManager: Start proc 7265:com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:22/u0ai23 for  {com.android.chrome/org.chromium.content.app.SandboxedProcessService0:22}
+12-12 18:59:16.887   514   542 W ActivityManager: Slow operation: 62ms so far, now at startProcess: starting to update pids map
+12-12 18:59:16.887   514   542 W ActivityManager: Slow operation: 62ms so far, now at startProcess: done updating pids map
+12-12 18:59:16.894  7265  7265 E cessService0:22: Not starting debugger since process cannot load the jdwp agent.
+12-12 18:59:16.919  7265  7265 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 90023; state: ENABLED
+12-12 18:59:16.920  7265  7265 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 90023; state: ENABLED
+12-12 18:59:16.933  7265  7265 I LoadedApk: No resource references to update in package com.google.android.trichromelibrary
+12-12 18:59:16.940  7265  7265 I cr_SplitCompatApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=true processName=com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:22 isIsolated=true
+12-12 18:59:16.943  7265  7265 W SystemServiceRegistry: No service published for: uimode
+12-12 18:59:16.947   514   945 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 90023. pid: 7265
+12-12 18:59:16.947  7265  7265 W SystemServiceRegistry: No service published for: virtualdevice
+12-12 18:59:16.948  7265  7265 I cr_ChildProcessService: Creating new ChildProcessService pid=7265
+12-12 18:59:16.957  7265  7275 I cr_LibraryLoader: Successfully loaded native library
+12-12 18:59:16.958  7265  7275 I cr_CachingUmaRecorder: Flushed 10 samples from 10 histograms.
+12-12 18:59:16.960  7265  7265 W ThreadPoolForeg: type=1400 audit(0.0:326): avc:  denied  { setattr } for  name="sets.json" dev="dm-40" ino=336555 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c150,c256,c512,c768 tclass=file permissive=0
+12-12 18:59:16.981  7265  7265 I cr_ChildProcessService: Destroying ChildProcessService pid=7265
+12-12 18:59:16.981   514   945 I ActivityManager: Killing 7265:com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:22/u0a150i-8977 (adj 0): isolated not needed
+12-12 18:59:16.968  7265  7265 W ThreadPoolForeg: type=1400 audit(0.0:327): avc:  denied  { setattr } for  name="manifest.json" dev="dm-40" ino=336556 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c150,c256,c512,c768 tclass=file permissive=0
+12-12 18:59:17.209     0     0 I binder  : undelivered transaction 764892, process died.
+12-12 18:59:16.993   514   543 I libprocessgroup: Successfully killed process cgroup uid 90023 pid 7265 in 10ms
+12-12 18:59:16.996  6522  6522 W chromium: [WARNING:compositor_view.cc(341)] Child process died (type=6) pid=7265)
+12-12 18:59:16.999   514   532 D DisplayManagerService: Drop pending events for gone uid 90023
+12-12 18:59:16.968  7265  7265 W ThreadPoolForeg: type=1400 audit(0.0:328): avc:  denied  { setattr } for  name="LICENSE" dev="dm-40" ino=336557 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c150,c256,c512,c768 tclass=file permissive=0
+12-12 18:59:17.014   514   548 E KernelCpuSpeedReader: Failed to read cpu-freq: /sys/devices/system/cpu/cpu1/cpufreq/stats/time_in_state: open failed: ENOENT (No such file or directory)
+12-12 18:59:17.015  6589  6589 I Zygote  : Process 7265 exited due to signal 9 (Killed)
+12-12 18:59:16.968  7265  7265 W ThreadPoolForeg: type=1400 audit(0.0:329): avc:  denied  { setattr } for  name="verified_contents.json" dev="dm-40" ino=336559 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c150,c256,c512,c768 tclass=file permissive=0
+12-12 18:59:20.560   833   833 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-12 18:59:21.969   833   833 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-12 18:59:22.978  7287  7287 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-12 18:59:22.978  7287  7287 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-12 18:59:22.980   390   561 W ServiceManagerCppClient: Permission failure: android.permission.CAPTURE_BLACKOUT_CONTENT from uid=2000 pid=7287
+12-12 18:59:22.981   390   561 D PermissionCache: checking android.permission.CAPTURE_BLACKOUT_CONTENT for uid=2000 => denied (293 us)
+12-12 18:59:22.999   123   123 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-12 18:59:23.209     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-12 18:59:23.000  7287  7288 I Gralloc4: mapper 4.x is not supported

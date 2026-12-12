@@ -1,0 +1,310 @@
+--------- beginning of main
+12-12 18:59:09.276  7041  7041 I cr_SplitCompatApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=true processName=com.android.chrome:sandboxed_process1:org.chromium.content.app.SandboxedProcessService1:20 isIsolated=true
+12-12 18:59:09.277  7041  7041 W SystemServiceRegistry: No service published for: uimode
+--------- beginning of system
+12-12 18:59:09.277   505   939 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 99013. pid: 7041
+12-12 18:59:09.278  7041  7041 W SystemServiceRegistry: No service published for: virtualdevice
+12-12 18:59:09.278  7041  7041 I cr_ChildProcessService: Creating new ChildProcessService pid=7041
+12-12 18:59:09.283  7041  7055 E cr_ChromiumAndroidLinker: ReserveAddressWithHint: Address range starting at 0x74331e359000 was not free to use
+12-12 18:59:09.284  7041  7055 I cr_LibraryLoader: Loading monochrome_64 from within /data/app/~~dwFe9tcu8NG8ZHkOVDAvgA==/com.android.chrome-AE7UHjX026EENQsNU0bGrg==/Chrome.apk
+12-12 18:59:09.284  7041  7055 I cr_Linker: loadLibraryImplLocked: monochrome_64, relroMode=2
+12-12 18:59:09.295  7041  7055 E cr_ChromiumAndroidLinker: RelroIsIdentical: Incoming RELRO size does not match RELRO of the loaded library
+12-12 18:59:09.295  7041  7055 E cr_ChromiumAndroidLinker: CompareRelroAndReplaceItBy: RELRO is not identical
+12-12 18:59:09.297  7041  7055 I cr_LibraryLoader: Successfully loaded native library
+12-12 18:59:09.297  7041  7055 I cr_CachingUmaRecorder: Flushed 11 samples from 11 histograms.
+12-12 18:59:09.299  7041  7041 W ThreadPoolForeg: type=1400 audit(0.0:95): avc:  denied  { setattr } for  name="AD" dev="dm-40" ino=336375 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c150,c256,c512,c768 tclass=file permissive=0
+--------- beginning of kernel
+12-12 18:59:09.504     0     0 W audit   : audit_lost=2 audit_rate_limit=5 audit_backlog_limit=64
+12-12 18:59:09.510     0     0 E audit   : rate limit exceeded
+12-12 18:59:09.307  7041  7041 W ThreadPoolForeg: type=1400 audit(0.0:96): avc:  denied  { setattr } for  name="AE" dev="dm-40" ino=336376 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c150,c256,c512,c768 tclass=file permissive=0
+12-12 18:59:09.307  7041  7041 W ThreadPoolForeg: type=1400 audit(0.0:97): avc:  denied  { setattr } for  name="AF" dev="dm-40" ino=336377 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c150,c256,c512,c768 tclass=file permissive=0
+12-12 18:59:09.307  7041  7041 W ThreadPoolForeg: type=1400 audit(0.0:98): avc:  denied  { setattr } for  name="AG" dev="dm-40" ino=336378 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c150,c256,c512,c768 tclass=file permissive=0
+12-12 18:59:09.307  7041  7041 W ThreadPoolForeg: type=1400 audit(0.0:99): avc:  denied  { setattr } for  name="AL" dev="dm-40" ino=336379 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c150,c256,c512,c768 tclass=file permissive=0
+12-12 18:59:09.380  7041  7055 I chromium: [INFO:child_process_service.cc(69)] ChildProcessService: Exiting child process.
+12-12 18:59:09.381   505   523 I ActivityManager: Killing 7041:com.android.chrome:sandboxed_process1:org.chromium.content.app.SandboxedProcessService1:20/u0a150i13 (adj 0): isolated not needed
+12-12 18:59:09.382   505   540 I libprocessgroup: Successfully killed process cgroup uid 99013 pid 7041 in 0ms
+12-12 18:59:09.307  7041  7041 W ThreadPoolForeg: type=1400 audit(0.0:100): avc:  denied  { setattr } for  name="AM" dev="dm-40" ino=336380 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c150,c256,c512,c768 tclass=file permissive=0
+12-12 18:59:09.393  6270  6270 W chromium: [WARNING:compositor_view.cc(341)] Child process died (type=6) pid=7041)
+12-12 18:59:09.394   505   527 D DisplayManagerService: Drop pending events for gone uid 99013
+12-12 18:59:09.307  7041  7041 W ThreadPoolForeg: type=1400 audit(0.0:101): avc:  denied  { setattr } for  name="AO" dev="dm-40" ino=336381 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c150,c256,c512,c768 tclass=file permissive=0
+12-12 18:59:09.401   505   545 E KernelCpuSpeedReader: Failed to read cpu-freq: /sys/devices/system/cpu/cpu1/cpufreq/stats/time_in_state: open failed: ENOENT (No such file or directory)
+12-12 18:59:09.402   326   326 I Zygote  : Process 7041 exited cleanly (0)
+12-12 18:59:09.307  7041  7041 W ThreadPoolForeg: type=1400 audit(0.0:102): avc:  denied  { setattr } for  name="AR" dev="dm-40" ino=336382 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c150,c256,c512,c768 tclass=file permissive=0
+12-12 18:59:10.896   505   939 D OomAdjuster: Not killing cached processes
+12-12 18:59:10.944   505   939 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 99014; state: DISABLED
+12-12 18:59:10.944   505   537 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10150; state: ENABLED
+12-12 18:59:10.950   326   326 D Zygote  : Forked child process 7062
+12-12 18:59:10.950   505   537 I ActivityManager: Start proc 7062:com.android.chrome:sandboxed_process1:org.chromium.content.app.SandboxedProcessService1:21/u0i14 for service {com.android.chrome/org.chromium.content.app.SandboxedProcessService1:21}
+12-12 18:59:10.956  7062  7062 I cessService1:21: Using CollectorTypeCC GC.
+12-12 18:59:10.957  7062  7062 W cessService1:21: Unexpected CPU variant for x86: x86_64.
+12-12 18:59:10.957  7062  7062 W cessService1:21: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-12 18:59:10.958  7062  7062 E cessService1:21: Not starting debugger since process cannot load the jdwp agent.
+12-12 18:59:10.968  7062  7062 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 99014; state: ENABLED
+12-12 18:59:10.968  7062  7062 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 99014; state: ENABLED
+12-12 18:59:10.969  7062  7062 W ziparchive: Unable to open '/data/app/~~kMKz3u0-S7Z557cpLZtwbw==/com.google.android.trichromelibrary_567263637-G6pPiE66t3iA8Cv1BGQkFA==/TrichromeLibrary.dm': No such file or directory
+12-12 18:59:10.970  7062  7062 W ziparchive: Unable to open '/data/app/~~kMKz3u0-S7Z557cpLZtwbw==/com.google.android.trichromelibrary_567263637-G6pPiE66t3iA8Cv1BGQkFA==/TrichromeLibrary.dm': No such file or directory
+12-12 18:59:10.970  7062  7062 W cessService1:21: Entry not found
+12-12 18:59:10.970  7062  7062 D nativeloader: Configuring clns-6 for other apk /data/app/~~kMKz3u0-S7Z557cpLZtwbw==/com.google.android.trichromelibrary_567263637-G6pPiE66t3iA8Cv1BGQkFA==/TrichromeLibrary.apk. target_sdk_version=34, uses_libraries=ALL, library_path=/data/app/~~dwFe9tcu8NG8ZHkOVDAvgA==/com.android.chrome-AE7UHjX026EENQsNU0bGrg==/lib/x86_64:/data/app/~~dwFe9tcu8NG8ZHkOVDAvgA==/com.android.chrome-AE7UHjX026EENQsNU0bGrg==/Chrome.apk!/lib/x86_64:/data/app/~~kMKz3u0-S7Z557cpLZtwbw==/com.google.android.trichromelibrary_567263637-G6pPiE66t3iA8Cv1BGQkFA==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.android.chrome
+12-12 18:59:10.972  7062  7062 D nativeloader: Configuring clns-7 for other apk /data/app/~~dwFe9tcu8NG8ZHkOVDAvgA==/com.android.chrome-AE7UHjX026EENQsNU0bGrg==/Chrome.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~dwFe9tcu8NG8ZHkOVDAvgA==/com.android.chrome-AE7UHjX026EENQsNU0bGrg==/lib/x86_64:/data/app/~~dwFe9tcu8NG8ZHkOVDAvgA==/com.android.chrome-AE7UHjX026EENQsNU0bGrg==/Chrome.apk!/lib/x86_64:/data/app/~~kMKz3u0-S7Z557cpLZtwbw==/com.google.android.trichromelibrary_567263637-G6pPiE66t3iA8Cv1BGQkFA==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.android.chrome
+12-12 18:59:10.973  7062  7062 I LoadedApk: No resource references to update in package com.google.android.trichromelibrary
+12-12 18:59:10.974  7062  7062 I cr_SplitCompatApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=true processName=com.android.chrome:sandboxed_process1:org.chromium.content.app.SandboxedProcessService1:21 isIsolated=true
+12-12 18:59:10.975  7062  7062 W SystemServiceRegistry: No service published for: uimode
+12-12 18:59:10.975   505   939 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 99014. pid: 7062
+12-12 18:59:10.976  7062  7062 W SystemServiceRegistry: No service published for: virtualdevice
+12-12 18:59:10.976  7062  7062 I cr_ChildProcessService: Creating new ChildProcessService pid=7062
+12-12 18:59:10.980  7062  7076 I cr_LibraryLoader: Loading monochrome_64 from within /data/app/~~dwFe9tcu8NG8ZHkOVDAvgA==/com.android.chrome-AE7UHjX026EENQsNU0bGrg==/Chrome.apk
+12-12 18:59:10.980  7062  7076 I cr_Linker: loadLibraryImplLocked: monochrome_64, relroMode=2
+12-12 18:59:10.988  7062  7076 E cr_ChromiumAndroidLinker: RelroIsIdentical: Incoming RELRO size does not match RELRO of the loaded library
+12-12 18:59:10.989  7062  7076 E cr_ChromiumAndroidLinker: CompareRelroAndReplaceItBy: RELRO is not identical
+12-12 18:59:10.990  7062  7076 I cr_LibraryLoader: Successfully loaded native library
+12-12 18:59:10.990  7062  7076 I cr_CachingUmaRecorder: Flushed 11 samples from 11 histograms.
+12-12 18:59:10.991  7062  7062 W ThreadPoolForeg: type=1400 audit(0.0:322): avc:  denied  { setattr } for  name="client_model.pb" dev="dm-40" ino=336605 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c150,c256,c512,c768 tclass=file permissive=0
+12-12 18:59:11.012  7062  7062 I cr_ChildProcessService: Destroying ChildProcessService pid=7062
+12-12 18:59:11.012   505   523 I ActivityManager: Killing 7062:com.android.chrome:sandboxed_process1:org.chromium.content.app.SandboxedProcessService1:21/u0a150i14 (adj 0): isolated not needed
+12-12 18:59:10.999  7062  7062 W ThreadPoolForeg: type=1400 audit(0.0:323): avc:  denied  { setattr } for  name="visual_model.tflite" dev="dm-40" ino=336606 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c150,c256,c512,c768 tclass=file permissive=0
+12-12 18:59:11.003  7062  7062 W ThreadPoolForeg: type=1400 audit(0.0:324): avc:  denied  { setattr } for  name="manifest.json" dev="dm-40" ino=336607 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c150,c256,c512,c768 tclass=file permissive=0
+12-12 18:59:11.003  7062  7062 W ThreadPoolForeg: type=1400 audit(0.0:325): avc:  denied  { setattr } for  name="verified_contents.json" dev="dm-40" ino=336609 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c150,c256,c512,c768 tclass=file permissive=0
+12-12 18:59:11.036   505   540 I libprocessgroup: Successfully killed process cgroup uid 99014 pid 7062 in 15ms
+12-12 18:59:11.038  6270  6270 W chromium: [WARNING:compositor_view.cc(341)] Child process died (type=6) pid=7062)
+12-12 18:59:11.232     0     0 W binder_debug: 3 callbacks suppressed
+12-12 18:59:11.232     0     0 I binder  : undelivered transaction 699272, process died.
+12-12 18:59:11.234     0     0 I binder  : undelivered transaction 699265, process died.
+12-12 18:59:11.044   505   527 D DisplayManagerService: Drop pending events for gone uid 99014
+12-12 18:59:11.047   326   326 I Zygote  : Process 7062 exited due to signal 9 (Killed)
+12-12 18:59:11.048   505   545 E KernelCpuSpeedReader: Failed to read cpu-freq: /sys/devices/system/cpu/cpu1/cpufreq/stats/time_in_state: open failed: ENOENT (No such file or directory)
+12-12 18:59:12.660   505   523 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 99015; state: DISABLED
+12-12 18:59:12.660   505   537 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10150; state: ENABLED
+12-12 18:59:12.667   326   326 D Zygote  : Forked child process 7085
+12-12 18:59:12.667   505   537 I ActivityManager: Start proc 7085:com.android.chrome:sandboxed_process1:org.chromium.content.app.SandboxedProcessService1:22/u0i15 for service {com.android.chrome/org.chromium.content.app.SandboxedProcessService1:22}
+12-12 18:59:12.673  7085  7085 I cessService1:22: Using CollectorTypeCC GC.
+12-12 18:59:12.673  7085  7085 W cessService1:22: Unexpected CPU variant for x86: x86_64.
+12-12 18:59:12.673  7085  7085 W cessService1:22: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-12 18:59:12.675  7085  7085 E cessService1:22: Not starting debugger since process cannot load the jdwp agent.
+12-12 18:59:12.684  7085  7085 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 99015; state: ENABLED
+12-12 18:59:12.684  7085  7085 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 99015; state: ENABLED
+12-12 18:59:12.686  7085  7085 W ziparchive: Unable to open '/data/app/~~kMKz3u0-S7Z557cpLZtwbw==/com.google.android.trichromelibrary_567263637-G6pPiE66t3iA8Cv1BGQkFA==/TrichromeLibrary.dm': No such file or directory
+12-12 18:59:12.686  7085  7085 W ziparchive: Unable to open '/data/app/~~kMKz3u0-S7Z557cpLZtwbw==/com.google.android.trichromelibrary_567263637-G6pPiE66t3iA8Cv1BGQkFA==/TrichromeLibrary.dm': No such file or directory
+12-12 18:59:12.686  7085  7085 W cessService1:22: Entry not found
+12-12 18:59:12.686  7085  7085 D nativeloader: Configuring clns-6 for other apk /data/app/~~kMKz3u0-S7Z557cpLZtwbw==/com.google.android.trichromelibrary_567263637-G6pPiE66t3iA8Cv1BGQkFA==/TrichromeLibrary.apk. target_sdk_version=34, uses_libraries=ALL, library_path=/data/app/~~dwFe9tcu8NG8ZHkOVDAvgA==/com.android.chrome-AE7UHjX026EENQsNU0bGrg==/lib/x86_64:/data/app/~~dwFe9tcu8NG8ZHkOVDAvgA==/com.android.chrome-AE7UHjX026EENQsNU0bGrg==/Chrome.apk!/lib/x86_64:/data/app/~~kMKz3u0-S7Z557cpLZtwbw==/com.google.android.trichromelibrary_567263637-G6pPiE66t3iA8Cv1BGQkFA==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.android.chrome
+12-12 18:59:12.688  7085  7085 D nativeloader: Configuring clns-7 for other apk /data/app/~~dwFe9tcu8NG8ZHkOVDAvgA==/com.android.chrome-AE7UHjX026EENQsNU0bGrg==/Chrome.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~dwFe9tcu8NG8ZHkOVDAvgA==/com.android.chrome-AE7UHjX026EENQsNU0bGrg==/lib/x86_64:/data/app/~~dwFe9tcu8NG8ZHkOVDAvgA==/com.android.chrome-AE7UHjX026EENQsNU0bGrg==/Chrome.apk!/lib/x86_64:/data/app/~~kMKz3u0-S7Z557cpLZtwbw==/com.google.android.trichromelibrary_567263637-G6pPiE66t3iA8Cv1BGQkFA==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.android.chrome
+12-12 18:59:12.690  7085  7085 I LoadedApk: No resource references to update in package com.google.android.trichromelibrary
+12-12 18:59:12.691  7085  7085 I cr_SplitCompatApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=true processName=com.android.chrome:sandboxed_process1:org.chromium.content.app.SandboxedProcessService1:22 isIsolated=true
+12-12 18:59:12.692  7085  7085 W SystemServiceRegistry: No service published for: uimode
+12-12 18:59:12.693   505   523 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 99015. pid: 7085
+12-12 18:59:12.693  7085  7085 W SystemServiceRegistry: No service published for: virtualdevice
+12-12 18:59:12.693  7085  7085 I cr_ChildProcessService: Creating new ChildProcessService pid=7085
+12-12 18:59:12.698  7085  7099 I cr_LibraryLoader: Loading monochrome_64 from within /data/app/~~dwFe9tcu8NG8ZHkOVDAvgA==/com.android.chrome-AE7UHjX026EENQsNU0bGrg==/Chrome.apk
+12-12 18:59:12.698  7085  7099 I cr_Linker: loadLibraryImplLocked: monochrome_64, relroMode=2
+12-12 18:59:12.711  7085  7099 E cr_ChromiumAndroidLinker: RelroIsIdentical: Incoming RELRO size does not match RELRO of the loaded library
+12-12 18:59:12.711  7085  7099 E cr_ChromiumAndroidLinker: CompareRelroAndReplaceItBy: RELRO is not identical
+12-12 18:59:12.713  7085  7099 I cr_LibraryLoader: Successfully loaded native library
+12-12 18:59:12.713  7085  7099 I cr_CachingUmaRecorder: Flushed 11 samples from 11 histograms.
+12-12 18:59:12.726  7085  7099 I chromium: [INFO:child_process_service.cc(69)] ChildProcessService: Exiting child process.
+12-12 18:59:12.715  7085  7085 W ThreadPoolForeg: type=1400 audit(0.0:326): avc:  denied  { setattr } for  name="sets.json" dev="dm-40" ino=336612 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c150,c256,c512,c768 tclass=file permissive=0
+12-12 18:59:12.734   505   523 I ActivityManager: Killing 7085:com.android.chrome:sandboxed_process1:org.chromium.content.app.SandboxedProcessService1:22/u0a150i15 (adj 0): isolated not needed
+12-12 18:59:12.723  7085  7085 W ThreadPoolForeg: type=1400 audit(0.0:327): avc:  denied  { setattr } for  name="manifest.json" dev="dm-40" ino=336613 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c150,c256,c512,c768 tclass=file permissive=0
+12-12 18:59:12.942     0     0 I binder  : undelivered transaction 699394, process died.
+12-12 18:59:12.944     0     0 I binder  : undelivered transaction 699395, process died.
+12-12 18:59:12.945     0     0 I binder  : undelivered transaction 699393, process died.
+12-12 18:59:12.747   505   540 I libprocessgroup: Successfully killed process cgroup uid 99015 pid 7085 in 12ms
+12-12 18:59:12.748  6270  6270 W chromium: [WARNING:compositor_view.cc(341)] Child process died (type=6) pid=7085)
+12-12 18:59:12.754   505   527 D DisplayManagerService: Drop pending events for gone uid 99015
+12-12 18:59:12.758   505   545 E KernelCpuSpeedReader: Failed to read cpu-freq: /sys/devices/system/cpu/cpu1/cpufreq/stats/time_in_state: open failed: ENOENT (No such file or directory)
+12-12 18:59:12.723  7085  7085 W ThreadPoolForeg: type=1400 audit(0.0:328): avc:  denied  { setattr } for  name="LICENSE" dev="dm-40" ino=336614 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c150,c256,c512,c768 tclass=file permissive=0
+12-12 18:59:12.767   326   326 I Zygote  : Process 7085 exited cleanly (0)
+12-12 18:59:12.723  7085  7085 W ThreadPoolForeg: type=1400 audit(0.0:329): avc:  denied  { setattr } for  name="verified_contents.json" dev="dm-40" ino=336616 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c150,c256,c512,c768 tclass=file permissive=0
+12-12 18:59:13.454  1556  1626 W ContentCaptureEvent: Text is not a SpannableString.
+12-12 18:59:13.477  6270  6345 D EGL_emulation: app_time_stats: avg=8719.35ms min=8719.35ms max=8719.35ms count=1
+12-12 18:59:13.695   818   818 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-12 18:59:14.379  1556  1626 W ContentCaptureEvent: Text is not a SpannableString.
+12-12 18:59:14.379  1556  1626 W ContentCaptureEvent: Text is not a SpannableString.
+12-12 18:59:14.630  5473  5486 W Icing   : isOptedInForAppHistory: empty Account Name encountered
+12-12 18:59:14.822   505   536 W ProcessStats: Tracking association SourceState{72472e6 com.google.android.apps.nexuslauncher/10169 BFgs #14863} whose proc state 4 is better than process ProcessState{ff150be com.google.android.googlequicksearchbox:search/10132 pkg=com.google.android.googlequicksearchbox} proc state 5 (16 skipped)
+12-12 18:59:14.838   322  7116 I resolv  : GetAddrInfoHandler::run: {101 786533 101 983141 10131 0}
+12-12 18:59:14.843   322  7118 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-12 18:59:14.844   322  7117 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-12 18:59:14.852   322  7118 I resolv  : res_nsend: used send_dg 79 terrno: 0
+12-12 18:59:14.852   322  7118 I resolv  : doQuery: rcode=0, ancount=2, return value=79
+12-12 18:59:14.852   322  7117 I resolv  : res_nsend: used send_dg 107 terrno: 0
+12-12 18:59:14.852   322  7117 I resolv  : doQuery: rcode=0, ancount=2, return value=107
+12-12 18:59:14.854  5473  5510 D TrafficStats: tagSocket(-1) with statsTag=0x30000407, statsUid=-1
+12-12 18:59:14.854  5473  5510 I TrafficStats: tagSocketFd(-1, 805307399, -1) failed with errno-9
+12-12 18:59:14.854  5473  5510 D TrafficStats: tagSocket(124) with statsTag=0x30000407, statsUid=-1
+12-12 18:59:14.889  5473  5513 D TrafficStats: tagSocket(144) with statsTag=0x30000407, statsUid=-1
+12-12 18:59:14.895  5473  5513 I AlarmManager: setExactAndAllowWhileIdle [name: GCM_HB_ALARM type: 2 triggerAtMillis: 1009709]
+12-12 18:59:14.933  5473  7120 I AlarmManager: setExactAndAllowWhileIdle [name: GCM_HB_ALARM type: 2 triggerAtMillis: 1009747]
+12-12 18:59:14.936  5473  7120 E WakeLock: GCM_CONN_ALARM release without a matched acquire!
+12-12 18:59:14.938  5473  7120 I AlarmManager: setExactAndAllowWhileIdle [name: GCM_HB_ALARM type: 2 triggerAtMillis: 1009752]
+12-12 18:59:19.693   818   818 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-12 18:59:20.590   505   536 D OomAdjuster: Not killing cached processes
+12-12 18:59:20.675   505   590 D ActivityManager: sync unfroze 3514 com.google.android.projection.gearhead:shared for 6
+12-12 18:59:20.710  1667  1667 I BgTaskExecutorImpl: Starting EXCLUSIVE background task SEND_GSA_HOME_REQUEST.
+12-12 18:59:20.722  3514  4958 W GooglePlayServicesUtil: Google Play services out of date for com.google.android.projection.gearhead.  Requires 231902000 but found 231818047
+12-12 18:59:20.788  3514  3514 I GH.IconVerifyService: triggerSource = BOOT_COMPLETE, componentState = 2
+12-12 18:59:20.788  5587  7123 I ChimeraConfigurator: Starting update, reason: 4 urgentFeatures: vision.ocr:-1
+12-12 18:59:20.823  5587  7123 I ChimeraConfigurator: Detected pending changes for urgent request: [vision.ocr]. Pending module sets: container:2318189190800+mlkit.ocr.common,tflite_dynamite:2640104055100800+tflite_dynamite,vision_ocr:2316024025100000+vision.ocr
+12-12 18:59:20.833  5473  7120 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.icing.indexapi.OneoffRebuildIndexService started execution. cause:4 exec_start_elapsed_seconds: 455 [CONTEXT service_id=218 ]
+12-12 18:59:20.835  5587  7123 I GmsDebugLogger: [73] 1801
+12-12 18:59:20.840  5587  7123 W ZappDownloader: No successful module downloads for requested features [vision.ocr].
+12-12 18:59:20.840  5587  7123 I GmsDebugLogger: [30] [VisionOcrDynamite.integ:231602402100000],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitOcrCommon.optional:231818100800]
+12-12 18:59:20.852  5587  7123 W ChimeraConfigService: Retry attempt was throttled. [CONTEXT service_id=264 ]
+12-12 18:59:20.852  5587  7123 I GmsDebugLogger: [83] 1 [vision.ocr]
+12-12 18:59:20.855  5587  7122 W Vision  : Request for optional module download of ocr failed. Request again.
+12-12 18:59:20.855  5587  7122 W Vision  : Would have logged:
+12-12 18:59:20.855  5587  7122 W Vision  : # dsae@37884fe7
+12-12 18:59:20.855  5587  7122 I Vision  : Schedule retrying download ocr at 455669 with backoff 160 seconds
+12-12 18:59:20.878  1667  1933 E ApplicationPropertiesBu: Error when converting version: messages.android_20230529_03_RC01_alldpi.x86_64.phone
+12-12 18:59:20.878  1667  1933 E ApplicationPropertiesBu: java.lang.NumberFormatException: For input string: "messages"
+12-12 18:59:20.878  1667  1933 E ApplicationPropertiesBu: 	at java.lang.Long.parseLong(Long.java:751)
+12-12 18:59:20.878  1667  1933 E ApplicationPropertiesBu: 	at java.lang.Long.parseLong(Long.java:876)
+12-12 18:59:20.878  1667  1933 E ApplicationPropertiesBu: 	at com.google.android.apps.gsa.staticplugins.ad.h.c(PG:3)
+12-12 18:59:20.878  1667  1933 E ApplicationPropertiesBu: 	at com.google.android.apps.gsa.staticplugins.ad.h.g(PG:3)
+12-12 18:59:20.878  1667  1933 E ApplicationPropertiesBu: 	at com.google.android.apps.gsa.staticplugins.ad.h.d(PG:267)
+12-12 18:59:20.878  1667  1933 E ApplicationPropertiesBu: 	at com.google.android.apps.gsa.staticplugins.ad.h.a(PG:38)
+12-12 18:59:20.878  1667  1933 E ApplicationPropertiesBu: 	at com.google.android.apps.gsa.staticplugins.ad.p.a(PG:1)
+12-12 18:59:20.878  1667  1933 E ApplicationPropertiesBu: 	at com.google.android.libraries.gsa.k.a.f.a(PG:2)
+12-12 18:59:20.878  1667  1933 E ApplicationPropertiesBu: 	at com.google.android.apps.gsa.shared.logger.f.a.a.l.h(PG:2)
+12-12 18:59:20.878  1667  1933 E ApplicationPropertiesBu: 	at com.google.android.apps.gsa.shared.logger.f.a.a.h.a(Unknown Source:4)
+12-12 18:59:20.878  1667  1933 E ApplicationPropertiesBu: 	at com.google.common.util.concurrent.dx.a(PG:1)
+12-12 18:59:20.878  1667  1933 E ApplicationPropertiesBu: 	at com.google.common.util.concurrent.cv.run(PG:4)
+12-12 18:59:20.878  1667  1933 E ApplicationPropertiesBu: 	at com.google.common.util.concurrent.dz.run(PG:1)
+12-12 18:59:20.878  1667  1933 E ApplicationPropertiesBu: 	at com.google.android.libraries.i.ae.run(PG:1)
+12-12 18:59:20.878  1667  1933 E ApplicationPropertiesBu: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-12 18:59:20.878  1667  1933 E ApplicationPropertiesBu: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-12 18:59:20.878  1667  1933 E ApplicationPropertiesBu: 	at com.google.android.libraries.i.k.run(PG:2)
+12-12 18:59:20.878  1667  1933 E ApplicationPropertiesBu: 	at com.google.android.libraries.i.p.run(PG:4)
+12-12 18:59:20.878  1667  1933 E ApplicationPropertiesBu: 	at java.lang.Thread.run(Thread.java:1012)
+12-12 18:59:20.916  5473  5541 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.tapandpay.gcmtask.TapAndPayGcmTaskService started execution. cause:4 exec_start_elapsed_seconds: 455 [CONTEXT service_id=218 ]
+12-12 18:59:20.917  5473  5513 V NFC     : this device does not have NFC support
+12-12 18:59:20.918  1667  1933 E ApplicationPropertiesBu: Date 2021-12-06T00:00:00Z is out of expected range.
+12-12 18:59:20.923  5473  5513 W TapAndPay: NfcAdapter is null while obtaining CardEmulation instance. [CONTEXT service_id=79 ]
+12-12 18:59:20.923  5473  5513 W TapAndPay: java.lang.NullPointerException: NfcAdapter is null
+12-12 18:59:20.923  5473  5513 W TapAndPay: 	at android.nfc.cardemulation.CardEmulation.getInstance(CardEmulation.java:152)
+12-12 18:59:20.923  5473  5513 W TapAndPay: 	at cdoy.<init>(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-12 18:59:20.923  5473  5513 W TapAndPay: 	at com.google.android.gms.tapandpay.hce.task.TapAndPayAidRegistrationTaskOperation.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):5)
+12-12 18:59:20.923  5473  5513 W TapAndPay: 	at com.google.android.gms.tapandpay.gcmtask.TapAndPayGcmTaskChimeraService.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-12 18:59:20.923  5473  5513 W TapAndPay: 	at avzs.call(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-12 18:59:20.923  5473  5513 W TapAndPay: 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-12 18:59:20.923  5473  5513 W TapAndPay: 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-12 18:59:20.923  5473  5513 W TapAndPay: 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-12 18:59:20.923  5473  5513 W TapAndPay: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-12 18:59:20.923  5473  5513 W TapAndPay: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-12 18:59:20.923  5473  5513 W TapAndPay: 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-12 18:59:20.923  5473  5513 W TapAndPay: 	at java.lang.Thread.run(Thread.java:1012)
+12-12 18:59:20.924  5473  7120 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.icing.indexapi.OneoffRebuildIndexService finished executing. cause:4 result: 3 elapsed_millis: 141 uptime_millis: 141 exec_start_elapsed_seconds: 455 [CONTEXT service_id=218 ]
+12-12 18:59:20.926  1667  1933 E ApplicationPropertiesBu: Date 2022-02-15T00:00:00Z is out of expected range.
+12-12 18:59:20.934  1667  1933 E ApplicationPropertiesBu: Date 2022-02-22T00:00:00Z is out of expected range.
+12-12 18:59:20.943  1667  1933 W A       : Exception while fetching versionCode for package[com.google.android.apps.tv.dreamx].
+12-12 18:59:20.943  1667  1933 W A       : android.content.pm.PackageManager$NameNotFoundException: com.google.android.apps.tv.dreamx
+12-12 18:59:20.943  1667  1933 W A       : 	at android.app.ApplicationPackageManager.getPackageInfoAsUser(ApplicationPackageManager.java:256)
+12-12 18:59:20.943  1667  1933 W A       : 	at android.app.ApplicationPackageManager.getPackageInfo(ApplicationPackageManager.java:216)
+12-12 18:59:20.943  1667  1933 W A       : 	at android.app.ApplicationPackageManager.getPackageInfo(ApplicationPackageManager.java:210)
+12-12 18:59:20.943  1667  1933 W A       : 	at com.google.android.apps.gsa.staticplugins.ad.h.d(PG:372)
+12-12 18:59:20.943  1667  1933 W A       : 	at com.google.android.apps.gsa.staticplugins.ad.h.a(PG:38)
+12-12 18:59:20.943  1667  1933 W A       : 	at com.google.android.apps.gsa.staticplugins.ad.p.a(PG:1)
+12-12 18:59:20.943  1667  1933 W A       : 	at com.google.android.libraries.gsa.k.a.f.a(PG:2)
+12-12 18:59:20.943  1667  1933 W A       : 	at com.google.android.apps.gsa.shared.logger.f.a.a.l.h(PG:2)
+12-12 18:59:20.943  1667  1933 W A       : 	at com.google.android.apps.gsa.shared.logger.f.a.a.h.a(Unknown Source:4)
+12-12 18:59:20.943  1667  1933 W A       : 	at com.google.common.util.concurrent.dx.a(PG:1)
+12-12 18:59:20.943  1667  1933 W A       : 	at com.google.common.util.concurrent.cv.run(PG:4)
+12-12 18:59:20.943  1667  1933 W A       : 	at com.google.common.util.concurrent.dz.run(PG:1)
+12-12 18:59:20.943  1667  1933 W A       : 	at com.google.android.libraries.i.ae.run(PG:1)
+12-12 18:59:20.943  1667  1933 W A       : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-12 18:59:20.943  1667  1933 W A       : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-12 18:59:20.943  1667  1933 W A       : 	at com.google.android.libraries.i.k.run(PG:2)
+12-12 18:59:20.943  1667  1933 W A       : 	at com.google.android.libraries.i.p.run(PG:4)
+12-12 18:59:20.943  1667  1933 W A       : 	at java.lang.Thread.run(Thread.java:1012)
+12-12 18:59:20.943  1667  1933 W A       : Failed to fetch versionCode for package[com.google.android.apps.tv.dreamx].
+12-12 18:59:20.948  1667  1933 W A       : Exception while fetching versionCode for package[com.google.android.apps.tv.launcherx].
+12-12 18:59:20.948  1667  1933 W A       : android.content.pm.PackageManager$NameNotFoundException: com.google.android.apps.tv.launcherx
+12-12 18:59:20.948  1667  1933 W A       : 	at android.app.ApplicationPackageManager.getPackageInfoAsUser(ApplicationPackageManager.java:256)
+12-12 18:59:20.948  1667  1933 W A       : 	at android.app.ApplicationPackageManager.getPackageInfo(ApplicationPackageManager.java:216)
+12-12 18:59:20.948  1667  1933 W A       : 	at android.app.ApplicationPackageManager.getPackageInfo(ApplicationPackageManager.java:210)
+12-12 18:59:20.948  1667  1933 W A       : 	at com.google.android.apps.gsa.staticplugins.ad.h.d(PG:372)
+12-12 18:59:20.948  1667  1933 W A       : 	at com.google.android.apps.gsa.staticplugins.ad.h.a(PG:38)
+12-12 18:59:20.948  1667  1933 W A       : 	at com.google.android.apps.gsa.staticplugins.ad.p.a(PG:1)
+12-12 18:59:20.948  1667  1933 W A       : 	at com.google.android.libraries.gsa.k.a.f.a(PG:2)
+12-12 18:59:20.948  1667  1933 W A       : 	at com.google.android.apps.gsa.shared.logger.f.a.a.l.h(PG:2)
+12-12 18:59:20.948  1667  1933 W A       : 	at com.google.android.apps.gsa.shared.logger.f.a.a.h.a(Unknown Source:4)
+12-12 18:59:20.948  1667  1933 W A       : 	at com.google.common.util.concurrent.dx.a(PG:1)
+12-12 18:59:20.948  1667  1933 W A       : 	at com.google.common.util.concurrent.cv.run(PG:4)
+12-12 18:59:20.948  1667  1933 W A       : 	at com.google.common.util.concurrent.dz.run(PG:1)
+12-12 18:59:20.948  1667  1933 W A       : 	at com.google.android.libraries.i.ae.run(PG:1)
+12-12 18:59:20.948  1667  1933 W A       : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-12 18:59:20.948  1667  1933 W A       : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-12 18:59:20.948  1667  1933 W A       : 	at com.google.android.libraries.i.k.run(PG:2)
+12-12 18:59:20.948  1667  1933 W A       : 	at com.google.android.libraries.i.p.run(PG:4)
+12-12 18:59:20.948  1667  1933 W A       : 	at java.lang.Thread.run(Thread.java:1012)
+12-12 18:59:20.956  5473  7120 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.tapandpay.gcmtask.TapAndPayGcmTaskService finished executing. cause:4 result: 3 elapsed_millis: 63 uptime_millis: 63 exec_start_elapsed_seconds: 455 [CONTEXT service_id=218 ]
+12-12 18:59:20.956  1667  1933 W A       : Failed to fetch versionCode for package[com.google.android.apps.tv.launcherx].
+12-12 18:59:20.964  1667  6101 I A       : getModuleProperties: device does not support SoundTrigger recognition
+12-12 18:59:21.044   505   939 D ActivityManager: sync unfroze 3132 com.google.android.gms.unstable for 6
+12-12 18:59:21.057  5473  7120 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.auth.account.be.legacy.AuthCronService started execution. cause:5 exec_start_elapsed_seconds: 455 [CONTEXT service_id=218 ]
+12-12 18:59:21.103  3132  3132 W binder:3132_7: type=1400 audit(0.0:330): avc:  denied  { read } for  name="u:object_r:system_adbd_prop:s0" dev="tmpfs" ino=292 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:system_adbd_prop:s0 tclass=file permissive=0 app=com.google.android.gms
+12-12 18:59:21.111  3132  4844 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-12 18:59:21.115  3132  4844 W libc    : Access denied finding property "service.adb.tls.port"
+12-12 18:59:21.122   322  7131 I resolv  : GetAddrInfoHandler::run: {101 786533 101 983141 10131 0}
+12-12 18:59:21.123  3132  4844 D TrafficStats: tagSocket(123) with statsTag=0x1809, statsUid=-1
+12-12 18:59:21.111  3132  3132 W binder:3132_7: type=1400 audit(0.0:331): avc:  denied  { read } for  name="u:object_r:adbd_prop:s0" dev="tmpfs" ino=60 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:adbd_prop:s0 tclass=file permissive=0 app=com.google.android.gms
+12-12 18:59:21.136  5473  5599 W GmsUrlRequestImpl: Content-Type header is overwritten.
+12-12 18:59:21.148   322  7132 I resolv  : GetAddrInfoHandler::run: {101 786533 101 983141 10131 0}
+12-12 18:59:21.150   322  7134 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-12 18:59:21.150   322  7133 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-12 18:59:21.155   322  7134 I resolv  : res_nsend: used send_dg 168 terrno: 0
+12-12 18:59:21.155   322  7134 I resolv  : doQuery: rcode=0, ancount=8, return value=168
+12-12 18:59:21.156   322  7133 I resolv  : res_nsend: used send_dg 264 terrno: 0
+12-12 18:59:21.156   322  7133 I resolv  : doQuery: rcode=0, ancount=8, return value=264
+12-12 18:59:21.160  5473  5752 D TrafficStats: tagSocket(213) with statsTag=0x401, statsUid=10131
+12-12 18:59:21.203  5473  6126 I HeterodyneSyncer: Removed 0 invalid users [CONTEXT service_id=51 ]
+12-12 18:59:21.234  5473  5599 W GLSUser : [AppCertManager] Exception while requesting key: 
+12-12 18:59:21.234  5473  5599 W GLSUser : java.util.concurrent.ExecutionException: avvw: Parse Proto Exception.
+12-12 18:59:21.234  5473  5599 W GLSUser : 	at dlnv.s(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+12-12 18:59:21.234  5473  5599 W GLSUser : 	at dlnv.get(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-12 18:59:21.234  5473  5599 W GLSUser : 	at oub.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):78)
+12-12 18:59:21.234  5473  5599 W GLSUser : 	at otz.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-12 18:59:21.234  5473  5599 W GLSUser : 	at otu.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-12 18:59:21.234  5473  5599 W GLSUser : 	at otx.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-12 18:59:21.234  5473  5599 W GLSUser : 	at lzq.call(:com.google.android.gms@231818047@23.18.18 (190800-535401451):14)
+12-12 18:59:21.234  5473  5599 W GLSUser : 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-12 18:59:21.234  5473  5599 W GLSUser : 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-12 18:59:21.234  5473  5599 W GLSUser : 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-12 18:59:21.234  5473  5599 W GLSUser : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-12 18:59:21.234  5473  5599 W GLSUser : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-12 18:59:21.234  5473  5599 W GLSUser : 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-12 18:59:21.234  5473  5599 W GLSUser : 	at java.lang.Thread.run(Thread.java:1012)
+12-12 18:59:21.234  5473  5599 W GLSUser : Caused by: avvw: Parse Proto Exception.
+12-12 18:59:21.234  5473  5599 W GLSUser : 	at avwn.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):5)
+12-12 18:59:21.234  5473  5599 W GLSUser : 	at avxk.onSucceeded(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-12 18:59:21.234  5473  5599 W GLSUser : 	at jf.onSucceeded(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):0)
+12-12 18:59:21.234  5473  5599 W GLSUser : 	at ie.run(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):4)
+12-12 18:59:21.234  5473  5599 W GLSUser : 	... 6 more
+12-12 18:59:21.234  5473  5599 W GLSUser : Caused by: dzfz: Protocol message contained an invalid tag (zero).
+12-12 18:59:21.234  5473  5599 W GLSUser : 	at dzdb.k(:com.google.android.gms@231818047@23.18.18 (190800-535401451):13)
+12-12 18:59:21.234  5473  5599 W GLSUser : 	at dzha.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):47)
+12-12 18:59:21.234  5473  5599 W GLSUser : 	at dzha.h(:com.google.android.gms@231818047@23.18.18 (190800-535401451):45)
+12-12 18:59:21.234  5473  5599 W GLSUser : 	at dzfd.A(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-12 18:59:21.234  5473  5599 W GLSUser : 	at dzex.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-12 18:59:21.234  5473  5599 W GLSUser : 	at dzcx.d(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-12 18:59:21.234  5473  5599 W GLSUser : 	at dzcx.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-12 18:59:21.234  5473  5599 W GLSUser : 	at dzcx.n(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-12 18:59:21.234  5473  5599 W GLSUser : 	at avwn.h(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-12 18:59:21.234  5473  5599 W GLSUser : 	at avwn.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+12-12 18:59:21.234  5473  5599 W GLSUser : 	... 9 more
+12-12 18:59:21.241  5473  7120 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.auth.account.be.legacy.AuthCronService finished executing. cause:5 result: 3 elapsed_millis: 274 uptime_millis: 274 exec_start_elapsed_seconds: 455 [CONTEXT service_id=218 ]
+12-12 18:59:21.365  5473  5478 I .gms.persistent: Compiler allocated 4914KB to compile void bwhy.D(java.util.Set, java.util.List, dmtw, java.lang.String, boolean, dzew, bwhx, java.util.LinkedHashMap, dhlq, boolean, edam)
+12-12 18:59:21.417   322  7140 I resolv  : GetAddrInfoHandler::run: {101 786533 101 983141 10131 0}
+12-12 18:59:21.420   322  7142 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-12 18:59:21.421   322  7141 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-12 18:59:21.425   322  7141 I resolv  : res_nsend: used send_dg 260 terrno: 0
+12-12 18:59:21.427   322  7142 I resolv  : res_nsend: used send_dg 164 terrno: 0
+12-12 18:59:21.428   322  7142 I resolv  : doQuery: rcode=0, ancount=8, return value=164
+12-12 18:59:21.430   322  7141 I resolv  : doQuery: rcode=0, ancount=8, return value=260
+12-12 18:59:21.433  5473  5752 D TrafficStats: tagSocket(262) with statsTag=0x1203, statsUid=10132
+12-12 18:59:21.596  7139  7139 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-12 18:59:21.597  7139  7139 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-12 18:59:21.690   386  1049 W ServiceManagerCppClient: Permission failure: android.permission.CAPTURE_BLACKOUT_CONTENT from uid=2000 pid=7139
+12-12 18:59:21.690   386  1049 D PermissionCache: checking android.permission.CAPTURE_BLACKOUT_CONTENT for uid=2000 => denied (501 us)
+12-12 18:59:21.895     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-12 18:59:21.704   128   128 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-12 18:59:21.704  7139  7143 I Gralloc4: mapper 4.x is not supported
+12-12 18:59:21.794  6270  6369 D ContentCaptureSession: createContentCaptureSession(Context[id=LocusId[43_chars], hasExtras]: parent=1143723056, child=-1582059165
