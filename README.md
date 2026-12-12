@@ -144,6 +144,9 @@ Docs/                                     architecture, App Store compliance rep
 
 ## Documentation
 
+- [Docs/NATIVE_LAB.md](Docs/NATIVE_LAB.md): the five-device Android lab: a native Android test app, five genuine Android emulators (Samsung, Pixel, Xiaomi, vivo, configurable profiles) on five machines at once, the test website and the dashboard
+- [Docs/NATIVE_ACCEPTANCE.md](Docs/NATIVE_ACCEPTANCE.md): the five-device acceptance table with every check and its evidence (made from the saved results)
+- [Docs/INVENTORY.md](Docs/INVENTORY.md): what websites and apps can observe about a visitor, and where the lab measures it
 - [Docs/AUTOMATED_TRAFFIC.md](Docs/AUTOMATED_TRAFFIC.md): what automated traffic is legitimate, what needs the owner's permission, what is left out, and why
 - [Docs/GENUINE_TRAFFIC.md](Docs/GENUINE_TRAFFIC.md): emulated browser, genuine browser, physical phone: what each is, what was measured, what needs hardware
 - [Docs/ACCEPTANCE.md](Docs/ACCEPTANCE.md): the final acceptance test, requirement by requirement (PASS, PARTIAL, FAIL, with evidence)

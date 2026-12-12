@@ -1,0 +1,50 @@
+[
+ {
+  "run": "48979491089",
+  "result": "FAIL",
+  "totals": null,
+  "what_happened": "All five emulators booted on one machine, but Android's 'Process system isn't responding' box covered the permission prompts; the in-app tests never finished.",
+  "fix": "One core per emulator, settle wait, answer 'Wait', fewer screens read at once, longer timeout, crash logs."
+ },
+ {
+  "run": "48981034408",
+  "result": "FAIL",
+  "totals": null,
+  "what_happened": "The lab step was killed after about 10 minutes; one emulator had gone. Suspected memory exhaustion; no results were published.",
+  "fix": "Always publish results, record memory every 20 s, add swap, 1280 MB per emulator."
+ },
+ {
+  "run": "48982350286",
+  "result": "FAIL",
+  "totals": {
+   "PASS": 28,
+   "FAIL": 12,
+   "PARTIAL": 13,
+   "NOT TESTED": 2
+  },
+  "what_happened": "Memory record: 15.7 of 16 GB used and 5.6 GB swapped. Only vivo finished; the other four stopped at Android's permission prompts behind 'System UI isn't responding'.",
+  "fix": "Each phone on its own GitHub machine, all five at the same time, combined afterwards. Also: test photo added through Android's media provider, CHANGE_WIFI_STATE for the Wi-Fi scan, clipboard read only with window focus, background job scheduled just before leaving the app, process-death fallback, system language set."
+ },
+ {
+  "run": "48985879813",
+  "result": "PASS (no FAIL)",
+  "totals": {
+   "PASS": 169,
+   "PARTIAL": 16,
+   "NOT TESTED": 10
+  },
+  "what_happened": "All five phones finished, each on its own machine; they ran together for 246 s. Remaining: driver-level touches went to the wrong virtual touchscreen (11 exist), Chrome reported Asia/Calcutta (old name of Asia/Kolkata), background job counted twice.",
+  "fix": "Pick the main screen's touch device; treat IANA link names as the same zone; count the lab-verified background job once."
+ },
+ {
+  "run": "48987095118",
+  "result": "PASS (no FAIL)",
+  "totals": {
+   "PASS": 175,
+   "PARTIAL": 10,
+   "NOT TESTED": 5
+  },
+  "what_happened": "All five phones finished on five machines at the same time. Driver-level touches now reach the app and are labelled 'touchscreen, origin not proven'. Remaining PARTIAL: no step counter and no enrolled fingerprint on the emulator. NOT TESTED: genuine human touch (no person, no physical phone).",
+  "fix": "None needed for these: they are limits of emulators and of having no person, recorded as such."
+ }
+]

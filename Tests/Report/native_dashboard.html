@@ -213,7 +213,7 @@ function lifecycle() {
 
 function history() {
   const h = D.history || [];
-  return `<h2>Test history</h2>${h.length ? `<div class="scroll"><table class="stack"><thead><tr><th>Run</th><th>Date</th><th>Result</th><th>What happened</th></tr></thead><tbody>${h.map(x => `<tr><td>${esc(x.run)}</td><td>${esc(x.date)}</td><td>${esc(x.totals)}</td><td>${esc(x.note)}</td></tr>`).join('')}</tbody></table></div>` : '<p class="mute">No earlier runs recorded.</p>'}`;
+  return `<h2>Test history</h2>${h.length ? `<div class="scroll"><table class="stack"><thead><tr><th>GitHub run</th><th>Result</th><th>Checks</th><th>What happened</th><th>What was changed next</th></tr></thead><tbody>${h.map(x => `<tr><td>${esc(x.run)}</td><td>${esc(x.result || '')}</td><td>${esc(x.totals ? Object.entries(x.totals).map(([k, v]) => v + ' ' + k.toLowerCase()).join(', ') : 'no results published')}</td><td>${esc(x.what_happened || x.note || '')}</td><td>${esc(x.fix || '')}</td></tr>`).join('')}</tbody></table></div>` : '<p class="mute">No earlier runs recorded.</p>'}`;
 }
 
 function errors() {

@@ -11,10 +11,11 @@ five devices at the same time. It sits next to the iPhone app, which stays as it
 | Part | Where | What it does |
 |---|---|---|
 | DeviceLab Probe (native Android app) | `Android/Probe` | Reads device, screen, memory, GPU, network, sensors; uses 14 permissions for real (camera picture, microphone recording, GPS, photos, test contact, notification, Bluetooth, nearby scan, files, motion, Health Connect test records, background job, biometric status, clipboard); records touches with their real input source; logs its own lifecycle; sends its report to the test website. Has buttons and a touch pad for a person too. |
-| Native lab | `Tests/NativeLab/native_lab.py` | Starts five emulators at once, applies each profile, installs the app, answers Android's permission prompts by script, runs the app's tests, checks what the app read against what was set, sends touches, drives the app lifecycle, checks error handling, and opens Chrome on each phone. |
+| Native lab | `Tests/NativeLab/native_lab.py` | Starts the emulators (one per machine on GitHub, or several on one computer), applies each profile, installs the app, answers Android's permission prompts by script, runs the app's tests, checks what the app read against what was set, sends touches, drives the app lifecycle, checks error handling, and opens Chrome on each phone. |
 | Test website | `Tests/Fixture/server.py`, `inspect_page.py` | `/inspect` reads what any website can read and records gestures with honest labels; `/native/hello` and `/native/report` take the app's traffic; `/report?d=<device>` is the server's own record per device. |
 | Dashboard | `Tests/Report/make_native_dashboard.py`, `native_dashboard.html` | Turns the lab's results into a web page: five devices side by side, inspector, comparison, permissions, touch paths, network, lifecycle, history, errors and the acceptance table. |
-| Workflow | `.github/workflows/native.yml` | Builds the app and runs the lab on a GitHub Linux machine; results go to the `ci-results-native` branch. |
+| Workflow | `.github/workflows/native.yml` | Five GitHub Linux machines at the same time, one phone each; a last job combines them, checks that the five sessions are independent and that the phones really ran together. Results go to the `ci-results-native` branch. |
+| Results kept in the project | `Docs/qa/native/` | The latest combined results, the dashboard data and the history of every run. |
 
 ## The five devices
 
@@ -37,15 +38,21 @@ Change device 5: `--device5 '{"name": "My phone", "width": 1080, "height": 2340,
 ## Run it on GitHub (no laptop needed)
 
 1. Open the repository's **Actions** tab, pick **Native lab (five Android systems, native app)**, press **Run workflow**.
-2. Wait about an hour. The results appear on the `ci-results-native` branch: `native-lab.log` (one line per check),
-   `native-lab.json` (everything), screenshots and the camera pictures.
+2. Wait about 15 minutes. Five machines start at once, one phone each. The results appear on the `ci-results-native`
+   branch: `native-lab.log` (one line per check), `native-lab.json` (everything), screenshots, camera pictures, and a
+   folder per phone with that machine's own logs.
+
+Why one machine per phone: a GitHub machine has 4 processor cores and 16 GB of memory. With five emulators on it,
+memory ran out (15.7 GB used, 5.6 GB in swap) and Android kept showing "System UI isn't responding", so four of the
+five phones never finished (run 48982350286). On separate machines all five finish.
 3. Build the dashboard from them:
    `python3 Tests/Report/make_native_dashboard.py <folder with the results> <output folder>`, then open
    `<output folder>/index.html` through any web server (for example `python3 -m http.server` in that folder).
 
 ## Run it on your own computer
 
-You need a computer with hardware virtualization (most laptops) and about 16 GB of memory for five emulators.
+You need a computer with hardware virtualization (most laptops). One emulator needs about 3 to 4 GB of memory, so on a
+16 GB laptop run one or two phones at a time.
 
 1. Install Android Studio (it brings Google's Android SDK). Set `ANDROID_HOME` to its SDK folder.
 2. In Android Studio's SDK Manager install: Android 14 platform (API 34), Build-Tools 34.0.0, Android Emulator,
@@ -54,7 +61,7 @@ You need a computer with hardware virtualization (most laptops) and about 16 GB 
 4. Start the test website: `python3 Tests/Fixture/server.py` (port 8765).
 5. Optional, for Chrome: start ChromeDriver 113 (`chromedriver --port=9515`).
 6. Run: `python3 Tests/NativeLab/native_lab.py --apk Android/Probe/build/devicelab-probe.apk --out out --chromedriver http://127.0.0.1:9515`.
-   Use `--count 2` to start only two devices on a smaller computer.
+   Use `--only pixel --memory 4096 --cores 3` for one phone (as on GitHub), or `--count 2` for the first two.
 
 ## Use the app by hand on a real Android phone
 
@@ -72,7 +79,8 @@ Only this connected-phone test can show the maker's real hardware. The lab never
 
 - **No physical phones were connected**, so maker hardware, real sensors, real camera and microphone, real
   fingerprint and genuine human touch are NOT TESTED.
-- The emulators' microphones have no sound coming in, so a recording is silence. The app reports this as PARTIAL.
+- The emulators' microphones are virtual: recording works (the app checks the samples) but no real sound comes in.
+- The emulators have no step counter, so the motion check is PARTIAL.
 - Biometric checks need an enrolled finger and a person; the app reports only what Android says is available.
 - Health Connect permissions are granted on Health Connect's own screen if the lab's script can complete it. If it
   can't, the lab uses `pm grant`, and the report says which was used.
