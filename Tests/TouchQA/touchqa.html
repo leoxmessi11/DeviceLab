@@ -156,12 +156,17 @@ T.pinch = () => {
     const gs = two();
     if (gs.length === 2) {
       const g = geo(gs);
-      if (!start) start = g;
+      if (!start) { start = g; start.pair = gs; }
       let da = g.ang - start.ang; da = ((da + 540) % 360) - 180;
       cur.lastPinch = {scale: g.d / start.d, angle: da};
       box.style.transform = `scale(${cur.lastPinch.scale}) rotate(${da}deg)`;
     } else if (start && gs.length === 0) {
-      cur.pinches.push({scale: Math.round(cur.lastPinch.scale * 1000) / 1000, angle: Math.round(cur.lastPinch.angle * 10) / 10}); start = null;
+      // the result comes from both fingers' last recorded points, not the last drawn frame: a long frame can take in
+      // the final moves and the lift together (run 49155993860, Device 5: frame said -45.3 deg, the touches said -52.0)
+      const e = geo(start.pair);
+      let ea = e.ang - start.ang; ea = ((ea + 540) % 360) - 180;
+      cur.pinches.push({scale: Math.round(e.d / start.d * 1000) / 1000, angle: Math.round(ea * 10) / 10,
+                        last_frame: {scale: Math.round(cur.lastPinch.scale * 1000) / 1000, angle: Math.round(cur.lastPinch.angle * 10) / 10}}); start = null;
     }
   };
   return () => ({area: rect(area)});

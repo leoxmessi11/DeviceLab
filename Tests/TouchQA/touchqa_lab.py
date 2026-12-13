@@ -647,7 +647,8 @@ def judge(out):
             ws, wa = q["r1"] / q["r0"], q["turn"]
             good = abs(g["scale"] - ws) <= .05 * ws and abs(g["angle"] - wa) <= 5
             ok = ok and good
-            rows.append({"gesture": q["name"], "expected_scale": round(ws, 3), "page_scale": g["scale"], "expected_turn_deg": wa, "page_turn_deg": g["angle"], "ok": good})
+            rows.append({"gesture": q["name"], "expected_scale": round(ws, 3), "page_scale": g["scale"], "expected_turn_deg": wa, "page_turn_deg": g["angle"], "ok": good,
+                         "at_last_drawn_frame": g.get("last_frame")})
         twos = sum(1 for k in range(0, len(r.get("gestures", [])) - 1) if r["gestures"][k + 1]["t0"] - r["gestures"][k]["t0"] < 20) if r.get("gestures") else 0
         checks.append(("Two-finger gestures: pinch out, pinch in and rotate, read by the page from two touches at once",
                        "PASS" if ok else ("PARTIAL" if got else "FAIL"),
