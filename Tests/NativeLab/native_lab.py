@@ -799,6 +799,21 @@ class Device:
         ev(3, 57, -1); ev(1, 330, 0); ev(0, 0, 0)
         self.sh("; ".join(lines), timeout=60)
 
+    def driver_stroke2(self, dev, path):
+        """Two fingers at once through the timed writer: path [(t_ms, x0, y0, x1, y1)] in profile screen pixels."""
+        pw, ph, lw, lh = dev["phys_w"], dev["phys_h"], float(self.p["width"]), float(self.p["height"])
+        scale = min(pw / lw, ph / lh)
+        ox, oy = (pw - lw * scale) / 2.0, (ph - lh * scale) / 2.0
+        ax = lambda x: int((x * scale + ox) * dev["max_x"] / pw)
+        ay = lambda y: int((y * scale + oy) * dev["max_y"] / ph)
+        if not (self.lab.touchplay and self.touchplay_ready()):
+            raise RuntimeError("two-finger gestures need the timed touch writer (touchplay), which is not available here")
+        pts = ["%.2f %d %d %d %d" % (t, ax(a), ay(b), ax(c), ay(d)) for t, a, b, c, d in path]
+        code, out = self.sh("printf '%s\\n' | /data/local/tmp/touchplay %s %s 2" % ("\\n".join(pts), dev["path"], 60 if dev["pressure"] else -1),
+                            timeout=60 + int(path[-1][0] / 1000))
+        if code != 0:
+            raise RuntimeError("touchplay (two fingers) failed: %s" % out[-300:])
+
     def touchplay_ready(self):
         if getattr(self, "_touchplay", None) is None:
             self.adb("push", self.lab.touchplay, "/data/local/tmp/touchplay", timeout=60)

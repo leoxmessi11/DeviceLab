@@ -30,7 +30,7 @@ DEVICE_CONFIG = {
     "vivo": {"font_scale": 0.9, "long_press_timeout": 600},
     "device5": {"font_scale": 1.15, "long_press_timeout": 1500},
 }
-SHUFFLED = ["targets", "longpress", "fling", "hswipe", "typing", "nav", "pad"]
+SHUFFLED = ["targets", "longpress", "fling", "hswipe", "typing", "nav", "pad", "pinch"]
 
 
 def device_seed(base, device_id):
@@ -92,10 +92,11 @@ def plan(seed, profile_id, human_swipes):
     P["longpress"] = {"holds": holds, "long_press_timeout": lpt}
     fl = [{"kind": "drag", "dist": round(rnd.uniform(.22, .35), 3), "ms": rnd.randint(700, 1000), "dir": 1} for _ in range(2)]
     fl += [{"kind": "fling", "dist": round(rnd.uniform(.3, .45), 3), "ms": rnd.randint(60, 140), "dir": 1} for _ in range(3)]
-    rnd.shuffle(fl)
-    fl.append({"kind": "fling", "dist": .35, "ms": 100, "dir": -1})
     for f in fl:
         f["source"] = "os-input/adb"
+    fl += [{"kind": "fling", "dist": round(rnd.uniform(.3, .45), 3), "ms": rnd.randint(60, 140), "dir": 1, "source": "os-input/driver"} for _ in range(2)]
+    rnd.shuffle(fl)
+    fl.append({"kind": "fling", "dist": .35, "ms": 100, "dir": -1, "source": "os-input/adb"})
     P["fling"] = {"gestures": fl}
     sw = []
     for k in range(6):
@@ -116,6 +117,15 @@ def plan(seed, profile_id, human_swipes):
         pads.append({"id": "replay-%d" % k, "source": "replay/driver", "human": h, "repeat": 1})
     P["pad"] = {"paths": pads}
     P["rotate"] = {"taps_before": 3, "taps_after": 1}
+    # two fingers around the box's centre: radius from r0 to r1 (share of the narrower side), angle from a0 to a1 degrees
+    pinches = [{"name": "pinch out", "r0": .12, "r1": round(rnd.uniform(.2, .26), 3), "a0": rnd.randint(-30, 30), "turn": 0},
+               {"name": "pinch in", "r0": .25, "r1": round(rnd.uniform(.12, .16), 3), "a0": rnd.randint(-30, 30), "turn": 0},
+               {"name": "rotate", "r0": .18, "r1": .18, "a0": rnd.randint(-30, 30), "turn": rnd.choice([-1, 1]) * rnd.randint(30, 60)}]
+    for q in pinches:
+        q["ms"] = rnd.randint(400, 800)
+        q["source"] = "os-input/driver (two fingers)"
+    rnd.shuffle(pinches)
+    P["pinch"] = {"gestures": pinches}
     P["hash"] = hashlib.sha256(json.dumps({k: v for k, v in P.items() if k != "seed"}, sort_keys=True, default=str).encode()).hexdigest()[:16]
     return P
 
@@ -274,7 +284,8 @@ class TouchQA:
         for g in p["gestures"]:
             d = g["dist"] * h
             y0, y1 = (y + h * .8, y + h * .8 - d) if g["dir"] > 0 else (y + h * .2, y + h * .2 + d)
-            self.stroke([(0, x + w / 2, y0), (g["ms"], x + w / 2, y1)], g["source"], "%s %d px in %d ms" % (g["kind"], d, g["ms"]))
+            n = max(2, int(g["ms"] / 8)) if g["source"] == "os-input/driver" else 1
+            self.stroke([(g["ms"] * k / n, x + w / 2, y0 + (y1 - y0) * k / n) for k in range(n + 1)], g["source"], "%s %d px in %d ms" % (g["kind"], d, g["ms"]))
             time.sleep(3.5)   # flings on these emulators stop about 1.3 s after release (run 49021262704)
 
     def t_hswipe(self, p, lay):
@@ -351,6 +362,23 @@ class TouchQA:
                 self.pad_sent.append({"id": item["id"], "run": r + 1, "source": item["source"], "css": css,
                                       "from_session": (item.get("human") or {}).get("session")})
                 time.sleep(1.0)
+
+    def t_pinch(self, p, lay):
+        x, y, w, h = lay["rects"]["area"]
+        cx, cy, side = x + w / 2, y + h * .55, min(w, h)
+        for q in p["gestures"]:
+            n = max(2, int(q["ms"] / 12))
+            pts = []
+            for k in range(n + 1):
+                u = min_jerk(k / n)
+                r = (q["r0"] + (q["r1"] - q["r0"]) * u) * side
+                a = math.radians(q["a0"] + q["turn"] * u)
+                pts.append((q["ms"] * k / n, cx - r * math.cos(a), cy - r * math.sin(a), cx + r * math.cos(a), cy + r * math.sin(a)))
+            self.log.append({"at": round(time.time(), 3), "what": "%s (scale %.2f, turn %+d deg, %d ms)" % (q["name"], q["r1"] / q["r0"], q["turn"], q["ms"]),
+                             "source": q["source"]})
+            scr = [(t,) + self.to_screen(a, b) + self.to_screen(c, d) for t, a, b, c, d in pts]
+            self.d.driver_stroke2(self.dev, scr)
+            time.sleep(1.2)
 
     def t_rotate(self, p, lay):
         x, y, w, h = lay["rects"]["plus"]
@@ -537,10 +565,16 @@ def judge(out):
                 if len(bins) < 4:
                     row["why"] = "too few 100 ms steps after release to judge slowing down"
             rows.append(row)
+        for row, g in zip(rows, gl):
+            row["source"] = g["source"]
+        by_src = {}
+        for row in rows:
+            if row["kind"] == "fling":
+                b2 = by_src.setdefault(row["source"], [0, 0]); b2[1] += 1; b2[0] += bool(row.get("ok"))
         good = len(rows) == len(gl) and all(x.get("ok") for x in rows)
         checks.append(("Scrolling: slow drags follow the finger (0.8 to 1.25 x), flings carry on, slow down and stop before the next touch",
                        "PASS" if good else ("PARTIAL" if any(x.get("ok") for x in rows) else "FAIL"),
-                       {"gestures": rows, "rule": "drag: total 0.8-1.25 x finger; fling: total > 1.5 x finger, at least 70% of 100 ms steps no faster than the one before, "
+                       {"gestures": rows, "flings_ok_by_source": {k: "%d of %d" % tuple(v) for k, v in by_src.items()}, "rule": "drag: total 0.8-1.25 x finger; fling: total > 1.5 x finger, at least 70% of 100 ms steps no faster than the one before, "
                                                   "and the list still for at least 300 ms before the next touch"}))
 
     r = R.get("hswipe")
@@ -564,12 +598,29 @@ def judge(out):
         res = "FAIL" if not ok else ("PASS" if len(att) <= 1 else "PARTIAL")
         checks.append(("Keyboard input with a correction (typed 'tesr', deleted one letter, typed 't case')", res,
                        {"expected": P["typing"]["expect"], "box_value": r.get("value"), "input_events": len(r.get("keys", [])), "attempts": att,
+                        "keys_that_reached_the_box": "".join((k[1] if len(k[1]) == 1 else "<%s>" % k[1]) for k in r.get("keydowns", [])),
                         "rule": "PASS only when the first attempt gives the expected text; a second attempt that works is PARTIAL"}))
 
     r = R.get("nav")
     if r:
         checks.append(("Navigation: two levels forward, then Android's back key twice",
                        "PASS" if r.get("views") == P["nav"]["expect"] else "FAIL", {"expected_levels": P["nav"]["expect"], "levels_seen": r.get("views")}))
+
+    r = R.get("pinch")
+    if r:
+        gl = P["pinch"]["gestures"]
+        got = r.get("pinches", [])
+        rows, ok = [], len(got) == len(gl)
+        for q, g in zip(gl, got):
+            ws, wa = q["r1"] / q["r0"], q["turn"]
+            good = abs(g["scale"] - ws) <= .05 * ws and abs(g["angle"] - wa) <= 5
+            ok = ok and good
+            rows.append({"gesture": q["name"], "expected_scale": round(ws, 3), "page_scale": g["scale"], "expected_turn_deg": wa, "page_turn_deg": g["angle"], "ok": good})
+        twos = sum(1 for k in range(0, len(r.get("gestures", [])) - 1) if r["gestures"][k + 1]["t0"] - r["gestures"][k]["t0"] < 20) if r.get("gestures") else 0
+        checks.append(("Two-finger gestures: pinch out, pinch in and rotate, read by the page from two touches at once",
+                       "PASS" if ok else ("PARTIAL" if got else "FAIL"),
+                       {"gestures": rows, "touch_points_seen": len(r.get("gestures", [])), "finger_pairs_down_together": twos,
+                        "rule": "scale within 5% and turn within 5 degrees of what the lab drew; sent only through the touchscreen driver (Android's input command has no two-finger mode)"}))
 
     r = R.get("rotate")
     if r:
@@ -593,7 +644,7 @@ def judge(out):
                        "PASS" if ok else ("PARTIAL" if reg else "FAIL"),
                        {"paths": [{"id": f["id"], "run": f["run"], "source": f["source"], **{k: f["fidelity"].get(k) for k in
                                    ("registered", "path_dev_mean_px", "path_dev_max_px", "shape_error_mean_px", "end_error_px", "duration_ratio",
-                                    "sample_gap_specified_ms", "sample_gap_seen_ms", "stall_ms", "points_specified", "points_seen")}} for f in fid],
+                                    "sample_gap_specified_ms", "sample_gap_seen_ms", "stall_ms", "longest_page_frame_during_ms", "points_specified", "points_seen")}} for f in fid],
                         "rule": "PASS needs every path registered and mean distance from the drawn line at most 2 CSS px; timing is reported, not graded"}))
         rep = out.get("repeatability") or []
         if rep:
@@ -647,8 +698,12 @@ def measure(out):
         fid = []
         for s, g in zip(sent, gs):
             seen = [(p[0], p[1], p[2]) for p in g["pts"]]
-            fid.append({"id": s["id"], "run": s["run"], "source": s["source"], "from_session": s.get("from_session"),
-                        "fidelity": fidelity([tuple(c) for c in s["css"]], seen), "seen": seen})
+            ft = r.get("frameTimes") or []
+            t0g, t1g = g["t0"], g["t0"] + (g["pts"][-1][0] if g["pts"] else 0)
+            during = [b - a for a, b in zip(ft, ft[1:]) if b >= t0g and a <= t1g]
+            fd = fidelity([tuple(c) for c in s["css"]], seen)
+            fd["longest_page_frame_during_ms"] = round(max(during), 1) if during else None
+            fid.append({"id": s["id"], "run": s["run"], "source": s["source"], "from_session": s.get("from_session"), "fidelity": fd, "seen": seen})
         if len(gs) != len(sent):
             for s in sent[len(gs):]:
                 fid.append({"id": s["id"], "run": s["run"], "source": s["source"], "fidelity": {"registered": False}})

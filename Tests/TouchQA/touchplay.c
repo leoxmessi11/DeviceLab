@@ -1,6 +1,8 @@
 /* touchplay: writes one specified touch stroke into a Linux touchscreen device, each sample at its specified time.
  *
- *   touchplay /dev/input/eventN [pressure]  < lines of "t_ms x y"   (x, y already in the device's own number range)
+ *   touchplay /dev/input/eventN [pressure]      < lines of "t_ms x y"         (one finger)
+ *   touchplay /dev/input/eventN pressure 2      < lines of "t_ms x0 y0 x1 y1" (two fingers, slots 0 and 1)
+ *   (x, y already in the device's own number range)
  *
  * The first line is the finger down, the last the finger up. Times are from the start of the stroke and are kept with
  * an absolute clock (no drift). Same events as Android's sendevent (Linux multi-touch protocol B), but in one process,
@@ -16,7 +18,7 @@
 #include <unistd.h>
 
 static int fd;
-static struct input_event buf[16];
+static struct input_event buf[24];
 static int nbuf;
 
 static void ev(int type, int code, int value) {
@@ -34,9 +36,11 @@ int main(int argc, char **argv) {
     int pressure = argc > 2 ? atoi(argv[2]) : -1;
     fd = open(argv[1], O_WRONLY);
     if (fd < 0) { perror(argv[1]); return 1; }
-    static double t[100000]; static int x[100000], y[100000];
+    int two = argc > 3 && atoi(argv[3]) == 2;
+    static double t[100000]; static int x[100000], y[100000], x2[100000], y2[100000];
     int n = 0;
-    while (n < 100000 && scanf("%lf %d %d", &t[n], &x[n], &y[n]) == 3) n++;
+    if (two) while (n < 100000 && scanf("%lf %d %d %d %d", &t[n], &x[n], &y[n], &x2[n], &y2[n]) == 5) n++;
+    else while (n < 100000 && scanf("%lf %d %d", &t[n], &x[n], &y[n]) == 3) n++;
     if (n < 1) { fprintf(stderr, "no points\n"); return 1; }
     struct timespec start, at;
     clock_gettime(CLOCK_MONOTONIC, &start);
@@ -49,12 +53,22 @@ int main(int argc, char **argv) {
             ev(EV_ABS, ABS_MT_SLOT, 0); ev(EV_ABS, ABS_MT_TRACKING_ID, 7);
             ev(EV_ABS, ABS_MT_POSITION_X, x[k]); ev(EV_ABS, ABS_MT_POSITION_Y, y[k]);
             if (pressure >= 0) ev(EV_ABS, ABS_MT_PRESSURE, pressure);
+            if (two) {
+                ev(EV_ABS, ABS_MT_SLOT, 1); ev(EV_ABS, ABS_MT_TRACKING_ID, 8);
+                ev(EV_ABS, ABS_MT_POSITION_X, x2[k]); ev(EV_ABS, ABS_MT_POSITION_Y, y2[k]);
+                if (pressure >= 0) ev(EV_ABS, ABS_MT_PRESSURE, pressure);
+            }
             ev(EV_KEY, BTN_TOUCH, 1); ev(EV_SYN, SYN_REPORT, 0);
+        } else if (two) {
+            ev(EV_ABS, ABS_MT_SLOT, 0); ev(EV_ABS, ABS_MT_POSITION_X, x[k]); ev(EV_ABS, ABS_MT_POSITION_Y, y[k]);
+            ev(EV_ABS, ABS_MT_SLOT, 1); ev(EV_ABS, ABS_MT_POSITION_X, x2[k]); ev(EV_ABS, ABS_MT_POSITION_Y, y2[k]);
+            ev(EV_SYN, SYN_REPORT, 0);
         } else {
             ev(EV_ABS, ABS_MT_POSITION_X, x[k]); ev(EV_ABS, ABS_MT_POSITION_Y, y[k]); ev(EV_SYN, SYN_REPORT, 0);
         }
         flush();
     }
+    if (two) { ev(EV_ABS, ABS_MT_SLOT, 1); ev(EV_ABS, ABS_MT_TRACKING_ID, -1); ev(EV_ABS, ABS_MT_SLOT, 0); }
     ev(EV_ABS, ABS_MT_TRACKING_ID, -1); ev(EV_KEY, BTN_TOUCH, 0); ev(EV_SYN, SYN_REPORT, 0);
     flush();
     close(fd);

@@ -31,6 +31,8 @@ h2{margin:0;padding:12px 16px 4px;font-size:20px}
 #nav button,#rotate button{margin:16px;min-height:56px;padding:0 24px;font:600 17px system-ui;border:0;border-radius:28px;background:#3557d4;color:#fff}
 #pad{background:repeating-linear-gradient(0deg,#eef3f6 0 39px,#dde6eb 39px 40px)}
 #rot{font:700 56px system-ui;padding:16px}
+#pinch{touch-action:none}
+#pbox{position:absolute;left:50%;top:55%;width:140px;height:140px;margin:-70px 0 0 -70px;border-radius:20px;background:#2f7d5b;color:#fff;display:grid;place-items:center;font-weight:600}
 </style>
 </head>
 <body>
@@ -42,6 +44,7 @@ h2{margin:0;padding:12px 16px 4px;font-size:20px}
 <div id="typing" class="v"><h2>Typing</h2><input id="box" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></div>
 <div id="nav" class="v"><h2 id="navTitle">List</h2><button id="navGo">Open next level</button></div>
 <div id="pad" class="v"></div>
+<div id="pinch" class="v"><h2>Pinch and rotate</h2><div id="pbox">two fingers</div></div>
 <div id="rotate" class="v"><h2>Rotate</h2><div id="rot">0</div><button id="plus">+1</button><div class="note" id="orient"></div></div>
 <script>
 'use strict';
@@ -129,6 +132,7 @@ T.hswipe = () => {
 };
 T.typing = () => {
   const b = $('box'); b.value = ''; cur.keys = [];
+  cur.keydowns = []; b.onkeydown = e => cur.keydowns.push([r1(e.timeStamp), e.key, e.code]);
   b.oninput = e => { cur.keys.push([r1(e.timeStamp), e.inputType, b.value.length]); tell('typed', {n: cur.n, len: b.value.length, value: b.value}); };
   setTimeout(() => b.focus(), 50);
   return () => ({box: rect(b)});
@@ -141,7 +145,27 @@ T.nav = () => {
   $('navGo').onclick = () => { const lv = (location.hash.match(/^#lv(\d)/) || [0, 0])[1] | 0; location.hash = '#lv' + (lv + 1); };
   return () => ({go: rect($('navGo'))});
 };
-T.pad = () => () => ({pad: rect($('pad'))});
+T.pad = () => { cur.frameTimes = []; cur.onFrame = ts => cur.frameTimes.push(r1(ts)); return () => ({pad: rect($('pad'))}); };
+T.pinch = () => {
+  const box = $('pbox'); box.style.transform = ''; cur.pinches = [];
+  const area = $('pinch');
+  let start = null;
+  const two = () => [...live.values()].filter(g => !g.done);
+  const geo = gs => { const [a, b] = gs.map(g => g.pts[g.pts.length - 1]); return {d: Math.hypot(b[1] - a[1], b[2] - a[2]), ang: Math.atan2(b[2] - a[2], b[1] - a[1]) * 180 / Math.PI}; };
+  cur.onFrame = () => {
+    const gs = two();
+    if (gs.length === 2) {
+      const g = geo(gs);
+      if (!start) start = g;
+      let da = g.ang - start.ang; da = ((da + 540) % 360) - 180;
+      cur.lastPinch = {scale: g.d / start.d, angle: da};
+      box.style.transform = `scale(${cur.lastPinch.scale}) rotate(${da}deg)`;
+    } else if (start && gs.length === 0) {
+      cur.pinches.push({scale: Math.round(cur.lastPinch.scale * 1000) / 1000, angle: Math.round(cur.lastPinch.angle * 10) / 10}); start = null;
+    }
+  };
+  return () => ({area: rect(area)});
+};
 T.rotate = () => {
   cur.count = 0; $('rot').textContent = '0'; cur.orient = [];
   $('plus').onclick = () => { cur.count++; $('rot').textContent = cur.count; };
@@ -155,7 +179,7 @@ function finish() {
   const c = cur; cur = null;
   onresize = null; onhashchange = null;
   const out = {n: c.n, task: c.task, t0: r1(c.t0), params: c.params, gestures: c.gestures, frames: c.frames, latency: c.latency, duration: r1(now() - c.t0)};
-  for (const k of ['clicks', 'scroll', 'pages', 'keys', 'views', 'orient', 'count']) if (c[k] !== undefined) out[k] = c[k];
+  for (const k of ['clicks', 'scroll', 'pages', 'keys', 'keydowns', 'views', 'orient', 'count', 'pinches', 'frameTimes']) if (c[k] !== undefined) out[k] = c[k];
   if (c.task === 'typing') out.value = $('box').value;
   S.results.push(out);
   return tell('result', out);
