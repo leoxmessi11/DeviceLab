@@ -133,7 +133,7 @@ T.hswipe = () => {
 T.typing = () => {
   const b = $('box'); b.value = ''; cur.keys = [];
   cur.keydowns = []; b.onkeydown = e => cur.keydowns.push([r1(e.timeStamp), e.key, e.code]);
-  b.oninput = e => { cur.keys.push([r1(e.timeStamp), e.inputType, b.value.length]); tell('typed', {n: cur.n, len: b.value.length, value: b.value}); };
+  b.oninput = e => { cur.keys.push([r1(e.timeStamp), e.inputType, b.value.length]); tell('typed', {n: cur.n, seq: cur.keys.length, len: b.value.length, value: b.value}); };
   setTimeout(() => b.focus(), 50);
   return () => ({box: rect(b)});
 };

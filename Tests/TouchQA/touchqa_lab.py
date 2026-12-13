@@ -313,7 +313,9 @@ class TouchQA:
             # the page reports each input by a network message; wait up to 3 s for the last one (run 49026070921 checked too early)
             t_end = time.time() + 3
             while True:
-                typed = [e["data"] for e in self.events("typed") if e["data"].get("n") == n]
+                # one network message per input event; they can arrive out of order, so sort by the page's own count
+                # (runs up to 49153552552 took the last to arrive, and twice read 'test cas' while the box held 'test case')
+                typed = sorted((e["data"] for e in self.events("typed") if e["data"].get("n") == n), key=lambda d: d.get("seq", 0))
                 if (typed and typed[-1]["value"] == p["expect"]) or time.time() > t_end:
                     break
                 time.sleep(.3)
@@ -467,6 +469,28 @@ def _http(url, data=None):
 
 # ---------------- judging (thresholds fixed before any run; see Docs/TOUCH_QA.md)
 
+def pair_by_time(sent_ms, seen_ms, tol=700):
+    """Match lab send times (wall clock, ms) with the page's touch-down times (page clock, ms). The two clocks differ by an
+    unknown offset; try each offset that lines one seen touch up with one sent gesture and keep the one that matches most.
+    Returns, for each sent gesture, the index of the seen touch or None."""
+    best = ([None] * len(sent_ms), -1, 0)
+    for i in range(len(seen_ms)):
+        for j in range(len(sent_ms)):
+            off = seen_ms[i] - sent_ms[j]
+            used, res, err = set(), [], 0
+            for s in sent_ms:
+                c = [(abs(seen_ms[q] - off - s), q) for q in range(len(seen_ms)) if q not in used]
+                c = [x for x in c if x[0] <= tol]
+                if c:
+                    e, q = min(c); used.add(q); res.append(q); err += e
+                else:
+                    res.append(None)
+            n = sum(r is not None for r in res)
+            if n > best[1] or (n == best[1] and err < best[2]):
+                best = (res, n, err)
+    return best[0]
+
+
 def judge(out):
     """Returns [(check name, result, evidence)] from one phone's run."""
     R = out["results"]
@@ -537,13 +561,21 @@ def judge(out):
 
         def at(t):
             return interp([(a, b, 0) for a, b in sc], t)[0] if sc else 0
+        # pair each planned gesture with the page's touch by time, not by list position: if the page misses one touch,
+        # position pairing shifts every later pair (run 49153552552, vivo)
+        sent = [e["at"] * 1000 for e in out.get("sent", []) if e.get("what", "").startswith(("fling ", "drag "))]
+        pair = pair_by_time(sent, [g["t0"] for g in gs]) if len(sent) == len(gl) else list(range(len(gl)))
         rows = []
-        for k, (g, pg) in enumerate(zip(gl, gs)):
-            start = pg["t0"] - t0
-            nxt = gs[k + 1]["t0"] - t0 if k + 1 < len(gs) else (sc[-1][0] if sc else start)
-            seg = [x for x in sc if start <= x[0] < nxt]
+        for k, g in enumerate(gl):
             finger = g["dist"] * listh
             row = {"kind": g["kind"], "dir": g["dir"], "finger_ms": g["ms"], "finger_css": round(finger, 1)}
+            j = pair[k] if k < len(pair) else None
+            if j is None or j >= len(gs):
+                row.update({"ok": False, "why": "the page saw no touch for this gesture"}); rows.append(row); continue
+            pg = gs[j]
+            start = pg["t0"] - t0
+            nxt = gs[j + 1]["t0"] - t0 if j + 1 < len(gs) else (sc[-1][0] if sc else start)
+            seg = [x for x in sc if start <= x[0] < nxt]
             if len(seg) < 3:
                 row.update({"ok": False, "why": "no scroll recorded"}); rows.append(row); continue
             base, release = at(start), start + g["ms"]
