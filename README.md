@@ -150,7 +150,7 @@ Docs/                                     architecture, App Store compliance rep
 - [Docs/APP_TELEMETRY.md](Docs/APP_TELEMETRY.md): what Android apps can read (free, ask first, special, blocked) and what the lab measured
 - [Docs/INTERACTION_RESEARCH.md](Docs/INTERACTION_RESEARCH.md): how the touch research tells real people, scripts, simulated events and replays apart
 - [Docs/BEHAVIOUR_REPORT.md](Docs/BEHAVIOUR_REPORT.md): the latest behaviour analysis (human sessions plus every automated run, each labelled)
-- [Docs/TOUCH_QA.md](Docs/TOUCH_QA.md): touchscreen tests on the five phones (taps, holds, scrolling, swipes, typing, navigation, rotation, path fidelity), how each touch is labelled, and the pass rules
+- [Docs/TOUCH_QA.md](Docs/TOUCH_QA.md): touchscreen tests on the five phones (taps, holds, scrolling, swipes, typing, navigation, rotation, two-finger pinch and turn, path fidelity), how each touch is labelled, and the pass rules
 - [Docs/TOUCH_COMPARE.md](Docs/TOUCH_COMPARE.md): recorded people and generated input measured side by side (measurements only; nothing feeds back into the generator)
 - [Docs/AUTOMATED_TRAFFIC.md](Docs/AUTOMATED_TRAFFIC.md): what automated traffic is legitimate, what needs the owner's permission, what is left out, and why
 - [Docs/GENUINE_TRAFFIC.md](Docs/GENUINE_TRAFFIC.md): emulated browser, genuine browser, physical phone: what each is, what was measured, what needs hardware

@@ -97,7 +97,7 @@ The boundary is kept in the code, not only in this text:
 - Two-finger gestures are sent only by the driver. Three or more fingers are not tested.
 - The human reference data comes from a person on a physical iPhone (WebKit). The emulators run Android Chrome, so device and browser differences are part of every comparison.
 
-## Results across six runs (all five phones each time)
+## Results across seven runs (all five phones each time)
 
 | Run | Pass | Partial | Fail | Not tested | What changed after it |
 |---|---|---|---|---|---|
@@ -107,23 +107,27 @@ The boundary is kept in the code, not only in this text:
 | 49028519770 | 309 | 1 | 0 | 5 | None at the time. Xiaomi typing read `test cas`; see the correction below. |
 | 49153552552 | 312 | 3 | 0 | 5 | New: two-finger gestures, driver flings, key log, frame times per stroke. Two lab bugs found and fixed (below). |
 | 49155993860 | 313 | 2 | 0 | 5 | Typing and scrolling now PASS on all five. The page's pinch result now comes from the fingers' last points. |
+| 49158450501 | 314 | 1 | 0 | 5 | None. Two-finger gestures PASS on all five. One Samsung driver fling measured unevenly (PARTIAL, rule unchanged). |
 
 The 5 NOT TESTED in every run are genuine human touch on a physical phone (row "Physical interaction").
 
-Measured in run 49155993860 (the latest):
+Measured in the last two runs (49155993860, and 49158450501, the latest):
 
 - **Taps:** every target from 48 down to 10 px activated, every deliberate near miss ignored.
 - **Press and hold:** the menu opened only for long holds, shortly after each phone's own delay.
-- **Scrolling:** all 8 gestures right on all five phones, including 2 of 2 driver flings and 4 of 4 input-command flings per phone.
-- **Typing:** `test case` on the first attempt on all five.
+- **Scrolling:** in run 6, all 8 gestures right on all five phones, including 2 of 2 driver flings and 4 of 4 input-command flings per phone.
+  - In run 7, the same except one Samsung driver fling. It moved 958 px and stopped, but its measured speed per 100 ms went up and down (172, 112, 181, 51, 124 ...).
+  - So only 67% of its steps were slower than the one before; the rule needs 70%. It stays PARTIAL; see "Scroll speed read late" below.
+- **Typing:** `test case` on the first attempt on all five, in both runs.
 - **Two fingers:** pinch out and pinch in within 1% on all five. The turn matched within 1 degree on four phones.
   - Device 5's page said -45.3 degrees for a -52 degree turn, so that check is PARTIAL in this run.
   - Its own touch record shows exactly -52.0 degrees. The page had taken the value from the last drawn frame, and a 100 ms frame took in the last moves and the lift together.
-  - The page now uses the fingers' last points and still reports the last-frame value next to it. The next run checks this.
+  - The page now uses the fingers' last points and still reports the last-frame value next to it.
+  - In run 7 all three gestures passed on all five phones: turn within 0.1 degrees, scale within 0.1%. The last-frame values differed by up to 0.04 in scale, which shows why they are not used.
 - **Path fidelity:** within 0.3 CSS px of the drawn line on average, duration ratio about 1.000.
-- **Stalls:** 1 of 45 strokes (vivo, the first pad stroke, 127 ms). The page's longest frame during that stroke was 900 ms.
+- **Stalls:** in run 6, 1 of 45 strokes (vivo, the first pad stroke, 127 ms). The page's longest frame during that stroke was 900 ms. None in run 7.
   - So this stall was the page itself freezing (its main thread), not the touch writer.
-  - The run before had no stall at all. One case is not proof that every earlier stall was the same.
+  - Runs 5 and 7 had no stall at all. One case is not proof that every earlier stall was the same.
 - **Smoothness and latency:** 95% of frames within 34 ms and 95% of touches drawn within 100 ms, on all five.
 
 Two lab bugs found in run 49153552552 and fixed. Both were in the lab's measurement, not in Android or Chrome:
@@ -169,3 +173,14 @@ Every run, the behaviour detector still classified all 20 research sessions as w
    - real GPUs and frame timing
    - the makers' own Android versions and browsers
 4. **Not implemented, and why:** using the comparison to tune generated input toward human statistics, or any loop that lowers the difference to people. That would make automation harder to tell from a person, which is what fake accounts and fake engagement depend on. The plans use fixed formulas, and nothing reads `compare.py`'s output.
+
+## What needs a person
+
+These cannot be done by the lab, and they stay NOT TESTED until a person does them.
+
+1. **A real Android phone.** Follow "Use the app by hand on a real Android phone" in [NATIVE_LAB.md](NATIVE_LAB.md).
+   - The "Physical interaction" row changes only after a person has really touched that phone, and only for that maker.
+   - The automated Touch QA step runs on the emulators only. It has no mode for a USB phone yet.
+2. **More recordings of people.** Open the touch research page on the phone, signed in to claude.ai, and do its tasks with your finger.
+   - Each session is saved with the user agent and platform the page itself recorded, so an iPhone session stays an iPhone (WebKit) session.
+   - `compare.py` reads them on the next run. It only measures; nothing in the lab is changed by them.

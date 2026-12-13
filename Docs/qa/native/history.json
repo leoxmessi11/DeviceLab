@@ -187,7 +187,8 @@
    "NOT TESTED": 5
   },
   "what_happened": "Stalls measured on every stroke: 1 of 45 over 20 ms (62.5 ms, Device 5, first model stroke); repeatability PARTIAL there only. Pixel: 3 of 4 Android input-command flings were taken as plain drags by Chrome (no momentum), so scrolling PARTIAL. Device 5: one fling's measured speed rose for 300 ms after release before slowing (scrollTop read on the main thread lags the compositor). Device 5 typing: the first check saw 'test cas', the second attempt 'test case'. Detector 20/20; human dataset unchanged.",
-  "fix": "Typing: the lab now waits up to 3 s for the page's report of the last letter before calling a miss; expected text unchanged. The fling and stall findings are kept as they are: they come from the emulator and the input command, not from the test page."
+  "fix": "Typing: the lab now waits up to 3 s for the page's report of the last letter before calling a miss; expected text unchanged. The fling and stall findings are kept as they are: they come from the emulator and the input command, not from the test page.",
+  "correction": "Corrected after run 49153552552: the box did hold 'test case'. The lab read the page's per-letter messages in arrival order, and they can arrive out of order. This was a lab bug, not a lost key; fixed in that run's follow-up."
  },
  {
   "run": "49028519770",
@@ -198,6 +199,40 @@
    "NOT TESTED": 5
   },
   "what_happened": "Every Touch QA check passed on four phones. Xiaomi typing PARTIAL: even after waiting 3 s the page had 'test cas'; the last letter of Android's input text command was lost on the first attempt (the second attempt typed it all). Stalls: 1 of 45 strokes over 20 ms (25 ms). Flings recognised on all phones this time. Detector 20/20; human dataset unchanged.",
-  "fix": "None applied: the lost last key is a finding about Android's input text command on this emulator (also seen once on Device 5 in the run before), kept as PARTIAL."
+  "fix": "None applied: the lost last key is a finding about Android's input text command on this emulator (also seen once on Device 5 in the run before), kept as PARTIAL.",
+  "correction": "Corrected after run 49153552552: the box did hold 'test case'. The lab read the page's per-letter messages in arrival order, and they can arrive out of order. This was a lab bug, not a lost key; fixed in that run's follow-up."
+ },
+ {
+  "run": "49153552552",
+  "result": "success",
+  "totals": {
+   "PASS": 312,
+   "PARTIAL": 3,
+   "NOT TESTED": 5
+  },
+  "what_happened": "New: two-finger pinch out, pinch in and turn through the timed touch writer, which passed on all five phones (scale within 1-4%, turn within 3 degrees). Flings sent by the driver as well as by adb: Samsung, Pixel and Device 5 passed every one. Xiaomi typing PARTIAL ('test cas' read). Xiaomi scrolling PARTIAL: one driver fling's measured speed rose after release. vivo scrolling PARTIAL: the page never saw the first driver fling, and the judge then paired every later gesture with the wrong plan entry. No pad stroke stalled.",
+  "fix": "Two lab bugs fixed. Typing: messages now carry the page's own count and the lab uses the highest (the page record showed 'test case' with all 11 keys). Scrolling: gestures are paired with page touches by time, and a touch the page never saw is reported as missing. The vivo missing touch is kept as an open finding."
+ },
+ {
+  "run": "49155993860",
+  "result": "success",
+  "totals": {
+   "PASS": 313,
+   "PARTIAL": 2,
+   "NOT TESTED": 5
+  },
+  "what_happened": "Typing first time and scrolling passed on all five, for both input sources. Device 5 two-finger PARTIAL: the page said -45.3 degrees for a -52 degree turn, while its own touch record shows -52.0. vivo repeatability PARTIAL: the first pad stroke stalled 127 ms, and the page's longest frame during that stroke was 900 ms, so the page itself froze.",
+  "fix": "The page now computes the pinch result from both fingers' last recorded points, and still reports the last-drawn-frame value next to it. The stall is kept as a finding."
+ },
+ {
+  "run": "49158450501",
+  "result": "success",
+  "totals": {
+   "PASS": 314,
+   "PARTIAL": 1,
+   "NOT TESTED": 5
+  },
+  "what_happened": "Two-finger gestures passed on all five (turn within 0.1 degrees, scale within 0.1%). Typing first time, path fidelity (mean at most 0.28 px) and no stalls on all five. Samsung scrolling PARTIAL: one driver fling moved 958 px and stopped, but its measured speed per 100 ms went up and down (172, 112, 181, 51, 124 ...), so only 67% of steps were slower than the one before (rule: 70%). Detector 20/20; human dataset unchanged.",
+  "fix": "None: the uneven speed comes from reading scroll position on the page's main thread (an open finding), and the rule stays as written."
  }
 ]
