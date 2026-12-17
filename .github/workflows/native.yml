@@ -170,6 +170,10 @@ jobs:
           # recorded people vs generated input: measurements only (the lab never reads this output)
           python3 -I app/Tests/TouchQA/compare.py --human app/Docs/qa/research/human-sessions.json --lab all/native-lab.json \
             --out all/touch_compare.json --markdown all/TOUCH_COMPARE.md || echo "touch comparison did not run"
+          # audit: the test website's own security tests, and each platform's public robots.txt (that one file only; no phone, no other page)
+          python3 app/Tests/Audit/test_fixture_security.py > all/fixture-security-tests.txt 2>&1; echo "exit $?" >> all/fixture-security-tests.txt
+          tail -5 all/fixture-security-tests.txt
+          python3 -I app/Tests/Audit/robots_check.py --out all/platform_robots.json || echo "robots check did not run"
           cd app && git log -1 --format='%H %s' > ../all/commit.txt
 
       - name: Publish all five to the ci-results-native branch

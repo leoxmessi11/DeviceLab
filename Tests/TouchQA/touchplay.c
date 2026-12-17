@@ -9,6 +9,8 @@
  * so the timing written is the timing specified. Built static on the runner (gcc -static) and pushed to the emulator.
  * It is a test tool: it moves no finger of anyone's and the lab labels every stroke it writes.
  */
+#include <sched.h>
+#include <sys/mman.h>
 #include <fcntl.h>
 #include <linux/input.h>
 #include <stdio.h>
@@ -42,8 +44,14 @@ int main(int argc, char **argv) {
     if (two) while (n < 100000 && scanf("%lf %d %d %d %d", &t[n], &x[n], &y[n], &x2[n], &y2[n]) == 5) n++;
     else while (n < 100000 && scanf("%lf %d %d", &t[n], &x[n], &y[n]) == 3) n++;
     if (n < 1) { fprintf(stderr, "no points\n"); return 1; }
+    /* The emulator's own programs (Chrome drawing in software) compete for its processors. Ask for real-time
+       priority so a sample is not held back by them; without root this fails and the writer runs as before. */
+    struct sched_param sp; sp.sched_priority = 50;
+    int rt = sched_setscheduler(0, SCHED_FIFO, &sp) == 0;
+    mlockall(MCL_CURRENT | MCL_FUTURE);
     struct timespec start, at;
     long long late_max = 0, gap_excess = 0, prev_act = 0;
+    int gap_at = 0;
     clock_gettime(CLOCK_MONOTONIC, &start);
     for (int k = 0; k < n; k++) {
         long long ns = (long long)(t[k] * 1e6);
@@ -73,7 +81,7 @@ int main(int argc, char **argv) {
         long long act = (nowt.tv_sec - start.tv_sec) * 1000000LL + (nowt.tv_nsec - start.tv_nsec) / 1000;
         long long late = act - (long long)(t[k] * 1000);
         if (late > late_max) late_max = late;
-        if (k > 0) { long long ex = (act - prev_act) - (long long)((t[k] - t[k - 1]) * 1000); if (ex > gap_excess) gap_excess = ex; }
+        if (k > 0) { long long ex = (act - prev_act) - (long long)((t[k] - t[k - 1]) * 1000); if (ex > gap_excess) { gap_excess = ex; gap_at = k; } }
         prev_act = act;
     }
     if (two) { ev(EV_ABS, ABS_MT_SLOT, 1); ev(EV_ABS, ABS_MT_TRACKING_ID, -1); ev(EV_ABS, ABS_MT_SLOT, 0); }
@@ -81,7 +89,7 @@ int main(int argc, char **argv) {
     flush();
     { struct timespec nowt; clock_gettime(CLOCK_MONOTONIC, &nowt);
       long long act = (nowt.tv_sec - start.tv_sec) * 1000000LL + (nowt.tv_nsec - start.tv_nsec) / 1000;
-      printf("timing samples=%d late_max_us=%lld gap_excess_max_us=%lld last_move_to_up_us=%lld\n", n, late_max, gap_excess, act - prev_act); }
+      printf("timing samples=%d late_max_us=%lld gap_excess_max_us=%lld last_move_to_up_us=%lld rt=%d samples_after_gap=%d\n", n, late_max, gap_excess, act - prev_act, rt, n - gap_at); }
     close(fd);
     return 0;
 }

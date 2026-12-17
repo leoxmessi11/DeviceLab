@@ -81,7 +81,8 @@ Nothing here was typed in by hand.</p></div></footer>
 {
 const $ = s => document.querySelector(s);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const cls = r => r === 'NOT TESTED' ? 'NT' : r;
+const cls = r => r === 'NOT TESTED' ? 'NT' : (['PASS', 'PARTIAL', 'FAIL'].includes(r) ? r : 'NT');   // only known words become a class name
+const num = v => { const x = Number(v); return Number.isFinite(x) ? x : 0; };   // results are data from test pages: anything drawn into SVG must be a number
 const chip = r => `<span class="chip ${cls(r)}">${esc(r)}</span>`;
 const fmt = v => v === null || v === undefined ? '—' : (typeof v === 'object' ? JSON.stringify(v) : String(v));
 const views = [['overview','Overview'],['compare','Compare'],['acceptance','Acceptance'],['permissions','Permissions'],['interaction','Interaction'],['network','Network'],['lifecycle','Lifecycle'],['compat','Compatibility'],['touchqa','Touch QA'],['behaviour','Behaviour'],['history','History'],['errors','Errors']];
@@ -181,8 +182,9 @@ function permDetail(id, n) {
 }
 
 function padSvg(d) {
-  const t = d.touch || {}; const pad = t.pad || {width: 1000, height: 1000}; const gs = t.recorded || [];
-  const w = pad.width || 1000, h = pad.height || 1000;
+  const t = d.touch || {}; const pad = t.pad || {width: 1000, height: 1000};
+  const gs = (t.recorded || []).map(g => ({origin: g.origin, points: (g.points || []).map(p => [num(p[0]), num(p[1])])}));
+  const w = num(pad.width) || 1000, h = num(pad.height) || 1000;
   const col = o => o === 'injected' ? 'var(--acc)' : 'var(--ink)';
   const lines = gs.map((g, i) => { const pts = (g.points || []).map(p => p[0] + ',' + p[1]).join(' '); const last = (g.points || []).slice(-1)[0] || [0,0];
     const lab = ((t.sent || [])[i] || {}).label || ''; return `<polyline points="${pts}" fill="none" stroke="${col(g.origin)}" stroke-width="${w/90}" stroke-linecap="round" stroke-linejoin="round"/>
@@ -221,8 +223,9 @@ function compat() {
   <div class="imgs">${D.devices.filter(d => d.images.video).map(d => `<figure><img src="${esc(d.images.video)}" alt="Video test on ${esc(d.profile.name)}"><figcaption>${esc(d.profile.name)}: video</figcaption></figure>`).join('')}</div>`;
 }
 const SRC = {'os-input/adb': 'Android input command', 'os-input/driver': 'touchscreen driver (model path)', 'replay/driver': 'replay of a recorded person'};
-function padSvg(t, paths) {
-  const [x, y, w, h] = t.pad || [0, 0, 400, 800];
+function tqPadSvg(t, paths) {
+  const [x, y, w, h] = (t.pad || [0, 0, 400, 800]).map(num);
+  paths = (paths || []).map(p => ({source: p.source, drawn: (p.drawn || []).map(q => [num(q[0]), num(q[1])]), seen: (p.seen || []).map(q => [num(q[0]), num(q[1])])}));
   const col = {'os-input/adb': 'var(--acc)', 'os-input/driver': '#2f7d5b', 'replay/driver': '#7b5cd6'};
   const body = paths.map(p => `<polyline points="${p.drawn.map(q => q.join(',')).join(' ')}" fill="none" stroke="var(--mute)" stroke-dasharray="6 6" stroke-width="2"/>
     <polyline points="${p.seen.map(q => q.join(',')).join(' ')}" fill="none" stroke="${col[p.source] || 'var(--ink)'}" stroke-width="3" stroke-linecap="round" opacity=".85"/>`).join('');
@@ -241,7 +244,7 @@ function touchqa() {
   <h3>Each phone's own plan</h3><div class="scroll"><table class="stack"><thead><tr><th>Phone</th><th>Seed</th><th>Task order</th><th>Font size</th><th>Touch &amp; hold delay</th><th>Touches sent</th></tr></thead><tbody>
   ${D.devices.filter(d => d.touchqa).map(d => { const t = d.touchqa, c = (t.config || {}).read_back || {}; return `<tr><td>${esc(d.profile.name)}</td><td>${esc(t.seed)} <span class="mute">(plan ${esc(t.plan_hash)})</span></td><td>${esc((t.order || []).join(' → '))}</td><td>${esc(c.font_scale)}</td><td>${esc(c.long_press_timeout)} ms</td><td>${esc((t.sent || []).length)}</td></tr>`; }).join('')}</tbody></table></div>
   <h3>Drawn and recorded paths</h3><p class="mute">Dashed grey: the path the lab specified. Solid: what Chrome on the phone recorded. Orange: Android's input command (straight line, start and end only). Green: a model path written into the touchscreen driver. Purple: a recorded person's swipe replayed through the driver (the recording itself is not changed).</p>
-  <div class="pads">${D.devices.filter(d => d.touchqa && d.touchqa.paths.length).map(d => `<div><b>${esc(d.profile.name)}</b>${padSvg(d.touchqa, d.touchqa.paths)}</div>`).join('')}</div>
+  <div class="pads">${D.devices.filter(d => d.touchqa && d.touchqa.paths.length).map(d => `<div><b>${esc(d.profile.name)}</b>${tqPadSvg(d.touchqa, d.touchqa.paths)}</div>`).join('')}</div>
   ${C ? compareView(C) : ''}`;
 }
 function compareView(C) {
@@ -252,7 +255,8 @@ function compareView(C) {
   <p class="note">${esc(C.reading)}</p>`;
 }
 function traceSvg(t) {
-  const [vw, vh] = t.viewport || [400, 800];
+  const vw = num((t.viewport || [])[0]) || 400, vh = num((t.viewport || [])[1]) || 800;
+  t = {...t, gestures: (t.gestures || []).map(g => ({task: g.task, pts: (g.pts || []).map(p => [num(p[0]), num(p[1])])})).filter(g => g.pts.length)};
   const col = {human: 'var(--ink)', scripted: 'var(--acc)', simulated: '#d9534f', replay: '#7b5cd6'}[t.declared] || 'var(--mute)';
   const lines = (t.gestures || []).filter(g => g.task !== 'feed').map(g => g.pts.length === 1 ? `<circle cx="${g.pts[0][0]}" cy="${g.pts[0][1]}" r="${vw/45}" fill="${col}"/>` :
     `<polyline points="${g.pts.map(p => p[0] + ',' + p[1]).join(' ')}" fill="none" stroke="${col}" stroke-width="${vw/110}" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${g.pts[0][0]}" cy="${g.pts[0][1]}" r="${vw/70}" fill="${col}"/>`).join('');

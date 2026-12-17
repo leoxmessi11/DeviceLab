@@ -102,7 +102,12 @@ public class MainActivity extends Activity {
         SharedPreferences.Editor e = prefs().edit();
         for (String k : new String[]{"device", "label", "server"}) {
             String v = i.getStringExtra(k);
-            if (v != null) e.putString(k, v);
+            if (v == null) continue;
+            // This activity is exported so the lab can drive it over adb, which means any app on the phone can
+            // send these extras too. The report holds location and network details, so it only ever goes to a
+            // server on this phone itself (the lab's website arrives there through `adb reverse`).
+            if ("server".equals(k) && !onThisPhone(v)) { refused("server", v); continue; }
+            e.putString(k, v);
         }
         e.apply();
         showHeader();
@@ -111,11 +116,32 @@ public class MainActivity extends Activity {
         else if ("health".equals(step)) askPermissions(HEALTH);
         else if ("run".equals(step)) runAll();
         else if ("clear".equals(step)) pad.clear();
-        else if ("net".equals(step)) netCheck(i.getStringExtra("target"));
+        else if ("net".equals(step)) {
+            String target = i.getStringExtra("target");
+            if (target != null && !onThisPhone(target)) refused("target", target); else netCheck(target);
+        }
         else if ("bio".equals(step)) fingerprint();
         else if ("ar".equals(step)) activityRecognition(true);
         else if ("ar-stop".equals(step)) activityRecognition(false);
         else if ("job".equals(step)) say("Background job: " + Probes.background(this));
+    }
+
+    /** True for http(s) addresses of this phone only: localhost, 127.0.0.1, ::1, and 10.0.2.2 (an emulator's host). */
+    static boolean onThisPhone(String url) {
+        try {
+            android.net.Uri u = android.net.Uri.parse(url);
+            String scheme = u.getScheme(), host = u.getHost();
+            if (scheme == null || host == null || u.getUserInfo() != null) return false;
+            if (!scheme.equals("http") && !scheme.equals("https")) return false;
+            return host.equals("localhost") || host.equals("127.0.0.1") || host.equals("::1") || host.equals("[::1]") || host.equals("10.0.2.2");
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
+    private void refused(String what, String value) {
+        J.append(this, "refused.jsonl", J.o("t", System.currentTimeMillis(), "what", what, "value", value.length() > 200 ? value.substring(0, 200) : value));
+        say("Refused " + what + " that is not on this phone");
     }
 
     private void askPermissions(String[] wanted) {

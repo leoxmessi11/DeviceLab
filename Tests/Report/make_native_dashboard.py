@@ -16,7 +16,7 @@ import sys
 ROWS = ["Genuine execution environment", "Correct operating system", "Browser engine", "Device information",
         "Network connectivity", "Server traffic logging", "Independent sessions", "Physical interaction",
         "Permission testing", "Sensor testing", "Application lifecycle", "Concurrent operation",
-        "Application compatibility", "Touch QA", "Interaction research"]
+        "Application compatibility", "Touch QA", "Interaction research", "Security", "Protection mechanisms"]
 
 
 def slim_touchqa(t):

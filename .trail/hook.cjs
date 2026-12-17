@@ -107,7 +107,8 @@ function best(dirs, name) {
 
 function entry(name, cheapOnly) {
   // Cheap candidates first, and only shell out to npm when every one of them misses.
-  const cheap = [remembered(), ...fromPkg(dir), ...fromPkg(path.join(path.dirname(process.execPath), '..', 'lib')), ...onPath()];
+  // Never the project's own node_modules: a file committed there would run on every hook, for everyone who opens the repo.
+  const cheap = [remembered(), ...fromPkg(path.join(path.dirname(process.execPath), '..', 'lib')), ...onPath()];
   const hit = best(cheap, name);
   if (hit) return path.join(hit, name);
   const gr = cheapOnly ? null : globalRoot();

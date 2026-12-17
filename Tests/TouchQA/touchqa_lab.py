@@ -537,6 +537,9 @@ def fling_study(out, r, gl):
         row["longest_frame_near_touch_ms"] = round(max([b[0] - a[0] for a, b in zip(fr, fr[1:])] or [0]), 1)
         # what Chrome received: the touch events' own times (from Android), and when the page got them
         tt = [x for x in tch if start - 30 <= x[1] < nxt]
+        ends = [i for i, x in enumerate(tt) if x[0] in ("e", "c")]
+        if ends:
+            tt = tt[:ends[0] + 1]        # this touch only: up to its own lift
         mv = [x for x in tt if x[0] in ("s", "m")]
         end = [x for x in tt if x[0] in ("e", "c")]
         if mv and end:
@@ -555,7 +558,10 @@ def fling_study(out, r, gl):
     good = len(rows) == len(gl) and all(x.get("momentum") for x in rows)
     return ("Fling study: 20 flings (10 by each input source, up and down); each must carry on after the finger lifts",
             "PASS" if good else "PARTIAL",
-            {"carried_on_by_source": {k: "%d of %d" % tuple(v) for k, v in by.items()}, "flings": rows,
+            {"carried_on_by_source": {k: "%d of %d" % tuple(v) for k, v in by.items()},
+             "frames_during_study": {"count": len(r.get("frames", [])), "p50_ms": pctl(r["frames"], .5), "p95_ms": pctl(r["frames"], .95)} if r.get("frames") else None,
+             "driver_flings_not_written_as_specified": sum(1 for x in rows if (x.get("writer") or {}).get("gap_excess_max_ms", 0) >= 15),
+             "flings": rows,
              "rule": "PASS when every fling moves the list more than 1.5 times the finger's distance. The touch fields are measurements, not graded."})
 
 
@@ -758,7 +764,8 @@ def judge(out):
                            "PASS" if okr else "PARTIAL", {"pairs": rep, "rule": "mean gap between the two runs at most 2 CSS px"}))
 
     # smoothness and input latency over the whole run
-    frames = [f for x in R.values() for f in x.get("frames", [])]
+    # the same tasks as before the fling study existed; the study reports its own frame times
+    frames = [f for t, x in R.items() if t != "flingstudy" for f in x.get("frames", [])]
     lat = [f for x in R.values() for f in x.get("latency", [])]
     if frames:
         p95 = pctl(frames, .95)

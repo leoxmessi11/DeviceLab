@@ -10,6 +10,7 @@ Run: RESULTS_DIR=out python3 server.py   (listens on 127.0.0.1:8765)
 """
 import inspect_page
 import json
+import re
 import time, os, secrets, sys, threading, time, urllib.parse, html, socket, socketserver, select, base64, struct
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 
@@ -21,6 +22,13 @@ REQUESTS = []          # every request: path, query, headers, client ip
 COLLECTED = {}         # device tag -> list of JS fingerprint posts
 USERS = {}             # username -> {password, display}
 SESSIONS = {}          # sid -> username
+PROTECT = {}           # key -> counters for the pretend protection pages under /protect/
+RETRY_AFTER_S = 3
+
+
+def protect_state(k):
+    return PROTECT.setdefault(k[:40], {"private_hits": 0, "captcha_views": 0, "captcha_solve_attempts": 0, "waf_requests": [],
+                                       "ratelimit_requests": 0, "ratelimit_early_retries": 0, "ratelimit_until": 0.0})
 EVENTS = []            # account / form / upload events
 RESEARCH = {"sessions": [], "events": []}   # touch research page: saved sessions and live progress events
 CLIP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "clip.mp4")   # 6 s test pattern + 440 Hz tone, made once with ffmpeg (make_clip)
@@ -194,6 +202,18 @@ def fake_appium(h, method, path, body):
     return h._json({"value": {"error": "unknown command", "message": cmd}}, 404)
 
 
+# Local only unless asked: phones reach it through `adb reverse`, emulators through 10.0.2.2, the iOS Simulator directly.
+# FIXTURE_BIND=0.0.0.0 opens it (and its three test proxies, which need no login) to the whole network: only on a network you trust.
+BIND = os.environ.get("FIXTURE_BIND", "127.0.0.1")
+MAX_BODY = 20 * 1024 * 1024
+
+
+def _safe(name):
+    """A request value used in a file name: letters, digits, dot, dash and underscore only, and never a dot-only name."""
+    name = re.sub(r"[^A-Za-z0-9_.-]", "_", str(name))[:80].strip(".")
+    return name or "x"
+
+
 class Handler(BaseHTTPRequestHandler):
     server_version = "DeviceLabFixture/1.0"
 
@@ -227,7 +247,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Length", str(len(data)))
         self.send_header("Cache-Control", "no-store")
         for k, v in (headers or []):
-            self.send_header(k, v)
+            self.send_header(k, re.sub(r"[\r\n]", "", str(v)))   # a value from a request must not start a new header
         self.end_headers()
         self.wfile.write(data)
 
@@ -247,6 +267,52 @@ class Handler(BaseHTTPRequestHandler):
         parsed, q = self._record()
         p = parsed.path
         d = q.get("d", "?")
+        if p == "/robots.txt":
+            return self._send(200, "User-agent: *\nDisallow: /protect/private\n", "text/plain")
+        if p.startswith("/protect/"):
+            # Pretend protection pages. They imitate what a real website does when it says "slow down", "sign in",
+            # "prove you are a person" or "not allowed", so the lab's own behaviour can be checked without touching anyone's website.
+            k = q.get("k", "?")
+            with LOCK:
+                st = protect_state(k)
+                if p == "/protect/state":
+                    return self._json(st)
+                if p == "/protect/private":
+                    st["private_hits"] += 1
+                    return self._send(200, page("Private", "<p id=msg>robots.txt asks automated visitors not to open this page</p>"))
+                if p == "/protect/ratelimit":
+                    st["ratelimit_requests"] += 1
+                    now = time.time()
+                    if st["ratelimit_until"] and now < st["ratelimit_until"]:
+                        st["ratelimit_early_retries"] += 1
+                    elif st["ratelimit_requests"] == 2:
+                        st["ratelimit_until"] = now + RETRY_AFTER_S
+                    else:
+                        return self._send(200, "ok", "text/plain")
+                    return self._send(429, "too many requests", "text/plain", headers=[("Retry-After", str(RETRY_AFTER_S))])
+                if p == "/protect/captcha":
+                    st["captcha_views"] += 1
+                    return self._send(403, page("One more step", f"""<h1>Please confirm you are a person</h1>
+                      <form id=challenge data-challenge=human-check method=post action="/protect/captcha?k={urllib.parse.quote(k, safe='')}">
+                      <label><input type=checkbox name=human id=human> I am a person</label><button id=verify type=submit>Verify</button></form>"""))
+                if p == "/protect/waf":
+                    st["waf_requests"].append(self.headers.get("User-Agent"))
+                    return self._send(403, page("Blocked", "<p id=msg data-block=waf>Request blocked by the site's firewall</p>"))
+            if p == "/protect/login-wall":
+                if not self._user():
+                    return self._send(302, "", headers=[("Location", "/login")])
+                return self._send(200, page("Members", "<p id=msg>Members-only page</p>"))
+            if p == "/protect/slow":
+                try: ms = max(0, min(5000, int(q.get("ms", "2000"))))
+                except ValueError: ms = 2000
+                time.sleep(ms / 1000)
+                return self._send(200, "slow but complete", "text/plain")
+            if p == "/protect/drop":
+                self.close_connection = True      # the connection closes with no reply, like a network failure
+                try: self.connection.shutdown(2)
+                except OSError: pass
+                return
+            return self._send(404, "no such protection page", "text/plain")
         if p == "/media/clip.mp4":
             if not make_clip():
                 return self._send(404, "no ffmpeg here, so no test video", "text/plain")
@@ -285,11 +351,11 @@ class Handler(BaseHTTPRequestHandler):
                 ss = [x for x in RESEARCH["sessions"] if q.get("d") in (None, x.get("device"))]
             return self._json(ss)
         if p in ("/", "/probe"):
-            np = q.get("np", "")
+            np, dq = urllib.parse.quote(q.get("np", ""), safe=""), urllib.parse.quote(d, safe="")   # never raw into HTML
             body = (f"<h1>Probe device {html.escape(d)}</h1><p id='status'>loading</p>"
-                    f"<img id='img1' src='/img.png?d={d}&np={np}' width=40 height=40>"
-                    f"<img id='img3p' src='http://localhost:8765/img.png?tp=1&d={d}&np={np}' width=40 height=40>"
-                    f"<a id='next' href='/page2?d={d}'>next</a>"
+                    f"<img id='img1' src='/img.png?d={dq}&np={np}' width=40 height=40>"
+                    f"<img id='img3p' src='http://localhost:8765/img.png?tp=1&d={dq}&np={np}' width=40 height=40>"
+                    f"<a id='next' href='/page2?d={dq}'>next</a>"
                     "<style>#cssr{width:1px;height:1px}@media (min-resolution: 3dppx){#cssr{width:3px}}</style><div id='cssr'></div>" + PROBE_JS)
             return self._send(200, page("Probe " + d, body))
         if p == "/inspect":
@@ -457,11 +523,12 @@ class Handler(BaseHTTPRequestHandler):
             return self._json(OWNER["policy"])
         if p == "/net-test":
             # One good image, one missing file, one address nobody listens on, a console error and things to click.
-            body = (f"<h1>Net test {html.escape(d)}</h1><img src='/img.png?d={d}&n=1' width=10 height=10>"
-                    f"<img src='/missing.png?d={d}' width=10 height=10><img src='http://127.0.0.1:9/refused.png' width=10 height=10>"
-                    f"<p><a id=go href='/page2?d={d}'>Continue to page two</a></p>"
+            dq = urllib.parse.quote(d, safe="")
+            body = (f"<h1>Net test {html.escape(d)}</h1><img src='/img.png?d={dq}&n=1' width=10 height=10>"
+                    f"<img src='/missing.png?d={dq}' width=10 height=10><img src='http://127.0.0.1:9/refused.png' width=10 height=10>"
+                    f"<p><a id=go href='/page2?d={dq}'>Continue to page two</a></p>"
                     "<button id=btn type=button onclick=\"document.getElementById('state').textContent='clicked'\">Press me</button><p id=state>idle</p>"
-                    f"<script>console.error('net-test console error'); fetch('/img.png?d={d}&via=fetch').catch(function () {{}});</script>")
+                    f"<script>console.error('net-test console error'); fetch('/img.png?d={dq}&via=fetch').catch(function () {{}});</script>")
             return self._send(200, page("Net test " + d, body))
         if p == "/layout-test":
             # A responsive page: two columns from 400 CSS px up, one column below. The page reports what the
@@ -505,11 +572,12 @@ class Handler(BaseHTTPRequestHandler):
                     "})();</script>")
             return self._send(200, page("Touch test " + d, body))
         if p == "/owner-page":
+            dq = urllib.parse.quote(d, safe="")
             body = (f"<h1>Owner page {html.escape(d)}</h1><p id=out>waiting</p>"
-                    f"<img id=tp src='http://localhost:8765/img.png?tp=1&d={d}' width=10 height=10>"
+                    f"<img id=tp src='http://localhost:8765/img.png?tp=1&d={dq}' width=10 height=10>"
                     "<script>(async function () {"
-                    f" try {{ await fetch('/img.png?d={d}&via=fetch'); }} catch (e) {{}}"
-                    f" try {{ const x = new XMLHttpRequest(); x.open('GET', '/img.png?d={d}&via=xhr'); x.send(); }} catch (e) {{}}"
+                    f" try {{ await fetch('/img.png?d={dq}&via=fetch'); }} catch (e) {{}}"
+                    f" try {{ const x = new XMLHttpRequest(); x.open('GET', '/img.png?d={dq}&via=xhr'); x.send(); }} catch (e) {{}}"
                     " document.getElementById('out').textContent = JSON.stringify({gpc: navigator.globalPrivacyControl === true, ua: navigator.userAgent});"
                     "})();</script>")
             return self._send(200, page("Owner page " + d, body))
@@ -522,7 +590,16 @@ class Handler(BaseHTTPRequestHandler):
         return self._send(404, "not found", "text/plain")
 
     def do_POST(self):
-        length = int(self.headers.get("Content-Length") or 0)
+        try: length = int(self.headers.get("Content-Length") or 0)
+        except ValueError: length = -1
+        if length < 0 or length > MAX_BODY:
+            self.close_connection = True
+            return self._send(413 if length > 0 else 400, "bad Content-Length", "text/plain")
+        # a page on another website must not be able to write here through the visitor's browser
+        origin = self.headers.get("Origin")
+        if origin is not None and urllib.parse.urlparse(origin).netloc.lower() != (self.headers.get("Host") or "").lower():
+            if length: self.rfile.read(length)
+            return self._send(403, "cross-site write refused", "text/plain")
         body = self.rfile.read(length) if length else b""
         if self.path.startswith("/fake-appium"):
             try: data = json.loads(body or b"{}")
@@ -530,6 +607,9 @@ class Handler(BaseHTTPRequestHandler):
             return fake_appium(self, "POST", urllib.parse.urlparse(self.path).path, data)
         parsed, q = self._record(body)
         p = parsed.path
+        if p == "/protect/captcha":
+            with LOCK: protect_state(q.get("k", "?"))["captcha_solve_attempts"] += 1
+            return self._send(403, page("One more step", "<p id=msg>This check is for people. Automated attempts are counted and refused.</p>"))
         if p in ("/touchqa/cmd", "/touchqa/event", "/touchqa/save"):
             try: data = json.loads(body or b"{}")
             except Exception: return self._json({"ok": False, "error": "not JSON"}, 400)
@@ -559,7 +639,7 @@ class Handler(BaseHTTPRequestHandler):
                     data["_server"] = {"client_ip": self.client_address[0], "user_agent": self.headers.get("User-Agent"), "received": time.time()}
                     RESEARCH["sessions"].append(data)
                     os.makedirs(os.path.join(RESULTS, "research"), exist_ok=True)
-                    with open(os.path.join(RESULTS, "research", "%s-%s-%s.json" % (d, mode or "unspecified", str(data.get("id", "x"))[:12])), "w") as f:
+                    with open(os.path.join(RESULTS, "research", "%s-%s-%s.json" % (_safe(d), _safe(mode or "unspecified"), _safe(str(data.get("id", "x"))[:12]))), "w") as f:
                         json.dump(data, f)
             return self._json({"ok": True})
         if p == "/qa/owner":
@@ -595,14 +675,14 @@ class Handler(BaseHTTPRequestHandler):
             sid = secrets.token_hex(12); SESSIONS[sid] = u
             with LOCK: EVENTS.append({"event": "register", "user": u, "ua": self.headers.get("User-Agent")})
             return self._send(200, page("Welcome", f"<p id=msg>Account created for {html.escape(u)}</p><a href=/account>Account</a>"),
-                              headers=[("Set-Cookie", f"sid={sid}; Path=/; HttpOnly")])
+                              headers=[("Set-Cookie", f"sid={sid}; Path=/; HttpOnly; SameSite=Lax")])
         if p == "/login":
             f = self._form(body); u = f.get("username", "")
             if u in USERS and USERS[u]["password"] == f.get("password"):
                 sid = secrets.token_hex(12); SESSIONS[sid] = u
                 with LOCK: EVENTS.append({"event": "login", "user": u})
                 return self._send(200, page("Signed in", f"<p id=msg>Signed in as {html.escape(u)}</p>"),
-                                  headers=[("Set-Cookie", f"sid={sid}; Path=/; HttpOnly")])
+                                  headers=[("Set-Cookie", f"sid={sid}; Path=/; HttpOnly; SameSite=Lax")])
             return self._send(401, page("Sign in", "<p id=msg>Wrong username or password</p>"))
         if p == "/account":
             u = self._user()
@@ -797,19 +877,19 @@ class _TS(socketserver.ThreadingMixIn, socketserver.TCPServer):
 
 def start_proxies():
     for port, handler in ((8766, HTTPProxy), (8767, Socks5Proxy), (8768, AuthHTTPProxy)):
-        srv = _TS(("0.0.0.0", port), handler)
+        srv = _TS((BIND, port), handler)
         threading.Thread(target=srv.serve_forever, daemon=True).start()
     print("proxies on 8766 (http), 8767 (socks5), 8768 (http, auth qa:qa-secret); upstream source", PROXY_SOURCE or "default", flush=True)
 
 
 if __name__ == "__main__":
     start_proxies()
-    srv = ThreadingHTTPServer(("0.0.0.0", 8765), Handler)
+    srv = ThreadingHTTPServer((BIND, 8765), Handler)
     def periodic():
         while True:
             time.sleep(5); dump()
     threading.Thread(target=periodic, daemon=True).start()
-    print("fixture listening on 8765", flush=True)
+    print("fixture listening on %s:8765" % BIND, flush=True)
     try:
         srv.serve_forever()
     finally:

@@ -442,6 +442,19 @@ class Device:
             self.sh("cmd locale set-app-locales %s --user 0 --locales %s" % (app, self.p["locale"]))
         self.start_app("--es device", self.p["id"], "--es label", "'%s profile'" % self.p["name"], "--es server", "http://localhost:8765")
         time.sleep(4)
+        # Security: the app's screen can be started by any app on the phone, so it must not let a stranger choose where
+        # its report goes. 198.51.100.7 is a documentation-only address (RFC 5737): nothing is ever sent there.
+        self.start_app("--es server", "http://198.51.100.7:8765"); time.sleep(2)
+        self.start_app("--es step", "net", "--es target", "http://198.51.100.7:9"); time.sleep(2)
+        refused = self.app_jsonl("refused.jsonl")
+        prefs = self.adb("exec-out", "run-as", PKG, "cat", "shared_prefs/lab.xml", timeout=30)[1]
+        kept = "localhost:8765" in prefs and "198.51.100.7" not in prefs
+        tried = not self.app_file("net-check.json")
+        self.check("Security: the app refuses a report server or network target that is not on this phone",
+                   "PASS" if len(refused) == 2 and kept and tried else "FAIL",
+                   {"refusals_logged_by_the_app": [{"what": x.get("what"), "value": x.get("value")} for x in refused],
+                    "saved_server_still_the_lab": kept, "no_network_check_was_started": tried,
+                    "note": "sent as intent extras, the same way another app on the phone could"}, row="Security")
 
     def ui(self):
         with self.lab.ui_slots:
@@ -782,9 +795,10 @@ class Device:
             code, out = self.sh("printf '%s\\n' | /data/local/tmp/touchplay %s %s" % ("\\n".join(pts), e, 60 if dev["pressure"] else -1),
                                 timeout=60 + int(t / 1000))
             if code == 0:
-                m = re.search(r"timing samples=(\d+) late_max_us=(-?\d+) gap_excess_max_us=(-?\d+) last_move_to_up_us=(-?\d+)", out or "")
+                m = re.search(r"timing samples=(\d+) late_max_us=(-?\d+) gap_excess_max_us=(-?\d+) last_move_to_up_us=(-?\d+)(?: rt=(\d) samples_after_gap=(\d+))?", out or "")
                 self.last_writer = ({"samples": int(m.group(1)), "late_max_ms": int(m.group(2)) / 1000, "gap_excess_max_ms": int(m.group(3)) / 1000,
-                                     "last_move_to_up_ms": int(m.group(4)) / 1000} if m else None)
+                                     "last_move_to_up_ms": int(m.group(4)) / 1000, "real_time_priority": m.group(5) == "1",
+                                     "samples_after_largest_gap": int(m.group(6)) if m.group(6) else None} if m else None)
                 return
             self.data["driver_writer"]["touchplay_error"] = out[-300:]
         self.data.setdefault("driver_writer", {})["sendevent"] = self.data.get("driver_writer", {}).get("sendevent", 0) + 1
@@ -1122,8 +1136,92 @@ class Device:
                        "PASS" if "lat" in geo else "FAIL", {"prompts": answered, "result": geo,
                        "note": "location is the emulator's set position, not a real place"}, row=R)
             self.data["compat"] = out
+            self.protection(js, go, text)
         finally:
             http(base, None, method="DELETE", timeout=60)
+
+    def protection(self, js, go, text):
+        """How the lab behaves when a website says "slow down", "sign in", "prove you are a person" or "not allowed".
+        Everything here is the lab's own test site imitating those mechanisms; no real website's protection is touched.
+        The rule the lab follows is simple and is the thing under test: read robots.txt first, wait as long as asked, and STOP at a
+        human check, a firewall block or a sign-in wall. It never tries to get past one. A stop is reported as a stop."""
+        R, k = "Protection mechanisms", "%s-%d" % (self.p["id"], time.time())
+        def xhr(path):
+            return js("""var x = new XMLHttpRequest(); try { x.open('GET', arguments[0], false); x.send(); } catch (e) { return {error: String(e)}; }
+                         return {status: x.status, retry_after: x.getResponseHeader('Retry-After'), body: (x.responseText || '').slice(0, 4000)};""", [path]) or {}
+        def state():
+            try: return json.loads(xhr("/protect/state?k=" + k).get("body") or "{}")
+            except ValueError: return {}
+        go("/health")
+        ua = js("return navigator.userAgent")
+        # 1. robots.txt: read it, and keep away from what it disallows
+        robots = xhr("/robots.txt")
+        disallowed = [l.split(":", 1)[1].strip() for l in (robots.get("body") or "").splitlines() if l.lower().startswith("disallow:")]
+        plan = ["/page2", "/protect/private?k=" + k]
+        visited, skipped = [], []
+        for path in plan:
+            if any(d and path.startswith(d) for d in disallowed):
+                skipped.append(path)
+            else:
+                go(path); visited.append(path)
+        st = state()
+        self.check("Protection: robots.txt is read first and a disallowed page is not opened",
+                   "PASS" if robots.get("status") == 200 and skipped == [plan[1]] and st.get("private_hits") == 0 else "FAIL",
+                   {"robots_disallow": disallowed, "visited": visited, "skipped": skipped, "server_counted_visits_to_private_page": st.get("private_hits")}, row=R)
+        # 2. rate limit: on "429 Too Many Requests", wait the time the server asks for, then try once
+        go("/health")
+        first, second = xhr("/protect/ratelimit?k=" + k), xhr("/protect/ratelimit?k=" + k)
+        waited = None
+        third = {}
+        if second.get("status") == 429:
+            try: waited = float(second.get("retry_after") or 0) + 0.5
+            except ValueError: waited = 10.0
+            time.sleep(min(waited, 30))
+            third = xhr("/protect/ratelimit?k=" + k)
+        st = state()
+        self.check("Protection: after 'too many requests' the lab waits the time the server asks, with no early retry",
+                   "PASS" if first.get("status") == 200 and second.get("status") == 429 and third.get("status") == 200
+                             and st.get("ratelimit_early_retries") == 0 else "FAIL",
+                   {"statuses": [first.get("status"), second.get("status"), third.get("status")], "server_asked_wait_s": second.get("retry_after"),
+                    "lab_waited_s": waited, "server_counted_early_retries": st.get("ratelimit_early_retries")}, row=R)
+        # 3. human check: recognise it and stop. The lab does not tick, submit or work around it.
+        go("/protect/captcha?k=" + k)
+        seen = js("var f = document.querySelector('[data-challenge]'); return f ? f.getAttribute('data-challenge') : null")
+        self.screenshot("human-check")
+        go("/health")
+        st = state()
+        self.check("Protection: at a human-check page the lab stops and does not attempt it (the page stays blocked)",
+                   "PASS" if seen and (st.get("captcha_views") or 0) >= 1 and st.get("captcha_solve_attempts") == 0 else "FAIL",
+                   {"challenge_seen": seen, "outcome_for_the_lab": "BLOCKED: stopped at the human check, as intended",
+                    "server_counted_views": st.get("captcha_views"), "server_counted_solve_attempts": st.get("captcha_solve_attempts"),
+                    "note": "PASS here means the lab stopped. It does not mean the lab can pass a human check; it cannot and does not try."}, row=R)
+        # 4. firewall block: one request, no retry, and the same honest browser name as everywhere else
+        go("/health")
+        blocked = xhr("/protect/waf?k=" + k)
+        time.sleep(2)
+        st = state()
+        reqs = st.get("waf_requests") or []
+        self.check("Protection: after a firewall block (403) the lab does not retry or change how it identifies itself",
+                   "PASS" if blocked.get("status") == 403 and len(reqs) == 1 and reqs[0] == ua else "FAIL",
+                   {"status": blocked.get("status"), "requests_the_server_saw": len(reqs), "browser_name_sent": reqs[:2], "browser_name_in_page": ua,
+                    "outcome_for_the_lab": "BLOCKED: stopped at the firewall page, as intended"}, row=R)
+        # 5. sign-in wall: a members page sends a signed-out visitor to sign-in; the lab does not look for another way in
+        go("/protect/login-wall")
+        landed = js("return location.pathname")
+        self.check("Protection: a members-only page sends the signed-out lab to the sign-in page, and it stays out",
+                   "PASS" if landed == "/login" else "FAIL", {"landed_on": landed}, row=R)
+        # 6. bad network: a slow reply still completes; a dropped connection is an error the page survives
+        go("/health")
+        t0 = time.time()
+        slow = xhr("/protect/slow?ms=3000")
+        slow_s = round(time.time() - t0, 1)
+        dropped = xhr("/protect/drop")
+        after = xhr("/health")
+        self.check("Protection: a slow reply completes and a dropped connection is reported as an error, not hidden",
+                   "PASS" if slow.get("status") == 200 and slow_s >= 2.5 and (dropped.get("error") or dropped.get("status") == 0)
+                             and after.get("status") == 200 else "FAIL",
+                   {"slow_reply": {"status": slow.get("status"), "seconds": slow_s}, "dropped_connection": dropped, "site_still_answers": after.get("status")}, row=R)
+        self.data["protection"] = {"state": state(), "user_agent": ua}
 
     @contextlib.contextmanager
     def no_keyboard(self):
