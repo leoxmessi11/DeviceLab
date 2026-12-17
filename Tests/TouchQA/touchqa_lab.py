@@ -62,6 +62,7 @@ def plan(seed, profile_id, human_swipes):
     rnd = random.Random(seed)
     order = SHUFFLED[:]
     rnd.shuffle(order)
+    order.append("flingstudy")   # fixed place: a measurement of many flings, not part of the shuffled tasks
     order.append("rotate")   # last: the page reflows when the screen turns
     cfg = DEVICE_CONFIG.get(profile_id, {"font_scale": 1.0, "long_press_timeout": 500})
     P = {"seed": seed, "order": order, "config": cfg}
@@ -126,6 +127,13 @@ def plan(seed, profile_id, human_swipes):
         q["source"] = "os-input/driver (two fingers)"
     rnd.shuffle(pinches)
     P["pinch"] = {"gestures": pinches}
+    # fling study: 10 flings by each input source, alternately up and down so the list never reaches an end.
+    # Drawn last, so every other task's plan is the same as before this study existed.
+    st = []
+    for k in range(20):
+        st.append({"kind": "fling", "dist": round(rnd.uniform(.3, .45), 3), "ms": rnd.randint(60, 140), "dir": 1 if k % 2 == 0 else -1,
+                   "source": "os-input/adb" if (k // 2) % 2 == 0 else "os-input/driver"})
+    P["flingstudy"] = {"gestures": st, "wait_s": 2.6}
     P["hash"] = hashlib.sha256(json.dumps({k: v for k, v in P.items() if k != "seed"}, sort_keys=True, default=str).encode()).hexdigest()[:16]
     return P
 
@@ -253,7 +261,7 @@ class TouchQA:
 
     def stroke(self, css_path, source, what):
         """css_path [(t_ms, x, y)]."""
-        self.log.append({"at": round(time.time(), 3), "what": what, "from": [round(css_path[0][1], 1), round(css_path[0][2], 1)],
+        self.log.append({"at": round(time.time(), 3), "task": getattr(self, "cur_task", None), "what": what, "from": [round(css_path[0][1], 1), round(css_path[0][2], 1)],
                          "to": [round(css_path[-1][1], 1), round(css_path[-1][2], 1)], "ms": css_path[-1][0], "source": source})
         if source == "os-input/adb":
             a, b = self.to_screen(*css_path[0][1:]), self.to_screen(*css_path[-1][1:])
@@ -263,7 +271,10 @@ class TouchQA:
             for t, x, y in css_path:
                 sx, sy = self.to_screen(x, y)
                 pts.append((sx, sy, max(0.0, t - prev))); prev = t
+            self.d.last_writer = None
             self.d.driver_stroke(self.dev, pts)
+            if getattr(self.d, "last_writer", None):
+                self.log[-1]["writer"] = self.d.last_writer     # how late the timed writer really was (its own clock)
 
     # -- tasks
     def t_targets(self, p, lay):
@@ -286,7 +297,9 @@ class TouchQA:
             y0, y1 = (y + h * .8, y + h * .8 - d) if g["dir"] > 0 else (y + h * .2, y + h * .2 + d)
             n = max(2, int(g["ms"] / 8)) if g["source"] == "os-input/driver" else 1
             self.stroke([(g["ms"] * k / n, x + w / 2, y0 + (y1 - y0) * k / n) for k in range(n + 1)], g["source"], "%s %d px in %d ms" % (g["kind"], d, g["ms"]))
-            time.sleep(3.5)   # flings on these emulators stop about 1.3 s after release (run 49021262704)
+            time.sleep(p.get("wait_s", 3.5))   # flings on these emulators stop about 1.3 s after release (run 49021262704)
+
+    t_flingstudy = t_fling
 
     def t_hswipe(self, p, lay):
         x, y, w, h = lay["rects"]["strip"]
@@ -432,6 +445,7 @@ class TouchQA:
         timings, layouts = {}, {}
         for task in self.P["order"]:
             t0 = time.time()
+            self.cur_task = task
             if task == "typing":
                 # the on-screen keyboard is turned off before the box gets focus, so no keyboard comes and goes mid-test
                 with self.d.no_keyboard():
@@ -489,6 +503,60 @@ def pair_by_time(sent_ms, seen_ms, tol=700):
             if n > best[1] or (n == best[1] and err < best[2]):
                 best = (res, n, err)
     return best[0]
+
+
+def fling_study(out, r, gl):
+    """Many flings by both input sources, with the raw touch events Chrome received for each. A measurement of how
+    often a fling carries on, and of what differs when one does not. Rule (set before the first run): PASS when
+    every fling moved the list more than 1.5 times the finger's distance."""
+    sc, t0, gs, tch = r.get("scroll", []), r["t0"], r["gestures"], r.get("touches", [])
+    listh = out.get("list_h_css") or 0
+    log = [e for e in out.get("sent", []) if e.get("task") == "flingstudy"]
+    pair = pair_by_time([e["at"] * 1000 for e in log], [g["t0"] for g in gs]) if len(log) == len(gl) else list(range(len(gl)))
+    smax = r.get("scrollMax") or 0
+    rows = []
+    for k, g in enumerate(gl):
+        finger = g["dist"] * listh
+        row = {"n": k + 1, "source": g["source"], "dir": g["dir"], "finger_ms": g["ms"], "finger_css": round(finger, 1)}
+        if k < len(log) and log[k].get("writer"):
+            row["writer"] = log[k]["writer"]
+        j = pair[k] if k < len(pair) else None
+        if j is None or j >= len(gs):
+            row.update({"momentum": False, "why": "the page saw no touch for this gesture"}); rows.append(row); continue
+        start = gs[j]["t0"] - t0
+        nxt = gs[j + 1]["t0"] - t0 if j + 1 < len(gs) else (sc[-1][0] if sc else start)
+        seg = [x for x in sc if start - 20 <= x[0] < nxt]
+        if len(seg) < 3:
+            row.update({"momentum": False, "why": "no scroll recorded"}); rows.append(row); continue
+        moved = abs(seg[-1][1] - seg[0][1])
+        row["moved_total_css"] = round(moved, 1)
+        row["ratio"] = round(moved / finger, 2) if finger else None
+        row["hit_end_of_list"] = bool(smax and (seg[-1][1] <= 1 or seg[-1][1] >= smax - 1))
+        row["momentum"] = bool(finger and moved > 1.5 * finger)
+        fr = [x for x in sc if start - 50 <= x[0] <= start + g["ms"] + 300]
+        row["longest_frame_near_touch_ms"] = round(max([b[0] - a[0] for a, b in zip(fr, fr[1:])] or [0]), 1)
+        # what Chrome received: the touch events' own times (from Android), and when the page got them
+        tt = [x for x in tch if start - 30 <= x[1] < nxt]
+        mv = [x for x in tt if x[0] in ("s", "m")]
+        end = [x for x in tt if x[0] in ("e", "c")]
+        if mv and end:
+            e = end[-1]
+            last = [x for x in mv if e[1] - x[1] <= 100]
+            row["touch"] = {"events": len(tt), "moves": len(mv) - 1, "ended_by": "touchend" if e[0] == "e" else "touchcancel",
+                            "contact_ms": round(e[1] - mv[0][1], 1), "travel_css": round(abs(mv[-1][2] - mv[0][2]), 1),
+                            "last_move_to_end_ms": round(e[1] - mv[-1][1], 1),
+                            "speed_last_100ms_css_per_ms": round(abs(last[-1][2] - last[0][2]) / (last[-1][1] - last[0][1]), 2) if len(last) > 1 and last[-1][1] > last[0][1] else None,
+                            "largest_gap_between_moves_ms": round(max([b[1] - a[1] for a, b in zip(mv, mv[1:])] or [0]), 1),
+                            "largest_delivery_delay_ms": round(max(x[3] - x[1] for x in tt), 1)}
+        rows.append(row)
+    by = {}
+    for row in rows:
+        b = by.setdefault(row["source"], [0, 0]); b[1] += 1; b[0] += bool(row.get("momentum"))
+    good = len(rows) == len(gl) and all(x.get("momentum") for x in rows)
+    return ("Fling study: 20 flings (10 by each input source, up and down); each must carry on after the finger lifts",
+            "PASS" if good else "PARTIAL",
+            {"carried_on_by_source": {k: "%d of %d" % tuple(v) for k, v in by.items()}, "flings": rows,
+             "rule": "PASS when every fling moves the list more than 1.5 times the finger's distance. The touch fields are measurements, not graded."})
 
 
 def judge(out):
@@ -563,7 +631,7 @@ def judge(out):
             return interp([(a, b, 0) for a, b in sc], t)[0] if sc else 0
         # pair each planned gesture with the page's touch by time, not by list position: if the page misses one touch,
         # position pairing shifts every later pair (run 49153552552, vivo)
-        sent = [e["at"] * 1000 for e in out.get("sent", []) if e.get("what", "").startswith(("fling ", "drag "))]
+        sent = [e["at"] * 1000 for e in out.get("sent", []) if e.get("task", "fling") == "fling" and e.get("what", "").startswith(("fling ", "drag "))]
         pair = pair_by_time(sent, [g["t0"] for g in gs]) if len(sent) == len(gl) else list(range(len(gl)))
         rows = []
         for k, g in enumerate(gl):
@@ -637,6 +705,10 @@ def judge(out):
     if r:
         checks.append(("Navigation: two levels forward, then Android's back key twice",
                        "PASS" if r.get("views") == P["nav"]["expect"] else "FAIL", {"expected_levels": P["nav"]["expect"], "levels_seen": r.get("views")}))
+
+    r = R.get("flingstudy")
+    if r and P.get("flingstudy"):
+        checks.append(fling_study(out, r, P["flingstudy"]["gestures"]))
 
     r = R.get("pinch")
     if r:

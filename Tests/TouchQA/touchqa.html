@@ -115,9 +115,22 @@ T.longpress = () => () => ({lp: rect($('lp'))});
 T.fling = () => {
   const l = $('list');
   if (!l.children.length) for (let k = 1; k <= 300; k++) { const d = document.createElement('div'); d.textContent = 'Row ' + k; l.appendChild(d); }
-  l.scrollTop = 0; cur.scroll = [];
+  l.scrollTop = 0; cur.scroll = []; cur.touches = [];
+  // raw touch events keep arriving while Chrome scrolls (pointer events are cancelled then). Each row: kind, the event's
+  // own time, y, and when the page received it. Used to see what Chrome's fling detection had to work with.
+  if (!l.dataset.rec) { l.dataset.rec = 1;
+    for (const k of ['touchstart', 'touchmove', 'touchend', 'touchcancel']) l.addEventListener(k, e => {
+      if (!cur || !cur.touches) return;
+      const t = e.changedTouches[0];
+      cur.touches.push([k[5], r1(e.timeStamp - cur.t0), r1(t.clientY), r1(now() - cur.t0)]);
+    }, {passive: true}); }
   cur.onFrame = ts => cur.scroll.push([r1(ts - cur.t0), r1(l.scrollTop)]);
   return () => ({list: rect(l)});
+};
+T.flingstudy = p => {   // same list, started in the middle so flings in either direction have room
+  const f = T.fling(p); const l = $('list');
+  cur.scrollMax = l.scrollHeight - l.clientHeight; l.scrollTop = Math.round(cur.scrollMax / 2);
+  return f;
 };
 T.hswipe = () => {
   const st = $('strip'), inn = st.querySelector('.in');
@@ -184,7 +197,7 @@ function finish() {
   const c = cur; cur = null;
   onresize = null; onhashchange = null;
   const out = {n: c.n, task: c.task, t0: r1(c.t0), params: c.params, gestures: c.gestures, frames: c.frames, latency: c.latency, duration: r1(now() - c.t0)};
-  for (const k of ['clicks', 'scroll', 'pages', 'keys', 'keydowns', 'views', 'orient', 'count', 'pinches', 'frameTimes']) if (c[k] !== undefined) out[k] = c[k];
+  for (const k of ['clicks', 'scroll', 'pages', 'keys', 'keydowns', 'views', 'orient', 'count', 'pinches', 'frameTimes', 'touches', 'scrollMax']) if (c[k] !== undefined) out[k] = c[k];
   if (c.task === 'typing') out.value = $('box').value;
   S.results.push(out);
   return tell('result', out);
@@ -195,7 +208,7 @@ async function run(cmd) {
     await fetch('/touchqa/save?d=' + encodeURIComponent(DEV), {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify(S)}).catch(() => {});
     tell('saved', {results: S.results.length}); return;
   }
-  document.querySelectorAll('.v').forEach(v => v.classList.toggle('on', v.id === cmd.task));
+  document.querySelectorAll('.v').forEach(v => v.classList.toggle('on', v.id === (cmd.task === 'flingstudy' ? 'fling' : cmd.task)));
   cur = {n: cmd.n, task: cmd.task, params: cmd.params || {}, t0: now(), gestures: [], frames: [], latency: []};
   const layout = T[cmd.task](cur.params);
   await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));

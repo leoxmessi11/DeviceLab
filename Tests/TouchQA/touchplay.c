@@ -43,6 +43,7 @@ int main(int argc, char **argv) {
     else while (n < 100000 && scanf("%lf %d %d", &t[n], &x[n], &y[n]) == 3) n++;
     if (n < 1) { fprintf(stderr, "no points\n"); return 1; }
     struct timespec start, at;
+    long long late_max = 0, gap_excess = 0, prev_act = 0;
     clock_gettime(CLOCK_MONOTONIC, &start);
     for (int k = 0; k < n; k++) {
         long long ns = (long long)(t[k] * 1e6);
@@ -67,10 +68,20 @@ int main(int argc, char **argv) {
             ev(EV_ABS, ABS_MT_POSITION_X, x[k]); ev(EV_ABS, ABS_MT_POSITION_Y, y[k]); ev(EV_SYN, SYN_REPORT, 0);
         }
         flush();
+        /* how late this sample really went out, for the lab's records (it does not change what is written) */
+        struct timespec nowt; clock_gettime(CLOCK_MONOTONIC, &nowt);
+        long long act = (nowt.tv_sec - start.tv_sec) * 1000000LL + (nowt.tv_nsec - start.tv_nsec) / 1000;
+        long long late = act - (long long)(t[k] * 1000);
+        if (late > late_max) late_max = late;
+        if (k > 0) { long long ex = (act - prev_act) - (long long)((t[k] - t[k - 1]) * 1000); if (ex > gap_excess) gap_excess = ex; }
+        prev_act = act;
     }
     if (two) { ev(EV_ABS, ABS_MT_SLOT, 1); ev(EV_ABS, ABS_MT_TRACKING_ID, -1); ev(EV_ABS, ABS_MT_SLOT, 0); }
     ev(EV_ABS, ABS_MT_TRACKING_ID, -1); ev(EV_KEY, BTN_TOUCH, 0); ev(EV_SYN, SYN_REPORT, 0);
     flush();
+    { struct timespec nowt; clock_gettime(CLOCK_MONOTONIC, &nowt);
+      long long act = (nowt.tv_sec - start.tv_sec) * 1000000LL + (nowt.tv_nsec - start.tv_nsec) / 1000;
+      printf("timing samples=%d late_max_us=%lld gap_excess_max_us=%lld last_move_to_up_us=%lld\n", n, late_max, gap_excess, act - prev_act); }
     close(fd);
     return 0;
 }

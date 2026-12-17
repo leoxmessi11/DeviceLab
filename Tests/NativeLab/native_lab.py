@@ -782,6 +782,9 @@ class Device:
             code, out = self.sh("printf '%s\\n' | /data/local/tmp/touchplay %s %s" % ("\\n".join(pts), e, 60 if dev["pressure"] else -1),
                                 timeout=60 + int(t / 1000))
             if code == 0:
+                m = re.search(r"timing samples=(\d+) late_max_us=(-?\d+) gap_excess_max_us=(-?\d+) last_move_to_up_us=(-?\d+)", out or "")
+                self.last_writer = ({"samples": int(m.group(1)), "late_max_ms": int(m.group(2)) / 1000, "gap_excess_max_ms": int(m.group(3)) / 1000,
+                                     "last_move_to_up_ms": int(m.group(4)) / 1000} if m else None)
                 return
             self.data["driver_writer"]["touchplay_error"] = out[-300:]
         self.data.setdefault("driver_writer", {})["sendevent"] = self.data.get("driver_writer", {}).get("sendevent", 0) + 1
