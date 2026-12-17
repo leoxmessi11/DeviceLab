@@ -57,8 +57,10 @@ COMPAT_LONG = """<h1>Long page</h1><p id=pos>0</p><button id=tapme style="font-s
 <script>
 addEventListener('scroll', () => { document.getElementById('pos').textContent = Math.round(scrollY); }, {passive: true});
 window.__taps = [];
-document.getElementById('tapme').addEventListener('pointerdown', e => { const t = e.timeStamp;
-  requestAnimationFrame(() => requestAnimationFrame(() => { const ms = performance.now() - t; window.__taps.push({type: e.pointerType, trusted: e.isTrusted, toFrameMs: Math.round(ms)});
+document.getElementById('tapme').addEventListener('pointerdown', e => { const t = performance.now(), stamp = e.timeStamp;
+  // timed from when the page receives the touch: the event's own timeStamp is not on the page's clock for touches
+  // injected by ChromeDriver (runs up to 50144650395 read -100,000,000 s, later +4 to 6 s, from it)
+  requestAnimationFrame(() => requestAnimationFrame(() => { const now = performance.now(), ms = now - t; window.__taps.push({type: e.pointerType, trusted: e.isTrusted, toFrameMs: Math.round(ms), fromEventStampMs: Math.round(now - stamp)});
     document.getElementById('lat').textContent = 'input to frame: ' + Math.round(ms) + ' ms'; })); });
 </script>"""
 

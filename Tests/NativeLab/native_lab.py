@@ -1080,8 +1080,11 @@ class Device:
             self.check("Compatibility: a touch swipe scrolls the page", "PASS" if scrolled > 50 else "FAIL", {"scrollY_after_swipe": scrolled}, row=R)
             lat = [t.get("toFrameMs") for t in taps]
             self.check("Compatibility: touch responsiveness (time from touch to the next drawn frame)",
-                       "PASS" if len(lat) == 3 and max(lat) < 500 else ("PARTIAL" if lat else "FAIL"),
-                       {"input_to_frame_ms": lat, "note": "measured inside the page from the touch's own timestamp to two animation frames later; emulator, no GPU"}, row=R)
+                       "PASS" if len(lat) == 3 and all(isinstance(x, (int, float)) and 0 <= x < 500 for x in lat) else ("PARTIAL" if lat else "FAIL"),
+                       {"input_to_frame_ms": lat, "from_event_timestamp_ms": [t.get("fromEventStampMs") for t in taps],
+                        "note": "measured inside the page from when it received the touch to two animation frames later; emulator, no GPU. "
+                                "The event's own timestamp is reported but not used: ChromeDriver's touches carry a stamp that is not on the page's clock. "
+                                "A negative or missing value can never pass."}, row=R)
             # media playback
             go("/compat/video")
             t0 = time.time()

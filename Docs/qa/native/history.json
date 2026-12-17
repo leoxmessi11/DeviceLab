@@ -234,5 +234,16 @@
   },
   "what_happened": "Two-finger gestures passed on all five (turn within 0.1 degrees, scale within 0.1%). Typing first time, path fidelity (mean at most 0.28 px) and no stalls on all five. Samsung scrolling PARTIAL: one driver fling moved 958 px and stopped, but its measured speed per 100 ms went up and down (172, 112, 181, 51, 124 ...), so only 67% of steps were slower than the one before (rule: 70%). Detector 20/20; human dataset unchanged.",
   "fix": "None: the uneven speed comes from reading scroll position on the page's main thread (an open finding), and the rule stays as written."
+ },
+ {
+  "run": "50144650395",
+  "result": "success",
+  "totals": {
+   "PASS": 307,
+   "PARTIAL": 8,
+   "NOT TESTED": 5
+  },
+  "what_happened": "Re-run four days later with no test code changed. Compatibility 'touch responsiveness' PARTIAL on all five: 3.8 to 6.0 s. Looking at the saved earlier results showed this check never measured properly: its earlier PASS values were about -100,000,000,000 ms, which passed the 'under 500 ms' rule only because they were negative. The page took the start time from the touch event's own timestamp, which is not on the page's clock for ChromeDriver's touches. Touch QA scrolling PARTIAL on three phones: two flings whose measured speed went up and down (67% slowing, rule 70%), and one vivo driver fling that Chrome took as a drag (moved 267 px for a 275 px finger). Everything else passed; detector 20/20.",
+  "fix": "The page now times from when it receives the touch, and reports the event-stamp value next to it. The judge accepts only values from 0 to under 500 ms. Correction: every earlier PASS of 'Compatibility: touch responsiveness' (all runs since that check was added) was a false PASS from this bug. Touch QA's own latency check was never affected: it always used the page's clock."
  }
 ]
