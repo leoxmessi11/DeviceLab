@@ -245,5 +245,16 @@
   },
   "what_happened": "Re-run four days later with no test code changed. Compatibility 'touch responsiveness' PARTIAL on all five: 3.8 to 6.0 s. Looking at the saved earlier results showed this check never measured properly: its earlier PASS values were about -100,000,000,000 ms, which passed the 'under 500 ms' rule only because they were negative. The page took the start time from the touch event's own timestamp, which is not on the page's clock for ChromeDriver's touches. Touch QA scrolling PARTIAL on three phones: two flings whose measured speed went up and down (67% slowing, rule 70%), and one vivo driver fling that Chrome took as a drag (moved 267 px for a 275 px finger). Everything else passed; detector 20/20.",
   "fix": "The page now times from when it receives the touch, and reports the event-stamp value next to it. The judge accepts only values from 0 to under 500 ms. Correction: every earlier PASS of 'Compatibility: touch responsiveness' (all runs since that check was added) was a false PASS from this bug. Touch QA's own latency check was never affected: it always used the page's clock."
+ },
+ {
+  "run": "50148898345",
+  "result": "success",
+  "totals": {
+   "PASS": 314,
+   "PARTIAL": 1,
+   "NOT TESTED": 5
+  },
+  "what_happened": "Compatibility touch responsiveness now measured on the page's clock: 32 to 33 ms on all five (PASS). The event-stamp value, reported next to it, was 3.9 to 5.9 s, which confirms the stamp is not usable. Touch QA: everything passed except one Xiaomi fling from Android's input command that Chrome took as a plain drag (list moved 272 px for a 282 px finger, no momentum). Two-finger gestures, typing, path fidelity passed on all five. Detector 20/20; human dataset unchanged.",
+  "fix": "None: flings from Android's input command are sometimes taken as drags by Chrome (an open finding)."
  }
 ]

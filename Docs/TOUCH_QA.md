@@ -174,6 +174,20 @@ Every run, the behaviour detector still classified all 20 research sessions as w
    - the makers' own Android versions and browsers
 4. **Not implemented, and why:** using the comparison to tune generated input toward human statistics, or any loop that lowers the difference to people. That would make automation harder to tell from a person, which is what fake accounts and fake engagement depend on. The plans use fixed formulas, and nothing reads `compare.py`'s output.
 
+## Re-run four days later (runs 50144650395 and 50148898345)
+
+No Touch QA code changed between these and run 7.
+
+- **Touch QA:** taps, holds, sideways swipes, typing, navigation, rotation, two-finger gestures, path fidelity, repeatability, smoothness and latency passed on all five phones in both runs. No stalls.
+- **Scrolling is the one check that still varies from run to run:** PARTIAL on 3 phones in the first run and on 1 phone in the second. The cases:
+  - two flings whose measured speed went up and down (67% of steps slowing; the rule needs 70%)
+  - one driver fling (vivo) and one input-command fling (Xiaomi) that Chrome took as a plain drag, with no momentum
+- **Found outside Touch QA:** the compatibility step's "touch responsiveness" check had never measured properly.
+  - It timed from the touch event's own timestamp, which is not on the page's clock for ChromeDriver's touches.
+  - Earlier runs read about -100,000,000 s and passed its "under 500 ms" rule only because the number was negative. Those PASS results were false.
+  - It now times from when the page receives the touch (32 to 33 ms on all five) and accepts only 0 to under 500 ms.
+  - Touch QA's own latency check always used the page's clock and was not affected.
+
 ## What needs a person
 
 These cannot be done by the lab, and they stay NOT TESTED until a person does them.
