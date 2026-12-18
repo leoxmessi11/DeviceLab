@@ -1,0 +1,157 @@
+{
+ "what_this_is": "Each platform's public robots.txt, fetched once. No other page was requested and no phone was used. This is NOT a test of the lab against these platforms; those remain NOT TESTED.",
+ "user_agent_sent": "DeviceLab-audit/1.0 (reads robots.txt only; test lab; no other pages requested)",
+ "fetched_at": "2026-12-18T00:56:32Z",
+ "platforms": {
+  "YouTube": {
+   "url": "https://www.youtube.com/robots.txt",
+   "status": 200,
+   "bytes": 792,
+   "sha256": "96f8640ca357626e7d9a894057fef8b5746eb838c29ed68fc176af58c9348c6f",
+   "named_user_agents": 2,
+   "for_any_other_robot": {
+    "disallow_everything": false,
+    "disallow_rules": 21,
+    "allow_rules": 0,
+    "first_disallows": [
+     "/api/",
+     "/channel_picker",
+     "/comment",
+     "/feeds/videos.xml",
+     "/file_download",
+     "/get_video",
+     "/get_video_info",
+     "/get_midroll_info",
+     "/live_chat",
+     "/login",
+     "/qr",
+     "/results"
+    ]
+   },
+   "mentions_terms_or_permission": true
+  },
+  "Google": {
+   "url": "https://www.google.com/robots.txt",
+   "status": 200,
+   "bytes": 12526,
+   "sha256": "7c4296648e493c8d559002f03311bf44c2426ca6d5f056c53c629093e3f404f5",
+   "named_user_agents": 48,
+   "for_any_other_robot": {
+    "disallow_everything": false,
+    "disallow_rules": 171,
+    "allow_rules": 65,
+    "first_disallows": [
+     "/search",
+     "/sdch",
+     "/groups",
+     "/index.html?",
+     "/?",
+     "/goto?",
+     "/?hl=*&",
+     "/?hl=*&*&gws_rd=ssl",
+     "/imgres",
+     "/u/",
+     "/setprefs",
+     "/m?"
+    ]
+   },
+   "mentions_terms_or_permission": true
+  },
+  "Instagram": {
+   "url": "https://www.instagram.com/robots.txt",
+   "status": 200,
+   "bytes": 6559,
+   "sha256": "1652431013e0c4d7fb26953eb5215228eab6c7ad1d75a451ff16cf0c9abd9c9d",
+   "named_user_agents": 37,
+   "for_any_other_robot": {
+    "disallow_everything": true,
+    "disallow_rules": 1,
+    "allow_rules": 0,
+    "first_disallows": [
+     "/"
+    ]
+   },
+   "mentions_terms_or_permission": true
+  },
+  "TikTok": {
+   "url": "https://www.tiktok.com/robots.txt",
+   "status": 503
+  },
+  "Facebook": {
+   "url": "https://www.facebook.com/robots.txt",
+   "status": 200,
+   "bytes": 85607,
+   "sha256": "c4ca6b685976161e734e95dec6c3bf1d0762ed15423971edd3468586985fd9b0",
+   "named_user_agents": 52,
+   "for_any_other_robot": {
+    "disallow_everything": true,
+    "disallow_rules": 1,
+    "allow_rules": 0,
+    "first_disallows": [
+     "/"
+    ]
+   },
+   "mentions_terms_or_permission": true
+  },
+  "Reddit": {
+   "url": "https://www.reddit.com/robots.txt",
+   "status": 200,
+   "bytes": 538,
+   "sha256": "41aea42110242175c7b4247f222fa95ac6caee62044af686b684785832781857",
+   "named_user_agents": 1,
+   "for_any_other_robot": {
+    "disallow_everything": true,
+    "disallow_rules": 1,
+    "allow_rules": 0,
+    "first_disallows": [
+     "/"
+    ]
+   },
+   "mentions_terms_or_permission": false
+  },
+  "X": {
+   "url": "https://x.com/robots.txt",
+   "status": 200,
+   "bytes": 3082,
+   "sha256": "8307d26fa8e8042778d1c5e70f9034319685586978d2996e7d2863d43850883f",
+   "named_user_agents": 13,
+   "for_any_other_robot": {
+    "disallow_everything": true,
+    "disallow_rules": 2,
+    "allow_rules": 0,
+    "first_disallows": [
+     "/",
+     "/i/u"
+    ]
+   },
+   "mentions_terms_or_permission": false
+  },
+  "Beehiiv": {
+   "url": "https://www.beehiiv.com/robots.txt",
+   "status": 200,
+   "bytes": 7841,
+   "sha256": "f685516ca765aec7224b97b36bfe723a69fd8db2554619650fbc03a918d7c6d9",
+   "named_user_agents": 4,
+   "for_any_other_robot": {
+    "disallow_everything": false,
+    "disallow_rules": 39,
+    "allow_rules": 2,
+    "first_disallows": [
+     "/ads-exclusion",
+     "/linkedinpremium",
+     "/amazoncreatorstars",
+     "/founder-offer",
+     "/application/%5Bapplication_name%5D",
+     "/application/%5Bapplication_name%5D/",
+     "/buyers-guide/%5Bslug%5D",
+     "/buyers-guide/%5Bslug%5D/",
+     "/case-studies/%5Bslug%5D",
+     "/case-studies/%5Bslug%5D/",
+     "/experts/%5Bslug%5D",
+     "/experts/%5Bslug%5D/"
+    ]
+   },
+   "mentions_terms_or_permission": false
+  }
+ }
+}

@@ -1,0 +1,19 @@
+test_firewall_page_refuses_and_records_who_asked (__main__.ProtectionPages.test_firewall_page_refuses_and_records_who_asked) ... ok
+test_human_check_never_lets_a_program_through (__main__.ProtectionPages.test_human_check_never_lets_a_program_through) ... ok
+test_members_page_sends_strangers_to_sign_in (__main__.ProtectionPages.test_members_page_sends_strangers_to_sign_in) ... ok
+test_rate_limit_says_wait_and_counts_early_retries (__main__.ProtectionPages.test_rate_limit_says_wait_and_counts_early_retries) ... ok
+test_robots_names_the_private_page_and_visits_are_counted (__main__.ProtectionPages.test_robots_names_the_private_page_and_visits_are_counted) ... ok
+test_slow_and_dropped_replies (__main__.ProtectionPages.test_slow_and_dropped_replies) ... ok
+test_another_website_cannot_write_through_the_visitors_browser (__main__.Vulnerabilities.test_another_website_cannot_write_through_the_visitors_browser) ... ok
+test_bad_content_length_is_refused_quickly (__main__.Vulnerabilities.test_bad_content_length_is_refused_quickly) ... ok
+test_bind_is_this_machine_only_by_default (__main__.Vulnerabilities.test_bind_is_this_machine_only_by_default) ... ok
+test_redirect_cannot_add_a_header (__main__.Vulnerabilities.test_redirect_cannot_add_a_header) ... ok
+test_saved_file_name_cannot_leave_the_results_folder (__main__.Vulnerabilities.test_saved_file_name_cannot_leave_the_results_folder) ... ok
+test_script_in_the_address_is_not_run_by_the_page (__main__.Vulnerabilities.test_script_in_the_address_is_not_run_by_the_page) ... ok
+test_session_cookie_is_hidden_from_scripts_and_not_sent_cross_site (__main__.Vulnerabilities.test_session_cookie_is_hidden_from_scripts_and_not_sent_cross_site) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 3.812s
+
+OK
+exit 0

@@ -1,0 +1,392 @@
+00:37:35
+Mem:           15701         992        8404          43        6685       14709
+Swap:           7167           0        7167
+ 00:37:35 up 30 min,  0 user,  load average: 1.39, 0.56, 0.21
+[   26.664746] Initializing XFRM netlink socket
+[   26.968107] bridge: filtering via arp/ip/ip6tables is no longer available by default. Update your scripts to load br_netfilter if you need this.
+[ 1826.237398] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:4 across:4472828k SS
+00:37:55
+Mem:           15701        2554        6315          43        7212       13147
+Swap:           7167           0        7167
+ 00:37:55 up 31 min,  0 user,  load average: 1.21, 0.58, 0.22
+[   26.664746] Initializing XFRM netlink socket
+[   26.968107] bridge: filtering via arp/ip/ip6tables is no longer available by default. Update your scripts to load br_netfilter if you need this.
+[ 1826.237398] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:4 across:4472828k SS
+00:38:16
+Mem:           15701        5696        2854          43        7531       10005
+Swap:           7167           0        7167
+ 00:38:16 up 31 min,  0 user,  load average: 2.04, 0.80, 0.30
+[   26.664746] Initializing XFRM netlink socket
+[   26.968107] bridge: filtering via arp/ip/ip6tables is no longer available by default. Update your scripts to load br_netfilter if you need this.
+[ 1826.237398] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:4 across:4472828k SS
+00:38:36
+Mem:           15701        5909        2546          43        7626        9792
+Swap:           7167           0        7167
+ 00:38:36 up 31 min,  0 user,  load average: 3.37, 1.19, 0.44
+[   26.664746] Initializing XFRM netlink socket
+[   26.968107] bridge: filtering via arp/ip/ip6tables is no longer available by default. Update your scripts to load br_netfilter if you need this.
+[ 1826.237398] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:4 across:4472828k SS
+00:38:56
+Mem:           15701        6065        2301          43        7715        9636
+Swap:           7167           0        7167
+ 00:38:56 up 32 min,  0 user,  load average: 3.80, 1.42, 0.53
+[   26.664746] Initializing XFRM netlink socket
+[   26.968107] bridge: filtering via arp/ip/ip6tables is no longer available by default. Update your scripts to load br_netfilter if you need this.
+[ 1826.237398] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:4 across:4472828k SS
+00:39:16
+Mem:           15701        6064        2174          43        7843        9637
+Swap:           7167           0        7167
+ 00:39:16 up 32 min,  0 user,  load average: 4.29, 1.67, 0.63
+[   26.664746] Initializing XFRM netlink socket
+[   26.968107] bridge: filtering via arp/ip/ip6tables is no longer available by default. Update your scripts to load br_netfilter if you need this.
+[ 1826.237398] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:4 across:4472828k SS
+00:39:36
+Mem:           15701        6082        2042          44        7957        9618
+Swap:           7167           0        7167
+ 00:39:36 up 32 min,  0 user,  load average: 4.51, 1.89, 0.73
+[   26.664746] Initializing XFRM netlink socket
+[   26.968107] bridge: filtering via arp/ip/ip6tables is no longer available by default. Update your scripts to load br_netfilter if you need this.
+[ 1826.237398] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:4 across:4472828k SS
+00:39:56
+Mem:           15701        6204        1873          44        8004        9497
+Swap:           7167           0        7167
+ 00:39:56 up 33 min,  0 user,  load average: 3.70, 1.88, 0.75
+[   26.664746] Initializing XFRM netlink socket
+[   26.968107] bridge: filtering via arp/ip/ip6tables is no longer available by default. Update your scripts to load br_netfilter if you need this.
+[ 1826.237398] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:4 across:4472828k SS
+00:40:16
+Mem:           15701        6211        1858          44        8012        9490
+Swap:           7167           0        7167
+ 00:40:16 up 33 min,  0 user,  load average: 3.19, 1.88, 0.77
+[   26.664746] Initializing XFRM netlink socket
+[   26.968107] bridge: filtering via arp/ip/ip6tables is no longer available by default. Update your scripts to load br_netfilter if you need this.
+[ 1826.237398] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:4 across:4472828k SS
+00:40:36
+Mem:           15701        6308        1692          44        8082        9392
+Swap:           7167           0        7167
+ 00:40:36 up 33 min,  0 user,  load average: 2.53, 1.82, 0.78
+[   26.664746] Initializing XFRM netlink socket
+[   26.968107] bridge: filtering via arp/ip/ip6tables is no longer available by default. Update your scripts to load br_netfilter if you need this.
+[ 1826.237398] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:4 across:4472828k SS
+00:40:56
+Mem:           15701        6311        1667          44        8104        9390
+Swap:           7167           0        7167
+ 00:40:56 up 34 min,  0 user,  load average: 2.43, 1.85, 0.81
+[   26.664746] Initializing XFRM netlink socket
+[   26.968107] bridge: filtering via arp/ip/ip6tables is no longer available by default. Update your scripts to load br_netfilter if you need this.
+[ 1826.237398] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:4 across:4472828k SS
+00:41:16
+Mem:           15701        6394        1512          44        8176        9307
+Swap:           7167           0        7167
+ 00:41:16 up 34 min,  0 user,  load average: 1.80, 1.75, 0.80
+[   26.664746] Initializing XFRM netlink socket
+[   26.968107] bridge: filtering via arp/ip/ip6tables is no longer available by default. Update your scripts to load br_netfilter if you need this.
+[ 1826.237398] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:4 across:4472828k SS
+00:41:36
+Mem:           15701        6383        1522          44        8176        9317
+Swap:           7167           0        7167
+ 00:41:36 up 34 min,  0 user,  load average: 1.29, 1.63, 0.78
+[   26.664746] Initializing XFRM netlink socket
+[   26.968107] bridge: filtering via arp/ip/ip6tables is no longer available by default. Update your scripts to load br_netfilter if you need this.
+[ 1826.237398] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:4 across:4472828k SS
+00:41:56
+Mem:           15701        6386        1520          44        8176        9315
+Swap:           7167           0        7167
+ 00:41:56 up 35 min,  0 user,  load average: 0.92, 1.53, 0.76
+[   26.664746] Initializing XFRM netlink socket
+[   26.968107] bridge: filtering via arp/ip/ip6tables is no longer available by default. Update your scripts to load br_netfilter if you need this.
+[ 1826.237398] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:4 across:4472828k SS
+00:42:16
+Mem:           15701        6387        1518          44        8176        9313
+Swap:           7167           0        7167
+ 00:42:16 up 35 min,  0 user,  load average: 0.80, 1.46, 0.76
+[   26.664746] Initializing XFRM netlink socket
+[   26.968107] bridge: filtering via arp/ip/ip6tables is no longer available by default. Update your scripts to load br_netfilter if you need this.
+[ 1826.237398] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:4 across:4472828k SS
+00:42:36
+Mem:           15701        6383        1523          44        8176        9318
+Swap:           7167           0        7167
+ 00:42:36 up 35 min,  0 user,  load average: 0.57, 1.36, 0.74
+[   26.664746] Initializing XFRM netlink socket
+[   26.968107] bridge: filtering via arp/ip/ip6tables is no longer available by default. Update your scripts to load br_netfilter if you need this.
+[ 1826.237398] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:4 across:4472828k SS
+00:42:56
+Mem:           15701        6383        1522          44        8176        9318
+Swap:           7167           0        7167
+ 00:42:56 up 36 min,  0 user,  load average: 0.53, 1.31, 0.73
+[   26.664746] Initializing XFRM netlink socket
+[   26.968107] bridge: filtering via arp/ip/ip6tables is no longer available by default. Update your scripts to load br_netfilter if you need this.
+[ 1826.237398] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:4 across:4472828k SS
+00:43:16
+Mem:           15701        6384        1521          44        8176        9317
+Swap:           7167           0        7167
+ 00:43:16 up 36 min,  0 user,  load average: 0.38, 1.22, 0.72
+[   26.664746] Initializing XFRM netlink socket
+[   26.968107] bridge: filtering via arp/ip/ip6tables is no longer available by default. Update your scripts to load br_netfilter if you need this.
+[ 1826.237398] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:4 across:4472828k SS
+00:43:36
+Mem:           15701        6385        1520          44        8178        9316
+Swap:           7167           0        7167
+ 00:43:36 up 36 min,  0 user,  load average: 0.66, 1.22, 0.73
+[   26.664746] Initializing XFRM netlink socket
+[   26.968107] bridge: filtering via arp/ip/ip6tables is no longer available by default. Update your scripts to load br_netfilter if you need this.
+[ 1826.237398] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:4 across:4472828k SS
+00:43:56
+Mem:           15701        6386        1518          44        8178        9315
+Swap:           7167           0        7167
+ 00:43:56 up 37 min,  0 user,  load average: 0.54, 1.16, 0.72
+[   26.664746] Initializing XFRM netlink socket
+[   26.968107] bridge: filtering via arp/ip/ip6tables is no longer available by default. Update your scripts to load br_netfilter if you need this.
+[ 1826.237398] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:4 across:4472828k SS
+00:44:16
+Mem:           15701        6386        1518          44        8178        9314
+Swap:           7167           0        7167
+ 00:44:16 up 37 min,  0 user,  load average: 0.39, 1.08, 0.70
+[   26.664746] Initializing XFRM netlink socket
+[   26.968107] bridge: filtering via arp/ip/ip6tables is no longer available by default. Update your scripts to load br_netfilter if you need this.
+[ 1826.237398] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:4 across:4472828k SS
+00:44:36
+Mem:           15701        6388        1515          44        8179        9313
+Swap:           7167           0        7167
+ 00:44:36 up 37 min,  0 user,  load average: 0.28, 1.01, 0.69
+[   26.664746] Initializing XFRM netlink socket
+[   26.968107] bridge: filtering via arp/ip/ip6tables is no longer available by default. Update your scripts to load br_netfilter if you need this.
+[ 1826.237398] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:4 across:4472828k SS
+00:44:56
+Mem:           15701        6388        1514          44        8180        9313
+Swap:           7167           0        7167
+ 00:44:56 up 38 min,  0 user,  load average: 1.38, 1.21, 0.76
+[   26.664746] Initializing XFRM netlink socket
+[   26.968107] bridge: filtering via arp/ip/ip6tables is no longer available by default. Update your scripts to load br_netfilter if you need this.
+[ 1826.237398] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:4 across:4472828k SS
+00:45:16
+Mem:           15701        6396        1506          44        8181        9305
+Swap:           7167           0        7167
+ 00:45:16 up 38 min,  0 user,  load average: 1.79, 1.31, 0.80
+[   26.664746] Initializing XFRM netlink socket
+[   26.968107] bridge: filtering via arp/ip/ip6tables is no longer available by default. Update your scripts to load br_netfilter if you need this.
+[ 1826.237398] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:4 across:4472828k SS
+00:45:36
+Mem:           15701        6398        1502          44        8182        9302
+Swap:           7167           0        7167
+ 00:45:36 up 38 min,  0 user,  load average: 1.35, 1.24, 0.79
+[   26.664746] Initializing XFRM netlink socket
+[   26.968107] bridge: filtering via arp/ip/ip6tables is no longer available by default. Update your scripts to load br_netfilter if you need this.
+[ 1826.237398] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:4 across:4472828k SS
+00:45:56
+Mem:           15701        6400        1500          44        8182        9300
+Swap:           7167           0        7167
+ 00:45:56 up 39 min,  0 user,  load average: 1.03, 1.17, 0.78
+[   26.664746] Initializing XFRM netlink socket
+[   26.968107] bridge: filtering via arp/ip/ip6tables is no longer available by default. Update your scripts to load br_netfilter if you need this.
+[ 1826.237398] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:4 across:4472828k SS
+00:46:16
+Mem:           15701        6400        1500          44        8182        9300
+Swap:           7167           0        7167
+ 00:46:16 up 39 min,  0 user,  load average: 1.22, 1.20, 0.79
+[   26.664746] Initializing XFRM netlink socket
+[   26.968107] bridge: filtering via arp/ip/ip6tables is no longer available by default. Update your scripts to load br_netfilter if you need this.
+[ 1826.237398] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:4 across:4472828k SS
+00:46:36
+Mem:           15701        6401        1499          44        8182        9299
+Swap:           7167           0        7167
+ 00:46:36 up 39 min,  0 user,  load average: 0.87, 1.12, 0.78
+[   26.664746] Initializing XFRM netlink socket
+[   26.968107] bridge: filtering via arp/ip/ip6tables is no longer available by default. Update your scripts to load br_netfilter if you need this.
+[ 1826.237398] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:4 across:4472828k SS
+00:46:56
+Mem:           15701        6404        1496          44        8182        9297
+Swap:           7167           0        7167
+ 00:46:56 up 40 min,  0 user,  load average: 0.62, 1.04, 0.76
+[   26.664746] Initializing XFRM netlink socket
+[   26.968107] bridge: filtering via arp/ip/ip6tables is no longer available by default. Update your scripts to load br_netfilter if you need this.
+[ 1826.237398] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:4 across:4472828k SS
+00:47:16
+Mem:           15701        6403        1497          44        8182        9298
+Swap:           7167           0        7167
+ 00:47:16 up 40 min,  0 user,  load average: 0.45, 0.98, 0.74
+[   26.664746] Initializing XFRM netlink socket
+[   26.968107] bridge: filtering via arp/ip/ip6tables is no longer available by default. Update your scripts to load br_netfilter if you need this.
+[ 1826.237398] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:4 across:4472828k SS
+00:47:36
+Mem:           15701        6404        1496          44        8182        9297
+Swap:           7167           0        7167
+ 00:47:36 up 40 min,  0 user,  load average: 0.32, 0.91, 0.72
+[   26.664746] Initializing XFRM netlink socket
+[   26.968107] bridge: filtering via arp/ip/ip6tables is no longer available by default. Update your scripts to load br_netfilter if you need this.
+[ 1826.237398] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:4 across:4472828k SS
+00:47:56
+Mem:           15701        6404        1496          44        8182        9297
+Swap:           7167           0        7167
+ 00:47:56 up 41 min,  0 user,  load average: 0.23, 0.85, 0.71
+[   26.664746] Initializing XFRM netlink socket
+[   26.968107] bridge: filtering via arp/ip/ip6tables is no longer available by default. Update your scripts to load br_netfilter if you need this.
+[ 1826.237398] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:4 across:4472828k SS
+00:48:16
+Mem:           15701        6404        1496          44        8182        9297
+Swap:           7167           0        7167
+ 00:48:16 up 41 min,  0 user,  load average: 0.24, 0.81, 0.70
+[   26.664746] Initializing XFRM netlink socket
+[   26.968107] bridge: filtering via arp/ip/ip6tables is no longer available by default. Update your scripts to load br_netfilter if you need this.
+[ 1826.237398] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:4 across:4472828k SS
+00:48:36
+Mem:           15701        6403        1496          44        8183        9297
+Swap:           7167           0        7167
+ 00:48:36 up 41 min,  0 user,  load average: 0.46, 0.83, 0.71
+[   26.664746] Initializing XFRM netlink socket
+[   26.968107] bridge: filtering via arp/ip/ip6tables is no longer available by default. Update your scripts to load br_netfilter if you need this.
+[ 1826.237398] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:4 across:4472828k SS
+00:48:56
+Mem:           15701        6407        1492          44        8183        9293
+Swap:           7167           0        7167
+ 00:48:56 up 42 min,  0 user,  load average: 0.51, 0.82, 0.71
+[   26.664746] Initializing XFRM netlink socket
+[   26.968107] bridge: filtering via arp/ip/ip6tables is no longer available by default. Update your scripts to load br_netfilter if you need this.
+[ 1826.237398] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:4 across:4472828k SS
+00:49:16
+Mem:           15701        6407        1492          44        8183        9293
+Swap:           7167           0        7167
+ 00:49:16 up 42 min,  0 user,  load average: 0.74, 0.86, 0.72
+[   26.664746] Initializing XFRM netlink socket
+[   26.968107] bridge: filtering via arp/ip/ip6tables is no longer available by default. Update your scripts to load br_netfilter if you need this.
+[ 1826.237398] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:4 across:4472828k SS
+00:49:36
+Mem:           15701        6597        1296          83        8228        9104
+Swap:           7167           0        7167
+ 00:49:36 up 42 min,  0 user,  load average: 0.73, 0.85, 0.72
+[   26.664746] Initializing XFRM netlink socket
+[   26.968107] bridge: filtering via arp/ip/ip6tables is no longer available by default. Update your scripts to load br_netfilter if you need this.
+[ 1826.237398] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:4 across:4472828k SS
+00:49:56
+Mem:           15701        6739        1150          83        8232        8962
+Swap:           7167           0        7167
+ 00:49:56 up 43 min,  0 user,  load average: 2.05, 1.14, 0.82
+[   26.664746] Initializing XFRM netlink socket
+[   26.968107] bridge: filtering via arp/ip/ip6tables is no longer available by default. Update your scripts to load br_netfilter if you need this.
+[ 1826.237398] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:4 across:4472828k SS
+00:50:16
+Mem:           15701        6735        1149          83        8236        8965
+Swap:           7167           0        7167
+ 00:50:16 up 43 min,  0 user,  load average: 1.71, 1.11, 0.82
+[   26.664746] Initializing XFRM netlink socket
+[   26.968107] bridge: filtering via arp/ip/ip6tables is no longer available by default. Update your scripts to load br_netfilter if you need this.
+[ 1826.237398] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:4 across:4472828k SS
+00:50:36
+Mem:           15701        6763        1115          83        8243        8938
+Swap:           7167           0        7167
+ 00:50:36 up 43 min,  0 user,  load average: 2.30, 1.27, 0.88
+[   26.664746] Initializing XFRM netlink socket
+[   26.968107] bridge: filtering via arp/ip/ip6tables is no longer available by default. Update your scripts to load br_netfilter if you need this.
+[ 1826.237398] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:4 across:4472828k SS
+00:50:56
+Mem:           15701        6761        1117          83        8243        8940
+Swap:           7167           0        7167
+ 00:50:56 up 44 min,  0 user,  load average: 2.05, 1.27, 0.88
+[   26.664746] Initializing XFRM netlink socket
+[   26.968107] bridge: filtering via arp/ip/ip6tables is no longer available by default. Update your scripts to load br_netfilter if you need this.
+[ 1826.237398] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:4 across:4472828k SS
+00:51:16
+Mem:           15701        6777        1100          83        8245        8924
+Swap:           7167           0        7167
+ 00:51:16 up 44 min,  0 user,  load average: 1.87, 1.29, 0.90
+[   26.664746] Initializing XFRM netlink socket
+[   26.968107] bridge: filtering via arp/ip/ip6tables is no longer available by default. Update your scripts to load br_netfilter if you need this.
+[ 1826.237398] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:4 across:4472828k SS
+00:51:36
+Mem:           15701        6771        1100          83        8251        8930
+Swap:           7167           0        7167
+ 00:51:36 up 44 min,  0 user,  load average: 2.62, 1.47, 0.96
+[   26.664746] Initializing XFRM netlink socket
+[   26.968107] bridge: filtering via arp/ip/ip6tables is no longer available by default. Update your scripts to load br_netfilter if you need this.
+[ 1826.237398] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:4 across:4472828k SS
+00:51:56
+Mem:           15701        6770        1096          84        8255        8931
+Swap:           7167           0        7167
+ 00:51:56 up 45 min,  0 user,  load average: 2.73, 1.58, 1.01
+[   26.664746] Initializing XFRM netlink socket
+[   26.968107] bridge: filtering via arp/ip/ip6tables is no longer available by default. Update your scripts to load br_netfilter if you need this.
+[ 1826.237398] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:4 across:4472828k SS
+00:52:16
+Mem:           15701        6772        1094          84        8255        8928
+Swap:           7167           0        7167
+ 00:52:16 up 45 min,  0 user,  load average: 3.50, 1.81, 1.10
+[   26.664746] Initializing XFRM netlink socket
+[   26.968107] bridge: filtering via arp/ip/ip6tables is no longer available by default. Update your scripts to load br_netfilter if you need this.
+[ 1826.237398] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:4 across:4472828k SS
+00:52:36
+Mem:           15701        6769        1097          84        8255        8932
+Swap:           7167           0        7167
+ 00:52:36 up 45 min,  0 user,  load average: 5.08, 2.26, 1.26
+[   26.664746] Initializing XFRM netlink socket
+[   26.968107] bridge: filtering via arp/ip/ip6tables is no longer available by default. Update your scripts to load br_netfilter if you need this.
+[ 1826.237398] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:4 across:4472828k SS
+00:52:56
+Mem:           15701        6773        1092          84        8256        8928
+Swap:           7167           0        7167
+ 00:52:56 up 46 min,  0 user,  load average: 4.84, 2.38, 1.32
+[   26.664746] Initializing XFRM netlink socket
+[   26.968107] bridge: filtering via arp/ip/ip6tables is no longer available by default. Update your scripts to load br_netfilter if you need this.
+[ 1826.237398] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:4 across:4472828k SS
+00:53:16
+Mem:           15701        6773        1092          84        8256        8928
+Swap:           7167           0        7167
+ 00:53:16 up 46 min,  0 user,  load average: 5.43, 2.67, 1.44
+[   26.664746] Initializing XFRM netlink socket
+[   26.968107] bridge: filtering via arp/ip/ip6tables is no longer available by default. Update your scripts to load br_netfilter if you need this.
+[ 1826.237398] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:4 across:4472828k SS
+00:53:36
+Mem:           15701        6770        1094          84        8256        8930
+Swap:           7167           0        7167
+ 00:53:36 up 46 min,  0 user,  load average: 6.56, 3.11, 1.61
+[   26.664746] Initializing XFRM netlink socket
+[   26.968107] bridge: filtering via arp/ip/ip6tables is no longer available by default. Update your scripts to load br_netfilter if you need this.
+[ 1826.237398] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:4 across:4472828k SS
+00:53:56
+Mem:           15701        6788        1076          84        8257        8912
+Swap:           7167           0        7167
+ 00:53:56 up 47 min,  0 user,  load average: 6.75, 3.39, 1.73
+[   26.664746] Initializing XFRM netlink socket
+[   26.968107] bridge: filtering via arp/ip/ip6tables is no longer available by default. Update your scripts to load br_netfilter if you need this.
+[ 1826.237398] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:4 across:4472828k SS
+00:54:16
+Mem:           15701        6786        1077          84        8258        8915
+Swap:           7167           0        7167
+ 00:54:16 up 47 min,  0 user,  load average: 5.14, 3.25, 1.72
+[   26.664746] Initializing XFRM netlink socket
+[   26.968107] bridge: filtering via arp/ip/ip6tables is no longer available by default. Update your scripts to load br_netfilter if you need this.
+[ 1826.237398] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:4 across:4472828k SS
+00:54:36
+Mem:           15701        6813        1050          84        8259        8888
+Swap:           7167           0        7167
+ 00:54:36 up 47 min,  0 user,  load average: 5.61, 3.50, 1.84
+[   26.664746] Initializing XFRM netlink socket
+[   26.968107] bridge: filtering via arp/ip/ip6tables is no longer available by default. Update your scripts to load br_netfilter if you need this.
+[ 1826.237398] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:4 across:4472828k SS
+00:54:57
+Mem:           15701        6813        1049          84        8260        8888
+Swap:           7167           0        7167
+ 00:54:57 up 48 min,  0 user,  load average: 4.96, 3.50, 1.88
+[   26.664746] Initializing XFRM netlink socket
+[   26.968107] bridge: filtering via arp/ip/ip6tables is no longer available by default. Update your scripts to load br_netfilter if you need this.
+[ 1826.237398] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:4 across:4472828k SS
+00:55:17
+Mem:           15701        6809        1051          84        8261        8891
+Swap:           7167           0        7167
+ 00:55:17 up 48 min,  0 user,  load average: 4.06, 3.40, 1.88
+[   26.664746] Initializing XFRM netlink socket
+[   26.968107] bridge: filtering via arp/ip/ip6tables is no longer available by default. Update your scripts to load br_netfilter if you need this.
+[ 1826.237398] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:4 across:4472828k SS
+00:55:37
+Mem:           15701        6829        1029          84        8264        8872
+Swap:           7167           0        7167
+ 00:55:37 up 48 min,  0 user,  load average: 3.54, 3.32, 1.89
+[   26.664746] Initializing XFRM netlink socket
+[   26.968107] bridge: filtering via arp/ip/ip6tables is no longer available by default. Update your scripts to load br_netfilter if you need this.
+[ 1826.237398] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:4 across:4472828k SS
+00:55:57
+Mem:           15701        6802        1054          58        8239        8898
+Swap:           7167           0        7167
+ 00:55:57 up 49 min,  0 user,  load average: 3.56, 3.34, 1.92
+[   26.664746] Initializing XFRM netlink socket
+[   26.968107] bridge: filtering via arp/ip/ip6tables is no longer available by default. Update your scripts to load br_netfilter if you need this.
+[ 1826.237398] Adding 4194300k swap on /mnt/lab.swap.  Priority:-1 extents:4 across:4472828k SS

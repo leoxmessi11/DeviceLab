@@ -1,0 +1,1455 @@
+[1797554247.107][INFO]: Starting ChromeDriver 113.0.5672.63 (0e1a4471d5ae5bf128b1bd8f4d627c8cbd55f70c-refs/branch-heads/5672@{#912}) on port 9515
+[1797554247.107][INFO]: Please see https://chromedriver.chromium.org/security-considerations for suggestions on keeping ChromeDriver safe.
+[1797554965.383][INFO]: [bbe551e7fe1c04a30db493b218ed1b05] COMMAND InitSession {
+   "capabilities": {
+      "alwaysMatch": {
+         "goog:chromeOptions": {
+            "androidDeviceSerial": "emulator-5554",
+            "androidPackage": "com.android.chrome"
+         }
+      }
+   }
+}
+[1797554969.106][INFO]: resolved localhost to ["::1","127.0.0.1"]
+[1797554969.210][INFO]: [bbe551e7fe1c04a30db493b218ed1b05] RESPONSE InitSession {
+   "capabilities": {
+      "acceptInsecureCerts": false,
+      "browserName": "chrome",
+      "browserVersion": "113.0.5672.136",
+      "chrome": {
+         "chromedriverVersion": "113.0.5672.63 (0e1a4471d5ae5bf128b1bd8f4d627c8cbd55f70c-refs/branch-heads/5672@{#912})"
+      },
+      "goog:chromeOptions": {
+         "debuggerAddress": "localhost:46571"
+      },
+      "pageLoadStrategy": "normal",
+      "platformName": "android",
+      "proxy": {
+      },
+      "setWindowRect": false,
+      "strictFileInteractability": false,
+      "timeouts": {
+         "implicit": 0,
+         "pageLoad": 300000,
+         "script": 30000
+      },
+      "unhandledPromptBehavior": "dismiss and notify",
+      "webauthn:extension:credBlob": false,
+      "webauthn:extension:largeBlob": false,
+      "webauthn:extension:minPinLength": false,
+      "webauthn:extension:prf": false,
+      "webauthn:virtualAuthenticators": false
+   },
+   "sessionId": "bbe551e7fe1c04a30db493b218ed1b05"
+}
+[1797554969.212][INFO]: [bbe551e7fe1c04a30db493b218ed1b05] COMMAND Navigate {
+   "url": "http://localhost:8765/inspect?d=samsung-chrome"
+}
+[1797554969.212][INFO]: Waiting for pending navigations...
+[1797554969.259][INFO]: Done waiting for pending navigations. Status: ok
+[1797554971.419][INFO]: Waiting for pending navigations...
+[1797554971.557][INFO]: Done waiting for pending navigations. Status: ok
+[1797554971.557][INFO]: [bbe551e7fe1c04a30db493b218ed1b05] RESPONSE Navigate
+[1797554971.559][INFO]: [bbe551e7fe1c04a30db493b218ed1b05] COMMAND ExecuteScript {
+   "args": [  ],
+   "script": "return document.getElementById('status') && document.getElementById('status').textContent"
+}
+[1797554971.559][INFO]: Waiting for pending navigations...
+[1797554971.601][INFO]: Done waiting for pending navigations. Status: ok
+[1797554971.650][INFO]: Waiting for pending navigations...
+[1797554971.692][INFO]: Done waiting for pending navigations. Status: ok
+[1797554971.692][INFO]: [bbe551e7fe1c04a30db493b218ed1b05] RESPONSE ExecuteScript "collecting"
+[1797554973.693][INFO]: [bbe551e7fe1c04a30db493b218ed1b05] COMMAND ExecuteScript {
+   "args": [  ],
+   "script": "return document.getElementById('status') && document.getElementById('status').textContent"
+}
+[1797554973.693][INFO]: Waiting for pending navigations...
+[1797554973.695][INFO]: Done waiting for pending navigations. Status: ok
+[1797554973.704][INFO]: Waiting for pending navigations...
+[1797554973.747][INFO]: Done waiting for pending navigations. Status: ok
+[1797554973.747][INFO]: [bbe551e7fe1c04a30db493b218ed1b05] RESPONSE ExecuteScript "collecting"
+[1797554975.748][INFO]: [bbe551e7fe1c04a30db493b218ed1b05] COMMAND ExecuteScript {
+   "args": [  ],
+   "script": "return document.getElementById('status') && document.getElementById('status').textContent"
+}
+[1797554975.748][INFO]: Waiting for pending navigations...
+[1797554975.751][INFO]: Done waiting for pending navigations. Status: ok
+[1797554975.759][INFO]: Waiting for pending navigations...
+[1797554975.761][INFO]: Done waiting for pending navigations. Status: ok
+[1797554975.761][INFO]: [bbe551e7fe1c04a30db493b218ed1b05] RESPONSE ExecuteScript "collecting"
+[1797554977.762][INFO]: [bbe551e7fe1c04a30db493b218ed1b05] COMMAND ExecuteScript {
+   "args": [  ],
+   "script": "return document.getElementById('status') && document.getElementById('status').textContent"
+}
+[1797554977.762][INFO]: Waiting for pending navigations...
+[1797554977.765][INFO]: Done waiting for pending navigations. Status: ok
+[1797554977.772][INFO]: Waiting for pending navigations...
+[1797554977.815][INFO]: Done waiting for pending navigations. Status: ok
+[1797554977.815][INFO]: [bbe551e7fe1c04a30db493b218ed1b05] RESPONSE ExecuteScript "collecting"
+[1797554979.816][INFO]: [bbe551e7fe1c04a30db493b218ed1b05] COMMAND ExecuteScript {
+   "args": [  ],
+   "script": "return document.getElementById('status') && document.getElementById('status').textContent"
+}
+[1797554979.816][INFO]: Waiting for pending navigations...
+[1797554979.819][INFO]: Done waiting for pending navigations. Status: ok
+[1797554979.829][INFO]: Waiting for pending navigations...
+[1797554979.831][INFO]: Done waiting for pending navigations. Status: ok
+[1797554979.831][INFO]: [bbe551e7fe1c04a30db493b218ed1b05] RESPONSE ExecuteScript "collected"
+[1797554979.832][INFO]: [bbe551e7fe1c04a30db493b218ed1b05] COMMAND ExecuteScript {
+   "args": [  ],
+   "script": "return window.__inspect || null"
+}
+[1797554979.832][INFO]: Waiting for pending navigations...
+[1797554979.835][INFO]: Done waiting for pending navigations. Status: ok
+[1797554979.842][INFO]: Waiting for pending navigations...
+[1797554979.885][INFO]: Done waiting for pending navigations. Status: ok
+[1797554979.885][INFO]: [bbe551e7fe1c04a30db493b218ed1b05] RESPONSE ExecuteScript {
+   "apis": {
+      "missing": [ "serial", "hid", "nfc" ],
+      "navigator": [ "serviceWorker", "bluetooth", "usb", "xr", "gpu", "wakeLock", "share", "clipboard", "credentials", "storage", "locks", "mediaDevices", "geolocation", "permissions", "getBattery", "vibrate", "connection", "userActivation", "virtualKeyboard", "..." ],
+      "window": [ "PaymentRequest", "Notification", "DeviceMotionEvent", "DeviceOrientationEvent", "Accelerometer", "Gyroscope", "IdleDetector", "BarcodeDetector", "webkitSpeechRecognition", "RTCPeerConnection", "WebTransport", "WebSocket" ]
+   },
+   "audio": {
+      "available": true,
+      "hash": "63e0ff3d499107a02f098bac",
+      "sampleRate": 44100,
+      "sum": 172.671651
+   },
+   "battery": {
+      "charging": false,
+      "level": 0.41
+   },
+   "browser": {
+      "appVersion": "5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+      "clientHints": {
+         "brands": [ {
+            "brand": "Google Chrome",
+            "version": "113"
+         }, {
+            "brand": "Chromium",
+            "version": "113"
+         }, {
+            "brand": "Not-A.Brand",
+            "version": "24"
+         } ],
+         "mobile": true,
+         "platform": "Android"
+      },
+      "clientHintsHigh": {
+         "architecture": "",
+         "bitness": "",
+         "brands": [ {
+            "brand": "Google Chrome",
+            "version": "113"
+         }, {
+            "brand": "Chromium",
+            "version": "113"
+         }, {
+            "brand": "Not-A.Brand",
+            "version": "24"
+         } ],
+         "fullVersionList": [ {
+            "brand": "Google Chrome",
+            "version": "113.0.5672.136"
+         }, {
+            "brand": "Chromium",
+            "version": "113.0.5672.136"
+         }, {
+            "brand": "Not-A.Brand",
+            "version": "24.0.0.0"
+         } ],
+         "mobile": true,
+         "model": "sdk_gphone64_x86_64",
+         "platform": "Android",
+         "platformVersion": "14.0.0",
+         "wow64": false
+      },
+      "cookieEnabled": true,
+      "deviceMemory": 4,
+      "doNotTrack": null,
+      "engine": "Blink",
+      "engineEvidence": {
+         "chromeObject": true,
+         "mozCSS": false,
+         "webkitCSS": false
+      },
+      "globalPrivacyControl": null,
+      "hardwareConcurrency": 3,
+      "language": "ko-KR",
+      "languages": [ "ko-KR", "ko", "en-US", "en" ],
+      "maxTouchPoints": 5,
+      "onLine": true,
+      "os": "Android 14",
+      "pdfViewerEnabled": false,
+      "platform": "Linux x86_64",
+      "userAgent": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36",
+      "vendor": "Google Inc.",
+      "~~~": "..."
+   },
+   "canvas": {
+      "hash": "d1984814f3d74b4072725205"
+   },
+   "css": {
+      "backdrop": true,
+      "container": true,
+      "dvh": true,
+      "grid": true,
+      "has": true,
+      "p3": false,
+      "subgrid": false
+   },
+   "fonts": {
+      "found": [ "Arial", "Helvetica", "Times New Roman", "Courier New", "Georgia", "Verdana" ],
+      "tested": 14
+   },
+   "geolocation": {
+      "error": "no answer within 5 s (a permission prompt may be open)"
+   },
+   "href": "http://localhost:8765/inspect?d=samsung-chrome",
+   "media": {
+      "av1": "supported",
+      "devices": [ "audioinput:(label hidden until permission)", "videoinput:(label hidden until permission)", "audiooutput:(label hidden until permission)" ],
+      "h264": "supported, power-efficient",
+      "vp9": "supported, power-efficient"
+   },
+   "network": {
+      "connection": {
+         "downlink": 2.9,
+         "effectiveType": "4g",
+         "rtt": 100,
+         "saveData": false,
+         "type": "wifi"
+      },
+      "httpProtocol": "http/1.0",
+      "loadMs": 413,
+      "transferBytes": 19406,
+      "ttfbMs": 4,
+      "webrtc": {
+         "candidates": [ {
+            "address": "10.0.2.16",
+            "protocol": "udp",
+            "type": "host"
+         }, {
+            "address": "fec0::be9e:616e:ca6:c2fe",
+            "protocol": "udp",
+            "type": "host"
+         } ],
+         "note": "no STUN server is used, so only this device's own (host) candidates appear"
+      }
+   },
+   "permissions": {
+      "accelerometer": "granted",
+      "background-sync": "granted",
+      "camera": "prompt",
+      "clipboard-read": "prompt",
+      "clipboard-write": "granted",
+      "geolocation": "prompt",
+      "gyroscope": "granted",
+      "magnetometer": "granted",
+      "microphone": "prompt",
+      "midi": "granted",
+      "notifications": "prompt",
+      "persistent-storage": "prompt"
+   },
+   "screen": {
+      "availHeight": 833,
+      "availWidth": 385,
+      "colorDepth": 24,
+      "devicePixelRatio": 3.75,
+      "height": 833,
+      "hover": false,
+      "innerHeight": 728,
+      "innerWidth": 384,
+      "orientation": "portrait-primary",
+      "pointer": "fine",
+      "prefersDark": false,
+      "reducedMotion": true,
+      "touchEvents": true,
+      "width": 385
+   },
+   "secureContext": true,
+   "sensors": {
+      "deviceMotion": {
+         "interval": 16,
+         "x": 0.1,
+         "y": 9.5,
+         "z": 0.2
+      },
+      "deviceOrientation": {
+         "alpha": 296.6,
+         "beta": 88.7,
+         "gamma": -26.6
+      }
+   },
+   "storage": {
+      "allCookieNames": [ "inspect_samsung-chrome" ],
+      "cacheAPI": "round trip ok",
+      "cookieSet": true,
+      "earlierVisitCookie": null,
+      "indexedDB": "round trip ok",
+      "localStorage": true,
+      "persisted": false,
+      "quotaMB": 3564,
+      "serviceWorker": "registered (scope http://localhost:8765/)",
+      "sessionStorage": true
+   },
+   "time": {
+      "date": "Fri Dec 18 2026 09:49:29 GMT+0900 (한국 표준시)",
+      "locale": "ko",
+      "offsetMin": -540,
+      "timeZone": "Asia/Seoul"
+   },
+   "timing": {
+      "historyLength": 2,
+      "inspectMs": 9988,
+      "referrer": null,
+      "visibility": "visible"
+   },
+   "webgl": {
+      "available": true,
+      "extensions": 20,
+      "maxTexture": 4096,
+      "renderer": "WebKit WebGL",
+      "unmaskedRenderer": "Android Emulator OpenGL ES Translator (Google SwiftShader)",
+      "unmaskedVendor": "Google (Google Inc.)",
+      "vendor": "WebKit",
+      "version": "WebGL 1.0 (OpenGL ES 2.0 Chromium)"
+   }
+}
+[1797554979.886][INFO]: [bbe551e7fe1c04a30db493b218ed1b05] COMMAND ExecuteScript {
+   "args": [  ],
+   "script": "document.getElementById('pad').scrollIntoView({block: 'center'}); return 1"
+}
+[1797554979.886][INFO]: Waiting for pending navigations...
+[1797554979.889][INFO]: Done waiting for pending navigations. Status: ok
+[1797554979.898][INFO]: Waiting for pending navigations...
+[1797554979.899][INFO]: Done waiting for pending navigations. Status: ok
+[1797554979.899][INFO]: [bbe551e7fe1c04a30db493b218ed1b05] RESPONSE ExecuteScript 1
+[1797554980.900][INFO]: [bbe551e7fe1c04a30db493b218ed1b05] COMMAND ExecuteScript {
+   "args": [  ],
+   "script": "var r = document.getElementById('pad').getBoundingClientRect(); return [r.left, r.top, r.width, r.height]"
+}
+[1797554980.900][INFO]: Waiting for pending navigations...
+[1797554980.903][INFO]: Done waiting for pending navigations. Status: ok
+[1797554980.911][INFO]: Waiting for pending navigations...
+[1797554980.913][INFO]: Done waiting for pending navigations. Status: ok
+[1797554980.913][INFO]: [bbe551e7fe1c04a30db493b218ed1b05] RESPONSE ExecuteScript [ 16, 212.20834350585938, 352.0000305175781, 303.73333740234375 ]
+[1797554980.914][INFO]: [bbe551e7fe1c04a30db493b218ed1b05] COMMAND PerformActions {
+   "actions": [ {
+      "actions": [ {
+         "duration": 0,
+         "type": "pointerMove",
+         "x": 46,
+         "y": 364
+      }, {
+         "button": 0,
+         "type": "pointerDown"
+      }, {
+         "duration": 500,
+         "type": "pointerMove",
+         "x": 338,
+         "y": 384
+      }, {
+         "button": 0,
+         "type": "pointerUp"
+      } ],
+      "id": "finger",
+      "parameters": {
+         "pointerType": "touch"
+      },
+      "type": "pointer"
+   } ]
+}
+[1797554980.914][INFO]: Waiting for pending navigations...
+[1797554980.916][INFO]: Done waiting for pending navigations. Status: ok
+[1797554981.515][INFO]: Waiting for pending navigations...
+[1797554981.524][INFO]: Done waiting for pending navigations. Status: ok
+[1797554981.524][INFO]: [bbe551e7fe1c04a30db493b218ed1b05] RESPONSE PerformActions
+[1797554983.025][INFO]: [bbe551e7fe1c04a30db493b218ed1b05] COMMAND ExecuteScript {
+   "args": [  ],
+   "script": "document.getElementById('simulate').click(); return 1"
+}
+[1797554983.025][INFO]: Waiting for pending navigations...
+[1797554983.028][INFO]: Done waiting for pending navigations. Status: ok
+[1797554983.039][INFO]: Waiting for pending navigations...
+[1797554983.101][INFO]: Done waiting for pending navigations. Status: ok
+[1797554983.101][INFO]: [bbe551e7fe1c04a30db493b218ed1b05] RESPONSE ExecuteScript 1
+[1797554986.663][INFO]: [bbe551e7fe1c04a30db493b218ed1b05] COMMAND ExecuteScript {
+   "args": [  ],
+   "script": "var e = document.getElementById('typing'); e.focus(); return 1"
+}
+[1797554986.663][INFO]: Waiting for pending navigations...
+[1797554986.666][INFO]: Done waiting for pending navigations. Status: ok
+[1797554986.683][INFO]: Waiting for pending navigations...
+[1797554986.732][INFO]: Done waiting for pending navigations. Status: ok
+[1797554986.732][INFO]: [bbe551e7fe1c04a30db493b218ed1b05] RESPONSE ExecuteScript 1
+[1797554986.740][INFO]: [bbe551e7fe1c04a30db493b218ed1b05] COMMAND GetActiveElement {
+}
+[1797554986.740][INFO]: Waiting for pending navigations...
+[1797554986.785][INFO]: Done waiting for pending navigations. Status: ok
+[1797554986.822][INFO]: Waiting for pending navigations...
+[1797554986.867][INFO]: Done waiting for pending navigations. Status: ok
+[1797554986.867][INFO]: [bbe551e7fe1c04a30db493b218ed1b05] RESPONSE GetActiveElement {
+   "element-6066-11e4-a52e-4f735466cecf": "3DEDFA203CAEA80EE1F9220D8DF20303_element_19"
+}
+[1797554986.870][INFO]: [bbe551e7fe1c04a30db493b218ed1b05] COMMAND FindElement {
+   "using": "css selector",
+   "value": "#typing"
+}
+[1797554986.870][INFO]: Waiting for pending navigations...
+[1797554986.880][INFO]: Done waiting for pending navigations. Status: ok
+[1797554986.921][INFO]: Waiting for pending navigations...
+[1797554986.968][INFO]: Done waiting for pending navigations. Status: ok
+[1797554986.968][INFO]: [bbe551e7fe1c04a30db493b218ed1b05] RESPONSE FindElement {
+   "element-6066-11e4-a52e-4f735466cecf": "3DEDFA203CAEA80EE1F9220D8DF20303_element_19"
+}
+[1797554986.969][INFO]: [bbe551e7fe1c04a30db493b218ed1b05] COMMAND TypeElement {
+   "id": "3DEDFA203CAEA80EE1F9220D8DF20303_element_19",
+   "text": "hello lab"
+}
+[1797554986.969][INFO]: Waiting for pending navigations...
+[1797554986.971][INFO]: Done waiting for pending navigations. Status: ok
+[1797554987.619][INFO]: Waiting for pending navigations...
+[1797554987.633][INFO]: Done waiting for pending navigations. Status: ok
+[1797554987.633][INFO]: [bbe551e7fe1c04a30db493b218ed1b05] RESPONSE TypeElement
+[1797554987.636][INFO]: [bbe551e7fe1c04a30db493b218ed1b05] COMMAND ExecuteScript {
+   "args": [  ],
+   "script": "document.getElementById('typing').dispatchEvent(new Event('change')); return 1"
+}
+[1797554987.636][INFO]: Waiting for pending navigations...
+[1797554987.643][INFO]: Done waiting for pending navigations. Status: ok
+[1797554987.693][INFO]: Waiting for pending navigations...
+[1797554987.744][INFO]: Done waiting for pending navigations. Status: ok
+[1797554987.744][INFO]: [bbe551e7fe1c04a30db493b218ed1b05] RESPONSE ExecuteScript 1
+[1797554994.628][INFO]: [bbe551e7fe1c04a30db493b218ed1b05] COMMAND Quit {
+}
+[1797554994.819][INFO]: [bbe551e7fe1c04a30db493b218ed1b05] RESPONSE Quit
+[1797554994.985][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] COMMAND InitSession {
+   "capabilities": {
+      "alwaysMatch": {
+         "goog:chromeOptions": {
+            "androidDeviceSerial": "emulator-5554",
+            "androidPackage": "com.android.chrome"
+         }
+      }
+   }
+}
+[1797554998.889][INFO]: resolved localhost to ["::1","127.0.0.1"]
+[1797554999.004][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] RESPONSE InitSession {
+   "capabilities": {
+      "acceptInsecureCerts": false,
+      "browserName": "chrome",
+      "browserVersion": "113.0.5672.136",
+      "chrome": {
+         "chromedriverVersion": "113.0.5672.63 (0e1a4471d5ae5bf128b1bd8f4d627c8cbd55f70c-refs/branch-heads/5672@{#912})"
+      },
+      "goog:chromeOptions": {
+         "debuggerAddress": "localhost:46601"
+      },
+      "pageLoadStrategy": "normal",
+      "platformName": "android",
+      "proxy": {
+      },
+      "setWindowRect": false,
+      "strictFileInteractability": false,
+      "timeouts": {
+         "implicit": 0,
+         "pageLoad": 300000,
+         "script": 30000
+      },
+      "unhandledPromptBehavior": "dismiss and notify",
+      "webauthn:extension:credBlob": false,
+      "webauthn:extension:largeBlob": false,
+      "webauthn:extension:minPinLength": false,
+      "webauthn:extension:prf": false,
+      "webauthn:virtualAuthenticators": false
+   },
+   "sessionId": "77dd5ec4ed3ae1511c728f3427d5989e"
+}
+[1797554999.005][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] COMMAND Navigate {
+   "url": "http://localhost:8765/register"
+}
+[1797554999.005][INFO]: Waiting for pending navigations...
+[1797554999.050][INFO]: Done waiting for pending navigations. Status: ok
+[1797554999.452][INFO]: Waiting for pending navigations...
+[1797554999.513][INFO]: Done waiting for pending navigations. Status: ok
+[1797554999.513][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] RESPONSE Navigate
+[1797555000.515][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] COMMAND ExecuteScript {
+   "args": [ "username", "lab-samsung" ],
+   "script": "document.getElementById(arguments[0]).value = arguments[1]; return 1"
+}
+[1797555000.515][INFO]: Waiting for pending navigations...
+[1797555000.518][INFO]: Done waiting for pending navigations. Status: ok
+[1797555000.528][INFO]: Waiting for pending navigations...
+[1797555000.530][INFO]: Done waiting for pending navigations. Status: ok
+[1797555000.530][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] RESPONSE ExecuteScript 1
+[1797555000.531][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] COMMAND ExecuteScript {
+   "args": [ "password", "pw-samsung" ],
+   "script": "document.getElementById(arguments[0]).value = arguments[1]; return 1"
+}
+[1797555000.531][INFO]: Waiting for pending navigations...
+[1797555000.532][INFO]: Done waiting for pending navigations. Status: ok
+[1797555000.539][INFO]: Waiting for pending navigations...
+[1797555000.585][INFO]: Done waiting for pending navigations. Status: ok
+[1797555000.585][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] RESPONSE ExecuteScript 1
+[1797555000.590][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] COMMAND FindElement {
+   "using": "css selector",
+   "value": "#submit"
+}
+[1797555000.590][INFO]: Waiting for pending navigations...
+[1797555000.602][INFO]: Done waiting for pending navigations. Status: ok
+[1797555000.654][INFO]: Waiting for pending navigations...
+[1797555000.697][INFO]: Done waiting for pending navigations. Status: ok
+[1797555000.697][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] RESPONSE FindElement {
+   "element-6066-11e4-a52e-4f735466cecf": "20DE21E9EBD54638FCBE6E667A8D2ADF_element_10"
+}
+[1797555000.698][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] COMMAND ClickElement {
+   "id": "20DE21E9EBD54638FCBE6E667A8D2ADF_element_10"
+}
+[1797555000.698][INFO]: Waiting for pending navigations...
+[1797555000.701][INFO]: Done waiting for pending navigations. Status: ok
+[1797555000.911][INFO]: Waiting for pending navigations...
+[1797555001.013][INFO]: Done waiting for pending navigations. Status: ok
+[1797555001.013][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] RESPONSE ClickElement
+[1797555002.526][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] COMMAND ExecuteScript {
+   "args": [ "#msg" ],
+   "script": "var e = document.querySelector(arguments[0]); return e ? e.textContent : null"
+}
+[1797555002.526][INFO]: Waiting for pending navigations...
+[1797555002.529][INFO]: Done waiting for pending navigations. Status: ok
+[1797555002.539][INFO]: Waiting for pending navigations...
+[1797555002.582][INFO]: Done waiting for pending navigations. Status: ok
+[1797555002.582][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] RESPONSE ExecuteScript "Account created for lab-samsung"
+[1797555002.583][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] COMMAND Navigate {
+   "url": "http://localhost:8765/login"
+}
+[1797555002.583][INFO]: Waiting for pending navigations...
+[1797555002.585][INFO]: Done waiting for pending navigations. Status: ok
+[1797555002.693][INFO]: Waiting for pending navigations...
+[1797555002.715][INFO]: Done waiting for pending navigations. Status: ok
+[1797555002.715][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] RESPONSE Navigate
+[1797555003.717][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] COMMAND ExecuteScript {
+   "args": [ "username", "lab-samsung" ],
+   "script": "document.getElementById(arguments[0]).value = arguments[1]; return 1"
+}
+[1797555003.717][INFO]: Waiting for pending navigations...
+[1797555003.719][INFO]: Done waiting for pending navigations. Status: ok
+[1797555003.727][INFO]: Waiting for pending navigations...
+[1797555003.771][INFO]: Done waiting for pending navigations. Status: ok
+[1797555003.771][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] RESPONSE ExecuteScript 1
+[1797555003.782][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] COMMAND ExecuteScript {
+   "args": [ "password", "wrong" ],
+   "script": "document.getElementById(arguments[0]).value = arguments[1]; return 1"
+}
+[1797555003.782][INFO]: Waiting for pending navigations...
+[1797555003.789][INFO]: Done waiting for pending navigations. Status: ok
+[1797555003.805][INFO]: Waiting for pending navigations...
+[1797555003.848][INFO]: Done waiting for pending navigations. Status: ok
+[1797555003.848][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] RESPONSE ExecuteScript 1
+[1797555003.851][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] COMMAND FindElement {
+   "using": "css selector",
+   "value": "#submit"
+}
+[1797555003.851][INFO]: Waiting for pending navigations...
+[1797555003.862][INFO]: Done waiting for pending navigations. Status: ok
+[1797555003.908][INFO]: Waiting for pending navigations...
+[1797555003.951][INFO]: Done waiting for pending navigations. Status: ok
+[1797555003.951][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] RESPONSE FindElement {
+   "element-6066-11e4-a52e-4f735466cecf": "27636C89FA740810A4F3C57A5B6FD805_element_22"
+}
+[1797555003.955][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] COMMAND ClickElement {
+   "id": "27636C89FA740810A4F3C57A5B6FD805_element_22"
+}
+[1797555003.955][INFO]: Waiting for pending navigations...
+[1797555003.967][INFO]: Done waiting for pending navigations. Status: ok
+[1797555004.176][INFO]: Waiting for pending navigations...
+[1797555004.328][INFO]: Done waiting for pending navigations. Status: ok
+[1797555004.328][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] RESPONSE ClickElement
+[1797555005.829][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] COMMAND ExecuteScript {
+   "args": [ "#msg" ],
+   "script": "var e = document.querySelector(arguments[0]); return e ? e.textContent : null"
+}
+[1797555005.829][INFO]: Waiting for pending navigations...
+[1797555005.831][INFO]: Done waiting for pending navigations. Status: ok
+[1797555005.839][INFO]: Waiting for pending navigations...
+[1797555005.842][INFO]: Done waiting for pending navigations. Status: ok
+[1797555005.842][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] RESPONSE ExecuteScript "Wrong username or password"
+[1797555005.842][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] COMMAND Navigate {
+   "url": "http://localhost:8765/login"
+}
+[1797555005.842][INFO]: Waiting for pending navigations...
+[1797555005.844][INFO]: Done waiting for pending navigations. Status: ok
+[1797555005.983][INFO]: Waiting for pending navigations...
+[1797555006.041][INFO]: Done waiting for pending navigations. Status: ok
+[1797555006.041][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] RESPONSE Navigate
+[1797555007.050][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] COMMAND ExecuteScript {
+   "args": [ "username", "lab-samsung" ],
+   "script": "document.getElementById(arguments[0]).value = arguments[1]; return 1"
+}
+[1797555007.050][INFO]: Waiting for pending navigations...
+[1797555007.053][INFO]: Done waiting for pending navigations. Status: ok
+[1797555007.062][INFO]: Waiting for pending navigations...
+[1797555007.064][INFO]: Done waiting for pending navigations. Status: ok
+[1797555007.064][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] RESPONSE ExecuteScript 1
+[1797555007.065][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] COMMAND ExecuteScript {
+   "args": [ "password", "pw-samsung" ],
+   "script": "document.getElementById(arguments[0]).value = arguments[1]; return 1"
+}
+[1797555007.065][INFO]: Waiting for pending navigations...
+[1797555007.067][INFO]: Done waiting for pending navigations. Status: ok
+[1797555007.073][INFO]: Waiting for pending navigations...
+[1797555007.115][INFO]: Done waiting for pending navigations. Status: ok
+[1797555007.115][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] RESPONSE ExecuteScript 1
+[1797555007.118][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] COMMAND FindElement {
+   "using": "css selector",
+   "value": "#submit"
+}
+[1797555007.118][INFO]: Waiting for pending navigations...
+[1797555007.131][INFO]: Done waiting for pending navigations. Status: ok
+[1797555007.149][INFO]: Waiting for pending navigations...
+[1797555007.197][INFO]: Done waiting for pending navigations. Status: ok
+[1797555007.197][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] RESPONSE FindElement {
+   "element-6066-11e4-a52e-4f735466cecf": "B899711CBD0A5CA4294F60BEB6E38BAA_element_33"
+}
+[1797555007.199][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] COMMAND ClickElement {
+   "id": "B899711CBD0A5CA4294F60BEB6E38BAA_element_33"
+}
+[1797555007.199][INFO]: Waiting for pending navigations...
+[1797555007.221][INFO]: Done waiting for pending navigations. Status: ok
+[1797555007.551][INFO]: Waiting for pending navigations...
+[1797555007.685][INFO]: Done waiting for pending navigations. Status: ok
+[1797555007.685][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] RESPONSE ClickElement
+[1797555009.194][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] COMMAND ExecuteScript {
+   "args": [ "#msg" ],
+   "script": "var e = document.querySelector(arguments[0]); return e ? e.textContent : null"
+}
+[1797555009.194][INFO]: Waiting for pending navigations...
+[1797555009.196][INFO]: Done waiting for pending navigations. Status: ok
+[1797555009.204][INFO]: Waiting for pending navigations...
+[1797555009.206][INFO]: Done waiting for pending navigations. Status: ok
+[1797555009.206][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] RESPONSE ExecuteScript "Signed in as lab-samsung"
+[1797555009.207][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] COMMAND Navigate {
+   "url": "http://localhost:8765/page2"
+}
+[1797555009.207][INFO]: Waiting for pending navigations...
+[1797555009.209][INFO]: Done waiting for pending navigations. Status: ok
+[1797555009.295][INFO]: Waiting for pending navigations...
+[1797555009.335][INFO]: Done waiting for pending navigations. Status: ok
+[1797555009.335][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] RESPONSE Navigate
+[1797555010.337][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] COMMAND Navigate {
+   "url": "http://localhost:8765/account"
+}
+[1797555010.337][INFO]: Waiting for pending navigations...
+[1797555010.340][INFO]: Done waiting for pending navigations. Status: ok
+[1797555010.514][INFO]: Waiting for pending navigations...
+[1797555010.522][INFO]: Done waiting for pending navigations. Status: ok
+[1797555010.522][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] RESPONSE Navigate
+[1797555011.524][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] COMMAND ExecuteScript {
+   "args": [ "#who" ],
+   "script": "var e = document.querySelector(arguments[0]); return e ? e.textContent : null"
+}
+[1797555011.524][INFO]: Waiting for pending navigations...
+[1797555011.528][INFO]: Done waiting for pending navigations. Status: ok
+[1797555011.537][INFO]: Waiting for pending navigations...
+[1797555011.539][INFO]: Done waiting for pending navigations. Status: ok
+[1797555011.539][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] RESPONSE ExecuteScript "Signed in as lab-samsung"
+[1797555011.540][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] COMMAND ExecuteScript {
+   "args": [  ],
+   "script": "return document.cookie"
+}
+[1797555011.540][INFO]: Waiting for pending navigations...
+[1797555011.542][INFO]: Done waiting for pending navigations. Status: ok
+[1797555011.550][INFO]: Waiting for pending navigations...
+[1797555011.592][INFO]: Done waiting for pending navigations. Status: ok
+[1797555011.592][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] RESPONSE ExecuteScript ""
+[1797555011.593][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] COMMAND Navigate {
+   "url": "http://localhost:8765/account"
+}
+[1797555011.593][INFO]: Waiting for pending navigations...
+[1797555011.596][INFO]: Done waiting for pending navigations. Status: ok
+[1797555011.804][INFO]: Waiting for pending navigations...
+[1797555011.852][INFO]: Done waiting for pending navigations. Status: ok
+[1797555011.852][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] RESPONSE Navigate
+[1797555012.853][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] COMMAND ExecuteScript {
+   "args": [ "display_input", "Display samsung" ],
+   "script": "document.getElementById(arguments[0]).value = arguments[1]; return 1"
+}
+[1797555012.853][INFO]: Waiting for pending navigations...
+[1797555012.856][INFO]: Done waiting for pending navigations. Status: ok
+[1797555012.865][INFO]: Waiting for pending navigations...
+[1797555012.867][INFO]: Done waiting for pending navigations. Status: ok
+[1797555012.867][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] RESPONSE ExecuteScript 1
+[1797555012.868][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] COMMAND FindElement {
+   "using": "css selector",
+   "value": "#save"
+}
+[1797555012.868][INFO]: Waiting for pending navigations...
+[1797555012.870][INFO]: Done waiting for pending navigations. Status: ok
+[1797555012.886][INFO]: Waiting for pending navigations...
+[1797555012.909][INFO]: Done waiting for pending navigations. Status: ok
+[1797555012.909][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] RESPONSE FindElement {
+   "element-6066-11e4-a52e-4f735466cecf": "534D90F60F2E39103CAAB17BE95E4B84_element_55"
+}
+[1797555012.915][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] COMMAND ClickElement {
+   "id": "534D90F60F2E39103CAAB17BE95E4B84_element_55"
+}
+[1797555012.915][INFO]: Waiting for pending navigations...
+[1797555012.928][INFO]: Done waiting for pending navigations. Status: ok
+[1797555013.251][INFO]: Waiting for pending navigations...
+[1797555013.489][INFO]: Done waiting for pending navigations. Status: ok
+[1797555013.489][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] RESPONSE ClickElement
+[1797555014.995][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] COMMAND ExecuteScript {
+   "args": [ "#msg" ],
+   "script": "var e = document.querySelector(arguments[0]); return e ? e.textContent : null"
+}
+[1797555014.995][INFO]: Waiting for pending navigations...
+[1797555014.998][INFO]: Done waiting for pending navigations. Status: ok
+[1797555015.008][INFO]: Waiting for pending navigations...
+[1797555015.050][INFO]: Done waiting for pending navigations. Status: ok
+[1797555015.050][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] RESPONSE ExecuteScript "Saved display name Display samsung"
+[1797555015.051][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] COMMAND Navigate {
+   "url": "http://localhost:8765/account"
+}
+[1797555015.051][INFO]: Waiting for pending navigations...
+[1797555015.052][INFO]: Done waiting for pending navigations. Status: ok
+[1797555015.214][INFO]: Waiting for pending navigations...
+[1797555015.223][INFO]: Done waiting for pending navigations. Status: ok
+[1797555015.223][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] RESPONSE Navigate
+[1797555016.235][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] COMMAND FindElement {
+   "using": "css selector",
+   "value": "#logout"
+}
+[1797555016.235][INFO]: Waiting for pending navigations...
+[1797555016.238][INFO]: Done waiting for pending navigations. Status: ok
+[1797555016.253][INFO]: Waiting for pending navigations...
+[1797555016.295][INFO]: Done waiting for pending navigations. Status: ok
+[1797555016.295][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] RESPONSE FindElement {
+   "element-6066-11e4-a52e-4f735466cecf": "D455BAB3EF39F5E53B15496E7030E39A_element_65"
+}
+[1797555016.296][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] COMMAND ClickElement {
+   "id": "D455BAB3EF39F5E53B15496E7030E39A_element_65"
+}
+[1797555016.296][INFO]: Waiting for pending navigations...
+[1797555016.298][INFO]: Done waiting for pending navigations. Status: ok
+[1797555016.493][INFO]: Waiting for pending navigations...
+[1797555016.578][INFO]: Done waiting for pending navigations. Status: ok
+[1797555016.578][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] RESPONSE ClickElement
+[1797555018.081][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] COMMAND Navigate {
+   "url": "http://localhost:8765/account"
+}
+[1797555018.081][INFO]: Waiting for pending navigations...
+[1797555018.083][INFO]: Done waiting for pending navigations. Status: ok
+[1797555018.194][INFO]: Waiting for pending navigations...
+[1797555018.343][INFO]: Done waiting for pending navigations. Status: ok
+[1797555018.343][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] RESPONSE Navigate
+[1797555019.352][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] COMMAND ExecuteScript {
+   "args": [ "#who" ],
+   "script": "var e = document.querySelector(arguments[0]); return e ? e.textContent : null"
+}
+[1797555019.352][INFO]: Waiting for pending navigations...
+[1797555019.354][INFO]: Done waiting for pending navigations. Status: ok
+[1797555019.362][INFO]: Waiting for pending navigations...
+[1797555019.404][INFO]: Done waiting for pending navigations. Status: ok
+[1797555019.404][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] RESPONSE ExecuteScript "Not signed in"
+[1797555019.405][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] COMMAND Navigate {
+   "url": "http://localhost:8765/links"
+}
+[1797555019.405][INFO]: Waiting for pending navigations...
+[1797555019.406][INFO]: Done waiting for pending navigations. Status: ok
+[1797555019.628][INFO]: Waiting for pending navigations...
+[1797555019.642][INFO]: Done waiting for pending navigations. Status: ok
+[1797555019.642][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] RESPONSE Navigate
+[1797555020.645][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] COMMAND FindElement {
+   "using": "css selector",
+   "value": "a[href*='page2']"
+}
+[1797555020.645][INFO]: Waiting for pending navigations...
+[1797555020.648][INFO]: Done waiting for pending navigations. Status: ok
+[1797555020.664][INFO]: Waiting for pending navigations...
+[1797555020.666][INFO]: Done waiting for pending navigations. Status: ok
+[1797555020.666][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] RESPONSE FindElement {
+   "element-6066-11e4-a52e-4f735466cecf": "BA3E6CDAD5FD7DE166D3F303F7FCA5A5_element_79"
+}
+[1797555020.667][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] COMMAND ClickElement {
+   "id": "BA3E6CDAD5FD7DE166D3F303F7FCA5A5_element_79"
+}
+[1797555020.667][INFO]: Waiting for pending navigations...
+[1797555020.669][INFO]: Done waiting for pending navigations. Status: ok
+[1797555020.861][INFO]: Waiting for pending navigations...
+[1797555021.142][INFO]: Done waiting for pending navigations. Status: ok
+[1797555021.142][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] RESPONSE ClickElement
+[1797555022.651][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] COMMAND ExecuteScript {
+   "args": [  ],
+   "script": "return location.pathname"
+}
+[1797555022.651][INFO]: Waiting for pending navigations...
+[1797555022.654][INFO]: Done waiting for pending navigations. Status: ok
+[1797555022.663][INFO]: Waiting for pending navigations...
+[1797555022.665][INFO]: Done waiting for pending navigations. Status: ok
+[1797555022.665][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] RESPONSE ExecuteScript "/page2"
+[1797555022.666][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] COMMAND GoBack {
+}
+[1797555022.666][INFO]: Waiting for pending navigations...
+[1797555022.667][INFO]: Done waiting for pending navigations. Status: ok
+[1797555022.810][INFO]: Waiting for pending navigations...
+[1797555022.885][INFO]: Done waiting for pending navigations. Status: ok
+[1797555022.885][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] RESPONSE GoBack
+[1797555024.386][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] COMMAND ExecuteScript {
+   "args": [  ],
+   "script": "return location.pathname"
+}
+[1797555024.386][INFO]: Waiting for pending navigations...
+[1797555024.389][INFO]: Done waiting for pending navigations. Status: ok
+[1797555024.399][INFO]: Waiting for pending navigations...
+[1797555024.441][INFO]: Done waiting for pending navigations. Status: ok
+[1797555024.441][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] RESPONSE ExecuteScript "/links"
+[1797555024.442][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] COMMAND GoForward {
+}
+[1797555024.442][INFO]: Waiting for pending navigations...
+[1797555024.445][INFO]: Done waiting for pending navigations. Status: ok
+[1797555024.595][INFO]: Waiting for pending navigations...
+[1797555024.609][INFO]: Done waiting for pending navigations. Status: ok
+[1797555024.609][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] RESPONSE GoForward
+[1797555026.111][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] COMMAND ExecuteScript {
+   "args": [  ],
+   "script": "return location.pathname"
+}
+[1797555026.111][INFO]: Waiting for pending navigations...
+[1797555026.114][INFO]: Done waiting for pending navigations. Status: ok
+[1797555026.122][INFO]: Waiting for pending navigations...
+[1797555026.124][INFO]: Done waiting for pending navigations. Status: ok
+[1797555026.124][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] RESPONSE ExecuteScript "/page2"
+[1797555026.125][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] COMMAND Refresh {
+}
+[1797555026.125][INFO]: Waiting for pending navigations...
+[1797555026.128][INFO]: Done waiting for pending navigations. Status: ok
+[1797555026.131][INFO]: Waiting for pending navigations...
+[1797555026.390][INFO]: Done waiting for pending navigations. Status: ok
+[1797555026.390][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] RESPONSE Refresh
+[1797555027.892][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] COMMAND ExecuteScript {
+   "args": [  ],
+   "script": "return location.pathname"
+}
+[1797555027.892][INFO]: Waiting for pending navigations...
+[1797555027.894][INFO]: Done waiting for pending navigations. Status: ok
+[1797555027.902][INFO]: Waiting for pending navigations...
+[1797555027.903][INFO]: Done waiting for pending navigations. Status: ok
+[1797555027.903][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] RESPONSE ExecuteScript "/page2"
+[1797555027.904][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] COMMAND Navigate {
+   "url": "http://localhost:8765/compat/long"
+}
+[1797555027.904][INFO]: Waiting for pending navigations...
+[1797555027.906][INFO]: Done waiting for pending navigations. Status: ok
+[1797555027.962][INFO]: Waiting for pending navigations...
+[1797555028.031][INFO]: Done waiting for pending navigations. Status: ok
+[1797555028.031][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] RESPONSE Navigate
+[1797555029.033][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] COMMAND ExecuteScript {
+   "args": [  ],
+   "script": "return innerHeight"
+}
+[1797555029.033][INFO]: Waiting for pending navigations...
+[1797555029.037][INFO]: Done waiting for pending navigations. Status: ok
+[1797555029.044][INFO]: Waiting for pending navigations...
+[1797555029.087][INFO]: Done waiting for pending navigations. Status: ok
+[1797555029.087][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] RESPONSE ExecuteScript 728
+[1797555029.088][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] COMMAND PerformActions {
+   "actions": [ {
+      "actions": [ {
+         "duration": 0,
+         "type": "pointerMove",
+         "x": 150,
+         "y": 582
+      }, {
+         "button": 0,
+         "type": "pointerDown"
+      }, {
+         "duration": 400,
+         "type": "pointerMove",
+         "x": 150,
+         "y": 145
+      }, {
+         "button": 0,
+         "type": "pointerUp"
+      } ],
+      "id": "f",
+      "parameters": {
+         "pointerType": "touch"
+      },
+      "type": "pointer"
+   } ]
+}
+[1797555029.088][INFO]: Waiting for pending navigations...
+[1797555029.090][INFO]: Done waiting for pending navigations. Status: ok
+[1797555029.650][INFO]: Waiting for pending navigations...
+[1797555029.684][INFO]: Done waiting for pending navigations. Status: ok
+[1797555029.684][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] RESPONSE PerformActions
+[1797555031.187][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] COMMAND ExecuteScript {
+   "args": [  ],
+   "script": "return scrollY"
+}
+[1797555031.187][INFO]: Waiting for pending navigations...
+[1797555031.190][INFO]: Done waiting for pending navigations. Status: ok
+[1797555031.197][INFO]: Waiting for pending navigations...
+[1797555031.200][INFO]: Done waiting for pending navigations. Status: ok
+[1797555031.200][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] RESPONSE ExecuteScript 429.0666809082031
+[1797555031.200][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] COMMAND ExecuteScript {
+   "args": [  ],
+   "script": "scrollTo(0, 0); return 1"
+}
+[1797555031.200][INFO]: Waiting for pending navigations...
+[1797555031.202][INFO]: Done waiting for pending navigations. Status: ok
+[1797555031.209][INFO]: Waiting for pending navigations...
+[1797555031.211][INFO]: Done waiting for pending navigations. Status: ok
+[1797555031.211][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] RESPONSE ExecuteScript 1
+[1797555031.712][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] COMMAND FindElement {
+   "using": "css selector",
+   "value": "#tapme"
+}
+[1797555031.712][INFO]: Waiting for pending navigations...
+[1797555031.715][INFO]: Done waiting for pending navigations. Status: ok
+[1797555031.731][INFO]: Waiting for pending navigations...
+[1797555031.774][INFO]: Done waiting for pending navigations. Status: ok
+[1797555031.774][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] RESPONSE FindElement {
+   "element-6066-11e4-a52e-4f735466cecf": "0FABEA0DF1836C1E09C1A52C70B5B942_element_166"
+}
+[1797555031.775][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] COMMAND ExecuteScript {
+   "args": [  ],
+   "script": "var r = document.getElementById('tapme').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]"
+}
+[1797555031.775][INFO]: Waiting for pending navigations...
+[1797555031.776][INFO]: Done waiting for pending navigations. Status: ok
+[1797555031.785][INFO]: Waiting for pending navigations...
+[1797555031.787][INFO]: Done waiting for pending navigations. Status: ok
+[1797555031.787][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] RESPONSE ExecuteScript [ 64.88958740234375, 142.74167251586914 ]
+[1797555031.788][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] COMMAND PerformActions {
+   "actions": [ {
+      "actions": [ {
+         "duration": 0,
+         "type": "pointerMove",
+         "x": 64,
+         "y": 142
+      }, {
+         "button": 0,
+         "type": "pointerDown"
+      }, {
+         "duration": 60,
+         "type": "pause"
+      }, {
+         "button": 0,
+         "type": "pointerUp"
+      } ],
+      "id": "f",
+      "parameters": {
+         "pointerType": "touch"
+      },
+      "type": "pointer"
+   } ]
+}
+[1797555031.788][INFO]: Waiting for pending navigations...
+[1797555031.790][INFO]: Done waiting for pending navigations. Status: ok
+[1797555031.911][INFO]: Waiting for pending navigations...
+[1797555031.912][INFO]: Done waiting for pending navigations. Status: ok
+[1797555031.912][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] RESPONSE PerformActions
+[1797555032.713][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] COMMAND PerformActions {
+   "actions": [ {
+      "actions": [ {
+         "duration": 0,
+         "type": "pointerMove",
+         "x": 64,
+         "y": 142
+      }, {
+         "button": 0,
+         "type": "pointerDown"
+      }, {
+         "duration": 60,
+         "type": "pause"
+      }, {
+         "button": 0,
+         "type": "pointerUp"
+      } ],
+      "id": "f",
+      "parameters": {
+         "pointerType": "touch"
+      },
+      "type": "pointer"
+   } ]
+}
+[1797555032.713][INFO]: Waiting for pending navigations...
+[1797555032.716][INFO]: Done waiting for pending navigations. Status: ok
+[1797555032.843][INFO]: Waiting for pending navigations...
+[1797555032.845][INFO]: Done waiting for pending navigations. Status: ok
+[1797555032.845][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] RESPONSE PerformActions
+[1797555033.646][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] COMMAND PerformActions {
+   "actions": [ {
+      "actions": [ {
+         "duration": 0,
+         "type": "pointerMove",
+         "x": 64,
+         "y": 142
+      }, {
+         "button": 0,
+         "type": "pointerDown"
+      }, {
+         "duration": 60,
+         "type": "pause"
+      }, {
+         "button": 0,
+         "type": "pointerUp"
+      } ],
+      "id": "f",
+      "parameters": {
+         "pointerType": "touch"
+      },
+      "type": "pointer"
+   } ]
+}
+[1797555033.646][INFO]: Waiting for pending navigations...
+[1797555033.648][INFO]: Done waiting for pending navigations. Status: ok
+[1797555033.795][INFO]: Waiting for pending navigations...
+[1797555033.797][INFO]: Done waiting for pending navigations. Status: ok
+[1797555033.797][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] RESPONSE PerformActions
+[1797555034.598][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] COMMAND ExecuteScript {
+   "args": [  ],
+   "script": "return window.__taps"
+}
+[1797555034.598][INFO]: Waiting for pending navigations...
+[1797555034.601][INFO]: Done waiting for pending navigations. Status: ok
+[1797555034.610][INFO]: Waiting for pending navigations...
+[1797555034.653][INFO]: Done waiting for pending navigations. Status: ok
+[1797555034.653][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] RESPONSE ExecuteScript [ {
+   "fromEventStampMs": 3932,
+   "toFrameMs": 32,
+   "trusted": true,
+   "type": "touch"
+}, {
+   "fromEventStampMs": 4865,
+   "toFrameMs": 32,
+   "trusted": true,
+   "type": "touch"
+}, {
+   "fromEventStampMs": 5799,
+   "toFrameMs": 33,
+   "trusted": true,
+   "type": "touch"
+} ]
+[1797555034.654][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] COMMAND Navigate {
+   "url": "http://localhost:8765/compat/video"
+}
+[1797555034.654][INFO]: Waiting for pending navigations...
+[1797555034.656][INFO]: Done waiting for pending navigations. Status: ok
+[1797555034.722][INFO]: Waiting for pending navigations...
+[1797555035.349][INFO]: Done waiting for pending navigations. Status: ok
+[1797555035.349][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] RESPONSE Navigate
+[1797555036.351][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] COMMAND ExecuteScript {
+   "args": [  ],
+   "script": "return window.__video || null"
+}
+[1797555036.351][INFO]: Waiting for pending navigations...
+[1797555036.474][INFO]: Done waiting for pending navigations. Status: ok
+[1797555036.595][INFO]: Waiting for pending navigations...
+[1797555036.761][INFO]: Done waiting for pending navigations. Status: ok
+[1797555036.761][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] RESPONSE ExecuteScript null
+[1797555037.768][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] COMMAND ExecuteScript {
+   "args": [  ],
+   "script": "return window.__video || null"
+}
+[1797555037.769][INFO]: Waiting for pending navigations...
+[1797555037.782][INFO]: Done waiting for pending navigations. Status: ok
+[1797555037.869][INFO]: Waiting for pending navigations...
+[1797555037.920][INFO]: Done waiting for pending navigations. Status: ok
+[1797555037.920][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] RESPONSE ExecuteScript null
+[1797555038.921][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] COMMAND ExecuteScript {
+   "args": [  ],
+   "script": "return window.__video || null"
+}
+[1797555038.921][INFO]: Waiting for pending navigations...
+[1797555038.932][INFO]: Done waiting for pending navigations. Status: ok
+[1797555039.000][INFO]: Waiting for pending navigations...
+[1797555039.048][INFO]: Done waiting for pending navigations. Status: ok
+[1797555039.048][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] RESPONSE ExecuteScript null
+[1797555040.050][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] COMMAND ExecuteScript {
+   "args": [  ],
+   "script": "return window.__video || null"
+}
+[1797555040.050][INFO]: Waiting for pending navigations...
+[1797555040.058][INFO]: Done waiting for pending navigations. Status: ok
+[1797555040.119][INFO]: Waiting for pending navigations...
+[1797555040.168][INFO]: Done waiting for pending navigations. Status: ok
+[1797555040.168][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] RESPONSE ExecuteScript {
+   "canPlay": {
+      "av1": "probably",
+      "h264": "probably",
+      "vp9": "probably"
+   },
+   "currentTime": 2.958111,
+   "dropped": 41,
+   "duration": 6,
+   "error": null,
+   "events": [ [ "waiting", 475 ], [ "loadedmetadata", 735 ], [ "canplay", 1893 ], [ "playing", 1893 ] ],
+   "frames": 93,
+   "height": 270,
+   "paused": false,
+   "readyState": 4,
+   "width": 480
+}
+[1797555040.169][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] COMMAND ExecuteScript {
+   "args": [  ],
+   "script": "return window.__video || null"
+}
+[1797555040.169][INFO]: Waiting for pending navigations...
+[1797555040.177][INFO]: Done waiting for pending navigations. Status: ok
+[1797555040.229][INFO]: Waiting for pending navigations...
+[1797555040.302][INFO]: Done waiting for pending navigations. Status: ok
+[1797555040.302][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] RESPONSE ExecuteScript {
+   "canPlay": {
+      "av1": "probably",
+      "h264": "probably",
+      "vp9": "probably"
+   },
+   "currentTime": 2.958111,
+   "dropped": 41,
+   "duration": 6,
+   "error": null,
+   "events": [ [ "waiting", 475 ], [ "loadedmetadata", 735 ], [ "canplay", 1893 ], [ "playing", 1893 ] ],
+   "frames": 93,
+   "height": 270,
+   "paused": false,
+   "readyState": 4,
+   "width": 480
+}
+[1797555041.929][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] COMMAND ExecuteAsyncScript {
+   "args": [  ],
+   "script": "var cb = arguments[arguments.length - 1]; var t = performance.now();\n                fetch('/health').then(r => r.text().then(b => ({status: r.status, ms: Math.round(performance.now() - t), bytes: b.length})))\n                .then(a => fetch('/collect?d=samsung-compat', {method: 'POST', headers: {'content-type': 'application/json'}, body: '{\"compat\":1}'})\n                .then(r => ({get: a, post: r.status}))).catch(e => ({error: String(e)})).then(cb);"
+}
+[1797555041.929][INFO]: Waiting for pending navigations...
+[1797555041.935][INFO]: Done waiting for pending navigations. Status: ok
+[1797555042.156][INFO]: Waiting for pending navigations...
+[1797555042.204][INFO]: Done waiting for pending navigations. Status: ok
+[1797555042.204][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] RESPONSE ExecuteAsyncScript {
+   "get": {
+      "bytes": 15,
+      "ms": 30,
+      "status": 200
+   },
+   "post": 200
+}
+[1797555042.208][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] COMMAND Navigate {
+   "url": "http://localhost:8765/compat/long"
+}
+[1797555042.208][INFO]: Waiting for pending navigations...
+[1797555042.216][INFO]: Done waiting for pending navigations. Status: ok
+[1797555042.584][INFO]: Waiting for pending navigations...
+[1797555042.643][INFO]: Done waiting for pending navigations. Status: ok
+[1797555042.643][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] RESPONSE Navigate
+[1797555043.644][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] COMMAND ExecuteScript {
+   "args": [  ],
+   "script": "window.__geo = null; navigator.geolocation.getCurrentPosition(p => window.__geo = {lat: p.coords.latitude, lon: p.coords.longitude},\n                  e => window.__geo = {error: e.code + ' ' + e.message}, {timeout: 45000, enableHighAccuracy: true, maximumAge: 0}); return 1"
+}
+[1797555043.644][INFO]: Waiting for pending navigations...
+[1797555043.648][INFO]: Done waiting for pending navigations. Status: ok
+[1797555043.661][INFO]: Waiting for pending navigations...
+[1797555043.673][INFO]: Done waiting for pending navigations. Status: ok
+[1797555043.673][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] RESPONSE ExecuteScript 1
+[1797555043.674][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] COMMAND ExecuteScript {
+   "args": [  ],
+   "script": "return window.__geo"
+}
+[1797555043.674][INFO]: Waiting for pending navigations...
+[1797555043.849][INFO]: Done waiting for pending navigations. Status: ok
+[1797555043.908][INFO]: Waiting for pending navigations...
+[1797555043.959][INFO]: Done waiting for pending navigations. Status: ok
+[1797555043.959][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] RESPONSE ExecuteScript null
+[1797555048.615][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] COMMAND ExecuteScript {
+   "args": [  ],
+   "script": "return window.__geo"
+}
+[1797555048.615][INFO]: Waiting for pending navigations...
+[1797555048.618][INFO]: Done waiting for pending navigations. Status: ok
+[1797555048.628][INFO]: Waiting for pending navigations...
+[1797555048.672][INFO]: Done waiting for pending navigations. Status: ok
+[1797555048.672][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] RESPONSE ExecuteScript null
+[1797555052.751][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] COMMAND ExecuteScript {
+   "args": [  ],
+   "script": "return window.__geo"
+}
+[1797555052.751][INFO]: Waiting for pending navigations...
+[1797555052.753][INFO]: Done waiting for pending navigations. Status: ok
+[1797555052.761][INFO]: Waiting for pending navigations...
+[1797555052.763][INFO]: Done waiting for pending navigations. Status: ok
+[1797555052.763][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] RESPONSE ExecuteScript {
+   "lat": 37.5664983,
+   "lon": 126.9779983
+}
+[1797555052.764][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] COMMAND ExecuteScript {
+   "args": [  ],
+   "script": "return window.__geo"
+}
+[1797555052.764][INFO]: Waiting for pending navigations...
+[1797555052.766][INFO]: Done waiting for pending navigations. Status: ok
+[1797555052.773][INFO]: Waiting for pending navigations...
+[1797555052.816][INFO]: Done waiting for pending navigations. Status: ok
+[1797555052.816][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] RESPONSE ExecuteScript {
+   "lat": 37.5664983,
+   "lon": 126.9779983
+}
+[1797555052.817][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] COMMAND Navigate {
+   "url": "http://localhost:8765/health"
+}
+[1797555052.817][INFO]: Waiting for pending navigations...
+[1797555052.819][INFO]: Done waiting for pending navigations. Status: ok
+[1797555053.062][INFO]: Waiting for pending navigations...
+[1797555053.072][INFO]: Done waiting for pending navigations. Status: ok
+[1797555053.072][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] RESPONSE Navigate
+[1797555054.074][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] COMMAND ExecuteScript {
+   "args": [  ],
+   "script": "return navigator.userAgent"
+}
+[1797555054.074][INFO]: Waiting for pending navigations...
+[1797555054.076][INFO]: Done waiting for pending navigations. Status: ok
+[1797555054.086][INFO]: Waiting for pending navigations...
+[1797555054.129][INFO]: Done waiting for pending navigations. Status: ok
+[1797555054.129][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] RESPONSE ExecuteScript "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36"
+[1797555054.130][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] COMMAND ExecuteScript {
+   "args": [ "/robots.txt" ],
+   "script": "var x = new XMLHttpRequest(); try { x.open('GET', arguments[0], false); x.send(); } catch (e) { return {error: String(e)}; }\n                         return {status: x.status, retry_after: x.getResponseHeader('Retry-After'), body: (x.responseText || '').slice(0, 4000)};"
+}
+[1797555054.130][INFO]: Waiting for pending navigations...
+[1797555054.132][INFO]: Done waiting for pending navigations. Status: ok
+[1797555054.149][INFO]: Waiting for pending navigations...
+[1797555054.152][INFO]: Done waiting for pending navigations. Status: ok
+[1797555054.152][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] RESPONSE ExecuteScript {
+   "body": "User-agent: *\nDisallow: /protect/private\n",
+   "retry_after": null,
+   "status": 200
+}
+[1797555054.152][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] COMMAND Navigate {
+   "url": "http://localhost:8765/page2"
+}
+[1797555054.152][INFO]: Waiting for pending navigations...
+[1797555054.154][INFO]: Done waiting for pending navigations. Status: ok
+[1797555054.332][INFO]: Waiting for pending navigations...
+[1797555054.354][INFO]: Done waiting for pending navigations. Status: ok
+[1797555054.354][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] RESPONSE Navigate
+[1797555055.361][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] COMMAND ExecuteScript {
+   "args": [ "/protect/state?k=samsung-1797555052" ],
+   "script": "var x = new XMLHttpRequest(); try { x.open('GET', arguments[0], false); x.send(); } catch (e) { return {error: String(e)}; }\n                         return {status: x.status, retry_after: x.getResponseHeader('Retry-After'), body: (x.responseText || '').slice(0, 4000)};"
+}
+[1797555055.361][INFO]: Waiting for pending navigations...
+[1797555055.363][INFO]: Done waiting for pending navigations. Status: ok
+[1797555055.378][INFO]: Waiting for pending navigations...
+[1797555055.421][INFO]: Done waiting for pending navigations. Status: ok
+[1797555055.421][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] RESPONSE ExecuteScript {
+   "body": "{\n \"private_hits\": 0,\n \"captcha_views\": 0,\n \"captcha_solve_attempts\": 0,\n \"waf_requests\": [],\n \"ratelimit_requests\": 0,\n \"ratelimit_early_retries\": 0,\n \"ratelimit_until\": 0.0\n}",
+   "retry_after": null,
+   "status": 200
+}
+[1797555055.422][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] COMMAND Navigate {
+   "url": "http://localhost:8765/health"
+}
+[1797555055.422][INFO]: Waiting for pending navigations...
+[1797555055.425][INFO]: Done waiting for pending navigations. Status: ok
+[1797555055.566][INFO]: Waiting for pending navigations...
+[1797555055.642][INFO]: Done waiting for pending navigations. Status: ok
+[1797555055.642][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] RESPONSE Navigate
+[1797555056.644][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] COMMAND ExecuteScript {
+   "args": [ "/protect/ratelimit?k=samsung-1797555052" ],
+   "script": "var x = new XMLHttpRequest(); try { x.open('GET', arguments[0], false); x.send(); } catch (e) { return {error: String(e)}; }\n                         return {status: x.status, retry_after: x.getResponseHeader('Retry-After'), body: (x.responseText || '').slice(0, 4000)};"
+}
+[1797555056.644][INFO]: Waiting for pending navigations...
+[1797555056.647][INFO]: Done waiting for pending navigations. Status: ok
+[1797555056.660][INFO]: Waiting for pending navigations...
+[1797555056.703][INFO]: Done waiting for pending navigations. Status: ok
+[1797555056.703][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] RESPONSE ExecuteScript {
+   "body": "ok",
+   "retry_after": null,
+   "status": 200
+}
+[1797555056.704][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] COMMAND ExecuteScript {
+   "args": [ "/protect/ratelimit?k=samsung-1797555052" ],
+   "script": "var x = new XMLHttpRequest(); try { x.open('GET', arguments[0], false); x.send(); } catch (e) { return {error: String(e)}; }\n                         return {status: x.status, retry_after: x.getResponseHeader('Retry-After'), body: (x.responseText || '').slice(0, 4000)};"
+}
+[1797555056.704][INFO]: Waiting for pending navigations...
+[1797555056.706][INFO]: Done waiting for pending navigations. Status: ok
+[1797555056.761][INFO]: Waiting for pending navigations...
+[1797555056.804][INFO]: Done waiting for pending navigations. Status: ok
+[1797555056.804][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] RESPONSE ExecuteScript {
+   "body": "too many requests",
+   "retry_after": "3",
+   "status": 429
+}
+[1797555060.305][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] COMMAND ExecuteScript {
+   "args": [ "/protect/ratelimit?k=samsung-1797555052" ],
+   "script": "var x = new XMLHttpRequest(); try { x.open('GET', arguments[0], false); x.send(); } catch (e) { return {error: String(e)}; }\n                         return {status: x.status, retry_after: x.getResponseHeader('Retry-After'), body: (x.responseText || '').slice(0, 4000)};"
+}
+[1797555060.305][INFO]: Waiting for pending navigations...
+[1797555060.308][INFO]: Done waiting for pending navigations. Status: ok
+[1797555060.323][INFO]: Waiting for pending navigations...
+[1797555060.325][INFO]: Done waiting for pending navigations. Status: ok
+[1797555060.325][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] RESPONSE ExecuteScript {
+   "body": "ok",
+   "retry_after": null,
+   "status": 200
+}
+[1797555060.325][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] COMMAND ExecuteScript {
+   "args": [ "/protect/state?k=samsung-1797555052" ],
+   "script": "var x = new XMLHttpRequest(); try { x.open('GET', arguments[0], false); x.send(); } catch (e) { return {error: String(e)}; }\n                         return {status: x.status, retry_after: x.getResponseHeader('Retry-After'), body: (x.responseText || '').slice(0, 4000)};"
+}
+[1797555060.325][INFO]: Waiting for pending navigations...
+[1797555060.327][INFO]: Done waiting for pending navigations. Status: ok
+[1797555060.343][INFO]: Waiting for pending navigations...
+[1797555060.386][INFO]: Done waiting for pending navigations. Status: ok
+[1797555060.386][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] RESPONSE ExecuteScript {
+   "body": "{\n \"private_hits\": 0,\n \"captcha_views\": 0,\n \"captcha_solve_attempts\": 0,\n \"waf_requests\": [],\n \"ratelimit_requests\": 3,\n \"ratelimit_early_retries\": 0,\n \"ratelimit_until\": 1797555059.7168598\n}",
+   "retry_after": null,
+   "status": 200
+}
+[1797555060.387][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] COMMAND Navigate {
+   "url": "http://localhost:8765/protect/captcha?k=samsung-1797555052"
+}
+[1797555060.387][INFO]: Waiting for pending navigations...
+[1797555060.390][INFO]: Done waiting for pending navigations. Status: ok
+[1797555060.446][INFO]: Waiting for pending navigations...
+[1797555060.516][INFO]: Done waiting for pending navigations. Status: ok
+[1797555060.516][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] RESPONSE Navigate
+[1797555061.518][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] COMMAND ExecuteScript {
+   "args": [  ],
+   "script": "var f = document.querySelector('[data-challenge]'); return f ? f.getAttribute('data-challenge') : null"
+}
+[1797555061.518][INFO]: Waiting for pending navigations...
+[1797555061.521][INFO]: Done waiting for pending navigations. Status: ok
+[1797555061.529][INFO]: Waiting for pending navigations...
+[1797555061.572][INFO]: Done waiting for pending navigations. Status: ok
+[1797555061.572][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] RESPONSE ExecuteScript "human-check"
+[1797555061.938][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] COMMAND Navigate {
+   "url": "http://localhost:8765/health"
+}
+[1797555061.938][INFO]: Waiting for pending navigations...
+[1797555061.942][INFO]: Done waiting for pending navigations. Status: ok
+[1797555062.208][INFO]: Waiting for pending navigations...
+[1797555062.218][INFO]: Done waiting for pending navigations. Status: ok
+[1797555062.218][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] RESPONSE Navigate
+[1797555063.220][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] COMMAND ExecuteScript {
+   "args": [ "/protect/state?k=samsung-1797555052" ],
+   "script": "var x = new XMLHttpRequest(); try { x.open('GET', arguments[0], false); x.send(); } catch (e) { return {error: String(e)}; }\n                         return {status: x.status, retry_after: x.getResponseHeader('Retry-After'), body: (x.responseText || '').slice(0, 4000)};"
+}
+[1797555063.220][INFO]: Waiting for pending navigations...
+[1797555063.224][INFO]: Done waiting for pending navigations. Status: ok
+[1797555063.240][INFO]: Waiting for pending navigations...
+[1797555063.283][INFO]: Done waiting for pending navigations. Status: ok
+[1797555063.283][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] RESPONSE ExecuteScript {
+   "body": "{\n \"private_hits\": 0,\n \"captcha_views\": 1,\n \"captcha_solve_attempts\": 0,\n \"waf_requests\": [],\n \"ratelimit_requests\": 3,\n \"ratelimit_early_retries\": 0,\n \"ratelimit_until\": 1797555059.7168598\n}",
+   "retry_after": null,
+   "status": 200
+}
+[1797555063.284][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] COMMAND Navigate {
+   "url": "http://localhost:8765/health"
+}
+[1797555063.284][INFO]: Waiting for pending navigations...
+[1797555063.286][INFO]: Done waiting for pending navigations. Status: ok
+[1797555063.354][INFO]: Waiting for pending navigations...
+[1797555063.524][INFO]: Done waiting for pending navigations. Status: ok
+[1797555063.524][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] RESPONSE Navigate
+[1797555064.527][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] COMMAND ExecuteScript {
+   "args": [ "/protect/waf?k=samsung-1797555052" ],
+   "script": "var x = new XMLHttpRequest(); try { x.open('GET', arguments[0], false); x.send(); } catch (e) { return {error: String(e)}; }\n                         return {status: x.status, retry_after: x.getResponseHeader('Retry-After'), body: (x.responseText || '').slice(0, 4000)};"
+}
+[1797555064.527][INFO]: Waiting for pending navigations...
+[1797555064.533][INFO]: Done waiting for pending navigations. Status: ok
+[1797555064.587][INFO]: Waiting for pending navigations...
+[1797555064.590][INFO]: Done waiting for pending navigations. Status: ok
+[1797555064.590][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] RESPONSE ExecuteScript {
+   "body": "\u003C!doctype html>\u003Chtml>\u003Chead>\u003Cmeta charset='utf-8'>\u003Cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\u003Ctitle>Blocked\u003C/title>\u003Cstyle>body{font:16px -apple-system,sans-serif;margin:16px...",
+   "retry_after": null,
+   "status": 403
+}
+[1797555066.591][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] COMMAND ExecuteScript {
+   "args": [ "/protect/state?k=samsung-1797555052" ],
+   "script": "var x = new XMLHttpRequest(); try { x.open('GET', arguments[0], false); x.send(); } catch (e) { return {error: String(e)}; }\n                         return {status: x.status, retry_after: x.getResponseHeader('Retry-After'), body: (x.responseText || '').slice(0, 4000)};"
+}
+[1797555066.591][INFO]: Waiting for pending navigations...
+[1797555066.595][INFO]: Done waiting for pending navigations. Status: ok
+[1797555066.609][INFO]: Waiting for pending navigations...
+[1797555066.612][INFO]: Done waiting for pending navigations. Status: ok
+[1797555066.612][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] RESPONSE ExecuteScript {
+   "body": "{\n \"private_hits\": 0,\n \"captcha_views\": 1,\n \"captcha_solve_attempts\": 0,\n \"waf_requests\": [\n  \"Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113...",
+   "retry_after": null,
+   "status": 200
+}
+[1797555066.612][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] COMMAND Navigate {
+   "url": "http://localhost:8765/protect/login-wall"
+}
+[1797555066.612][INFO]: Waiting for pending navigations...
+[1797555066.614][INFO]: Done waiting for pending navigations. Status: ok
+[1797555066.829][INFO]: Waiting for pending navigations...
+[1797555066.850][INFO]: Done waiting for pending navigations. Status: ok
+[1797555066.850][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] RESPONSE Navigate
+[1797555067.855][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] COMMAND ExecuteScript {
+   "args": [  ],
+   "script": "return location.pathname"
+}
+[1797555067.855][INFO]: Waiting for pending navigations...
+[1797555067.858][INFO]: Done waiting for pending navigations. Status: ok
+[1797555067.867][INFO]: Waiting for pending navigations...
+[1797555067.869][INFO]: Done waiting for pending navigations. Status: ok
+[1797555067.869][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] RESPONSE ExecuteScript "/login"
+[1797555067.870][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] COMMAND Navigate {
+   "url": "http://localhost:8765/health"
+}
+[1797555067.870][INFO]: Waiting for pending navigations...
+[1797555067.872][INFO]: Done waiting for pending navigations. Status: ok
+[1797555067.940][INFO]: Waiting for pending navigations...
+[1797555068.047][INFO]: Done waiting for pending navigations. Status: ok
+[1797555068.047][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] RESPONSE Navigate
+[1797555069.055][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] COMMAND ExecuteScript {
+   "args": [ "/protect/slow?ms=3000" ],
+   "script": "var x = new XMLHttpRequest(); try { x.open('GET', arguments[0], false); x.send(); } catch (e) { return {error: String(e)}; }\n                         return {status: x.status, retry_after: x.getResponseHeader('Retry-After'), body: (x.responseText || '').slice(0, 4000)};"
+}
+[1797555069.055][INFO]: Waiting for pending navigations...
+[1797555069.058][INFO]: Done waiting for pending navigations. Status: ok
+[1797555072.074][INFO]: Waiting for pending navigations...
+[1797555072.118][INFO]: Done waiting for pending navigations. Status: ok
+[1797555072.118][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] RESPONSE ExecuteScript {
+   "body": "slow but complete",
+   "retry_after": null,
+   "status": 200
+}
+[1797555072.119][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] COMMAND ExecuteScript {
+   "args": [ "/protect/drop" ],
+   "script": "var x = new XMLHttpRequest(); try { x.open('GET', arguments[0], false); x.send(); } catch (e) { return {error: String(e)}; }\n                         return {status: x.status, retry_after: x.getResponseHeader('Retry-After'), body: (x.responseText || '').slice(0, 4000)};"
+}
+[1797555072.119][INFO]: Waiting for pending navigations...
+[1797555072.120][INFO]: Done waiting for pending navigations. Status: ok
+[1797555072.175][INFO]: Waiting for pending navigations...
+[1797555072.178][INFO]: Done waiting for pending navigations. Status: ok
+[1797555072.178][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] RESPONSE ExecuteScript {
+   "error": "NetworkError: Failed to execute 'send' on 'XMLHttpRequest': Failed to load 'http://localhost:8765/protect/drop'."
+}
+[1797555072.179][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] COMMAND ExecuteScript {
+   "args": [ "/health" ],
+   "script": "var x = new XMLHttpRequest(); try { x.open('GET', arguments[0], false); x.send(); } catch (e) { return {error: String(e)}; }\n                         return {status: x.status, retry_after: x.getResponseHeader('Retry-After'), body: (x.responseText || '').slice(0, 4000)};"
+}
+[1797555072.179][INFO]: Waiting for pending navigations...
+[1797555072.181][INFO]: Done waiting for pending navigations. Status: ok
+[1797555072.194][INFO]: Waiting for pending navigations...
+[1797555072.237][INFO]: Done waiting for pending navigations. Status: ok
+[1797555072.237][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] RESPONSE ExecuteScript {
+   "body": "{\n \"ok\": true\n}",
+   "retry_after": null,
+   "status": 200
+}
+[1797555072.238][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] COMMAND ExecuteScript {
+   "args": [ "/protect/state?k=samsung-1797555052" ],
+   "script": "var x = new XMLHttpRequest(); try { x.open('GET', arguments[0], false); x.send(); } catch (e) { return {error: String(e)}; }\n                         return {status: x.status, retry_after: x.getResponseHeader('Retry-After'), body: (x.responseText || '').slice(0, 4000)};"
+}
+[1797555072.238][INFO]: Waiting for pending navigations...
+[1797555072.240][INFO]: Done waiting for pending navigations. Status: ok
+[1797555072.254][INFO]: Waiting for pending navigations...
+[1797555072.257][INFO]: Done waiting for pending navigations. Status: ok
+[1797555072.257][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] RESPONSE ExecuteScript {
+   "body": "{\n \"private_hits\": 0,\n \"captcha_views\": 1,\n \"captcha_solve_attempts\": 0,\n \"waf_requests\": [\n  \"Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113...",
+   "retry_after": null,
+   "status": 200
+}
+[1797555072.257][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] COMMAND Quit {
+}
+[1797555072.304][INFO]: [77dd5ec4ed3ae1511c728f3427d5989e] RESPONSE Quit

@@ -1,0 +1,7 @@
+               total        used        free      shared  buff/cache   available
+Mem:           15701        6777        1079          58        8240        8924
+Swap:           7167           0        7167
+ 00:55:57 up 49 min,  0 user,  load average: 3.56, 3.34, 1.92
+List of devices attached
+emulator-5554          device product:sdk_gphone64_x86_64 model:sdk_gphone64_x86_64 device:emu64xa transport_id:2
+
