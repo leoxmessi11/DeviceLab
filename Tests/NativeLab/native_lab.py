@@ -449,11 +449,12 @@ class Device:
         refused = self.app_jsonl("refused.jsonl")
         prefs = self.adb("exec-out", "run-as", PKG, "cat", "shared_prefs/lab.xml", timeout=30)[1]
         kept = "localhost:8765" in prefs and "198.51.100.7" not in prefs
-        tried = not self.app_file("net-check.json")
+        net_file = self.app_file("net-check.json").strip()   # a missing file reads as cat's error text, not as a result
+        tried = not net_file.startswith("{")
         self.check("Security: the app refuses a report server or network target that is not on this phone",
                    "PASS" if len(refused) == 2 and kept and tried else "FAIL",
                    {"refusals_logged_by_the_app": [{"what": x.get("what"), "value": x.get("value")} for x in refused],
-                    "saved_server_still_the_lab": kept, "no_network_check_was_started": tried,
+                    "saved_server_still_the_lab": kept, "no_network_check_was_started": tried, "network_result_file": net_file[:120],
                     "note": "sent as intent extras, the same way another app on the phone could"}, row="Security")
 
     def ui(self):

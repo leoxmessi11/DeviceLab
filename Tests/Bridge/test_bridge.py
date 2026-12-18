@@ -1008,7 +1008,12 @@ class RecordingWhatSafariSends(unittest.TestCase):
         self.assertEqual(self.through_proxy("GET", "/redirect")[0], 302)
         self.assertEqual(self.through_proxy("GET", "/missing.png")[0], 404)
         self.assertEqual(self.through_proxy("POST", "/collect", b"abc"), (201, b"abc"))
+        # the recorder writes an entry just after it hands the answer on, so the last one can be a moment behind the reply
+        deadline = time.time() + 3
         entries, newest = self.recorder.since(0)
+        while len(entries) < 4 and time.time() < deadline:
+            time.sleep(0.05)
+            entries, newest = self.recorder.since(0)
         self.assertEqual([(e["method"], e["status"]) for e in entries], [("GET", 200), ("GET", 302), ("GET", 404), ("POST", 201)])
         self.assertEqual(entries[1]["location"], "/ok?after=redirect")
         self.assertTrue(entries[0]["url"].endswith("/ok?x=1"))
