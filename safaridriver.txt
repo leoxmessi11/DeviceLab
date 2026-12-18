@@ -1,0 +1,6 @@
+ProductName:		macOS
+ProductVersion:		15.8.3
+BuildVersion:		24H241
+Included with Safari 27.2 (20625.2.8.18.4)
+enable exit: 0
+{"value":{"message":"","ready":true}}

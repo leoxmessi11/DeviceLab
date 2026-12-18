@@ -1,0 +1,20 @@
+DeviceLab Bridge 1.0
+  Address for the app:  http://127.0.0.1:7072
+  Key for the app:      saved in /Users/runner/.devicelab-bridge/key (start with --print-key to show it)
+  Not encrypted: anyone on this network could read what passes. Use --tls, and only run this on your own network.
+  adb: /Users/runner/Library/Android/sdk/platform-tools/adb | chromedriver versions: 158 | Appium: not given | Safari: yes
+  Recording proxy:      127.0.0.1:8899 (this Mac's web proxy is off; switch with: sudo python3 devicelab_bridge.py system-proxy on --record-proxy 8899)
+Connected now:
+  AD54B4A4-1DA5-4A6E-9046-C4506DFA7559 simulator online    Apple iPhone 17 Pro, iOS 26.2
+00:49:35 127.0.0.1 GET /bridge/traffic -> 200
+00:49:41 127.0.0.1 GET /bridge/traffic -> 200
+00:49:53 127.0.0.1 GET /bridge/traffic -> 200
+00:49:57 127.0.0.1 GET /bridge/traffic -> 200
+00:50:03 127.0.0.1 GET /bridge/traffic -> 200
+00:50:03 127.0.0.1 GET /bridge/traffic -> 200
+00:50:04 127.0.0.1 GET /bridge/traffic -> 200
+00:50:14 127.0.0.1 GET /bridge/traffic -> 200
+00:50:19 127.0.0.1 GET /bridge/traffic -> 200
+00:50:23 127.0.0.1 GET /bridge/traffic -> 200
+00:50:29 127.0.0.1 GET /bridge/traffic -> 200
+00:50:29 127.0.0.1 GET /bridge/traffic -> 200

@@ -1,0 +1,152 @@
+Command line invocation:
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project /Users/runner/work/DeviceLab/DeviceLab/app/Host/TouchAgent/TouchAgent.xcodeproj -scheme TouchAgent -destination id=AD54B4A4-1DA5-4A6E-9046-C4506DFA7559 -derivedDataPath /Users/runner/.devicelab-bridge/touch-agent-build "-only-testing:TouchAgentUITests/DeviceLabTouchAgent/testServe"
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:AD54B4A4-1DA5-4A6E-9046-C4506DFA7559, OS:26.2, name:iPhone 17 Pro }
+{ platform:iOS Simulator, arch:x86_64, id:AD54B4A4-1DA5-4A6E-9046-C4506DFA7559, OS:26.2, name:iPhone 17 Pro }
+2026-12-18 00:47:55.007947+0000 TouchAgentUITests-Runner[48855:134544] [UIKit App Config] `UIScene` lifecycle will soon be required. Failure to adopt will result in an assert in the future.
+2026-12-18 00:47:55.033839+0000 TouchAgentUITests-Runner[48855:134544] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-18 00:48:07.040.
+Test Suite 'TouchAgentUITests.xctest' started at 2026-12-18 00:48:07.043.
+Test Suite 'DeviceLabTouchAgent' started at 2026-12-18 00:48:07.043.
+Test Case '-[TouchAgentUITests.DeviceLabTouchAgent testServe]' started.
+    t =     0.00s Start Test at 2026-12-18 00:48:07.044
+    t =     1.60s Set Up
+2026-12-18 00:48:08.665590+0000 TouchAgentUITests-Runner[48855:134696] [] nw_listener_socket_inbox_create_socket setsockopt SO_NECP_LISTENUUID failed [2: No such file or directory]
+    t =     2.22s Find the Application 'com.apple.springboard'
+    t =     2.62s Checking existence of `WebView (First Match)`
+    t =     2.86s Find the WebView (First Match)
+    t =     2.92s Checking existence of `Keyboard (First Match)`
+    t =     5.73s Find the Application 'com.apple.springboard'
+    t =     5.82s Checking existence of `WebView (First Match)`
+    t =     5.91s Find the WebView (First Match)
+    t =     5.93s Checking existence of `Keyboard (First Match)`
+    t =    10.92s Open com.apple.mobilesafari
+    t =    10.92s     Activate com.apple.mobilesafari
+    t =    11.50s         Wait for com.apple.mobilesafari to idle
+    t =    20.00s Waiting 4.0s for Any (First Match) to exist
+    t =    21.05s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    21.08s         Checking existence of `Any (First Match)`
+    t =    21.36s Checking existence of `Any (First Match)`
+    t =    21.48s Find the Any (First Match)
+    t =    21.61s Find the "Tap me" Button
+    t =    21.70s Find the "Tap me" Button
+    t =    21.80s Find the "Tap me" Button
+    t =    21.92s Tap "Tap me" Button
+    t =    21.92s     Wait for com.apple.mobilesafari to idle
+    t =    21.92s     Find the "Tap me" Button
+    t =    22.02s     Check for interrupting elements affecting "Tap me" Button
+    t =    22.09s         Wait for com.apple.springboard to idle
+    t =    22.21s     Found 1 interrupting element:
+    t =    22.21s         Find the "Allow “Safari” to use your location?" Alert
+    t =    22.27s "Allow “Safari” to use your location?" Alert from Application 'com.apple.springboard'
+    t =    22.27s     Invoking UI interruption monitors for "Allow “Safari” to use your location?" Alert from Application 'com.apple.springboard'
+    t =    22.27s         Find the "Allow “Safari” to use your location?" Alert
+    t =    22.32s         Checking existence of `Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')`
+    t =    22.39s         Get all elements bound by accessibility element for: Elements matching predicate 'userTestingAttributes CONTAINS "default-button"'
+    t =    22.49s         Checking existence of `"Don’t Allow" Button`
+    t =    22.64s Default interruption handler attempting to dismiss alert by tapping "Don’t Allow" Button.
+    t =    22.64s         Tap "Don’t Allow" Button
+    t =    22.64s             Wait for com.apple.springboard to idle
+    t =    22.65s             Find the "Don’t Allow" Button
+    t =    22.75s             Check for interrupting elements affecting "Don’t Allow" Button
+    t =    22.96s             Synthesize event
+    t =    24.46s             Wait for com.apple.springboard to idle
+    t =    25.26s         Waiting 1.0s for Alert to not exist
+    t =    26.29s             Checking `Expect predicate `existsNoRetry == 0` for object Alert`
+    t =    26.30s                 Checking existence of `Alert`
+    t =    26.41s             Checking existence of `Alert`
+    t =    26.69s         Verifying handling...
+    t =    27.13s Confirmed successful handling of interrupting element
+    t =    27.14s     Synthesize event
+    t =    27.58s     Wait for com.apple.mobilesafari to idle
+    t =    28.45s Tap Application 'com.apple.springboard'[0.00, 0.00] -> (71.0, 210.0)
+    t =    28.45s     Wait for com.apple.springboard to idle
+    t =    28.45s     Find the Application 'com.apple.springboard'
+    t =    28.51s     Check for interrupting elements affecting " " Application
+    t =    28.53s         Wait for com.apple.mobilesafari to idle
+    t =    28.60s     Synthesize event
+    t =    28.65s         Find the Application 'com.apple.springboard'
+    t =    28.70s         Find the Application 'com.apple.springboard'
+    t =    28.87s         Find the Application 'com.apple.springboard'
+    t =    29.25s     Wait for com.apple.springboard to idle
+    t =    33.45s Waiting 4.0s for Any (First Match) to exist
+    t =    34.48s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    34.48s         Checking existence of `Any (First Match)`
+    t =    34.67s Checking existence of `Any (First Match)`
+    t =    34.78s Find the Any (First Match)
+    t =    34.93s Find the "Name" StaticText
+    t =    35.06s Find the "Name" StaticText
+    t =    35.21s Find the "Name" StaticText
+    t =    35.38s Tap "Name" StaticText
+    t =    35.38s     Wait for com.apple.mobilesafari to idle
+    t =    35.39s     Find the "Name" StaticText
+    t =    35.53s     Check for interrupting elements affecting "Name" StaticText
+    t =    35.63s     Synthesize event
+    t =    36.20s     Wait for com.apple.mobilesafari to idle
+    t =    40.03s Waiting 2.0s for Keyboard (First Match) to exist
+    t =    41.09s     Checking `Expect predicate `existsNoRetry == 1` for object Keyboard (First Match)`
+    t =    41.11s         Checking existence of `Keyboard (First Match)`
+    t =    41.21s Type 'Ada L' into Application 'com.apple.mobilesafari'
+    t =    41.21s     Wait for com.apple.mobilesafari to idle
+    t =    41.22s     Find the Application 'com.apple.mobilesafari'
+    t =    41.35s     Check for interrupting elements affecting "Safari" Application
+    t =    41.46s     Synthesize event
+    t =    41.94s     Wait for com.apple.mobilesafari to idle
+    t =    42.23s Press Application 'com.apple.springboard'[0.00, 0.00] -> (200.0, 560.0) for 0.1 seconds, then drag to Application 'com.apple.springboard'[0.00, 0.00] -> (200.0, 300.0) with velocity of 500.00 pixels per second, and then hold for 0.1 seconds 
+    t =    42.23s     Wait for com.apple.springboard to idle
+    t =    42.25s     Find the Application 'com.apple.springboard'
+    t =    42.36s     Check for interrupting elements affecting " " Application
+    t =    42.38s         Wait for com.apple.mobilesafari to idle
+    t =    42.45s     Synthesize event
+    t =    42.46s         Find the Application 'com.apple.springboard'
+    t =    42.51s         Find the Application 'com.apple.springboard'
+    t =    42.58s         Find the Application 'com.apple.springboard'
+    t =    42.63s         Find the Application 'com.apple.springboard'
+    t =    42.70s         Find the Application 'com.apple.springboard'
+    t =    43.70s     Wait for com.apple.springboard to idle
+    t =    43.79s Press Application 'com.apple.springboard'[0.00, 0.00] -> (200.0, 330.0) for 0.1 seconds, then drag to Application 'com.apple.springboard'[0.00, 0.00] -> (200.0, 560.0) with velocity of 500.00 pixels per second, and then hold for 0.1 seconds 
+    t =    43.79s     Wait for com.apple.springboard to idle
+    t =    43.80s     Find the Application 'com.apple.springboard'
+    t =    43.91s     Check for interrupting elements affecting " " Application
+    t =    43.93s         Wait for com.apple.mobilesafari to idle
+    t =    44.07s     Synthesize event
+    t =    44.07s         Find the Application 'com.apple.springboard'
+    t =    44.11s         Find the Application 'com.apple.springboard'
+    t =    44.17s         Find the Application 'com.apple.springboard'
+    t =    44.22s         Find the Application 'com.apple.springboard'
+    t =    44.29s         Find the Application 'com.apple.springboard'
+    t =    45.25s     Wait for com.apple.springboard to idle
+    t =    47.00s Waiting 4.0s for Any (First Match) to exist
+    t =    48.08s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    48.08s         Checking existence of `Any (First Match)`
+    t =    48.29s Checking existence of `Any (First Match)`
+    t =    48.41s Find the Any (First Match)
+    t =    48.62s Find the "Send touch form" Button
+    t =    48.77s Find the "Send touch form" Button
+    t =    48.91s Find the "Send touch form" Button
+    t =    49.08s Tap "Send touch form" Button
+    t =    49.09s     Wait for com.apple.mobilesafari to idle
+    t =    49.09s     Find the "Send touch form" Button
+    t =    49.27s     Check for interrupting elements affecting "Send touch form" Button
+    t =    49.38s     Synthesize event
+    t =    49.89s     Wait for com.apple.mobilesafari to idle
+    t =    57.20s Tear Down
+Test Case '-[TouchAgentUITests.DeviceLabTouchAgent testServe]' passed (57.455 seconds).
+Test Suite 'DeviceLabTouchAgent' passed at 2026-12-18 00:49:04.503.
+	 Executed 1 test, with 0 failures (0 unexpected) in 57.455 (57.460) seconds
+Test Suite 'TouchAgentUITests.xctest' passed at 2026-12-18 00:49:04.505.
+	 Executed 1 test, with 0 failures (0 unexpected) in 57.455 (57.462) seconds
+Test Suite 'Selected tests' passed at 2026-12-18 00:49:04.505.
+	 Executed 1 test, with 0 failures (0 unexpected) in 57.455 (57.465) seconds
+2026-12-18 00:49:07.858 xcodebuild[47690:131476] [MT] IDETestOperationsObserverDebug: 97.076 elapsed -- Testing started completed.
+2026-12-18 00:49:07.858 xcodebuild[47690:131476] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-18 00:49:07.858 xcodebuild[47690:131476] [MT] IDETestOperationsObserverDebug: 97.076 sec, +97.076 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/.devicelab-bridge/touch-agent-build/Logs/Test/Test-TouchAgent-2026.12.18_00-47-30-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

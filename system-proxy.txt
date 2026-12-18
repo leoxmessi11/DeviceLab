@@ -1,0 +1,19 @@
+networksetup -setwebproxy Ethernet 127.0.0.1 8899  ->  done
+networksetup -setsecurewebproxy Ethernet 127.0.0.1 8899  ->  done
+The Mac's web proxy is now on. Switch it off again with: system-proxy off
+<dictionary> {
+  ExceptionsList : <array> {
+    0 : *.local
+    1 : 169.254/16
+  }
+  FTPPassive : 1
+  HTTPEnable : 1
+  HTTPPort : 8899
+  HTTPProxy : 127.0.0.1
+  HTTPSEnable : 1
+  HTTPSPort : 8899
+  HTTPSProxy : 127.0.0.1
+}
+networksetup -setwebproxystate Ethernet off  ->  done
+networksetup -setsecurewebproxystate Ethernet off  ->  done
+The Mac's web proxy is now off. 

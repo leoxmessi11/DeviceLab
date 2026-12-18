@@ -1,0 +1,400 @@
+2026-12-18 00:39:25.668426+0000 DeviceLabHost[14746:69926] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:25.701448+0000 DeviceLabHost[14746:69926] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:25.701951+0000 DeviceLabHost[14746:69926] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:25.702396+0000 DeviceLabHost[14746:69926] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:25.702844+0000 DeviceLabHost[14746:69926] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:25.743177+0000 DeviceLabHost[14746:69926] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:25.744063+0000 DeviceLabHost[14746:69926] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:25.744567+0000 DeviceLabHost[14746:69926] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:25.745125+0000 DeviceLabHost[14746:69926] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:25.751090+0000 DeviceLabHost[14746:71084] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:25.751583+0000 DeviceLabHost[14746:71084] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:25.752031+0000 DeviceLabHost[14746:71084] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:25.752491+0000 DeviceLabHost[14746:71084] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:25.900423+0000 DeviceLabHost[14746:74196] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:25.901310+0000 DeviceLabHost[14746:74196] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:26.413596+0000 DeviceLabHost[14746:69926] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:26.414212+0000 DeviceLabHost[14746:69926] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:26.472393+0000 DeviceLabHost[14746:69926] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:26.473437+0000 DeviceLabHost[14746:69926] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:26.474628+0000 DeviceLabHost[14746:69926] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:26.475239+0000 DeviceLabHost[14746:69926] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:26.479425+0000 DeviceLabHost[14746:69926] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:26.480225+0000 DeviceLabHost[14746:69926] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:26.480924+0000 DeviceLabHost[14746:69926] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:26.481072+0000 DeviceLabHost[14746:69926] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:26.911709+0000 DeviceLabHost[14746:71084] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:26.912940+0000 DeviceLabHost[14746:71084] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+QA [PASS] Five genuine environments · Claude fills in a form and sends it; the website receives the values · Real browser of device 2: fill; website received: {
+    email = "grace@example.com";
+    name = "Grace gen-form";
+    topic = General;
+}
+2026-12-18 00:39:27.062111+0000 DeviceLabHost[14746:74196] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:27.062262+0000 DeviceLabHost[14746:74196] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:27.611534+0000 DeviceLabHost[14746:71084] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:27.611994+0000 DeviceLabHost[14746:71084] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:27.612701+0000 DeviceLabHost[14746:71084] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:27.613323+0000 DeviceLabHost[14746:71084] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:27.699591+0000 DeviceLabHost[14746:72393] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:27.700367+0000 DeviceLabHost[14746:72393] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:27.701669+0000 DeviceLabHost[14746:75505] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:27.702980+0000 DeviceLabHost[14746:75505] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:27.743208+0000 DeviceLabHost[14746:71084] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:27.744205+0000 DeviceLabHost[14746:71084] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:27.745142+0000 DeviceLabHost[14746:71084] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:27.746316+0000 DeviceLabHost[14746:71084] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:27.755812+0000 DeviceLabHost[14746:75505] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:27.756676+0000 DeviceLabHost[14746:75505] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:27.757025+0000 DeviceLabHost[14746:75505] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:27.757770+0000 DeviceLabHost[14746:75505] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:27.763185+0000 DeviceLabHost[14746:75505] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:27.764308+0000 DeviceLabHost[14746:75505] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:27.765651+0000 DeviceLabHost[14746:75505] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:27.767059+0000 DeviceLabHost[14746:75505] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:27.771220+0000 DeviceLabHost[14746:74196] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:27.772418+0000 DeviceLabHost[14746:74196] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:27.773529+0000 DeviceLabHost[14746:74196] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:27.774505+0000 DeviceLabHost[14746:74196] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:27.785549+0000 DeviceLabHost[14746:69926] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:27.787109+0000 DeviceLabHost[14746:69926] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:27.788774+0000 DeviceLabHost[14746:69926] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:27.789796+0000 DeviceLabHost[14746:69926] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:27.796039+0000 DeviceLabHost[14746:71084] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:27.796806+0000 DeviceLabHost[14746:71084] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:27.797257+0000 DeviceLabHost[14746:71084] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:27.797642+0000 DeviceLabHost[14746:71084] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:28.003127+0000 DeviceLabHost[14746:69926] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:28.003251+0000 DeviceLabHost[14746:69926] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:28.006009+0000 DeviceLabHost[14746:69926] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:28.006333+0000 DeviceLabHost[14746:69926] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:28.009519+0000 DeviceLabHost[14746:72393] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:28.010004+0000 DeviceLabHost[14746:72393] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:28.010654+0000 DeviceLabHost[14746:72393] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:28.011088+0000 DeviceLabHost[14746:72393] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:28.012860+0000 DeviceLabHost[14746:72393] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:28.013220+0000 DeviceLabHost[14746:72393] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:28.013598+0000 DeviceLabHost[14746:72393] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:28.014028+0000 DeviceLabHost[14746:72393] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:28.359022+0000 DeviceLabHost[14746:72393] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:28.359227+0000 DeviceLabHost[14746:72393] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:28.359968+0000 DeviceLabHost[14746:75505] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:28.360693+0000 DeviceLabHost[14746:75505] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:28.366537+0000 DeviceLabHost[14746:72393] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:28.368014+0000 DeviceLabHost[14746:72393] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:28.368732+0000 DeviceLabHost[14746:72393] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:28.370626+0000 DeviceLabHost[14746:72393] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:28.376513+0000 DeviceLabHost[14746:71084] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:28.377738+0000 DeviceLabHost[14746:71084] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:28.378277+0000 DeviceLabHost[14746:71084] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:28.379016+0000 DeviceLabHost[14746:71084] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:28.553200+0000 DeviceLabHost[14746:71084] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:28.553654+0000 DeviceLabHost[14746:71084] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+QA [PASS] Five genuine environments · Claude opens a second tab; it keeps the device's identity and test tag · Real browser of device 2: tab 2 of 2; new tab's user agent …esting; emulated-device; device 2; Samsung Galaxy S25 Ultra)
+2026-12-18 00:39:28.618042+0000 DeviceLabHost[14746:75505] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:28.618680+0000 DeviceLabHost[14746:75505] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:28.635328+0000 DeviceLabHost[14746:75505] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:28.637704+0000 DeviceLabHost[14746:75505] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:28.639314+0000 DeviceLabHost[14746:75505] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:28.640268+0000 DeviceLabHost[14746:75505] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:28.686706+0000 DeviceLabHost[14746:69926] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:28.687194+0000 DeviceLabHost[14746:69926] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:28.687761+0000 DeviceLabHost[14746:69926] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:28.688208+0000 DeviceLabHost[14746:69926] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:28.695495+0000 DeviceLabHost[14746:75505] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:28.696394+0000 DeviceLabHost[14746:75505] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:28.696825+0000 DeviceLabHost[14746:75505] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:28.697655+0000 DeviceLabHost[14746:75505] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:28.704698+0000 DeviceLabHost[14746:74196] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:28.705258+0000 DeviceLabHost[14746:74196] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:28.706489+0000 DeviceLabHost[14746:74196] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:28.707096+0000 DeviceLabHost[14746:74196] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:28.710721+0000 DeviceLabHost[14746:74196] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:28.710933+0000 DeviceLabHost[14746:74196] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:28.712259+0000 DeviceLabHost[14746:74196] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:28.713024+0000 DeviceLabHost[14746:74196] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:28.714778+0000 DeviceLabHost[14746:74196] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:28.715790+0000 DeviceLabHost[14746:74196] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:28.716468+0000 DeviceLabHost[14746:74196] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:28.716927+0000 DeviceLabHost[14746:74196] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:28.721616+0000 DeviceLabHost[14746:71084] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:28.722278+0000 DeviceLabHost[14746:71084] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:28.722836+0000 DeviceLabHost[14746:71084] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:28.723842+0000 DeviceLabHost[14746:71084] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:28.733069+0000 DeviceLabHost[14746:72393] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:28.733833+0000 DeviceLabHost[14746:72393] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:28.734436+0000 DeviceLabHost[14746:72393] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:28.735100+0000 DeviceLabHost[14746:72393] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:28.995220+0000 DeviceLabHost[14746:71084] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:28.995483+0000 DeviceLabHost[14746:71084] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:28.999046+0000 DeviceLabHost[14746:71084] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:29.000041+0000 DeviceLabHost[14746:71084] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:29.007445+0000 DeviceLabHost[14746:69926] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:29.008937+0000 DeviceLabHost[14746:69926] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:29.010652+0000 DeviceLabHost[14746:69926] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:29.011925+0000 DeviceLabHost[14746:69926] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:29.220885+0000 DeviceLabHost[14746:74196] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:29.223370+0000 DeviceLabHost[14746:74196] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:29.229037+0000 DeviceLabHost[14746:72393] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:29.230075+0000 DeviceLabHost[14746:72393] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:29.282546+0000 DeviceLabHost[14746:74196] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:29.285713+0000 DeviceLabHost[14746:74196] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:29.287494+0000 DeviceLabHost[14746:69926] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:29.287629+0000 DeviceLabHost[14746:69926] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:29.292872+0000 DeviceLabHost[14746:69926] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:29.293774+0000 DeviceLabHost[14746:69926] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:29.294053+0000 DeviceLabHost[14746:75505] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:29.295208+0000 DeviceLabHost[14746:75505] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:29.298434+0000 DeviceLabHost[14746:75505] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:29.298775+0000 DeviceLabHost[14746:75505] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:29.300234+0000 DeviceLabHost[14746:69926] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:29.300561+0000 DeviceLabHost[14746:69926] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:29.304918+0000 DeviceLabHost[14746:69926] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:29.305332+0000 DeviceLabHost[14746:69926] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:29.306622+0000 DeviceLabHost[14746:75505] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:29.308144+0000 DeviceLabHost[14746:75505] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:29.311503+0000 DeviceLabHost[14746:69926] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:29.312937+0000 DeviceLabHost[14746:69926] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:29.313948+0000 DeviceLabHost[14746:69926] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:29.314603+0000 DeviceLabHost[14746:69926] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:29.321777+0000 DeviceLabHost[14746:69926] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:29.323000+0000 DeviceLabHost[14746:69926] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:29.323828+0000 DeviceLabHost[14746:69926] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:29.324746+0000 DeviceLabHost[14746:69926] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:29.329789+0000 DeviceLabHost[14746:71084] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:29.330644+0000 DeviceLabHost[14746:71084] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:29.331404+0000 DeviceLabHost[14746:75505] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:29.331942+0000 DeviceLabHost[14746:75505] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:29.617330+0000 DeviceLabHost[14746:72393] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:29.617910+0000 DeviceLabHost[14746:72393] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+QA [PASS] Five genuine environments · Claude switches tabs and closes one · tab 1 showed http://127.0.0.1:8765/form; after closing: 1 tab(s), Real browser of device 2: tab 1 of 1
+2026-12-18 00:39:29.619393+0000 DeviceLabHost[14746:71084] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:29.619773+0000 DeviceLabHost[14746:71084] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:29.624068+0000 DeviceLabHost[14746:75505] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:29.624755+0000 DeviceLabHost[14746:75505] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+QA [PASS] Five genuine environments · The last tab can't be closed by mistake · This is the only tab. Disconnect to close the browser.
+2026-12-18 00:39:29.726234+0000 DeviceLabHost[14746:72393] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:29.726649+0000 DeviceLabHost[14746:72393] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:29.733276+0000 DeviceLabHost[14746:72393] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:29.733744+0000 DeviceLabHost[14746:72393] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:29.734294+0000 DeviceLabHost[14746:72393] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:29.734543+0000 DeviceLabHost[14746:72393] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:29.737521+0000 DeviceLabHost[14746:72393] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:29.738054+0000 DeviceLabHost[14746:72393] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:29.738635+0000 DeviceLabHost[14746:72393] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:29.738777+0000 DeviceLabHost[14746:72393] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:30.015955+0000 DeviceLabHost[14746:72393] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:30.016102+0000 DeviceLabHost[14746:72393] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:30.016771+0000 DeviceLabHost[14746:69926] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:30.017274+0000 DeviceLabHost[14746:69926] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:30.026716+0000 DeviceLabHost[14746:75505] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:30.027378+0000 DeviceLabHost[14746:75505] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:30.027876+0000 DeviceLabHost[14746:75505] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:30.029070+0000 DeviceLabHost[14746:75505] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:30.039209+0000 DeviceLabHost[14746:74196] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:30.041760+0000 DeviceLabHost[14746:74196] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:30.042625+0000 DeviceLabHost[14746:74196] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:30.043337+0000 DeviceLabHost[14746:74196] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:30.770754+0000 DeviceLabHost[14746:74196] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:30.772137+0000 DeviceLabHost[14746:74196] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:30.774474+0000 DeviceLabHost[14746:74196] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:30.775103+0000 DeviceLabHost[14746:74196] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:30.780163+0000 DeviceLabHost[14746:69926] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:30.780988+0000 DeviceLabHost[14746:69926] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:30.848461+0000 DeviceLabHost[14746:69926] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:30.849762+0000 DeviceLabHost[14746:69926] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:30.883253+0000 DeviceLabHost[14746:72393] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:30.884610+0000 DeviceLabHost[14746:72393] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:30.884874+0000 DeviceLabHost[14746:72393] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:30.885560+0000 DeviceLabHost[14746:72393] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:31.219137+0000 DeviceLabHost[14746:72393] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:31.219407+0000 DeviceLabHost[14746:72393] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:31.222173+0000 DeviceLabHost[14746:69926] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:31.222727+0000 DeviceLabHost[14746:69926] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:31.231494+0000 DeviceLabHost[14746:74196] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:31.232223+0000 DeviceLabHost[14746:74196] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+QA [PASS] Five genuine environments · Claude does not click in the real browser on a site that is not authorized · The real browser of device 2 shows localhost, which is not on your authorized-domains list, so Claude does not click or type there. Open an authorized page first.; the page's state text stayed 'idle'
+QA [BLOCKED] Five genuine environments · Five physical phones (iPhone 8, Galaxy S25 Ultra, Vivo X200 Pro, Pixel 9 Pro, Xiaomi 15 Ultra) · This run used five genuine Chrome browsers on the test Mac, each showing one device's profile. No physical handset was connected to the test machine. Physical-phone traffic needs the phones themselves (or a real-device service) linked in the device settings.
+2026-12-18 00:39:31.268173+0000 DeviceLabHost[14746:74196] [connection] nw_socket_set_connection_idle [C255:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:31.270630+0000 DeviceLabHost[14746:74196] [connection] nw_socket_set_connection_idle [C255:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:31.491247+0000 DeviceLabHost[14746:69926] [connection] nw_socket_set_connection_idle [C255:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:31.493207+0000 DeviceLabHost[14746:69926] [connection] nw_socket_set_connection_idle [C255:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:31.497489+0000 DeviceLabHost[14746:69926] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:31.498763+0000 DeviceLabHost[14746:69926] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:31.803441+0000 DeviceLabHost[14746:69926] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:31.804540+0000 DeviceLabHost[14746:69926] [connection] nw_socket_set_connection_idle [C257:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:31.805591+0000 DeviceLabHost[14746:69926] [connection] nw_socket_set_connection_idle [C256:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:31.806528+0000 DeviceLabHost[14746:69926] [connection] nw_socket_set_connection_idle [C256:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:32.035776+0000 DeviceLabHost[14746:75505] [connection] nw_socket_set_connection_idle [C256:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:32.036946+0000 DeviceLabHost[14746:75505] [connection] nw_socket_set_connection_idle [C256:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:32.038036+0000 DeviceLabHost[14746:72393] [connection] nw_socket_set_connection_idle [C259:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:32.038455+0000 DeviceLabHost[14746:72393] [connection] nw_socket_set_connection_idle [C259:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:32.235224+0000 DeviceLabHost[14746:75505] [connection] nw_socket_set_connection_idle [C259:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:32.236910+0000 DeviceLabHost[14746:75505] [connection] nw_socket_set_connection_idle [C259:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:32.238178+0000 DeviceLabHost[14746:75505] [connection] nw_socket_set_connection_idle [C258:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:32.238531+0000 DeviceLabHost[14746:75505] [connection] nw_socket_set_connection_idle [C258:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+QA [PASS] Five genuine environments · Disconnect all closes the five browsers · D1 Off, D2 Off, D3 Off, D4 Off, D5 Off
+2026-12-18 00:39:32.489095+0000 DeviceLabHost[14746:72393] [connection] nw_socket_set_connection_idle [C258:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:32.489900+0000 DeviceLabHost[14746:72393] [connection] nw_socket_set_connection_idle [C258:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:32.708860+0000 DeviceLabHost[14746:47196] [ProcessSuspension] WebContent[24769] 0x10e060150 - [sessionID=63] WebProcess::updateFreezerStatus: isFreezable=1, error=-1
+2026-12-18 00:39:32.819121+0000 DeviceLabHost[14746:75505] [assertion] Error acquiring assertion: <Error Domain=RBSServiceErrorDomain Code=1 "((target is not running or doesn't have entitlement com.apple.developer.web-browser-engine.rendering AND target is not running or doesn't have entitlement com.apple.developer.web-browser-engine.networking AND target is not running or doesn't have entitlement com.apple.developer.web-browser-engine.webcontent))" UserInfo={NSLocalizedFailureReason=((target is not running or doesn't have entitlement com.apple.developer.web-browser-engine.rendering AND target is not running or doesn't have entitlement com.apple.developer.web-browser-engine.networking AND target is not running or doesn't have entitlement com.apple.developer.web-browser-engine.webcontent))}>
+2026-12-18 00:39:32.819498+0000 DeviceLabHost[14746:75505] [ProcessSuspension] 0x1201943c0 - ProcessAssertion::acquireSync Failed to acquire RBS assertion 'WebProcess NearSuspended Assertion' for process with PID=24769, error: (null)
+2026-12-18 00:39:33.253884+0000 DeviceLabHost[14746:69926] [assertion] Error acquiring assertion: <Error Domain=RBSAssertionErrorDomain Code=2 "Specified target process 24777 does not exist" UserInfo={NSLocalizedFailureReason=Specified target process 24777 does not exist}>
+2026-12-18 00:39:33.254897+0000 DeviceLabHost[14746:69926] [ProcessSuspension] 0x1201943c0 - ProcessAssertion::acquireSync Failed to acquire RBS assertion 'XPCConnectionTerminationWatchdog' for process with PID=24777, error: (null)
+2026-12-18 00:39:33.261147+0000 DeviceLabHost[14746:69926] [assertion] Error acquiring assertion: <Error Domain=RBSAssertionErrorDomain Code=2 "Specified target process 24777 does not exist" UserInfo={NSLocalizedFailureReason=Specified target process 24777 does not exist}>
+2026-12-18 00:39:33.262033+0000 DeviceLabHost[14746:69926] [ProcessSuspension] 0x120194480 - ProcessAssertion::acquireSync Failed to acquire RBS assertion 'WebProcess NearSuspended Assertion' for process with PID=24777, error: (null)
+2026-12-18 00:39:33.398997+0000 DeviceLabHost[14746:72393] [assertion] Error acquiring assertion: <Error Domain=RBSAssertionErrorDomain Code=2 "Specified target process 24778 does not exist" UserInfo={NSLocalizedFailureReason=Specified target process 24778 does not exist}>
+2026-12-18 00:39:33.399512+0000 DeviceLabHost[14746:72393] [ProcessSuspension] 0x120194600 - ProcessAssertion::acquireSync Failed to acquire RBS assertion 'XPCConnectionTerminationWatchdog' for process with PID=24778, error: (null)
+2026-12-18 00:39:33.403287+0000 DeviceLabHost[14746:72393] [assertion] Error acquiring assertion: <Error Domain=RBSAssertionErrorDomain Code=2 "Specified target process 24778 does not exist" UserInfo={NSLocalizedFailureReason=Specified target process 24778 does not exist}>
+2026-12-18 00:39:33.403638+0000 DeviceLabHost[14746:72393] [ProcessSuspension] 0x1201946c0 - ProcessAssertion::acquireSync Failed to acquire RBS assertion 'WebProcess NearSuspended Assertion' for process with PID=24778, error: (null)
+2026-12-18 00:39:33.550154+0000 DeviceLabHost[14746:47196] [ProcessSuspension] WebContent[24779] 0x10c060150 - [sessionID=66] WebProcess::updateFreezerStatus: isFreezable=1, error=-1
+2026-12-18 00:39:33.597251+0000 DeviceLabHost[14746:74196] [assertion] Error acquiring assertion: <Error Domain=RBSAssertionErrorDomain Code=2 "Specified target process 24779 does not exist" UserInfo={NSLocalizedFailureReason=Specified target process 24779 does not exist}>
+2026-12-18 00:39:33.599830+0000 DeviceLabHost[14746:74196] [ProcessSuspension] 0x1201940c0 - ProcessAssertion::acquireSync Failed to acquire RBS assertion 'WebProcess Background Assertion' for process with PID=24779, error: (null)
+2026-12-18 00:39:33.626939+0000 DeviceLabHost[14746:74196] [assertion] Error acquiring assertion: <Error Domain=RBSAssertionErrorDomain Code=2 "Specified target process 24779 does not exist" UserInfo={NSLocalizedFailureReason=Specified target process 24779 does not exist}>
+2026-12-18 00:39:33.627382+0000 DeviceLabHost[14746:74196] [ProcessSuspension] 0x120194240 - ProcessAssertion::acquireSync Failed to acquire RBS assertion 'XPCConnectionTerminationWatchdog' for process with PID=24779, error: (null)
+2026-12-18 00:39:33.629811+0000 DeviceLabHost[14746:74196] [assertion] Error acquiring assertion: <Error Domain=RBSAssertionErrorDomain Code=2 "Specified target process 24779 does not exist" UserInfo={NSLocalizedFailureReason=Specified target process 24779 does not exist}>
+2026-12-18 00:39:33.665109+0000 DeviceLabHost[14746:74196] [ProcessSuspension] 0x120194300 - ProcessAssertion::acquireSync Failed to acquire RBS assertion 'WebProcess NearSuspended Assertion' for process with PID=24779, error: (null)
+2026-12-18 00:39:33.786851+0000 DeviceLabHost[14746:47196] [ProcessSuspension] WebContent[24780] 0x10d060150 - [sessionID=67] WebProcess::updateFreezerStatus: isFreezable=1, error=-1
+2026-12-18 00:39:34.222401+0000 DeviceLabHost[14746:45183] [Process] WebContent process (0x1200fc0c0) took 1.331830 seconds to launch
+2026-12-18 00:39:34.673119+0000 DeviceLabHost[14746:45183] [Process] WebContent process (0x1200fc680) took 1.402274 seconds to launch
+2026-12-18 00:39:34.992225+0000 DeviceLabHost[14746:45183] [Process] WebContent process (0x1200fdd80) took 1.567499 seconds to launch
+2026-12-18 00:39:35.451712+0000 DeviceLabHost[14746:45183] [Process] WebContent process (0x1200fcc40) took 1.860253 seconds to launch
+2026-12-18 00:39:35.846239+0000 DeviceLabHost[14746:45183] [Process] WebContent process (0x1200fd200) took 1.970509 seconds to launch
+QA [PASS] Five genuine environments · The built-in browsers keep working afterwards · HTTP 200
+Test Case '-[DeviceLabTests.DeviceLabQATests test21_FiveGenuineEnvironments]' passed (69.239 seconds).
+Test Case '-[DeviceLabTests.DeviceLabQATests test22_RealClaudeAPI]' started.
+2026-12-18 00:39:36.206427+0000 DeviceLabHost[14746:72393] [connection] nw_socket_set_connection_idle [C268.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:37.657595+0000 DeviceLabHost[14746:69926] [connection] nw_socket_set_connection_idle [C268.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:37.814070+0000 DeviceLabHost[14746:79509] [connection] nw_socket_set_connection_idle [C268.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:38.993314+0000 DeviceLabHost[14746:74196] [connection] nw_socket_set_connection_idle [C268.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+QA [PASS] Real Claude API · The real API answers and asks for tools · tools asked for: start_sessions, list_devices
+QA [PASS] Real Claude API · The tool Claude asked for really ran (device 5 started) · device 5 is Active
+QA [PASS] Real Claude API · Claude finishes with a written answer · I started device 5, and now all five devices (1–5) are running in the built-in emulation.
+QA [PASS] Real Claude API · The real answer arrived as a stream and was put together correctly · streamed: true
+2026-12-18 00:39:39.339311+0000 DeviceLabHost[14746:72393] [connection] nw_socket_set_connection_idle [C268.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:39.482118+0000 DeviceLabHost[14746:74196] [connection] nw_socket_set_connection_idle [C268.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+QA [PASS] Real Claude API · The key test accepts the real key and names the model · The key works, and Claude Opus 5.5 is available to it.
+2026-12-18 00:39:39.489281+0000 DeviceLabHost[14746:74196] [connection] nw_socket_set_connection_idle [C268.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-18 00:39:39.542103+0000 DeviceLabHost[14746:75505] [connection] nw_socket_set_connection_idle [C268.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+QA [PASS] Real Claude API · The real service refuses a wrong key and the app says so plainly · Anthropic rejected this key (401). Delete it and save a correct one.
+QA [PASS] Real Claude API · The real key appears in nothing the app shows · 371 characters searched
+Test Case '-[DeviceLabTests.DeviceLabQATests test22_RealClaudeAPI]' passed (3.699 seconds).
+Test Case '-[DeviceLabTests.DeviceLabQATests test23_ClaudeStreamingAndKey]' started.
+QA [PASS] Claude API: streaming and key · A streamed answer is rebuilt: thinking with its signature, the text, and the tool call's input · blocks: ["thinking", "text", "tool_use"], input: ["device_ids": <__NSSingleObjectArrayI 0x600000040d20>(
+3
+)
+], stop: tool_use; Scripted stand-in for api.anthropic.com inside the test run (not the real service)
+QA [PASS] Claude API: streaming and key · A cut-off stream, a half-sent tool call and an error inside the stream are each recognised · cut-off complete: false; half-sent tool calls: ["navigate"]; stream error: overloaded_error
+2026-12-18 00:39:39.658487+0000 DeviceLabHost[14746:47196] [ProcessSuspension] WebContent[27111] 0x10e060150 - [sessionID=70] WebProcess::updateFreezerStatus: isFreezable=1, error=-1
+2026-12-18 00:39:39.718684+0000 DeviceLabHost[14746:74196] [assertion] Error acquiring assertion: <Error Domain=RBSServiceErrorDomain Code=1 "((target is not running or doesn't have entitlement com.apple.developer.web-browser-engine.rendering AND target is not running or doesn't have entitlement com.apple.developer.web-browser-engine.networking AND target is not running or doesn't have entitlement com.apple.developer.web-browser-engine.webcontent))" UserInfo={NSLocalizedFailureReason=((target is not running or doesn't have entitlement com.apple.developer.web-browser-engine.rendering AND target is not running or doesn't have entitlement com.apple.developer.web-browser-engine.networking AND target is not running or doesn't have entitlement com.apple.developer.web-browser-engine.webcontent))}>
+2026-12-18 00:39:39.718970+0000 DeviceLabHost[14746:45183] [general] Failed to terminate process: Error Domain=com.apple.extensionKit.errorDomain Code=18 "(null)" UserInfo={NSUnderlyingError=0x600000c84a80 {Error Domain=RBSRequestErrorDomain Code=3 "No such process found" UserInfo={NSLocalizedFailureReason=No such process found}}}
+2026-12-18 00:39:39.718941+0000 DeviceLabHost[14746:74196] [ProcessSuspension] 0x1201949c0 - ProcessAssertion::acquireSync Failed to acquire RBS assertion 'XPCConnectionTerminationWatchdog' for process with PID=27111, error: (null)
+2026-12-18 00:39:39.737579+0000 DeviceLabHost[14746:74196] [assertion] Error acquiring assertion: <Error Domain=RBSAssertionErrorDomain Code=2 "Specified target process 27111 does not exist" UserInfo={NSLocalizedFailureReason=Specified target process 27111 does not exist}>
+2026-12-18 00:39:39.737854+0000 DeviceLabHost[14746:74196] [ProcessSuspension] 0x120194a80 - ProcessAssertion::acquireSync Failed to acquire RBS assertion 'WebProcess NearSuspended Assertion' for process with PID=27111, error: (null)
+2026-12-18 00:39:39.738778+0000 DeviceLabHost[14746:45183] [general] Failed to terminate process: Error Domain=com.apple.extensionKit.errorDomain Code=18 "(null)" UserInfo={NSUnderlyingError=0x600000c49200 {Error Domain=RBSRequestErrorDomain Code=3 "No such process found" UserInfo={NSLocalizedFailureReason=No such process found}}}
+QA [PASS] Claude API: streaming and key · The app asks for a streamed answer · request says stream: 1; last answer streamed: true
+QA [PASS] Claude API: streaming and key · A tool call that arrived in pieces really runs (device 3 started), and the final streamed sentence is shown · device 3: Active; last answer: Device 3 is running.
+QA [PASS] Claude API: streaming and key · The thinking block goes back to the API unchanged, signature included (the API requires this) · first block sent back: thinking, signature sig-abc123
+QA [PASS] Claude API: streaming and key · An overload inside the stream and a cut-off stream are both retried; half an answer is never shown as the answer · 3 requests; last: Whole answer after two retries.
+2026-12-18 00:39:46.681547+0000 DeviceLabHost[14746:47196] [ProcessSuspension] WebContent[27114] 0x110060150 - [sessionID=71] WebProcess::updateFreezerStatus: isFreezable=1, error=-1
+2026-12-18 00:39:46.773367+0000 DeviceLabHost[14746:72393] [assertion] Error acquiring assertion: <Error Domain=RBSAssertionErrorDomain Code=2 "Specified target process 27114 does not exist" UserInfo={NSLocalizedFailureReason=Specified target process 27114 does not exist}>
+2026-12-18 00:39:46.773833+0000 DeviceLabHost[14746:72393] [ProcessSuspension] 0x120194c00 - ProcessAssertion::acquireSync Failed to acquire RBS assertion 'WebProcess NearSuspended Assertion' for process with PID=27114, error: (null)
+QA [PASS] Claude API: streaming and key · A tool call cut off half-way is not run · device 4: Inactive; shown: Claude's answer was cut off in the middle of a tool call (start_sessions). Nothing was run. Try again.
+QA [PASS] Claude API: streaming and key · "Test the key" asks only for the model's entry and reports a working and a rejected key correctly · good: The key works, and Test Model is available to it. | bad: Anthropic rejected this key (401). Delete it and save a correct one. | asked: https://api.anthropic.com/v1/models/claude-opus-5-5
+QA [PASS] Claude API: streaming and key · The API key is in no chat line, no status text, no saved app data and no request body (only in the x-api-key header) · shown text: 453 characters, saved data: 44521 characters, both searched for the key
+2026-12-18 00:39:47.210755+0000 DeviceLabHost[14746:47196] [ProcessSuspension] WebContent[27473] 0x10e060150 - [sessionID=74] WebProcess::updateFreezerStatus: isFreezable=1, error=-1
+Test Case '-[DeviceLabTests.DeviceLabQATests test23_ClaudeStreamingAndKey]' passed (7.647 seconds).
+Test Case '-[DeviceLabTests.DeviceLabQATests test24_SafariInspectionAndReportRules]' started.
+2026-12-18 00:39:47.276227+0000 DeviceLabHost[14746:79530] [assertion] Error acquiring assertion: <Error Domain=RBSAssertionErrorDomain Code=2 "Specified target process 27473 does not exist" UserInfo={NSLocalizedFailureReason=Specified target process 27473 does not exist}>
+2026-12-18 00:39:47.277961+0000 DeviceLabHost[14746:79530] [ProcessSuspension] 0x120194840 - ProcessAssertion::acquireSync Failed to acquire RBS assertion 'XPCConnectionTerminationWatchdog' for process with PID=27473, error: (null)
+QA [PASS] Safari inspection (reading code) · Safari's real event-stream messages are read: level, kind, text and time · [error/console] net-test console error · [error/javascript] TypeError: probe uncaught error · [warn/console] probe warning; other events counted: ["browsingContext.load": 1, "log.entryAdded": 3]
+QA [PASS] Safari inspection (reading code) · Nothing is invented for what Safari leaves out (no file, line or stack from the stream) · json of the first: ["kind", "level", "read_from", "text", "time_ms_since_1970"]
+QA [PASS] Safari inspection (reading code) · The stream's list is emptied before a new page load · 0 lines after clear2026-12-18 00:39:47.288593+0000 DeviceLabHost[14746:79530] [assertion] Error acquiring assertion: <Error Domain=RBSAssertionErrorDomain Code=2 "Specified target process 27473 does not exist" UserInfo={NSLocalizedFailureReason=Specified target process 27473 does not exist}>
+
+2026-12-18 00:39:47.307564+0000 DeviceLabHost[14746:79530] [ProcessSuspension] 0x120194c00 - ProcessAssertion::acquireSync Failed to acquire RBS assertion 'WebProcess NearSuspended Assertion' for process with PID=27473, error: (null)
+QA [PASS] Safari inspection (reading code) · Page load lines come from the timing list, with start time and duration and without an invented status · document: ["kind": "document", "bytes": 900, "method": "GET", "read_from": "the browser\'s timing list", "ms": 120.5, "started_ms_since_1970": 1797016765000.0, "url": "http://site.test/net-test"]
+QA [PASS] Safari inspection (reading code) · A redirected page load is shown from the opened address, with a note that its code is unknown · ["read_from": "the address DeviceLab opened, and the browser\'s count of 1 redirect for this page load", "url": "http://site.test/redirect?to=/net-test", "kind": "document", "method": "GET", "note": "This browser does not give the redirect\'s own status code.", "redirected_to": "http://site.test/net-test"]
+QA [PASS] Safari inspection (reading code) · A script request gets method and status from the recorder, joined with its timing line · ["started_ms_since_1970": 1797016771000.0, "bytes": 20, "url": "http://site.test/api", "read_from": "the browser\'s timing list and the page recorder", "kind": "fetch", "ms": 40.0, "method": "POST", "status": 201]
+QA [PASS] Safari inspection (reading code) · A request still under way is listed as such, without a result · ["method": "GET", "read_from": "the page recorder", "still_under_way": true, "kind": "fetch", "started_ms_since_1970": 1797016772000.0, "url": "http://site.test/slow"]
+QA [PASS] Safari inspection (reading code) · A failed request keeps the browser's own reason · ["method": "GET", "read_from": "the page recorder", "kind": "fetch", "started_ms_since_1970": 1797016772100.0, "url": "http://127.0.0.1:9/x", "ms": 10.0, "failed": "Load failed"]
+QA [PASS] Safari inspection (reading code) · A redirected script request shows the hop and the final answer · hop ["kind": "xhr", "method": "GET", "read_from": "the page recorder", "note": "This browser does not give the redirect\'s own status code.", "url": "http://site.test/old", "redirected_to": "http://site.test/new", "started_ms_since_1970": 1797016772200.0]
+QA [PASS] Safari inspection (reading code) · An image that failed is listed as failed · ["failed": "the page element reported a load error (this browser gives no reason)", "kind": "img", "url": "http://site.test/gone.png", "method": "GET", "read_from": "the page element\'s error"]
+QA [PASS] Safari inspection (reading code) · Unreadable page answers give no list instead of a made-up one · nil
+QA [PASS] Safari inspection (reading code) · An error seen by both sources is listed once, with the recorder's file, line and stack, and marked as confirmed · ["kind": "javascript", "read_from": "a recorder DeviceLab placed in the page after it loaded", "also_in_the_browsers_event_stream": true, "time_ms_since_1970": 1797016773529.0, "level": "error", "source_url": "http://site.test/app.js", "text": "TypeError: probe uncaught error", "column": 7, "stack": "brokenStep@http://site.test/app.js:12:7", "line": 12]
+QA [PASS] Safari inspection (reading code) · Lines only one source saw are kept and say which source · net-test console error ← stream · probe warning ← stream · TypeError: probe uncaugh ← recorder · only the recorder saw th ← recorder
+QA [PASS] Safari inspection (reading code) · The recorder only watches: it passes every call on and is placed once · checked in the script text
+QA [PASS] Safari inspection (reading code) · The limits of Safari's network records are listed with the result · Requests of the page load itself are known from the browser's timing list only: address, type, start, duration and size. Safari leaves the status code and the method out of that list.
+QA [PASS] Simulator touch (app rules) · Claude has a separate tool for native simulator input · list_devices, get_device_status, open_device, start_sessions, stop_sessions, restart_sessions, navigate, browser_action, configure_devices, take_screenshots, run_compatibility_test, run_isolation_test, get_test_results, generate_report, real_browser, phone, simulator_touch, signal_report, identity_report, list_authorized_domains
+QA [PASS] Simulator touch (app rules) · Without a bridge or a linked simulator nothing is sent · Set up the bridge first (Dashboard → Phones on my computer).
+QA [PASS] Simulator touch (app rules) · The input label names its origin · native: Apple XCUITest finger/keyboard input in the iOS Simulator (native, through the bridge) · driver: the browser driver's own click and keys (real input events) · script: a script in the page (the driver's own input did not reach the page in this browser, so the event is not marked as trusted)
+QA [PASS] QA report rules · Only the five results exist · PASS, PARTLY, BLOCKED, FAIL, NOT TESTED
+QA [PASS] QA report rules · Every result carries what, where, how, evidence place, limits and whether it was independently verified · fields: area, check, environment, evidence, evidence_location, independently_verified, limitations, method, status, what_was_tested; 510 results checked
+QA [PASS] QA report rules · Independent verification is only claimed when the evidence quotes the test server's record · 'website received …' → yes; 'the page's state text …' → no
+QA [PASS] QA report rules · No result outside the five is in the report · BLOCKED 8, NOT TESTED 2, PARTLY 10, PASS 492
+Test Case '-[DeviceLabTests.DeviceLabQATests test24_SafariInspectionAndReportRules]' passed (0.102 seconds).
+Test Case '-[DeviceLabTests.DeviceLabQATests test25_DeviceIdentitySimulation]' started.
+QA [PASS] Device identity: rules · A profile is simulated only for authorized sites and controlled test addresses · allowed: shop.example.com, m.shop.example.com, localhost, app.localhost, mysite.test, printer.local, 127.0.0.1, 10.1.2.3, 172.16.0.9, 172.31.255.1, 192.168.1.20, 169.254.3.4, ::1, fd12::1. Refused: example.com, notshop.example.com, shop.example.com.attacker.invalid, 8.8.8.8, 203.0.113.9, 172.32.0.1, 11.1.2.3, 192.169.1.1, 999.1.1.1, testing, local, (empty). Wrong: none
+QA [PASS] Device identity: rules · Ready-made Samsung, vivo, Google Pixel and Xiaomi profiles (and more) · 12 profiles: Apple iPhone 8, Samsung Galaxy S25 Ultra, vivo X200 Pro, Google Pixel 9 Pro, Xiaomi 15 Ultra, Samsung Galaxy S24, Samsung Galaxy A55 5G, vivo V40, Google Pixel 8, Google Pixel 7, Xiaomi 14, OnePlus 13. Not usable: none
+QA [PASS] Device identity: rules · Every Android viewport is marked as an estimate · all 11 Android profiles say (est.)
+QA [PASS] Device identity: rules · A profile typed in by hand is checked before it is used · good: accepted; width 50: The viewport must be 240–1400 wide and 320–3000 high (CSS pixels).; ratio 9: The pixel ratio must be between 1 and 5.; code with markup: The model code may only have letters, digits, spaces and - _ . /
+QA [PASS] Device identity: rules · The plan sorts every property: simulated, real, or needing a real Android engine · 8 simulated, 7 real, 5 need Android: Browser engine (Blink and V8) | Chrome-only objects and features (window.chrome, navigator.userAgentData, WebUSB, Web Bluetooth …) | User-agent client hints (Sec-CH-UA, Sec-CH-UA-Platform, Sec-CH-UA-Model headers) | Connection fingerprint (TLS and HTTP/2 or HTTP/3 handshake) | Android system features (intents, Play Services, WebView version, system fonts)
+QA [PASS] Device identity: rules · WebKit is never reported as Android Chrome, and a simulated device never as a physical phone · Simulated device profile Samsung Galaxy S24: the page ran in Apple WebKit on this iPhone, not in Android Chrome and not on the physical phone. | emulator: Genuine Chrome for Android on an Android emulator (a virtual phone). The engine and system are real Android; the hardware is not the physical Samsung Galaxy S24.
+QA [PASS] Device identity: rules · Each real backend says how to switch it on · Built-in browser on this iPhone: Always available. Nothing to set up.… · Chrome on a computer, in device mode: Device settings → Real browser engine → "Chrome with this de… · Android emulator: On your computer: python3 Host/devicelab_bridge.py setup-emu… · Physical Android phone: Plug the phone into your computer by USB, switch on USB debu… · Safari on Apple's iOS Simulator: On a Mac with Xcode: start the DeviceLab Bridge, then in the… · Physical iPhone or iPad: Connect the iPhone to a Mac, switch on Remote Automation in …
+QA [PASS] Device identity: rules · Settings saved by an earlier version still load, with simulation on · decoded: true
+QA [PASS] Device identity: simulation on a real page · Claude can switch a device to another phone profile · Configured 1 device(s)
+QA [PASS] Device identity: simulation on a real page · Authorized test address: the website receives the profile's user agent, marked as emulated · website received User-Agent: Mozilla/5.0 (Linux; Android 14; SM-S921B) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/27.0 Chrome/125.0.0.0 Mobile Safari/537.36 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 4; Samsung Galaxy S24); Accept-Language: de-DE,de;q=0.9
+QA [PASS] Device identity: simulation on a real page · The page reads the profile's screen, viewport, pixel ratio and platform · screen 360×780, inner width 360, pixel ratio 3, platform Linux armv81, page flag: ["simulatedLocation": 1, "identitySimulation": 1, "engine": Apple WebKit (not Android Chrome), "note": DeviceLab emulated test environment, not a physical device, "emulated": 1, "device": Samsung Galaxy S24]
+QA [PASS] Device identity: simulation on a real page · Chrome's own objects are not imitated in WebKit · window.chrome present: 0; navigator.userAgentData: <null>; page flag engine: Apple WebKit (not Android Chrome)
+QA [PASS] Device identity: simulation on a real page · Touch is this iPhone's real touch support · ontouchstart: 1, maxTouchPoints: 5, coarse pointer: 1
+QA [PASS] Device identity: rules · The page script and the app use the same rule · script: [true,true,true,true,true,true,true,true,true,true,true,true,true,true,false,false,false,false,false,false,false,false,false,false,false,false] | app: [true,true,true,true,true,true,true,true,true,true,true,true,true,true,false,false,false,false,false,false,false,false,false,false,false,false]
+2026-12-18 00:39:49.985739+0000 DeviceLabHost[14746:45183] [Process] WebContent process (0x1200fd7c0) took 1.082009 seconds to launch
+2026-12-18 00:39:50.301969+0000 DeviceLabHost[14746:47196] [ProcessSuspension] WebContent[27777] 0x110060150 - [sessionID=75] WebProcess::updateFreezerStatus: isFreezable=0, error=-1
+QA [PASS] Device identity: simulation on a real page · A site that is not authorized receives this iPhone's own WebKit user agent with the test tag, not the profile · website (reached as shop.devicelab-outside.example) received User-Agent: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 DeviceLab-Test/1.0 (+automated-testing; own-engine; device 4)
+QA [PASS] Device identity: simulation on a real page · On that site the page reads the iPhone's real values, and is told that nothing is simulated · platform iPhone, screen 402×874, Accept-Language en-US,en;q=0.9, page flag: ["identitySimulation": 0, "note": DeviceLab test environment. No device profile is simulated for this page: it sees the real WebKit of the iPhone it runs on., "emulated": 0, "reason": this site is not on the authorized list, "device": Samsung Galaxy S24]
+QA [PASS] Device identity: simulation on a real page · The app and Claude say why nothing is simulated there · shop.devicelab-outside.example is not on your authorized-domains list, so no device profile is simulated for it. | Claude's tool: Device 4: No device simulation: the page ran in Apple WebKit on this iPhone with the iPhone's own identity. shop.devicelab-outside.example is not on your authorized-domains list, so no device profile is simulated for it.
+2026-12-18 00:39:51.237562+0000 DeviceLabHost[14746:71084] [assertion] Error acquiring assertion: <Error Domain=RBSAssertionErrorDomain Code=2 "Specified target process 27777 does not exist" UserInfo={NSLocalizedFailureReason=Specified target process 27777 does not exist}>
+2026-12-18 00:39:51.238558+0000 DeviceLabHost[14746:71084] [ProcessSuspension] 0x120194cc0 - ProcessAssertion::acquireSync Failed to acquire RBS assertion 'XPCConnectionTerminationWatchdog' for process with PID=27777, error: (null)
+QA [PASS] Device identity: simulation on a real page · Adding a site to the authorized list switches simulation on for it; removing it switches it off again · after adding: Mozilla/5.0 (Linux; Android 14; SM-S921B) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBr…, platform Linux armv81; after removing: e/15E148 DeviceLab-Test/1.0 (+automated-testing; own-engine; device 4)
+2026-12-18 00:39:52.118665+0000 DeviceLabHost[14746:45183] [Process] WebContent process (0x1200fdd80) took 1.644619 seconds to launch
+2026-12-18 00:39:52.364568+0000 DeviceLabHost[14746:47196] [ProcessSuspension] WebContent[27782] 0x110060150 - [sessionID=75] WebProcess::updateFreezerStatus: isFreezable=0, error=-1
+QA [PASS] Device identity: simulation on a real page · Back on an authorized address the profile is simulated again · website received User-Agent: Mozilla/5.0 (Linux; Android 14; SM-S921B) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/27.0 Chrome/125.0.0.0 Mobile Safari/537.36 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 4; Samsung Galaxy S24)
+2026-12-18 00:39:52.704280+0000 DeviceLabHost[14746:47196] [ProcessSuspension] WebContent[27790] 0x110064150 - [sessionID=75] WebProcess::updateFreezerStatus: isFreezable=1, error=-1
+2026-12-18 00:39:52.736303+0000 DeviceLabHost[14746:79534] [assertion] Error acquiring assertion: <Error Domain=RBSAssertionErrorDomain Code=2 "Specified target process 27790 does not exist" UserInfo={NSLocalizedFailureReason=Specified target process 27790 does not exist}>
+2026-12-18 00:39:52.736902+0000 DeviceLabHost[14746:79534] [ProcessSuspension] 0x120194fc0 - ProcessAssertion::acquireSync Failed to acquire RBS assertion 'WebProcess NearSuspended Assertion' for process with PID=27790, error: (null)
+2026-12-18 00:39:54.115243+0000 DeviceLabHost[14746:45183] [Process] WebContent process (0x1200fcc40) took 1.268282 seconds to launch
+2026-12-18 00:39:54.418648+0000 DeviceLabHost[14746:45183] This app has attempted to access privacy-sensitive data without a usage description. The app's Info.plist must contain an “NSLocationWhenInUseUsageDescription” key with a string value explaining to the user how the app uses this data
+QA [PASS] Device identity: simulation on a real page · With the device's switch off nothing is simulated anywhere, and the layout still has the profile's width · User-Agent: cko) Mobile/15E148 DeviceLab-Test/1.0 (+automated-testing; own-engine; device 4); inner width 360; page flag: ["identitySimulation": 0, "emulated": 0, "note": DeviceLab test environment. No device profile is simulated for this page: it sees the real WebKit of the iPhone it runs on., "reason": switched off for this device, "device": Samsung Galaxy S24]
+QA [PASS] Device identity: simulation on a real page · The report lists what was simulated and what was not, device by device · ## Device identity: what was simulated and what was not
+
+Device identity simulation works only on websites on your authorized-domains list (sites you own or have permission to test) and on test addresses of your own computer or network (localhost, .test, .local, 192.168.x and the like). On every other website the device shows the page with this iPhone's own WebKit identity and the DeviceLab test tag, and simulates no
+2026-12-18 00:40:01.443598+0000 DeviceLabHost[14746:47196] [ProcessSuspension] WebContent[27328] 0x110060150 - [sessionID=73] WebProcess::updateFreezerStatus: isFreezable=1, error=-1
+2026-12-18 00:40:01.445313+0000 DeviceLabHost[14746:47196] [ProcessSuspension] WebContent[27852] 0x110060150 - [sessionID=76] WebProcess::updateFreezerStatus: isFreezable=1, error=-1
+2026-12-18 00:40:01.451605+0000 DeviceLabHost[14746:47196] [ProcessSuspension] WebContent[27107] 0x10f060150 - [sessionID=69] WebProcess::updateFreezerStatus: isFreezable=1, error=-1
+2026-12-18 00:40:01.459460+0000 DeviceLabHost[14746:47196] [ProcessSuspension] WebContent[27106] 0x10e060150 - [sessionID=68] WebProcess::updateFreezerStatus: isFreezable=1, error=-1
+2026-12-18 00:40:02.771124+0000 DeviceLabHost[14746:45183] [general] Failed to terminate process: Error Domain=com.apple.extensionKit.errorDomain Code=18 "(null)" UserInfo={NSUnderlyingError=0x600000cc4c30 {Error Domain=RBSRequestErrorDomain Code=3 "No such process found" UserInfo={NSLocalizedFailureReason=No such process found}}}
+2026-12-18 00:40:03.318153+0000 DeviceLabHost[14746:45183] [general] Failed to terminate process: Error Domain=com.apple.extensionKit.errorDomain Code=18 "(null)" UserInfo={NSUnderlyingError=0x600000e4a1c0 {Error Domain=RBSRequestErrorDomain Code=3 "No such process found" UserInfo={NSLocalizedFailureReason=No such process found}}}
+QA [PASS] Device identity: simulation on a real page · The identity screen is drawn in the app · on screen: true; identity-plan.png, 518880 bytes
+2026-12-18 00:40:03.501388+0000 DeviceLabHost[14746:45183] [general] Failed to terminate process: Error Domain=com.apple.extensionKit.errorDomain Code=18 "(null)" UserInfo={NSUnderlyingError=0x600000cce850 {Error Domain=RBSRequestErrorDomain Code=3 "No such process found" UserInfo={NSLocalizedFailureReason=No such process found}}}
+2026-12-18 00:40:03.946227+0000 DeviceLabHost[14746:45183] [general] Failed to terminate process: Error Domain=com.apple.extensionKit.errorDomain Code=18 "(null)" UserInfo={NSUnderlyingError=0x600000d77a50 {Error Domain=RBSRequestErrorDomain Code=3 "No such process found" UserInfo={NSLocalizedFailureReason=No such process found}}}
+2026-12-18 00:40:03.949289+0000 DeviceLabHost[14746:45183] [general] Failed to terminate process: Error Domain=com.apple.extensionKit.errorDomain Code=18 "(null)" UserInfo={NSUnderlyingError=0x600000cce490 {Error Domain=RBSRequestErrorDomain Code=3 "No such process found" UserInfo={NSLocalizedFailureReason=No such process found}}}
+QA [PASS] Device identity: simulation on a real page · The device is back on its own profile afterwards · Google Pixel 9 Pro
+Test Case '-[DeviceLabTests.DeviceLabQATests test25_DeviceIdentitySimulation]' passed (16.945 seconds).
+Test Case '-[DeviceLabTests.DeviceLabQATests test99_WriteReport]' started.
+2026-12-18 00:40:04.363312+0000 DeviceLabHost[14746:47196] [ProcessSuspension] WebContent[27852] 0x110060150 - [sessionID=76] WebProcess::updateFreezerStatus: isFreezable=1, error=-1
+Test Case '-[DeviceLabTests.DeviceLabQATests test99_WriteReport]' passed (1.205 seconds).
+Test Suite 'DeviceLabQATests' passed at 2026-12-18 00:40:05.509.
+	 Executed 26 tests, with 0 failures (0 unexpected) in 380.717 (380.797) seconds
+Test Suite 'DeviceLabTests.xctest' passed at 2026-12-18 00:40:05.511.
+	 Executed 26 tests, with 0 failures (0 unexpected) in 380.717 (380.800) seconds
+Test Suite 'All tests' passed at 2026-12-18 00:40:05.511.
+	 Executed 26 tests, with 0 failures (0 unexpected) in 380.717 (380.802) seconds
+2026-12-18 00:40:08.199 xcodebuild[5148:20214] [MT] IDETestOperationsObserverDebug: 430.007 elapsed -- Testing started completed.
+2026-12-18 00:40:08.200 xcodebuild[5148:20214] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-18 00:40:08.200 xcodebuild[5148:20214] [MT] IDETestOperationsObserverDebug: 430.010 sec, +430.010 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/DeviceLab/DeviceLab/qa-out/result.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started
