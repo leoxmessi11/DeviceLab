@@ -1,0 +1,251 @@
+--------- beginning of main
+12-18 00:45:45.377  6727  6727 E cessService1:22: Not starting debugger since process cannot load the jdwp agent.
+--------- beginning of system
+12-18 00:45:45.408   511   610 D ActivityManager: freezing 2112 com.google.android.apps.wallpaper
+12-18 00:45:45.409   511   610 D ActivityManager: freezing 1886 com.google.process.gservices
+12-18 00:45:45.409  6727  6727 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 99017; state: ENABLED
+12-18 00:45:45.410  6727  6727 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 99017; state: ENABLED
+12-18 00:45:45.414   511   610 D ActivityManager: freezing 6191 com.android.providers.partnerbookmarks
+12-18 00:45:45.414   511   610 D ActivityManager: freezing 1452 android.process.acore
+12-18 00:45:45.416   511   610 D ActivityManager: freezing 1809 com.google.process.gapps
+12-18 00:45:45.417   511   610 D ActivityManager: freezing 1870 com.google.android.partnersetup
+12-18 00:45:45.424  6727  6727 W ziparchive: Unable to open '/data/app/~~8nPX_Wiua23CPgUpDh6Xhg==/com.google.android.trichromelibrary_567263637-s9fZ6AJdqIZCPQJd4yWIyA==/TrichromeLibrary.dm': No such file or directory
+12-18 00:45:45.425  6727  6727 W ziparchive: Unable to open '/data/app/~~8nPX_Wiua23CPgUpDh6Xhg==/com.google.android.trichromelibrary_567263637-s9fZ6AJdqIZCPQJd4yWIyA==/TrichromeLibrary.dm': No such file or directory
+12-18 00:45:45.425  6727  6727 W cessService1:22: Entry not found
+12-18 00:45:45.426  6727  6727 D nativeloader: Configuring clns-6 for other apk /data/app/~~8nPX_Wiua23CPgUpDh6Xhg==/com.google.android.trichromelibrary_567263637-s9fZ6AJdqIZCPQJd4yWIyA==/TrichromeLibrary.apk. target_sdk_version=34, uses_libraries=ALL, library_path=/data/app/~~oeusCXmLHej5AyEj4y38-A==/com.android.chrome-uQBnEafiGZLae6HyA5JklA==/lib/x86_64:/data/app/~~oeusCXmLHej5AyEj4y38-A==/com.android.chrome-uQBnEafiGZLae6HyA5JklA==/Chrome.apk!/lib/x86_64:/data/app/~~8nPX_Wiua23CPgUpDh6Xhg==/com.google.android.trichromelibrary_567263637-s9fZ6AJdqIZCPQJd4yWIyA==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.android.chrome
+12-18 00:45:45.432  6727  6727 D nativeloader: Configuring clns-7 for other apk /data/app/~~oeusCXmLHej5AyEj4y38-A==/com.android.chrome-uQBnEafiGZLae6HyA5JklA==/Chrome.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~oeusCXmLHej5AyEj4y38-A==/com.android.chrome-uQBnEafiGZLae6HyA5JklA==/lib/x86_64:/data/app/~~oeusCXmLHej5AyEj4y38-A==/com.android.chrome-uQBnEafiGZLae6HyA5JklA==/Chrome.apk!/lib/x86_64:/data/app/~~8nPX_Wiua23CPgUpDh6Xhg==/com.google.android.trichromelibrary_567263637-s9fZ6AJdqIZCPQJd4yWIyA==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.android.chrome
+12-18 00:45:45.444  6727  6727 I LoadedApk: No resource references to update in package com.google.android.trichromelibrary
+12-18 00:45:45.446  6727  6727 I cr_SplitCompatApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=true processName=com.android.chrome:sandboxed_process1:org.chromium.content.app.SandboxedProcessService1:22 isIsolated=true
+12-18 00:45:45.451  6727  6727 W SystemServiceRegistry: No service published for: uimode
+12-18 00:45:45.458   511   814 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 99017. pid: 6727
+12-18 00:45:45.459  6727  6727 W SystemServiceRegistry: No service published for: virtualdevice
+12-18 00:45:45.459  6727  6727 I cr_ChildProcessService: Creating new ChildProcessService pid=6727
+12-18 00:45:45.475  6727  6741 E cr_ChromiumAndroidLinker: ReserveAddressWithHint: Address range starting at 0x7104c79ac000 was not free to use
+12-18 00:45:45.481  6727  6741 I cr_LibraryLoader: Loading monochrome_64 from within /data/app/~~oeusCXmLHej5AyEj4y38-A==/com.android.chrome-uQBnEafiGZLae6HyA5JklA==/Chrome.apk
+12-18 00:45:45.482  6727  6741 I cr_Linker: loadLibraryImplLocked: monochrome_64, relroMode=2
+12-18 00:45:45.519  6727  6741 E cr_ChromiumAndroidLinker: RelroIsIdentical: Incoming RELRO size does not match RELRO of the loaded library
+12-18 00:45:45.521  6727  6741 E cr_ChromiumAndroidLinker: CompareRelroAndReplaceItBy: RELRO is not identical
+12-18 00:45:45.527  6727  6741 I cr_LibraryLoader: Successfully loaded native library
+12-18 00:45:45.528  6727  6741 I cr_CachingUmaRecorder: Flushed 11 samples from 11 histograms.
+12-18 00:45:45.577  6727  6727 I cr_ChildProcessService: Destroying ChildProcessService pid=6727
+12-18 00:45:45.578   511   814 I ActivityManager: Killing 6727:com.android.chrome:sandboxed_process1:org.chromium.content.app.SandboxedProcessService1:22/u0a150i17 (adj 0): isolated not needed
+12-18 00:45:45.544  6727  6727 W ThreadPoolForeg: type=1400 audit(0.0:318): avc:  denied  { setattr } for  name="sets.json" dev="dm-40" ino=337733 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c150,c256,c512,c768 tclass=file permissive=0
+12-18 00:45:45.560  6727  6727 W ThreadPoolForeg: type=1400 audit(0.0:319): avc:  denied  { setattr } for  name="manifest.json" dev="dm-40" ino=337734 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c150,c256,c512,c768 tclass=file permissive=0
+12-18 00:45:45.560  6727  6727 W ThreadPoolForeg: type=1400 audit(0.0:320): avc:  denied  { setattr } for  name="LICENSE" dev="dm-40" ino=337735 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c150,c256,c512,c768 tclass=file permissive=0
+12-18 00:45:45.560  6727  6727 W ThreadPoolForeg: type=1400 audit(0.0:321): avc:  denied  { setattr } for  name="verified_contents.json" dev="dm-40" ino=337737 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c150,c256,c512,c768 tclass=file permissive=0
+12-18 00:45:45.626   511   541 I libprocessgroup: Successfully killed process cgroup uid 99017 pid 6727 in 20ms
+12-18 00:45:45.636  5889  5889 W chromium: [WARNING:compositor_view.cc(341)] Child process died (type=6) pid=6727)
+--------- beginning of kernel
+12-18 00:45:45.897     0     0 W binder_debug: 1 callbacks suppressed
+12-18 00:45:45.897     0     0 I binder  : undelivered transaction 638880, process died.
+12-18 00:45:45.648   511   530 D DisplayManagerService: Drop pending events for gone uid 99017
+12-18 00:45:45.653   328   328 I Zygote  : Process 6727 exited due to signal 9 (Killed)
+12-18 00:45:45.654   511   546 E KernelCpuSpeedReader: Failed to read cpu-freq: /sys/devices/system/cpu/cpu1/cpufreq/stats/time_in_state: open failed: ENOENT (No such file or directory)
+12-18 00:45:47.586   511   539 D OomAdjuster: Not killing cached processes
+12-18 00:45:47.727  5314  6751 I ChimeraConfigurator: Starting update, reason: 4 urgentFeatures: vision.ocr:-1
+12-18 00:45:47.749  5314  6751 I ChimeraConfigurator: Detected pending changes for urgent request: [vision.ocr]. Pending module sets: container:2318189190800+mlkit.ocr.common,tflite_dynamite:2640104055100800+tflite_dynamite,vision_ocr:2316024025100000+vision.ocr
+12-18 00:45:47.763  5314  6751 I GmsDebugLogger: [73] 1801
+12-18 00:45:47.769  5314  6751 W ZappDownloader: No successful module downloads for requested features [vision.ocr].
+12-18 00:45:47.773  5314  6751 I GmsDebugLogger: [30] [VisionOcrDynamite.integ:231602402100000],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitOcrCommon.optional:231818100800]
+12-18 00:45:47.784  5314  6751 W ChimeraConfigService: Retry attempt was throttled. [CONTEXT service_id=264 ]
+12-18 00:45:47.785  5314  6751 I GmsDebugLogger: [83] 1 [vision.ocr]
+12-18 00:45:47.788  5314  6750 W Vision  : Request for optional module download of ocr failed. Request again.
+12-18 00:45:47.788  5314  6750 W Vision  : Would have logged:
+12-18 00:45:47.788  5314  6750 W Vision  : # dsae@37884fe7
+12-18 00:45:47.788  5314  6750 I Vision  : Schedule retrying download ocr at 406102 with backoff 160 seconds
+12-18 00:45:47.811  5258  5299 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.auth.account.be.legacy.AuthCronService started execution. cause:4 exec_start_elapsed_seconds: 406 [CONTEXT service_id=218 ]
+12-18 00:45:47.847   511   814 D ActivityManager: sync unfroze 3183 com.google.android.gms.unstable for 6
+12-18 00:45:47.859  5258  6171 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.tapandpay.gcmtask.TapAndPayGcmTaskService started execution. cause:4 exec_start_elapsed_seconds: 406 [CONTEXT service_id=218 ]
+12-18 00:45:47.860  5258  6171 V NFC     : this device does not have NFC support
+12-18 00:45:47.860  5258  6171 W TapAndPay: NfcAdapter is null while obtaining CardEmulation instance. [CONTEXT service_id=79 ]
+12-18 00:45:47.860  5258  6171 W TapAndPay: java.lang.NullPointerException: NfcAdapter is null
+12-18 00:45:47.860  5258  6171 W TapAndPay: 	at android.nfc.cardemulation.CardEmulation.getInstance(CardEmulation.java:152)
+12-18 00:45:47.860  5258  6171 W TapAndPay: 	at cdoy.<init>(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-18 00:45:47.860  5258  6171 W TapAndPay: 	at com.google.android.gms.tapandpay.hce.task.TapAndPayAidRegistrationTaskOperation.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):5)
+12-18 00:45:47.860  5258  6171 W TapAndPay: 	at com.google.android.gms.tapandpay.gcmtask.TapAndPayGcmTaskChimeraService.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-18 00:45:47.860  5258  6171 W TapAndPay: 	at avzs.call(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-18 00:45:47.860  5258  6171 W TapAndPay: 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-18 00:45:47.860  5258  6171 W TapAndPay: 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-18 00:45:47.860  5258  6171 W TapAndPay: 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-18 00:45:47.860  5258  6171 W TapAndPay: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-18 00:45:47.860  5258  6171 W TapAndPay: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-18 00:45:47.860  5258  6171 W TapAndPay: 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-18 00:45:47.860  5258  6171 W TapAndPay: 	at java.lang.Thread.run(Thread.java:1012)
+12-18 00:45:47.892  3183  3637 I GMS_MM_Logger: Memory Metric Logging not allowed. Stopping.
+12-18 00:45:47.894   324  6761 I resolv  : GetAddrInfoHandler::run: {101 786533 101 983141 10131 0}
+12-18 00:45:47.895  5258  5299 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.tapandpay.gcmtask.TapAndPayGcmTaskService finished executing. cause:4 result: 3 elapsed_millis: 74 uptime_millis: 74 exec_start_elapsed_seconds: 406 [CONTEXT service_id=218 ]
+12-18 00:45:47.899  3183  3202 D TrafficStats: tagSocket(102) with statsTag=0x1809, statsUid=-1
+12-18 00:45:47.915  3183  3202 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-18 00:45:47.915  3183  3202 W libc    : Access denied finding property "service.adb.tls.port"
+12-18 00:45:47.900  3183  3183 W binder:3183_3: type=1400 audit(0.0:322): avc:  denied  { read } for  name="u:object_r:system_adbd_prop:s0" dev="tmpfs" ino=292 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:system_adbd_prop:s0 tclass=file permissive=0 app=com.google.android.gms
+12-18 00:45:47.912  3183  3183 W binder:3183_3: type=1400 audit(0.0:323): avc:  denied  { read } for  name="u:object_r:adbd_prop:s0" dev="tmpfs" ino=60 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:adbd_prop:s0 tclass=file permissive=0 app=com.google.android.gms
+12-18 00:45:47.959  5258  5282 W GmsUrlRequestImpl: Content-Type header is overwritten.
+12-18 00:45:47.968   324  6762 I resolv  : GetAddrInfoHandler::run: {101 786533 101 983141 10131 0}
+12-18 00:45:47.972   324  6764 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-18 00:45:47.972   324  6763 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 00:45:47.974   324  6763 I resolv  : res_nsend: used send_dg 264 terrno: 0
+12-18 00:45:47.975   324  6763 I resolv  : doQuery: rcode=0, ancount=8, return value=264
+12-18 00:45:47.976   324  6764 I resolv  : res_nsend: used send_dg 168 terrno: 0
+12-18 00:45:47.976   324  6764 I resolv  : doQuery: rcode=0, ancount=8, return value=168
+12-18 00:45:47.978  5258  5530 D TrafficStats: tagSocket(196) with statsTag=0x401, statsUid=10131
+12-18 00:45:48.001  5258  6171 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.tapandpay.gcmtask.TapAndPayGcmTaskService started execution. cause:5 exec_start_elapsed_seconds: 406 [CONTEXT service_id=218 ]
+12-18 00:45:48.010  5258  6171 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.tapandpay.gcmtask.TapAndPayGcmTaskService finished executing. cause:5 result: 1 elapsed_millis: 20 uptime_millis: 20 exec_start_elapsed_seconds: 406 [CONTEXT service_id=218 ]
+12-18 00:45:48.014  5258  5282 W GLSUser : [AppCertManager] Exception while requesting key: 
+12-18 00:45:48.014  5258  5282 W GLSUser : java.util.concurrent.ExecutionException: avvw: Parse Proto Exception.
+12-18 00:45:48.014  5258  5282 W GLSUser : 	at dlnv.s(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+12-18 00:45:48.014  5258  5282 W GLSUser : 	at dlnv.get(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-18 00:45:48.014  5258  5282 W GLSUser : 	at oub.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):78)
+12-18 00:45:48.014  5258  5282 W GLSUser : 	at otz.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-18 00:45:48.014  5258  5282 W GLSUser : 	at otu.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-18 00:45:48.014  5258  5282 W GLSUser : 	at otx.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-18 00:45:48.014  5258  5282 W GLSUser : 	at lzq.call(:com.google.android.gms@231818047@23.18.18 (190800-535401451):14)
+12-18 00:45:48.014  5258  5282 W GLSUser : 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-18 00:45:48.014  5258  5282 W GLSUser : 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-18 00:45:48.014  5258  5282 W GLSUser : 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-18 00:45:48.014  5258  5282 W GLSUser : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-18 00:45:48.014  5258  5282 W GLSUser : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-18 00:45:48.014  5258  5282 W GLSUser : 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-18 00:45:48.014  5258  5282 W GLSUser : 	at java.lang.Thread.run(Thread.java:1012)
+12-18 00:45:48.014  5258  5282 W GLSUser : Caused by: avvw: Parse Proto Exception.
+12-18 00:45:48.014  5258  5282 W GLSUser : 	at avwn.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):5)
+12-18 00:45:48.014  5258  5282 W GLSUser : 	at avxk.onSucceeded(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-18 00:45:48.014  5258  5282 W GLSUser : 	at jf.onSucceeded(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):0)
+12-18 00:45:48.014  5258  5282 W GLSUser : 	at ie.run(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):4)
+12-18 00:45:48.014  5258  5282 W GLSUser : 	... 6 more
+12-18 00:45:48.014  5258  5282 W GLSUser : Caused by: dzfz: Protocol message contained an invalid tag (zero).
+12-18 00:45:48.014  5258  5282 W GLSUser : 	at dzdb.k(:com.google.android.gms@231818047@23.18.18 (190800-535401451):13)
+12-18 00:45:48.014  5258  5282 W GLSUser : 	at dzha.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):47)
+12-18 00:45:48.014  5258  5282 W GLSUser : 	at dzha.h(:com.google.android.gms@231818047@23.18.18 (190800-535401451):45)
+12-18 00:45:48.014  5258  5282 W GLSUser : 	at dzfd.A(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-18 00:45:48.014  5258  5282 W GLSUser : 	at dzex.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-18 00:45:48.014  5258  5282 W GLSUser : 	at dzcx.d(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-18 00:45:48.014  5258  5282 W GLSUser : 	at dzcx.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-18 00:45:48.014  5258  5282 W GLSUser : 	at dzcx.n(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-18 00:45:48.014  5258  5282 W GLSUser : 	at avwn.h(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-18 00:45:48.014  5258  5282 W GLSUser : 	at avwn.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+12-18 00:45:48.014  5258  5282 W GLSUser : 	... 9 more
+12-18 00:45:48.033  5258  6171 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.auth.account.be.legacy.AuthCronService finished executing. cause:4 result: 3 elapsed_millis: 212 uptime_millis: 212 exec_start_elapsed_seconds: 406 [CONTEXT service_id=218 ]
+12-18 00:45:49.704  2966  2966 I DialerTaskExecutor: com.android.voicemail.impl.scheduling.TaskExecutor.lambda$new$0:152 Stopping service [CONTEXT enable_persistent_logger=true ]
+12-18 00:45:49.704  2966  2966 I DialerTaskExecutor: com.android.voicemail.impl.scheduling.TaskExecutor.finishJobAsync:461 finishing Job [CONTEXT enable_persistent_logger=true ]
+12-18 00:45:49.704  2966  2966 I DialerTaskSchedulerJobService: com.android.voicemail.impl.scheduling.TaskSchedulerJobService.finishAsync:195 finishing job [CONTEXT enable_persistent_logger=true ]
+12-18 00:45:49.709  2966  2966 I DialerTaskExecutor: com.android.voicemail.impl.scheduling.TaskExecutor$JobFinishedPoller.run:189 JobFinishedPoller.run Job finished [CONTEXT enable_persistent_logger=true ]
+12-18 00:45:49.709  2966  2966 I DialerTaskExecutor: com.android.voicemail.impl.scheduling.TaskExecutor.terminate:287 terminated [CONTEXT enable_persistent_logger=true ]
+12-18 00:45:50.039   827   827 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-18 00:45:52.092   511   586 W ProcessStats: Tracking association SourceState{b70ccc1 com.google.android.gms.persistent/10131 BTop #13881} whose proc state 2 is better than process ProcessState{e72ffdf com.google.android.gms.unstable/10131 pkg=com.google.android.gms} proc state 14 (77 skipped)
+12-18 00:45:52.455  5314  6751 W gle.android.gms: Verification of void org.chromium.net.impl.CronetUrlRequestContext.<init>(hr) took 125.284ms (8061.66 bytecodes/s) (27720B approximate peak alloc)
+12-18 00:45:52.479  5889  5945 D EGL_emulation: app_time_stats: avg=23609.16ms min=519.10ms max=46699.23ms count=2
+12-18 00:45:52.494   827   827 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-18 00:45:52.564  3709  4869 W ContentCaptureEvent: Text is not a SpannableString.
+12-18 00:45:52.705   511   530 W Looper  : Slow delivery took 613ms android.ui h=com.android.server.am.ActivityManagerService$UiHandler c=com.android.server.am.UidObserverController$$ExternalSyntheticLambda0@f38ada3 m=0
+12-18 00:45:52.752   511   539 W system_server: Long monitor contention with owner binder:511_3 (586) at android.content.ComponentName com.android.server.am.ActivityManagerService.startService(android.app.IApplicationThread, android.content.Intent, java.lang.String, boolean, java.lang.String, java.lang.String, int, boolean, int, java.lang.String, java.lang.String)(ActivityManagerService.java:13195) waiters=0 in boolean com.android.server.am.BroadcastQueueModernImpl.lambda$new$0(android.os.Message) for 259ms
+12-18 00:45:52.771   511  2105 D OomAdjuster: Not killing cached processes
+12-18 00:45:52.816  5314  6751 D nativeloader: Configuring clns-10 for other apk . target_sdk_version=33, uses_libraries=ALL, library_path=/data/user_de/0/com.google.android.gms/app_chimera/m/00000001/CronetDynamite.apk!/lib/x86_64:/data/user_de/0/com.google.android.gms/app_chimera/m/00000001/CronetDynamite.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand
+12-18 00:45:52.868  5314  6751 I cr_CronetLibraryLoader: Cronet version: 113.0.5672.51, arch: x86_64
+12-18 00:45:52.913   511  2105 D ConnectivityService: requestNetwork for uid/pid:10131/5314 activeRequest: null callbackRequest: 162 [NetworkRequest [ REQUEST id=163, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10131 RequestorUid: 10131 RequestorPkg: com.google.android.gms UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-18 00:45:52.921   511   751 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=163, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10131 RequestorUid: 10131 RequestorPkg: com.google.android.gms UnderlyingNetworks: Null] ]
+12-18 00:45:52.921   511   751 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=163, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10131 RequestorUid: 10131 RequestorPkg: com.google.android.gms UnderlyingNetworks: Null] ]
+12-18 00:45:52.921   511   751 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=163, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10131 RequestorUid: 10131 RequestorPkg: com.google.android.gms UnderlyingNetworks: Null] ]
+12-18 00:45:52.921   511   751 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=163, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10131 RequestorUid: 10131 RequestorPkg: com.google.android.gms UnderlyingNetworks: Null] ]
+12-18 00:45:52.934   511   758 D ConnectivityService: NetReassign [163 : null → 101] [c 7] [a 0] [i 1]
+12-18 00:45:53.185   511   758 D ConnectivityService: NetReassign [no changes] [c 0] [a 0] [i 1]
+12-18 00:45:53.319   324  6774 I resolv  : GetAddrInfoHandler::run: {101 786533 101 983141 10131 0}
+12-18 00:45:53.359   324  6776 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-18 00:45:53.361   324  6775 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 00:45:53.371   324  6776 I resolv  : res_nsend: used send_dg 61 terrno: 0
+12-18 00:45:53.372   324  6776 I resolv  : doQuery: rcode=0, ancount=1, return value=61
+12-18 00:45:53.372   324  6775 I resolv  : res_nsend: used send_dg 73 terrno: 0
+12-18 00:45:53.372   324  6775 I resolv  : doQuery: rcode=0, ancount=1, return value=73
+12-18 00:45:53.377  5314  6770 D TrafficStats: tagSocket(119) with statsTag=0x8001804, statsUid=10150
+12-18 00:45:53.384  5314  6770 D TrafficStats: tagSocket(119) with statsTag=0x8001804, statsUid=10150
+12-18 00:45:53.481  5889  5945 D EGL_emulation: app_time_stats: avg=333.84ms min=104.54ms max=487.49ms count=3
+12-18 00:45:53.976  3709  4613 W ContentCaptureEvent: Text is not a SpannableString.
+12-18 00:45:53.976  3709  4613 W ContentCaptureEvent: Text is not a SpannableString.
+12-18 00:45:54.836  5889  5974 D ContentCaptureSession: createContentCaptureSession(Context[id=LocusId[28_chars], hasExtras]: parent=-730821625, child=-1218196421
+12-18 00:45:54.937  5258  5258 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.icing.LIGHTWEIGHT_INDEX_SERVICE pkg=com.google.android.gms }
+12-18 00:45:54.937  5258  5258 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.icing.LIGHTWEIGHT_INDEX_SERVICE pkg=com.google.android.gms }
+12-18 00:45:55.212   511  2105 D ActivityManager: sync unfroze 1886 com.google.process.gservices for 7
+12-18 00:45:55.220   511  2105 W ContentProviderHelper: Slow operation: 59ms so far, now at getContentProviderImpl: after updateOomAdj
+12-18 00:45:55.228   511  2105 W ContentProviderHelper: Slow operation: 67ms so far, now at getContentProviderImpl: done!
+12-18 00:45:55.229   511   530 W Looper  : Drained
+12-18 00:45:55.259  5889  5945 D EGL_emulation: app_time_stats: avg=592.78ms min=166.43ms max=1214.23ms count=3
+12-18 00:45:55.511  3709  4613 W ContentCaptureEvent: Text is not a SpannableString.
+12-18 00:45:55.557   827   827 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-18 00:45:55.578  5258  5579 W Icing   : isOptedInForAppHistory: empty Account Name encountered
+12-18 00:45:55.990  5314  5323 W gle.android.gms: Cleared Reference was only reachable from finalizer (only reported once)
+12-18 00:45:56.279  5314  5323 I gle.android.gms: Background concurrent copying GC freed 52493(6212KB) AllocSpace objects, 1046(38MB) LOS objects, 49% free, 17MB/34MB, paused 47us,13us total 1.516s
+12-18 00:45:56.330  5889  5945 D EGL_emulation: app_time_stats: avg=267.52ms min=162.35ms max=404.64ms count=4
+12-18 00:45:56.920  3709  4869 W ContentCaptureEvent: Text is not a SpannableString.
+12-18 00:45:56.921  3709  4869 W ContentCaptureEvent: Text is not a SpannableString.
+12-18 00:45:57.218  5258  5579 W Icing   : isOptedInForAppHistory: empty Account Name encountered
+12-18 00:45:57.237  5889  5975 D ContentCaptureSession: createContentCaptureSession(Context[id=LocusId[49_chars], hasExtras]: parent=-730821625, child=1021718409
+12-18 00:45:57.917   511   586 D OomAdjuster: Not killing cached processes
+12-18 00:45:57.991  5889  5945 D EGL_emulation: app_time_stats: avg=553.67ms min=145.10ms max=1050.50ms count=3
+12-18 00:45:58.129  3709  4369 W ContentCaptureEvent: Text is not a SpannableString.
+12-18 00:45:58.454   324   342 I netd    : setProcSysNet(4, 2, wlan0, retrans_time_ms, 750) <0.11ms>
+12-18 00:45:58.455   324   342 I netd    : setProcSysNet(4, 2, wlan0, ucast_solicit, 10) <0.03ms>
+12-18 00:45:58.455   324   342 I netd    : setProcSysNet(6, 2, wlan0, retrans_time_ms, 750) <0.03ms>
+12-18 00:45:58.472   324   342 I netd    : setProcSysNet(6, 2, wlan0, ucast_solicit, 10) <0.03ms>
+12-18 00:45:59.023  3709  4613 W ContentCaptureEvent: Text is not a SpannableString.
+12-18 00:45:59.023  3709  4613 W ContentCaptureEvent: Text is not a SpannableString.
+12-18 00:45:59.031  5889  5945 D EGL_emulation: app_time_stats: avg=259.84ms min=103.24ms max=418.81ms count=4
+12-18 00:45:59.376  5889  5974 D ContentCaptureSession: createContentCaptureSession(Context[id=LocusId[39_chars], hasExtras]: parent=-730821625, child=302500784
+12-18 00:45:59.597  5258  5579 W Icing   : isOptedInForAppHistory: empty Account Name encountered
+12-18 00:45:59.741   511   610 D ActivityManager: freezing 2966 com.google.android.dialer
+12-18 00:45:59.893  3709  4613 W ContentCaptureEvent: Text is not a SpannableString.
+12-18 00:46:00.126   827   827 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-18 00:46:00.127  5889  5945 D EGL_emulation: app_time_stats: avg=273.91ms min=77.05ms max=743.10ms count=4
+12-18 00:46:00.197  3709  3906 I AiAiEcho: Predicting[0]: 
+12-18 00:46:00.205  3709  3906 I AiAiEcho: EchoTargets: 
+12-18 00:46:00.205  3709  3906 I AiAiEcho: Filtered by AiAi flag check: 
+12-18 00:46:00.205  3709  3906 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-18 00:46:00.209  3709  3906 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-18 00:46:00.231   827   872 D EGL_emulation: app_time_stats: avg=30178.42ms min=30178.42ms max=30178.42ms count=1
+12-18 00:46:00.261   827   827 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-18 00:46:01.110  3709  4869 W ContentCaptureEvent: Text is not a SpannableString.
+12-18 00:46:01.110  3709  4869 W ContentCaptureEvent: Text is not a SpannableString.
+12-18 00:46:01.180  5889  5945 D EGL_emulation: app_time_stats: avg=351.04ms min=178.28ms max=668.72ms count=3
+12-18 00:46:01.737     0     0 I servicemanager: Since 'artd' could not be found, trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+12-18 00:46:01.826     0     0 I init    : starting service 'artd'...
+12-18 00:46:01.589   827   827 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-18 00:46:01.894     0     0 I init    : ... started service 'artd' has pid 6784
+12-18 00:46:01.902     0     0 I init    : Control message: Processed ctl.interface_start for 'aidl/artd' from pid: 125 (/system/bin/servicemanager)
+12-18 00:46:01.752  5258  5579 W Icing   : isOptedInForAppHistory: empty Account Name encountered
+12-18 00:46:01.851  6784  6784 I artd    : Starting artd
+12-18 00:46:01.852  6784  6784 I AidlLazyServiceRegistrar: Registering service artd
+12-18 00:46:02.113     0     0 I BpBinder: onLastStrongRef automatically unlinking death recipients:
+12-18 00:46:02.292   511   586 W ProcessStats: Tracking association SourceState{a53bae1 com.google.android.apps.nexuslauncher/10169 BFgs #13907} whose proc state 4 is better than process ProcessState{b11538 com.google.android.googlequicksearchbox:search/10132 pkg=com.google.android.googlequicksearchbox} proc state 5 (41 skipped)
+12-18 00:46:02.356  5889  5945 D EGL_emulation: app_time_stats: avg=1033.85ms min=1033.85ms max=1033.85ms count=1
+12-18 00:46:02.513  3709  4869 W ContentCaptureEvent: Text is not a SpannableString.
+12-18 00:46:02.679  6784  6784 I AidlLazyServiceRegistrar: Process has 1 (of 1 available) client(s) in use after notification artd has clients: 1
+12-18 00:46:02.925     0     0 I servicemanager: Notifying artd they do (previously: don't) have clients when we now have a record of a client
+12-18 00:46:02.946   511   586 D OomAdjuster: Not killing cached processes
+12-18 00:46:03.047   511   610 D ActivityManager: freezing 3183 com.google.android.gms.unstable
+12-18 00:46:03.415  3709  4869 W ContentCaptureEvent: Text is not a SpannableString.
+12-18 00:46:03.415  3709  4869 W ContentCaptureEvent: Text is not a SpannableString.
+12-18 00:46:03.458  5889  5945 D EGL_emulation: app_time_stats: avg=275.52ms min=177.13ms max=375.07ms count=4
+12-18 00:46:03.974  5889  5974 D ContentCaptureSession: createContentCaptureSession(Context[id=LocusId[40_chars], hasExtras]: parent=-730821625, child=-153098714
+12-18 00:46:04.118  5258  5579 W Icing   : isOptedInForAppHistory: empty Account Name encountered
+12-18 00:46:04.595   827   827 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-18 00:46:07.599   827   827 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-18 00:46:10.022   827   827 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-18 00:46:10.604   827   827 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-18 00:46:12.999     0     0 W healthd : battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+12-18 00:46:15.354   511   586 D OomAdjuster: Not killing cached processes
+12-18 00:46:15.354   511   586 W ProcessStats: Tracking association SourceState{a53bae1 com.google.android.apps.nexuslauncher/10169 BFgs #13915} whose proc state 4 is better than process ProcessState{b11538 com.google.android.googlequicksearchbox:search/10132 pkg=com.google.android.googlequicksearchbox} proc state 5 (7 skipped)
+12-18 00:46:15.374  3709  4869 W ContentCaptureEvent: Text is not a SpannableString.
+12-18 00:46:15.383  5889  5945 D EGL_emulation: app_time_stats: avg=11924.10ms min=11924.10ms max=11924.10ms count=1
+12-18 00:46:15.941  3709  4869 W ContentCaptureEvent: Text is not a SpannableString.
+12-18 00:46:15.941  3709  4869 W ContentCaptureEvent: Text is not a SpannableString.
+12-18 00:46:15.959  5258  5579 W Icing   : isOptedInForAppHistory: empty Account Name encountered
+12-18 00:46:16.610   827   827 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-18 00:46:19.621   827   827 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-18 00:46:20.037   827   827 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-18 00:46:22.620   827   827 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-18 00:46:23.607  5889  5974 D ContentCaptureSession: createContentCaptureSession(Context[id=LocusId[43_chars], hasExtras]: parent=-730821625, child=1013686981
+12-18 00:46:24.460  6805  6805 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-18 00:46:24.461  6805  6805 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-18 00:46:24.463   393   410 W ServiceManagerCppClient: Permission failure: android.permission.CAPTURE_BLACKOUT_CONTENT from uid=2000 pid=6805
+12-18 00:46:24.463   393   410 D PermissionCache: checking android.permission.CAPTURE_BLACKOUT_CONTENT for uid=2000 => denied (198 us)
+12-18 00:46:24.483   126   126 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-18 00:46:24.483  6805  6806 I Gralloc4: mapper 4.x is not supported
+12-18 00:46:24.738     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.

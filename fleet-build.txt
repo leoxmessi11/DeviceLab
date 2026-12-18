@@ -1,0 +1,7 @@
+Building for debugging...
+[Pre-planning 1 / 37]
+[Planning deferred tasks]
+[21 / 25] AndroidLab-product
+[22 / 25] AndroidLab-product
+[26 / 26] AndroidLab-product
+Build complete! (18.81 secs)
