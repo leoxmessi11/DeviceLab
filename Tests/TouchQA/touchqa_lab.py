@@ -505,6 +505,41 @@ def pair_by_time(sent_ms, seen_ms, tol=700):
     return best[0]
 
 
+def pair_taps(aims, seen, tol=6.0):
+    """Match the taps the lab aimed (in order) with the touches the page saw (in order), by where they landed.
+    One touch the page never saw must not shift every later pair by one place (run 50190029517, vivo: the first tap was not
+    seen and the other ten, each within 0.3 px of its aim, were all judged against the wrong tap).
+    Order is kept; a pair needs the touch within tol CSS px of the aim. Returns, for each aim, the index of the seen touch or None."""
+    n, m = len(aims), len(seen)
+    near = [[math.hypot(aims[i][0] - seen[j][0], aims[i][1] - seen[j][1]) <= tol for j in range(m)] for i in range(n)]
+    best = [[0] * (m + 1) for _ in range(n + 1)]
+    for i in range(n - 1, -1, -1):
+        for j in range(m - 1, -1, -1):
+            best[i][j] = max(best[i + 1][j], best[i][j + 1], (1 + best[i + 1][j + 1]) if near[i][j] else 0)
+    res, i, j = [None] * n, 0, 0
+    while i < n and j < m:
+        if near[i][j] and best[i][j] == 1 + best[i + 1][j + 1]:
+            res[i] = j; i += 1; j += 1
+        elif best[i + 1][j] >= best[i][j + 1]:
+            i += 1
+        else:
+            j += 1
+    return res
+
+
+def tap_pairs(out):
+    """[(planned tap, the touch the page saw or None)] for the targets task, plus the touches that match no planned tap."""
+    sent, gs = out["plan"]["targets"]["taps"], out["results"]["targets"]["gestures"]
+    lay = out.get("layouts", {}).get("targets") or {}
+    aims = []
+    for tp in sent:
+        x, y, w, h = lay.get("t%d" % tp["target"], [0, 0, 0, 0])
+        aims.append((x + w / 2 + tp["dx"], y + h / 2 + tp["dy"]))
+    idx = pair_taps(aims, [(g["pts"][0][1], g["pts"][0][2]) for g in gs])
+    extra = [g for q, g in enumerate(gs) if q not in idx]
+    return [(tp, a, gs[q] if q is not None else None) for tp, a, q in zip(sent, aims, idx)], extra
+
+
 def fling_study(out, r, gl):
     """Many flings by both input sources, with the raw touch events Chrome received for each. A measurement of how
     often a fling carries on, and of what differs when one does not. Rule (set before the first run): PASS when
@@ -580,27 +615,25 @@ def judge(out):
         sent = P["targets"]["taps"]
         gs = r["gestures"]
         clicks = r.get("clicks", [])
-        rows, ok = [], len(gs) == len(sent)
-        for tp, g in zip(sent, gs):
+        pairs, extra = tap_pairs(out)
+        rows, acc = [], []
+        for tp, aim, g in pairs:
+            on = g.get("on") if g else None
+            a = g is not None and ((on == "t%d" % tp["target"]) if tp["expect_click"] else (on != "t%d" % tp["target"]))
+            acc.append(a)
             rows.append({"target": tp["target"], "size_css": P["targets"]["targets"][tp["target"]][2], "expect_click": tp["expect_click"],
-                         "landed_on": g.get("on"), "source": tp["source"]})
+                         "landed_on": on if g else "the page saw no touch for this tap", "source": tp["source"], "as_expected": a})
+        ok = not extra and all(g is not None for _, _, g in pairs)
         # a click on target k between this tap and the next counts for this tap
         hit_ids = [c["target"] for c in clicks]
         want = [("t%d" % tp["target"]) for tp in sent if tp["expect_click"]]
         unexpected = [h for h in hit_ids if h not in want]
-        acc = []
-        for tp, g in zip(sent, gs):
-            if tp["expect_click"]:
-                acc.append(g.get("on") == "t%d" % tp["target"])
-            else:
-                acc.append(g.get("on") != "t%d" % tp["target"])
-        for row, a in zip(rows, acc):
-            row["as_expected"] = a
         coord = out.get("coord_errors", [])
         ok = ok and all(acc) and sorted(set(hit_ids)) == sorted(set(want)) and not unexpected and trusted_touch(gs)
         checks.append(("Tap accuracy: every intended target activated, every deliberate near miss ignored (8 sizes, 48 down to 10 CSS px)",
                        "PASS" if ok else ("PARTIAL" if any(acc) else "FAIL"),
-                       {"taps": rows, "targets_clicked": hit_ids, "unexpected_clicks": unexpected,
+                       {"taps": rows, "taps_planned": len(sent), "touches_the_page_saw": len(gs), "taps_the_page_did_not_see": sum(g is None for _, _, g in pairs),
+                        "touches_matching_no_planned_tap": len(extra), "targets_clicked": hit_ids, "unexpected_clicks": unexpected,
                         "coordinate_error_css_px": {"mean": round(statistics.mean(coord), 2) if coord else None, "max": max(coord) if coord else None}}))
         if coord:
             checks.append(("Touch-coordinate accuracy: where the page saw each tap vs where the lab aimed",
@@ -792,12 +825,7 @@ def measure(out):
     R = out["results"]
     r = R.get("targets")
     if r:
-        lay = out.get("layouts", {}).get("targets") or {}
-        errs = []
-        for tp, g in zip(out["plan"]["targets"]["taps"], r["gestures"]):
-            x, y, w, h = lay.get("t%d" % tp["target"], [0, 0, 0, 0])
-            ax, ay = x + w / 2 + tp["dx"], y + h / 2 + tp["dy"]
-            errs.append(round(math.hypot(g["pts"][0][1] - ax, g["pts"][0][2] - ay), 2))
+        errs = [round(math.hypot(g["pts"][0][1] - aim[0], g["pts"][0][2] - aim[1]), 2) for tp, aim, g in tap_pairs(out)[0] if g is not None]
         out["coord_errors"] = errs
     lf = (out.get("layouts", {}).get("fling") or {}).get("list")
     out["list_h_css"] = lf[3] if lf else None
