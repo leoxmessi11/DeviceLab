@@ -29,7 +29,44 @@ own test website, the five-phone lab scripts, the dashboard, and the CI workflow
 | Fling problem | 100 flings per run with raw touch timing and writer timing | 5 emulators |
 | Regression | The full existing suite | 5 emulators |
 
-RESULTS_PLACEHOLDER
+### Results
+
+Three full runs on the five emulators were needed. Nothing is hidden: the first two were red.
+
+| Run | PASS | FAIL | PARTIAL | NOT TESTED | What went wrong |
+|---|---|---|---|---|---|
+| 50186561704 | 349 | 5 | 1 | 5 | The new Security check itself had a bug (it misread "no such file" as a result). The app had refused correctly. |
+| 50190029517 | 352 | 2 | 1 | 5 | Vivo: one tap was not seen by the page and the lab compared every later tap with the wrong one (lab bug). Pixel: one lost fling. |
+| 50193698271 | **354** | **0** | **1** | 5 | One Device 5 fling carried on but slowed down unevenly. |
+
+- **Before the audit: 314 of 315 automatic checks passed. After: 354 of 355.** The suite grew by 8 checks per phone (40 in
+  all). No existing check was removed or loosened. The 5 NOT TESTED are "a real person's finger on a real phone", as before.
+- New checks, final run, all five phones: Security 1 of 1, Protection 6 of 6, Fling study 1 of 1.
+- Test-site security tests: 13 of 13 pass in CI. Run against the old code, the 7 vulnerability tests all fail, as they should.
+- iPhone-simulator suite (it uses the same test site): 516 PASS, 0 FAIL. Its first attempt had one FAIL ("Open a new tab" still
+  loading after 6 s); the page involved was not changed and the re-run of the same commit passed, so this is recorded as a flaky
+  test, cause not established.
+- Four-phones-on-one-machine workflow: passed on the last run; failed twice before it during the audit, once from a racy
+  bridge test (fixed, see 23) and once from its known overload problem (see section 7).
+- Detector agreement 20 of 20 and the recorded-people data set (5 sessions) are unchanged.
+
+**Platforms: all NOT TESTED.** What their `robots.txt` says to an automated visitor that is not named in the file
+(`Docs/qa/audit/platform_robots.json`):
+
+| Platform | robots.txt for "any other robot" | Tested with the lab? |
+|---|---|---|
+| Instagram | Disallow everything | NOT TESTED |
+| Facebook | Disallow everything | NOT TESTED |
+| Reddit | Disallow everything | NOT TESTED |
+| X | Disallow everything | NOT TESTED |
+| YouTube | 21 disallowed areas (sign-in, comments, live chat, search results and more) | NOT TESTED |
+| Google | 171 disallowed areas, including search | NOT TESTED |
+| TikTok | 16 disallowed areas (sign-in, search, embeds and more). Answered 503 on the last run, 200 on an earlier one | NOT TESTED |
+| Beehiiv | 39 disallowed areas | NOT TESTED |
+
+Four of the eight tell unnamed robots to stay out completely. That alone settles the question of pointing the automated phones
+at them: the answer is no.
+
 
 ## 2. Why this lab would be detected, flagged, blocked or rate-limited
 
@@ -70,10 +107,21 @@ on the phone); Low = hardening.
 | 5 | Medium | `/redirect` let a request add its own response header | CR/LF not removed | Removed from every header value | Test |
 | 6 | Medium | Negative `Content-Length` hung a connection; no size limit | No validation | 400 / 413, 20 MiB cap | Test |
 | 7 | Medium | Any website open in a browser on the same machine could write to the test site | No origin check on POST | Cross-site POSTs refused (403) | Test |
-| 8 | Medium | Another app on the phone could tell the probe app where to send its report and what to connect to | Exported activity trusted its launch parameters | Only addresses on the phone itself are accepted; refusals are logged | New CI check on 5 emulators: see results |
+| 8 | Medium | Another app on the phone could tell the probe app where to send its report and what to connect to | Exported activity trusted its launch parameters | Only addresses on the phone itself are accepted; refusals are logged | New check passes on all 5 emulators (2 runs): both requests refused and logged, saved address unchanged, no connection started. The "before" was confirmed by reading the code and by the lab itself using those parameters, not by a live attack |
 | 9 | Medium | The Trail hook could load code from a project's `node_modules` | Search path included the project | Removed from the search path | Before: planted file ran. After: it does not |
 | 10 | Low | Session cookie had no `SameSite` | Not set | `SameSite=Lax` added (it was already `HttpOnly`) | Test |
 | 11 | Low | Dashboard Interaction tab was blank | Two functions with the same name | Renamed | All tabs render |
+
+### Test and lab defects found during the audit (not security holes)
+
+| # | Severity | Issue | Cause | Fix | Verified |
+|---|---|---|---|---|---|
+| 23 | Low | A bridge test failed now and then | The test read the traffic log in the same instant the reply arrived | The test waits up to 3 s for the last entry; the expected list is unchanged | Failed once in CI, passed in the next two runs and locally |
+| 24 | Medium (false results) | One unseen tap made two checks read FAIL with a 527 px "error" | Taps were matched by list position | Matched in order by where they landed; an unseen tap is reported and gives PARTIAL | Replayed on the failing run's saved data and on two other runs; then a clean live run |
+| 25 | Low | The new Security check read FAIL while the app behaved correctly | It treated `cat`'s error text as file content | It looks for an actual result and records what it read | PASS on all five in the next two runs |
+| 26 | Low | Fling study frames were mixed into the Smoothness check | New task added to an old aggregate | Study frames reported separately | Smoothness PASS on all five in three runs |
+| 27 | Open | On one run the page did not see the first tap of the tap task (Vivo) | Not known | None yet; it is now reported instead of being mis-scored | - |
+| 28 | Open | iPhone-simulator "Open a new tab" timed out once | Not known; passed on re-run | Look at the 6 s limit on a slow simulator | - |
 
 ### Open (not fixed; recommendation given)
 
@@ -122,26 +170,46 @@ signals in section 2, expect a real bot-management product to challenge or block
 
 ## 6. Fling problem (investigated separately)
 
-See the results section for the numbers from the latest run.
+**Symptom.** A few flings (1 to 3 in 100) did not carry on after the "finger" lifted, or carried on unevenly.
 
-- **Symptom:** a few flings (about 1 to 3 in 100) do not carry on after the "finger" lifts.
-- **Root cause (supported by data, not fully proven):** the emulator sometimes freezes for tens of milliseconds. If that leaves a
-  hole of roughly 40 ms or more in the stream of touch points just before lift-off, Chrome decides the finger had stopped, so there
-  is no fling. A hole followed by a burst can do the opposite and exaggerate the fling.
-- **Evidence:** in the first study every lost-momentum fling had a hole (27 ms and 34 ms late in the writer; 102 ms between
-  touch points for the Android-command fling). Flings written on time: 43 good, 0 bad.
-- **Fix tried:** the touch writer asks for real-time priority and locks its memory so the emulator's own scheduler is less likely to
-  pause it. Flings that were not written as specified are now listed separately instead of being silently counted.
-- **Not changed:** the pass rule (1.5 times the finger distance) and the detector.
-- **What it cannot fix:** a freeze of the whole emulator (the host machine pausing it) is outside the phone, so the writer's
-  priority cannot help there. A physical phone does not have this kind of freeze; that needs a real phone to confirm.
+**What was measured.** A new study sends 20 flings per phone per run (10 by each input method) and records every raw touch the
+page receives, plus, for the lab's own touch writer, how late each touch point was written.
+
+| | Before (1 run, 100 flings) | After (3 runs, 300 flings) |
+|---|---|---|
+| Lab's touch writer: flings written more than 15 ms late | 7 of 50 | **0 of 150** |
+| Lab's touch writer: largest stall | 35 ms | 13.6 ms |
+| Lab's touch writer: flings that lost momentum | 2 of 50 | **0 of 150** |
+| Android's own `input swipe` command: flings that lost momentum | 1 of 50 | 1 of 150 |
+
+**Root cause, as far as the data goes.** The emulator sometimes pauses a program for tens of milliseconds. When the lab's touch
+writer was paused in the middle of a fling, the touch points arrived with a hole and Chrome saw a finger that had stopped. Both
+lost-momentum flings from the writer had such a stall (27 ms and 34 ms); no on-time fling was ever lost (193 of 193).
+
+**Fix.** The writer now asks Android for real-time priority and keeps its memory locked, so it is not paused. It was confirmed
+active on every fling (`real_time_priority: true`). It makes the writer more exact; it does not slow anything down, and no pass
+rule was changed. Flings that are not written as specified are now counted and shown instead of being silently included.
+
+**What is honest to claim.**
+- The writer's stalls are fixed: 7 of 50 before, 0 of 150 after. That is a clear difference.
+- "Lost flings from the writer are fixed" is *likely but not proven*: 2 of 50 before against 0 of 150 after is encouraging, but the
+  numbers are small.
+- **Not fixed:** flings sent with Android's own `input swipe` command still fail about 1 time in 100. That command is part of
+  Android; the lab cannot see inside it, so the cause there is assumed to be the same kind of pause but is not measured.
+  Recommendation: use the lab's writer when a fling must be exact, and treat `input swipe` flings as best effort.
+- **Not fixed:** uneven slowing-down. In the last run one Device 5 fling carried on (3.7 times the finger distance) but slowed in
+  jerky steps (PARTIAL). That is the emulator drawing frames unevenly with software graphics; priority for the writer cannot change it.
+- The touches the *page* sees are grouped per drawn frame (about 3 per fling here, often 75 ms apart), so the page cannot show
+  where the hole was. Only the writer's own clock can. An earlier idea of mine, "any 40 ms gap seen by the page kills a fling", was
+  wrong: almost every good fling has such a gap on the page side.
+- A physical phone has no emulator pauses. Whether flings are perfect there needs a real phone.
 
 ## 7. Remaining risks
 
 1. Everything in section 2: this lab will be recognised as automation by any serious protection system.
 2. Open findings 12 to 22, above all the host bridge (12) and the unpinned plugin marketplace (13).
-3. Emulator stalls still cause an occasional lost fling and uneven frame timing.
-4. The "Android lab" workflow (four phones on one machine) failed in 4 of its last 9 runs; not investigated in this audit.
+3. Emulator stalls still cause an occasional lost `input swipe` fling, uneven slowing-down, and now and then a touch or a few touch points the page never sees (findings 27 and the Device 5 path with 24 of 31 points in the first run).
+4. The "Android lab" workflow runs four emulators on one 4-core machine. When one emulator's Chrome is slow to start, the "all busy at the same moment" check fails (seen once in this audit, and in about 4 of its last 10 runs). Cause: too little machine for four emulators. Recommended: three emulators, or one machine each as the five-phone lab does. Not changed here.
 5. Chrome 113 on the emulator image is old. Sites may refuse or degrade old browsers; not tested.
 
 ## 8. What needs a physical Android phone (and a person)

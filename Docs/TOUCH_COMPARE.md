@@ -6,12 +6,12 @@ Human dataset: 5 sessions, SHA-256 612ee531e141ee9e, unchanged by this analysis:
 
 | Measure (median, n, difference vs people) | Recorded people (physical iPhone) | Replay of recorded people (emulator, driver) | Model paths (emulator, driver) | Android input command (emulator) | Page-simulated events (emulator) |
 |---|---|---|---|---|---|
-| Swipe duration (ms) | 92 (n 27) | 108 (n 41, D 0.34) | 502.6 (n 20, D 1.0) | 299.2 (n 30, D 1.0) | 320.0 (n 20, D 1.0) |
-| Time between touch samples in a swipe (ms) | 16 (n 27) | 16.6 (n 41, D 0.51) | 10.1 (n 20, D 0.8) | 16.6 (n 30, D 0.38) | 32.0 (n 20, D 1.0) |
-| Straightness (straight distance / path length) | 0.992 (n 27) | 0.995 (n 41, D 0.35) | 0.896 (n 20, D 0.73) | 1.0 (n 30, D 0.96) | 1.0 (n 20, D 1.0) |
-| Largest sideways deviation (share of swipe length) | 0.032 (n 27) | 0.029 (n 41, D 0.18) | 0.221 (n 20, D 0.8) | 0.0 (n 30, D 1.0) | 0.0 (n 20, D 1.0) |
-| Where the top speed falls (share of the swipe's time) | 0.267 (n 27) | 0.671 (n 41, D 0.41) | 0.544 (n 20, D 0.56) | 0.973 (n 30, D 0.69) | 0.65 (n 20, D 0.29) |
-| Tap duration (ms) | 41 (n 41) | 40.7 (n 41, D 0.2) | — | 0.5 (n 40, D 1.0) | 87.9 (n 40, D 0.98) |
+| Swipe duration (ms) | 92 (n 27) | 108 (n 41, D 0.36) | 508.1 (n 20, D 1.0) | 299.2 (n 30, D 1.0) | 319.9 (n 20, D 1.0) |
+| Time between touch samples in a swipe (ms) | 16 (n 27) | 16.6 (n 41, D 0.49) | 14.1 (n 20, D 0.5) | 16.6 (n 30, D 0.44) | 32.0 (n 20, D 1.0) |
+| Straightness (straight distance / path length) | 0.992 (n 27) | 0.995 (n 41, D 0.32) | 0.937 (n 20, D 0.6) | 1.0 (n 30, D 0.96) | 1.0 (n 20, D 1.0) |
+| Largest sideways deviation (share of swipe length) | 0.032 (n 27) | 0.029 (n 41, D 0.19) | 0.165 (n 20, D 0.6) | 0.0 (n 30, D 1.0) | 0.0 (n 20, D 1.0) |
+| Where the top speed falls (share of the swipe's time) | 0.267 (n 27) | 0.64 (n 41, D 0.43) | 0.518 (n 20, D 0.56) | 0.999 (n 30, D 0.76) | 0.499 (n 20, D 0.34) |
+| Tap duration (ms) | 41 (n 41) | 40.6 (n 41, D 0.17) | — | 0.4 (n 40, D 1.0) | 88.0 (n 40, D 0.98) |
 | Tap distance from the target centre (CSS px) | 14.8 (n 41) | 14.7 (n 41, D 0.12) | — | 0.224 (n 40, D 1.0) | 0.0 (n 40, D 1.0) |
 
 Registration (paths the page recorded / paths the lab sent, touch QA pad): Replay of recorded people (emulator, driver) 15/15; Model paths (emulator, driver) 20/20; Android input command (emulator) 10/10

@@ -188,6 +188,20 @@ No Touch QA code changed between these and run 7.
   - It now times from when the page receives the touch (32 to 33 ms on all five) and accepts only 0 to under 500 ms.
   - Touch QA's own latency check always used the page's clock and was not affected.
 
+## Audit runs (50186561704, 50190029517, 50193698271)
+
+Full write-up: `Docs/SECURITY_AUDIT.md`. For Touch QA:
+
+- **Fling study added** (20 flings per phone per run, raw touch timing and writer timing recorded).
+- **Touch writer now runs with real-time priority.** Writer stalls over 15 ms: 7 of 50 flings before, 0 of 150 after. Writer
+  flings that lost momentum: 2 of 50 before, 0 of 150 after (likely fixed; small numbers). Android `input swipe` flings: still about
+  1 lost in 100 (not fixed).
+- **Lab bug fixed:** taps were matched by list position. On one run the page did not see the first tap (Vivo) and two checks read
+  FAIL with a "527 px error", although the other ten taps were within 0.3 px. Taps are now matched by where they landed; an unseen
+  tap is reported and gives PARTIAL.
+- **Smoothness:** the fling study's frames are reported separately from the Smoothness check (same tasks as before).
+- Final run: 354 PASS, 1 PARTIAL (a Device 5 fling that slowed unevenly), 5 NOT TESTED, of 360 checks.
+
 ## What needs a person
 
 These cannot be done by the lab, and they stay NOT TESTED until a person does them.

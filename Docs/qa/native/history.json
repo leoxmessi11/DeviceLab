@@ -256,5 +256,40 @@
   },
   "what_happened": "Compatibility touch responsiveness now measured on the page's clock: 32 to 33 ms on all five (PASS). The event-stamp value, reported next to it, was 3.9 to 5.9 s, which confirms the stamp is not usable. Touch QA: everything passed except one Xiaomi fling from Android's input command that Chrome took as a plain drag (list moved 272 px for a 282 px finger, no momentum). Two-finger gestures, typing, path fidelity passed on all five. Detector 20/20; human dataset unchanged.",
   "fix": "None: flings from Android's input command are sometimes taken as drags by Chrome (an open finding)."
+ },
+ {
+  "run": "50186561704",
+  "result": "failure",
+  "totals": {
+   "PASS": 349,
+   "FAIL": 5,
+   "PARTIAL": 1,
+   "NOT TESTED": 5
+  },
+  "what_happened": "First run of the audit changes (360 checks now: 7 new per phone). All six new protection-behaviour checks passed on all five. Fling study 100 of 100 carried on; smoothness back to PASS on all five. The new Security check read FAIL on all five. Device 5: one drawn path arrived with 24 of 31 points (emulator stall), so repeatability was PARTIAL.",
+  "fix": "The 5 FAILs were a bug in the new check, not in the app: the app had logged both refusals, but the lab read cat's 'No such file' text as if a network result existed. Check corrected to look for an actual result and to record what it read."
+ },
+ {
+  "run": "50190029517",
+  "result": "failure",
+  "totals": {
+   "PASS": 352,
+   "FAIL": 2,
+   "PARTIAL": 1,
+   "NOT TESTED": 5
+  },
+  "what_happened": "Security check PASS on all five. Vivo: the page never saw the first of 11 taps; the lab matched taps by list position, so the other ten (each within 0.3 px of its aim) were judged against the wrong tap and two checks read FAIL. Pixel: one fling from Android's input command lost its momentum (1 of 100 in the study).",
+  "fix": "Taps are now matched in order by where they landed. A tap the page did not see is reported and makes the check PARTIAL. Replayed on the saved data of this run: Tap accuracy PARTIAL (1 tap not seen), coordinate accuracy PASS (max 0.28 px). Why the first tap was not seen is not known."
+ },
+ {
+  "run": "50193698271",
+  "result": "success",
+  "totals": {
+   "PASS": 354,
+   "PARTIAL": 1,
+   "NOT TESTED": 5
+  },
+  "what_happened": "All new checks passed on all five. Fling study 100 of 100. The one PARTIAL: a Device 5 fling carried on (3.7 times the finger distance) but its slowing down was uneven (67% of steps slower than the one before; the rule asks 70%). Detector 20/20; human dataset unchanged (5 sessions). iPhone-simulator suite 516 PASS, 0 FAIL on re-run (first attempt had one 'Open a new tab' timeout). Four-phone Android lab passed.",
+  "fix": "None needed for this run. Over the three runs with real-time priority for the touch writer: 150 of 150 driver flings carried on and none was written late (largest stall 13.6 ms; before: 7 of 50 over 15 ms and 2 of 50 lost). Flings from Android's input command: 149 of 150."
  }
 ]
