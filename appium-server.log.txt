@@ -1,0 +1,827 @@
+dbug Appium Creating hash file directory: /home/runner/work/DeviceLab/DeviceLab/app/Tests/AndroidLab/appium/node_modules/.cache/appium
+[Appium] Welcome to Appium v4.1.0 (REV e0567567f2658eff869c1d39b1f134e596b83348)
+[Appium] Non-default server args:
+[Appium] { address: '127.0.0.1', loglevel: 'debug', logNoColors: true }
+[Appium] The APPIUM_HOME environment variable: /home/runner/work/DeviceLab/DeviceLab/app/Tests/AndroidLab/appium
+[Appium] Attempting to load driver uiautomator2...
+[Appium] Requiring driver at /home/runner/work/DeviceLab/DeviceLab/app/Tests/AndroidLab/appium/node_modules/appium-uiautomator2-driver/build/lib/index.js
+[Appium] AndroidUiautomator2Driver has been successfully loaded in 0.501s
+[HTTP] Appium REST http interface listener started on http://127.0.0.1:4723
+[Appium] Available drivers:
+[Appium]   - uiautomator2@10.8.1 (automationName 'UiAutomator2')
+[Appium] No plugins have been installed. Use the "appium plugin" command to install the one(s) you want to use.
+[HTTP] --> GET /status 
+[AppiumDriver@7576] Calling AppiumDriver.getStatus() with args: []
+[AppiumDriver@7576] Responding to client with driver.getStatus() result: {"ready":true,"message":"The server is ready to accept new connections","build":{"version":"4.1.0","git-sha":"e0567567f2658eff869c1d39b1f134e596b83348","built":"2026-12-18 00:35:20 +0000"}}
+[HTTP] <-- GET /status 200 8 ms - 199
+[HTTP] --> GET /status 
+[AppiumDriver@7576] Calling AppiumDriver.getStatus() with args: []
+[AppiumDriver@7576] Responding to client with driver.getStatus() result: {"ready":true,"message":"The server is ready to accept new connections","build":{"version":"4.1.0","git-sha":"e0567567f2658eff869c1d39b1f134e596b83348","built":"2026-12-18 00:35:20 +0000"}}
+[HTTP] <-- GET /status 200 1 ms - 199
+[HTTP] --> GET /status 
+[AppiumDriver@7576] Calling AppiumDriver.getStatus() with args: []
+[AppiumDriver@7576] Responding to client with driver.getStatus() result: {"ready":true,"message":"The server is ready to accept new connections","build":{"version":"4.1.0","git-sha":"e0567567f2658eff869c1d39b1f134e596b83348","built":"2026-12-18 00:35:20 +0000"}}
+[HTTP] <-- GET /status 200 2 ms - 199
+[HTTP] --> GET /status 
+[AppiumDriver@7576] Calling AppiumDriver.getStatus() with args: []
+[AppiumDriver@7576] Responding to client with driver.getStatus() result: {"ready":true,"message":"The server is ready to accept new connections","build":{"version":"4.1.0","git-sha":"e0567567f2658eff869c1d39b1f134e596b83348","built":"2026-12-18 00:35:20 +0000"}}
+[HTTP] <-- GET /status 200 1 ms - 199
+[HTTP] --> POST /session {"capabilities":{"alwaysMatch":{"appium:automationName":"UiAutomator2","platformName":"Android","appium:locale":"DE","appium:newCommandTimeout":900,"appium:language":"de","appium:noReset":true,"appium:autoGrantPermissions":false,"appium:udid":"emulator-5554"}}}
+[AppiumDriver@7576] Calling AppiumDriver.createSession() with args: [{"alwaysMatch":{"appium:automationName":"UiAutomator2","platformName":"Android","appium:locale":"DE","appium:newCommandTimeout":900,"appium:language":"de","appium:noReset":true,"appium:autoGrantPermissions":false,"appium:udid":"emulator-5554"}}]
+[AppiumDriver@7576] Event 'newSessionRequested' logged at 1797554475294 (00:41:15 GMT+0000 (Coordinated Universal Time))
+[Appium] Attempting to find matching driver for automationName 'UiAutomator2' and platformName 'Android'
+[Appium] The 'uiautomator2' driver was installed and matched caps.
+[Appium] Will require it at /home/runner/work/DeviceLab/DeviceLab/app/Tests/AndroidLab/appium/node_modules/appium-uiautomator2-driver
+[Appium] Requiring driver at /home/runner/work/DeviceLab/DeviceLab/app/Tests/AndroidLab/appium/node_modules/appium-uiautomator2-driver/build/lib/index.js
+[AppiumDriver@7576] Appium v4.1.0 creating new AndroidUiautomator2Driver (v10.8.1) session
+[AppiumDriver@7576] Checking BaseDriver versions for Appium and AndroidUiautomator2Driver
+[AppiumDriver@7576] Appium's BaseDriver version is 11.0.3
+[AppiumDriver@7576] AndroidUiautomator2Driver's BaseDriver version is 11.0.3
+[AndroidUiautomator2Driver@8916] 
+[AndroidUiautomator2Driver@8916] Creating session with W3C capabilities: {
+  "alwaysMatch": {
+    "platformName": "Android",
+    "appium:automationName": "UiAutomator2",
+    "appium:locale": "DE",
+    "appium:newCommandTimeout": 900,
+    "appium:language": "de",
+    "appium:noReset": true,
+    "appium:autoGrantPermissions": false,
+    "appium:udid": "emulator-5554"
+  },
+  "firstMatch": [
+    {}
+  ]
+}
+[23443449][AndroidUiautomator2Driver@8916] Session created with session id: 23443449-7852-4e37-9eb2-f37e2a1b4838
+[23443449][ADB] Found 6 'build-tools' folders under '/usr/local/lib/android/sdk' (newest first):
+[23443449][ADB]     /usr/local/lib/android/sdk/build-tools/37.0.0
+[23443449][ADB]     /usr/local/lib/android/sdk/build-tools/36.1.0
+[23443449][ADB]     /usr/local/lib/android/sdk/build-tools/36.0.0
+[23443449][ADB]     /usr/local/lib/android/sdk/build-tools/35.0.1
+[23443449][ADB]     /usr/local/lib/android/sdk/build-tools/35.0.0
+[23443449][ADB]     /usr/local/lib/android/sdk/build-tools/34.0.0
+[23443449][ADB] Using 'adb' from '/usr/local/lib/android/sdk/platform-tools/adb'
+[23443449][ADB] Running '/usr/local/lib/android/sdk/platform-tools/adb -P 5037 start-server'
+[23443449][AndroidUiautomator2Driver@8916] Retrieving device list
+[23443449][ADB] Trying to find connected Android devices
+[23443449][ADB] Getting connected devices
+[23443449][ADB] Connected devices: [{"udid":"emulator-5554","state":"device"}]
+[23443449][AndroidUiautomator2Driver@8916] Using device: emulator-5554
+[23443449][BaseDriver] Initialized new IPC object with max object size of 1048576 bytes and max topics of 1000
+[23443449][BaseDriver] Subscribing 8916689c-d1ed-4819-8364-336f8bd37f19 to topic 'uiautomator2:sessionUdidClaimed'
+[23443449][BaseDriver] Subscribing 8916689c-d1ed-4819-8364-336f8bd37f19 to topic 'uiautomator2:sessionUdidContended'
+[23443449][BaseDriver] Subscribing 8916689c-d1ed-4819-8364-336f8bd37f19 to topic 'uiautomator2:sessionUdidReleased'
+[23443449][BaseDriver] 8916689c-d1ed-4819-8364-336f8bd37f19 is publishing a message to topic uiautomator2:sessionUdidClaimed
+[23443449][BaseDriver] Unsubscribing 8916689c-d1ed-4819-8364-336f8bd37f19 from topic 'uiautomator2:sessionUdidContended'
+[23443449][BaseDriver] Unsubscribing 8916689c-d1ed-4819-8364-336f8bd37f19 from topic 'uiautomator2:sessionUdidReleased'
+[23443449][ADB] Using 'adb' from '/usr/local/lib/android/sdk/platform-tools/adb'
+[23443449][ADB] Running '/usr/local/lib/android/sdk/platform-tools/adb -P 5037 start-server'
+[23443449][ADB] Setting device id to emulator-5554
+[23443449][AndroidUiautomator2Driver@8916] Neither 'app' nor 'appPackage' was set. Starting UiAutomator2 without the target application
+[23443449][ADB] Running '/usr/local/lib/android/sdk/platform-tools/adb -P 5037 -s emulator-5554 shell getprop ro.build.version.sdk'
+[23443449][ADB] Current device property 'ro.build.version.sdk': 34
+[23443449][ADB] Getting device platform version
+[23443449][ADB] Running '/usr/local/lib/android/sdk/platform-tools/adb -P 5037 -s emulator-5554 shell getprop ro.build.version.release'
+[23443449][ADB] Current device property 'ro.build.version.release': 14
+[23443449][ADB] Device API level: 34
+[23443449][AndroidUiautomator2Driver@8916] Relaxing hidden api policy
+[23443449][ADB] Running '/usr/local/lib/android/sdk/platform-tools/adb -P 5037 -s emulator-5554 shell 'settings put global hidden_api_policy_pre_p_apps 1;settings put global hidden_api_policy_p_apps 1;settings put global hidden_api_policy 1''
+[23443449][ADB] Running '/usr/local/lib/android/sdk/platform-tools/adb -P 5037 -s emulator-5554 wait-for-device'
+[23443449][ADB] Running '/usr/local/lib/android/sdk/platform-tools/adb -P 5037 -s emulator-5554 shell echo ping'
+[23443449][AndroidUiautomator2Driver@8916] Pushing settings apk to the device...
+[23443449][ADB] Getting package info for 'io.appium.settings'
+[23443449][ADB] Running '/usr/local/lib/android/sdk/platform-tools/adb -P 5037 -s emulator-5554 shell dumpsys package io.appium.settings'
+[23443449][ADB] App '/home/runner/work/DeviceLab/DeviceLab/app/Tests/AndroidLab/appium/node_modules/appium-uiautomator2-driver/node_modules/io.appium.settings/apks/settings_apk-debug.apk' is not installed
+[23443449][ADB] Installing '/home/runner/work/DeviceLab/DeviceLab/app/Tests/AndroidLab/appium/node_modules/appium-uiautomator2-driver/node_modules/io.appium.settings/apks/settings_apk-debug.apk'
+[23443449][ADB] Running '/usr/local/lib/android/sdk/platform-tools/adb -P 5037 -s emulator-5554 install -R -g /home/runner/work/DeviceLab/DeviceLab/app/Tests/AndroidLab/appium/node_modules/appium-uiautomator2-driver/node_modules/io.appium.settings/apks/settings_apk-debug.apk'
+[23443449][ADB] The installation of 'settings_apk-debug.apk' took 168ms
+[23443449][ADB] Install command stdout: Performing Streamed Install
+Success
+[23443449][ADB] Running '/usr/local/lib/android/sdk/platform-tools/adb -P 5037 -s emulator-5554 shell dumpsys activity services io.appium.settings'
+[23443449][ADB] Running '/usr/local/lib/android/sdk/platform-tools/adb -P 5037 -s emulator-5554 shell cmd notification allow_listener io.appium.settings/.NLService'
+[23443449][ADB] Running '/usr/local/lib/android/sdk/platform-tools/adb -P 5037 -s emulator-5554 shell appops set io.appium.settings PROJECT_MEDIA allow'
+[23443449][ADB] Running '/usr/local/lib/android/sdk/platform-tools/adb -P 5037 -s emulator-5554 shell dumpsys activity services io.appium.settings'
+[23443449][SettingsApp] Starting Appium Settings app
+[23443449][ADB] Running '/usr/local/lib/android/sdk/platform-tools/adb -P 5037 -s emulator-5554 shell am start-activity -n io.appium.settings/.Settings -a android.intent.action.MAIN -c android.intent.category.LAUNCHER'
+[23443449][ADB] Running '/usr/local/lib/android/sdk/platform-tools/adb -P 5037 -s emulator-5554 shell dumpsys activity services io.appium.settings'
+[23443449][ADB] Running '/usr/local/lib/android/sdk/platform-tools/adb -P 5037 -s emulator-5554 shell dumpsys activity services io.appium.settings'
+[23443449][ADB] Running '/usr/local/lib/android/sdk/platform-tools/adb -P 5037 -s emulator-5554 shell dumpsys activity services io.appium.settings'
+[23443449][ADB] Running '/usr/local/lib/android/sdk/platform-tools/adb -P 5037 -s emulator-5554 shell dumpsys activity services io.appium.settings'
+[23443449][ADB] Running '/usr/local/lib/android/sdk/platform-tools/adb -P 5037 -s emulator-5554 shell getprop persist.sys.locale'
+[23443449][Logcat] Starting logs capture with command: /usr/local/lib/android/sdk/platform-tools/adb -P 5037 -s emulator-5554 logcat -v threadtime
+[23443449][ADB] Current device property 'persist.sys.locale': 
+[23443449][ADB] Running '/usr/local/lib/android/sdk/platform-tools/adb -P 5037 -s emulator-5554 shell getprop ro.product.locale'
+[23443449][ADB] Current device property 'ro.product.locale': en-US
+[23443449][SettingsApp] Current locale: 'en-US'; requested locale: 'de-DE'
+[23443449][ADB] Running '/usr/local/lib/android/sdk/platform-tools/adb -P 5037 -s emulator-5554 shell dumpsys activity services io.appium.settings'
+[23443449][ADB] Running '/usr/local/lib/android/sdk/platform-tools/adb -P 5037 -s emulator-5554 shell am broadcast -a io.appium.settings.locale -n io.appium.settings/.receivers.LocaleSettingReceiver --es lang de --es country DE'
+[23443449][ADB] Running '/usr/local/lib/android/sdk/platform-tools/adb -P 5037 -s emulator-5554 shell getprop persist.sys.locale'
+[23443449][ADB] Current device property 'persist.sys.locale': de-DE
+[23443449][ADB] Requested locale: de-de. Actual locale: 'de-de'
+[23443449][ADB] Running '/usr/local/lib/android/sdk/platform-tools/adb -P 5037 -s emulator-5554 forward --no-rebind tcp:8200 tcp:6790'
+[23443449][AndroidUiautomator2Driver@8916] Forwarded system port 8200 to UiAutomator2 Server port 6790
+[23443449][AndroidUiautomator2Driver@8916] UIA2Proxy options: {"scheme":"http","server":"127.0.0.1","port":8200,"base":"","reqBasePath":"","sessionId":null,"timeout":240000,"keepAlive":true}
+[23443449][ADB] Getting package info for 'io.appium.uiautomator2.server'
+[23443449][ADB] Running '/usr/local/lib/android/sdk/platform-tools/adb -P 5037 -s emulator-5554 shell dumpsys package io.appium.uiautomator2.server'
+[23443449][ADB] Getting install status for io.appium.uiautomator2.server.test
+[23443449][AndroidUiautomator2Driver@8916] No app capability. Assuming it is already on the device
+[23443449][ADB] Running '/usr/local/lib/android/sdk/platform-tools/adb -P 5037 -s emulator-5554 shell cmd package list packages --show-versioncode'
+[23443449][ADB] App '/home/runner/work/DeviceLab/DeviceLab/app/Tests/AndroidLab/appium/node_modules/appium-uiautomator2-driver/node_modules/appium-uiautomator2-server/apks/appium-uiautomator2-server-v11.7.6.apk' is not installed
+[23443449][ADB] 'io.appium.uiautomator2.server.test' is not installed
+[23443449][AndroidUiautomator2Driver@8916] Server packages status: [{"installState":"notInstalled","appPath":"/home/runner/work/DeviceLab/DeviceLab/app/Tests/AndroidLab/appium/node_modules/appium-uiautomator2-driver/node_modules/appium-uiautomator2-server/apks/appium-uiautomator2-server-v11.7.6.apk","appId":"io.appium.uiautomator2.server"},{"installState":"notInstalled","appPath":"/home/runner/work/DeviceLab/DeviceLab/app/Tests/AndroidLab/appium/node_modules/appium-uiautomator2-driver/node_modules/appium-uiautomator2-server/apks/appium-uiautomator2-server-debug-androidTest.apk","appId":"io.appium.uiautomator2.server.test"}]
+[23443449][AndroidUiautomator2Driver@8916] Server packages are going to be (re)installed
+[23443449][ADB] Running '/usr/local/lib/android/sdk/platform-tools/adb -P 5037 -s emulator-5554 version'
+[23443449][ADB] Running '/usr/local/lib/android/sdk/platform-tools/adb -P 5037 -s emulator-5554 features'
+[23443449][ADB] Running '/usr/local/lib/android/sdk/platform-tools/adb -P 5037 -s emulator-5554 install -r --no-incremental /home/runner/work/DeviceLab/DeviceLab/app/Tests/AndroidLab/appium/node_modules/appium-uiautomator2-driver/node_modules/appium-uiautomator2-server/apks/appium-uiautomator2-server-v11.7.6.apk'
+[23443449][ADB] Running '/usr/local/lib/android/sdk/platform-tools/adb -P 5037 -s emulator-5554 install -r --no-incremental /home/runner/work/DeviceLab/DeviceLab/app/Tests/AndroidLab/appium/node_modules/appium-uiautomator2-driver/node_modules/appium-uiautomator2-server/apks/appium-uiautomator2-server-debug-androidTest.apk'
+[23443449][ADB] The installation of 'appium-uiautomator2-server-debug-androidTest.apk' took 2395ms
+[23443449][ADB] Install command stdout: Performing Streamed Install
+Success
+[23443449][ADB] The installation of 'appium-uiautomator2-server-v11.7.6.apk' took 2864ms
+[23443449][ADB] Install command stdout: Performing Streamed Install
+Success
+[23443449][AndroidUiautomator2Driver@8916] Waiting up to 30000ms for services to be available
+[23443449][ADB] Running '/usr/local/lib/android/sdk/platform-tools/adb -P 5037 -s emulator-5554 shell pm list instrumentation'
+[23443449][AndroidUiautomator2Driver@8916] Instrumentation target 'io.appium.uiautomator2.server.test/androidx.test.runner.AndroidJUnitRunner' is available
+[23443449][ADB] Adding packages ["io.appium.settings","io.appium.uiautomator2.server","io.appium.uiautomator2.server.test"] to Doze whitelist
+[23443449][ADB] Got the following command chunks to execute: [["dumpsys","deviceidle","whitelist","+io.appium.settings",";","dumpsys","deviceidle","whitelist","+io.appium.uiautomator2.server",";","dumpsys","deviceidle","whitelist","+io.appium.uiautomator2.server.test",";"]]
+[23443449][ADB] Running '/usr/local/lib/android/sdk/platform-tools/adb -P 5037 -s emulator-5554 shell dumpsys deviceidle whitelist +io.appium.settings ; dumpsys deviceidle whitelist +io.appium.uiautomator2.server ; dumpsys deviceidle whitelist +io.appium.uiautomator2.server.test ;'
+[23443449][AndroidUiautomator2Driver@8916] Performing shallow cleanup of automation leftovers
+[23443449][AndroidUiautomator2Driver@8916] No obsolete sessions have been detected (socket hang up)
+[23443449][ADB] Running '/usr/local/lib/android/sdk/platform-tools/adb -P 5037 -s emulator-5554 shell am force-stop io.appium.uiautomator2.server'
+[23443449][ADB] Running '/usr/local/lib/android/sdk/platform-tools/adb -P 5037 -s emulator-5554 shell am force-stop io.appium.uiautomator2.server.test'
+[23443449][AndroidUiautomator2Driver@8916] Starting UIAutomator2 server 11.7.6
+[23443449][AndroidUiautomator2Driver@8916] Using UIAutomator2 server from '/home/runner/work/DeviceLab/DeviceLab/app/Tests/AndroidLab/appium/node_modules/appium-uiautomator2-driver/node_modules/appium-uiautomator2-server/apks/appium-uiautomator2-server-v11.7.6.apk' and test from '/home/runner/work/DeviceLab/DeviceLab/app/Tests/AndroidLab/appium/node_modules/appium-uiautomator2-driver/node_modules/appium-uiautomator2-server/apks/appium-uiautomator2-server-debug-androidTest.apk'
+[23443449][AndroidUiautomator2Driver@8916] Waiting up to 30000ms for UiAutomator2 to be online...
+[23443449][ADB] Creating ADB subprocess with args: ["-P","5037","-s","emulator-5554","shell","am","instrument","-w","-e","disableAnalytics","true","io.appium.uiautomator2.server.test/androidx.test.runner.AndroidJUnitRunner"]
+[23443449][AndroidUiautomator2Driver@8916] Matched '/status' to command name 'getStatus'
+[23443449][AndroidUiautomator2Driver@8916] Proxying [GET /status] to [GET http://127.0.0.1:8200/status] with no body
+[23443449][AndroidUiautomator2Driver@8916] socket hang up
+[23443449][AndroidUiautomator2Driver@8916] Matched '/status' to command name 'getStatus'
+[23443449][AndroidUiautomator2Driver@8916] Proxying [GET /status] to [GET http://127.0.0.1:8200/status] with no body
+[23443449][AndroidUiautomator2Driver@8916] socket hang up
+[23443449][AndroidUiautomator2Driver@8916] Matched '/status' to command name 'getStatus'
+[23443449][AndroidUiautomator2Driver@8916] Proxying [GET /status] to [GET http://127.0.0.1:8200/status] with no body
+[23443449][AndroidUiautomator2Driver@8916] socket hang up
+[23443449][AndroidUiautomator2Driver@8916] Matched '/status' to command name 'getStatus'
+[23443449][AndroidUiautomator2Driver@8916] Proxying [GET /status] to [GET http://127.0.0.1:8200/status] with no body
+[23443449][AndroidUiautomator2Driver@8916] socket hang up
+[23443449][AndroidUiautomator2Driver@8916] [Instrumentation] 
+[23443449][AndroidUiautomator2Driver@8916] Matched '/status' to command name 'getStatus'
+[23443449][AndroidUiautomator2Driver@8916] Proxying [GET /status] to [GET http://127.0.0.1:8200/status] with no body
+[23443449][AndroidUiautomator2Driver@8916] socket hang up
+[23443449][AndroidUiautomator2Driver@8916] Matched '/status' to command name 'getStatus'
+[23443449][AndroidUiautomator2Driver@8916] Proxying [GET /status] to [GET http://127.0.0.1:8200/status] with no body
+[23443449][AndroidUiautomator2Driver@8916] Got response with status 200: {"sessionId":"None","value":{"build":{"version":"11.7.6","versionCode":333},"message":"UiAutomator2 Server is ready to accept commands","ready":true}}
+[23443449][AndroidUiautomator2Driver@8916] The initialization of the instrumentation process took 5162ms
+[23443449][AndroidUiautomator2Driver@8916] Matched '/session' to command name 'createSession'
+[23443449][AndroidUiautomator2Driver@8916] Proxying [POST /session] to [POST http://127.0.0.1:8200/session] with body: {"capabilities":{"firstMatch":[{"platformName":"Android","automationName":"UiAutomator2","locale":"DE","newCommandTimeout":900,"language":"de","noReset":true,"autoGrantPermissions":false,"udid":"emulator-5554","platform":"LINUX","webStorageEnabled":false,"takesScreenshot":true,"javascriptEnabled":true,"databaseEnabled":false,"networkConnectionEnabled":true,"locationContextEnabled":false,"warnings":{},"desired":{"platformName":"Android","automationName":"UiAutomator2","locale":"DE","newCommandTimeout":900,"language":"de","noReset":true,"autoGrantPermissions":false,"udid":"emulator-5554"},"deviceName":"emulator-5554","deviceUDID":"emulator-5554"}],"alwaysMatch":{}}}
+[23443449][AndroidUiautomator2Driver@8916] Got response with status 200: {"sessionId":"f4c035cd-7d26-48da-b077-43f2065b4559","value":{"capabilities":{"firstMatch":[{"platformName":"Android","automationName":"UiAutomator2","locale":"DE","newCommandTimeout":900,"language":"de","noReset":true,"autoGrantPermissions":false,"udid":"emulator-5554","platform":"LINUX","webStorageEnabled":false,"takesScreenshot":true,"javascriptEnabled":true,"databaseEnabled":false,"networkConnectionEnabled":true,"locationContextEnabled":false,"warnings":{},"desired":{"platformName":"Android","automationName":"UiAutomator2","locale":"DE","newCommandTimeout":900,"language":"de","noReset":true,"autoGrantPermissions":false,"udid":"emulator-5554"},"deviceName":"emulator-5554","deviceUDID":"emulator-5554"}],"alwaysMatch":{}},"sessionId":"f4c035cd-7d26-48da-b077-43f2065b4559"}}
+[23443449][AndroidUiautomator2Driver@8916] Proxying [GET /appium/device/pixel_ratio] to [GET http://127.0.0.1:8200/session/f4c035cd-7d26-48da-b077-43f2065b4559/appium/device/pixel_ratio] with no body
+[23443449][AndroidUiautomator2Driver@8916] Proxying [GET /appium/device/system_bars] to [GET http://127.0.0.1:8200/session/f4c035cd-7d26-48da-b077-43f2065b4559/appium/device/system_bars] with no body
+[23443449][AndroidUiautomator2Driver@8916] Proxying [GET /window/current/size] to [GET http://127.0.0.1:8200/session/f4c035cd-7d26-48da-b077-43f2065b4559/window/current/size] with no body
+[23443449][AndroidUiautomator2Driver@8916] Proxying [GET /appium/device/info] to [GET http://127.0.0.1:8200/session/f4c035cd-7d26-48da-b077-43f2065b4559/appium/device/info] with no body
+[23443449][ADB] Running '/usr/local/lib/android/sdk/platform-tools/adb -P 5037 -s emulator-5554 shell dumpsys window'
+[23443449][ADB] Running '/usr/local/lib/android/sdk/platform-tools/adb -P 5037 -s emulator-5554 shell dumpsys power'
+[23443449][AndroidUiautomator2Driver@8916] Got response with status 200: {"sessionId":"f4c035cd-7d26-48da-b077-43f2065b4559","value":{"statusBar":128}}
+[23443449][AndroidUiautomator2Driver@8916] Got response with status 200: {"sessionId":"f4c035cd-7d26-48da-b077-43f2065b4559","value":2.625}
+[23443449][AndroidUiautomator2Driver@8916] Screen already unlocked, doing nothing
+[23443449][AndroidUiautomator2Driver@8916] Got response with status 200: {"sessionId":"f4c035cd-7d26-48da-b077-43f2065b4559","value":{"height":2400,"width":1080}}
+[23443449][AndroidUiautomator2Driver@8916] Got response with status 200: {"sessionId":"f4c035cd-7d26-48da-b077-43f2065b4559","value":{"androidId":"52541c1acaaf9642","apiVersion":"34","bluetooth":{"state":"ON"},"brand":"google","carrierName":"T-Mobile","displayDensity":420,"locale":"de_DE","manufacturer":"Google","model":"sdk_gphone64_x86_64","networks":[{"capabilities":{"SSID":null,"linkDownBandwidthKbps":30000,"linkUpstreamBandwidthKbps":12000,"networkCapabilities":"NET_CAPABILITY_NOT_METERED,NET_CAPABILITY_INTERNET,NET_CAPABILITY_NOT_RESTRICTED,NET_CAPABILITY_TRUSTED,NET_CAPABILITY_NOT_VPN,NET_CAPABILITY_VALIDATED,NET_CAPABILITY_NOT_ROAMING,NET_CAPABILITY_FOREGROUND,NET_CAPABILITY_NOT_CONGESTED,NET_CAPABILITY_NOT_SUSPENDED","signalStrength":-50,"transportTypes":"TRANSPORT_WIFI"},"detailedState":"CONNECTED","extraInfo":"","isAvailable":true,"isConnected":true,"isFailover":false,"isRoaming":false,"state":"CONNECTED","subtype":-1,"subtypeName":"","type":1,"typeName":"WIFI"},{"capabilities":{"SSID":null,"linkDownBandwidthKbps":4300,"linkUpstreamBandwidthKbps":1800,"networkCapabilit…
+[23443449][AndroidUiautomator2Driver@8916] Initialized new IPC object with max object size of 1048576 bytes and max topics of 1000
+[23443449][BaseDriver] Unsubscribing 8916689c-d1ed-4819-8364-336f8bd37f19 from topic 'uiautomator2:sessionUdidClaimed'
+[23443449][BaseDriver] Subscribing 8916689c-d1ed-4819-8364-336f8bd37f19 to topic 'uiautomator2:sessionUdidClaimed'
+[23443449][AppiumDriver@7576] New AndroidUiautomator2Driver session created successfully, session 23443449-7852-4e37-9eb2-f37e2a1b4838 added to master session list
+[23443449][AppiumDriver@7576] Event 'newSessionStarted' logged at 1797554491650 (00:41:31 GMT+0000 (Coordinated Universal Time))
+[23443449][AndroidUiautomator2Driver@8916] Responding to client with driver.createSession() result: {"capabilities":{"platformName":"Android","automationName":"UiAutomator2","locale":"DE","newCommandTimeout":900,"language":"de","noReset":true,"autoGrantPermissions":false,"udid":"emulator-5554","platform":"LINUX","webStorageEnabled":false,"takesScreenshot":true,"javascriptEnabled":true,"databaseEnabled":false,"networkConnectionEnabled":true,"locationContextEnabled":false,"warnings":{},"desired":{"platformName":"Android","automationName":"UiAutomator2","locale":"DE","newCommandTimeout":900,"language":"de","noReset":true,"autoGrantPermissions":false,"udid":"emulator-5554"},"deviceName":"emulator-5554","deviceUDID":"emulator-5554","pixelRatio":"2.625","statBarHeight":128,"viewportRect":{"left":0,"top":128,"width":1080,"height":2272},"deviceApiLevel":34,"platformVersion":"14","deviceManufacturer":"Google","deviceModel":"sdk_gphone64_x86_64","deviceScreenSize":"1080x2400","deviceScreenDensity":420}}
+[HTTP] <-- POST /session 200 16358 ms - 969
+[23443449][HTTP] --> POST /session/23443449-7852-4e37-9eb2-f37e2a1b4838/execute/sync {"script":"mobile: deviceInfo","args":[{}]}
+[23443449][AndroidUiautomator2Driver@8916] Calling AppiumDriver.execute() with args: ["mobile: deviceInfo",[{}],"23443449-7852-4e37-9eb2-f37e2a1b4838"]
+[23443449][AndroidUiautomator2Driver@8916] Proxying [GET /appium/device/info] to [GET http://127.0.0.1:8200/session/f4c035cd-7d26-48da-b077-43f2065b4559/appium/device/info] with no body
+[23443449][AndroidUiautomator2Driver@8916] Got response with status 200: {"sessionId":"f4c035cd-7d26-48da-b077-43f2065b4559","value":{"androidId":"52541c1acaaf9642","apiVersion":"34","bluetooth":{"state":"ON"},"brand":"google","carrierName":"T-Mobile","displayDensity":420,"locale":"de_DE","manufacturer":"Google","model":"sdk_gphone64_x86_64","networks":[{"capabilities":{"SSID":null,"linkDownBandwidthKbps":30000,"linkUpstreamBandwidthKbps":12000,"networkCapabilities":"NET_CAPABILITY_NOT_METERED,NET_CAPABILITY_INTERNET,NET_CAPABILITY_NOT_RESTRICTED,NET_CAPABILITY_TRUSTED,NET_CAPABILITY_NOT_VPN,NET_CAPABILITY_VALIDATED,NET_CAPABILITY_NOT_ROAMING,NET_CAPABILITY_FOREGROUND,NET_CAPABILITY_NOT_CONGESTED,NET_CAPABILITY_NOT_SUSPENDED","signalStrength":-50,"transportTypes":"TRANSPORT_WIFI"},"detailedState":"CONNECTED","extraInfo":"","isAvailable":true,"isConnected":true,"isFailover":false,"isRoaming":false,"state":"CONNECTED","subtype":-1,"subtypeName":"","type":1,"typeName":"WIFI"},{"capabilities":{"SSID":null,"linkDownBandwidthKbps":4300,"linkUpstreamBandwidthKbps":1800,"networkCapabilit…
+[23443449][AndroidUiautomator2Driver@8916] Responding to client with driver.execute() result: {"androidId":"52541c1acaaf9642","apiVersion":"34","bluetooth":{"state":"ON"},"brand":"google","carrierName":"T-Mobile","displayDensity":420,"locale":"de_DE","manufacturer":"Google","model":"sdk_gphone64_x86_64","networks":[{"capabilities":{"SSID":null,"linkDownBandwidthKbps":30000,"linkUpstreamBandwidthKbps":12000,"networkCapabilities":"NET_CAPABILITY_NOT_METERED,NET_CAPABILITY_INTERNET,NET_CAPABILITY_NOT_RESTRICTED,NET_CAPABILITY_TRUSTED,NET_CAPABILITY_NOT_VPN,NET_CAPABILITY_VALIDATED,NET_CAPABILITY_NOT_ROAMING,NET_CAPABILITY_FOREGROUND,NET_CAPABILITY_NOT_CONGESTED,NET_CAPABILITY_NOT_SUSPENDED","signalStrength":-50,"transportTypes":"TRANSPORT_WIFI"},"detailedState":"CONNECTED","extraInfo":"","isAvailable":true,"isConnected":true,"isFailover":false,"isRoaming":false,"state":"CONNECTED","subtype":-1,"subtypeName":"","type":1,"typeName":"WIFI"},{"capabilities":{"SSID":null,"linkDownBandwidthKbps":4300,"linkUpstreamBandwidthKbps":1800,"networkCapabilities":"NET_CAPABILITY_MMS,NET_CAPABILITY_SUPL,NET_CAPABILITY_…
+[HTTP] <-- POST /session/23443449-7852-4e37-9eb2-f37e2a1b4838/execute/sync 200 44 ms - 1692
+[23443449][HTTP] --> GET /session/23443449-7852-4e37-9eb2-f37e2a1b4838/window/rect 
+[23443449][AndroidUiautomator2Driver@8916] Calling AppiumDriver.getWindowRect() with args: ["23443449-7852-4e37-9eb2-f37e2a1b4838"]
+[23443449][AndroidUiautomator2Driver@8916] Proxying [GET /window/current/size] to [GET http://127.0.0.1:8200/session/f4c035cd-7d26-48da-b077-43f2065b4559/window/current/size] with no body
+[23443449][AndroidUiautomator2Driver@8916] Got response with status 200: {"sessionId":"f4c035cd-7d26-48da-b077-43f2065b4559","value":{"height":2400,"width":1080}}
+[23443449][AndroidUiautomator2Driver@8916] Responding to client with driver.getWindowRect() result: {"width":1080,"height":2400,"x":0,"y":0}
+[HTTP] <-- GET /session/23443449-7852-4e37-9eb2-f37e2a1b4838/window/rect 200 27 ms - 50
+[23443449][HTTP] --> POST /session/23443449-7852-4e37-9eb2-f37e2a1b4838/execute/sync {"args":[],"script":"mobile: isGpsEnabled"}
+[23443449][AndroidUiautomator2Driver@8916] Calling AppiumDriver.execute() with args: ["mobile: isGpsEnabled",[],"23443449-7852-4e37-9eb2-f37e2a1b4838"]
+[23443449][ADB] Running '/usr/local/lib/android/sdk/platform-tools/adb -P 5037 -s emulator-5554 shell cmd location is-location-enabled'
+[23443449][AndroidUiautomator2Driver@8916] Responding to client with driver.execute() result: true
+[HTTP] <-- POST /session/23443449-7852-4e37-9eb2-f37e2a1b4838/execute/sync 200 139 ms - 14
+[23443449][HTTP] --> POST /session/23443449-7852-4e37-9eb2-f37e2a1b4838/execute/sync {"args":[{"longitude":13.405,"latitude":52.52}],"script":"mobile: setGeolocation"}
+[23443449][AndroidUiautomator2Driver@8916] Calling AppiumDriver.execute() with args: ["mobile: setGeolocation",[{"longitude":13.405,"latitude":52.52}],"23443449-7852-4e37-9eb2-f37e2a1b4838"]
+[23443449][ADB] Overriding /home/runner/.emulator_console_auth_token with an empty string to avoid telnet authentication for emulator commands
+[23443449][ADB] Running '/usr/local/lib/android/sdk/platform-tools/adb -P 5037 -s emulator-5554 emu geo fix 13.405 52.52'
+[23443449][ADB] Running '/usr/local/lib/android/sdk/platform-tools/adb -P 5037 -s emulator-5554 emu geo fix 13,405 52,52'
+[23443449][AndroidUiautomator2Driver@8916] Responding to client with driver.execute() result: null
+[HTTP] <-- POST /session/23443449-7852-4e37-9eb2-f37e2a1b4838/execute/sync 200 19 ms - 14
+[23443449][HTTP] --> POST /session/23443449-7852-4e37-9eb2-f37e2a1b4838/execute/sync {"args":[{"timeoutMs":5000}],"script":"mobile: refreshGpsCache"}
+[23443449][AndroidUiautomator2Driver@8916] Calling AppiumDriver.execute() with args: ["mobile: refreshGpsCache",[{"timeoutMs":5000}],"23443449-7852-4e37-9eb2-f37e2a1b4838"]
+[23443449][ADB] Running '/usr/local/lib/android/sdk/platform-tools/adb -P 5037 -s emulator-5554 shell dumpsys activity services io.appium.settings'
+[23443449][ADB] Running '/usr/local/lib/android/sdk/platform-tools/adb -P 5037 -s emulator-5554 shell am broadcast -n io.appium.settings/.receivers.LocationInfoReceiver -a io.appium.settings.location --ez forceUpdate true'
+[23443449][SettingsApp] Broadcasting: Intent { act=io.appium.settings.location flg=0x400000 cmp=io.appium.settings/.receivers.LocationInfoReceiver (has extras) }
+Broadcast completed: result=0, data=""
+[23443449][AndroidUiautomator2Driver@8916] Encountered internal error running command: Error: Cannot execute the 'refresh GPS cache' action. Check the logcat output for more details.
+    at SettingsApp.checkBroadcast (file:///home/runner/work/DeviceLab/DeviceLab/app/Tests/AndroidLab/appium/node_modules/appium-uiautomator2-driver/node_modules/io.appium.settings/build/lib/client.js:136:27)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async SettingsApp.refreshGeoLocationCache (file:///home/runner/work/DeviceLab/DeviceLab/app/Tests/AndroidLab/appium/node_modules/appium-uiautomator2-driver/node_modules/io.appium.settings/build/lib/commands/geolocation.js:173:5)
+    at async AndroidUiautomator2Driver.mobileRefreshGpsCache (file:///home/runner/work/DeviceLab/DeviceLab/app/Tests/AndroidLab/appium/node_modules/appium-uiautomator2-driver/node_modules/appium-android-driver/build/lib/commands/geolocation.js:74:5)
+    at async AndroidUiautomator2Driver.executeMethod (file:///home/runner/work/DeviceLab/DeviceLab/app/Tests/AndroidLab/appium/node_modules/@appium/base-driver/build/lib/basedriver/commands/execute.js:34:12)
+    at async AndroidUiautomator2Driver.execute (file:///home/runner/work/DeviceLab/DeviceLab/app/Tests/AndroidLab/appium/node_modules/appium-uiautomator2-driver/node_modules/appium-android-driver/build/lib/commands/execute.js:18:16)
+    at async runWithCommandTimeout.restart (file:///home/runner/work/DeviceLab/DeviceLab/app/Tests/AndroidLab/appium/node_modules/@appium/base-driver/build/lib/basedriver/driver.js:88:28)
+    at async runWithCommandTimeout (file:///home/runner/work/DeviceLab/DeviceLab/app/Tests/AndroidLab/appium/node_modules/@appium/base-driver/build/lib/basedriver/command-timeout.js:24:16)
+    at async runCommandPromise (file:///home/runner/work/DeviceLab/DeviceLab/app/Tests/AndroidLab/appium/node_modules/@appium/base-driver/build/lib/basedriver/driver.js:80:20)
+    at async Acquisition.<anonymous> (file:///home/runner/work/DeviceLab/DeviceLab/app/Tests/AndroidLab/appium/node_modules/@appium/base-driver/build/lib/basedriver/driver.js:359:24)
+[HTTP] <-- POST /session/23443449-7852-4e37-9eb2-f37e2a1b4838/execute/sync 500 215 ms - 2954
+[23443449][HTTP] --> POST /session/23443449-7852-4e37-9eb2-f37e2a1b4838/execute/sync {"args":[],"script":"mobile: getGeolocation"}
+[23443449][AndroidUiautomator2Driver@8916] Calling AppiumDriver.execute() with args: ["mobile: getGeolocation",[],"23443449-7852-4e37-9eb2-f37e2a1b4838"]
+[23443449][ADB] Running '/usr/local/lib/android/sdk/platform-tools/adb -P 5037 -s emulator-5554 shell dumpsys activity services io.appium.settings'
+[23443449][ADB] Running '/usr/local/lib/android/sdk/platform-tools/adb -P 5037 -s emulator-5554 shell am broadcast -n io.appium.settings/.receivers.LocationInfoReceiver -a io.appium.settings.location'
+[23443449][SettingsApp] Broadcasting: Intent { act=io.appium.settings.location flg=0x400000 cmp=io.appium.settings/.receivers.LocationInfoReceiver }
+Broadcast completed: result=0, data=""
+[23443449][AndroidUiautomator2Driver@8916] Encountered internal error running command: Error: Cannot execute the 'retrieve geolocation' action. Check the logcat output for more details.
+    at SettingsApp.checkBroadcast (file:///home/runner/work/DeviceLab/DeviceLab/app/Tests/AndroidLab/appium/node_modules/appium-uiautomator2-driver/node_modules/io.appium.settings/build/lib/client.js:136:27)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async SettingsApp.getGeoLocation (file:///home/runner/work/DeviceLab/DeviceLab/app/Tests/AndroidLab/appium/node_modules/appium-uiautomator2-driver/node_modules/io.appium.settings/build/lib/commands/geolocation.js:110:20)
+    at async AndroidUiautomator2Driver.getGeoLocation (file:///home/runner/work/DeviceLab/DeviceLab/app/Tests/AndroidLab/appium/node_modules/appium-uiautomator2-driver/node_modules/appium-android-driver/build/lib/commands/geolocation.js:82:47)
+    at async AndroidUiautomator2Driver.mobileGetGeolocation (file:///home/runner/work/DeviceLab/DeviceLab/app/Tests/AndroidLab/appium/node_modules/appium-uiautomator2-driver/node_modules/appium-android-driver/build/lib/commands/geolocation.js:95:12)
+    at async AndroidUiautomator2Driver.executeMethod (file:///home/runner/work/DeviceLab/DeviceLab/app/Tests/AndroidLab/appium/node_modules/@appium/base-driver/build/lib/basedriver/commands/execute.js:34:12)
+    at async AndroidUiautomator2Driver.execute (file:///home/runner/work/DeviceLab/DeviceLab/app/Tests/AndroidLab/appium/node_modules/appium-uiautomator2-driver/node_modules/appium-android-driver/build/lib/commands/execute.js:18:16)
+    at async runWithCommandTimeout.restart (file:///home/runner/work/DeviceLab/DeviceLab/app/Tests/AndroidLab/appium/node_modules/@appium/base-driver/build/lib/basedriver/driver.js:88:28)
+    at async runWithCommandTimeout (file:///home/runner/work/DeviceLab/DeviceLab/app/Tests/AndroidLab/appium/node_modules/@appium/base-driver/build/lib/basedriver/command-timeout.js:24:16)
+    at async runCommandPromise (file:///home/runner/work/DeviceLab/DeviceLab/app/Tests/AndroidLab/appium/node_modules/@appium/base-driver/build/lib/basedriver/driver.js:80:20)
+[HTTP] <-- POST /session/23443449-7852-4e37-9eb2-f37e2a1b4838/execute/sync 500 160 ms - 3016
+[23443449][HTTP] --> POST /session/23443449-7852-4e37-9eb2-f37e2a1b4838/execute/sync {"args":[{"timeoutMs":5000}],"script":"mobile: refreshGpsCache"}
+[23443449][AndroidUiautomator2Driver@8916] Calling AppiumDriver.execute() with args: ["mobile: refreshGpsCache",[{"timeoutMs":5000}],"23443449-7852-4e37-9eb2-f37e2a1b4838"]
+[23443449][ADB] Running '/usr/local/lib/android/sdk/platform-tools/adb -P 5037 -s emulator-5554 shell dumpsys activity services io.appium.settings'
+[23443449][ADB] Running '/usr/local/lib/android/sdk/platform-tools/adb -P 5037 -s emulator-5554 shell am broadcast -n io.appium.settings/.receivers.LocationInfoReceiver -a io.appium.settings.location --ez forceUpdate true'
+[23443449][SettingsApp] Broadcasting: Intent { act=io.appium.settings.location flg=0x400000 cmp=io.appium.settings/.receivers.LocationInfoReceiver (has extras) }
+Broadcast completed: result=0, data=""
+[23443449][AndroidUiautomator2Driver@8916] Encountered internal error running command: Error: Cannot execute the 'refresh GPS cache' action. Check the logcat output for more details.
+    at SettingsApp.checkBroadcast (file:///home/runner/work/DeviceLab/DeviceLab/app/Tests/AndroidLab/appium/node_modules/appium-uiautomator2-driver/node_modules/io.appium.settings/build/lib/client.js:136:27)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async SettingsApp.refreshGeoLocationCache (file:///home/runner/work/DeviceLab/DeviceLab/app/Tests/AndroidLab/appium/node_modules/appium-uiautomator2-driver/node_modules/io.appium.settings/build/lib/commands/geolocation.js:173:5)
+    at async AndroidUiautomator2Driver.mobileRefreshGpsCache (file:///home/runner/work/DeviceLab/DeviceLab/app/Tests/AndroidLab/appium/node_modules/appium-uiautomator2-driver/node_modules/appium-android-driver/build/lib/commands/geolocation.js:74:5)
+    at async AndroidUiautomator2Driver.executeMethod (file:///home/runner/work/DeviceLab/DeviceLab/app/Tests/AndroidLab/appium/node_modules/@appium/base-driver/build/lib/basedriver/commands/execute.js:34:12)
+    at async AndroidUiautomator2Driver.execute (file:///home/runner/work/DeviceLab/DeviceLab/app/Tests/AndroidLab/appium/node_modules/appium-uiautomator2-driver/node_modules/appium-android-driver/build/lib/commands/execute.js:18:16)
+    at async runWithCommandTimeout.restart (file:///home/runner/work/DeviceLab/DeviceLab/app/Tests/AndroidLab/appium/node_modules/@appium/base-driver/build/lib/basedriver/driver.js:88:28)
+    at async runWithCommandTimeout (file:///home/runner/work/DeviceLab/DeviceLab/app/Tests/AndroidLab/appium/node_modules/@appium/base-driver/build/lib/basedriver/command-timeout.js:24:16)
+    at async runCommandPromise (file:///home/runner/work/DeviceLab/DeviceLab/app/Tests/AndroidLab/appium/node_modules/@appium/base-driver/build/lib/basedriver/driver.js:80:20)
+    at async Acquisition.<anonymous> (file:///home/runner/work/DeviceLab/DeviceLab/app/Tests/AndroidLab/appium/node_modules/@appium/base-driver/build/lib/basedriver/driver.js:359:24)
+[HTTP] <-- POST /session/23443449-7852-4e37-9eb2-f37e2a1b4838/execute/sync 500 172 ms - 2954
+[23443449][HTTP] --> POST /session/23443449-7852-4e37-9eb2-f37e2a1b4838/execute/sync {"script":"mobile: getGeolocation","args":[]}
+[23443449][AndroidUiautomator2Driver@8916] Calling AppiumDriver.execute() with args: ["mobile: getGeolocation",[],"23443449-7852-4e37-9eb2-f37e2a1b4838"]
+[23443449][ADB] Running '/usr/local/lib/android/sdk/platform-tools/adb -P 5037 -s emulator-5554 shell dumpsys activity services io.appium.settings'
+[23443449][ADB] Running '/usr/local/lib/android/sdk/platform-tools/adb -P 5037 -s emulator-5554 shell am broadcast -n io.appium.settings/.receivers.LocationInfoReceiver -a io.appium.settings.location'
+[23443449][SettingsApp] Broadcasting: Intent { act=io.appium.settings.location flg=0x400000 cmp=io.appium.settings/.receivers.LocationInfoReceiver }
+Broadcast completed: result=0, data=""
+[23443449][AndroidUiautomator2Driver@8916] Encountered internal error running command: Error: Cannot execute the 'retrieve geolocation' action. Check the logcat output for more details.
+    at SettingsApp.checkBroadcast (file:///home/runner/work/DeviceLab/DeviceLab/app/Tests/AndroidLab/appium/node_modules/appium-uiautomator2-driver/node_modules/io.appium.settings/build/lib/client.js:136:27)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async SettingsApp.getGeoLocation (file:///home/runner/work/DeviceLab/DeviceLab/app/Tests/AndroidLab/appium/node_modules/appium-uiautomator2-driver/node_modules/io.appium.settings/build/lib/commands/geolocation.js:110:20)
+    at async AndroidUiautomator2Driver.getGeoLocation (file:///home/runner/work/DeviceLab/DeviceLab/app/Tests/AndroidLab/appium/node_modules/appium-uiautomator2-driver/node_modules/appium-android-driver/build/lib/commands/geolocation.js:82:47)
+    at async AndroidUiautomator2Driver.mobileGetGeolocation (file:///home/runner/work/DeviceLab/DeviceLab/app/Tests/AndroidLab/appium/node_modules/appium-uiautomator2-driver/node_modules/appium-android-driver/build/lib/commands/geolocation.js:95:12)
+    at async AndroidUiautomator2Driver.executeMethod (file:///home/runner/work/DeviceLab/DeviceLab/app/Tests/AndroidLab/appium/node_modules/@appium/base-driver/build/lib/basedriver/commands/execute.js:34:12)
+    at async AndroidUiautomator2Driver.execute (file:///home/runner/work/DeviceLab/DeviceLab/app/Tests/AndroidLab/appium/node_modules/appium-uiautomator2-driver/node_modules/appium-android-driver/build/lib/commands/execute.js:18:16)
+    at async runWithCommandTimeout.restart (file:///home/runner/work/DeviceLab/DeviceLab/app/Tests/AndroidLab/appium/node_modules/@appium/base-driver/build/lib/basedriver/driver.js:88:28)
+    at async runWithCommandTimeout (file:///home/runner/work/DeviceLab/DeviceLab/app/Tests/AndroidLab/appium/node_modules/@appium/base-driver/build/lib/basedriver/command-timeout.js:24:16)
+    at async runCommandPromise (file:///home/runner/work/DeviceLab/DeviceLab/app/Tests/AndroidLab/appium/node_modules/@appium/base-driver/build/lib/basedriver/driver.js:80:20)
+[HTTP] <-- POST /session/23443449-7852-4e37-9eb2-f37e2a1b4838/execute/sync 500 152 ms - 3016
+[23443449][AndroidUiautomator2Driver@8916] [Instrumentation] s_glBindAttribLocation: bind attrib 0 name position
+[23443449][AndroidUiautomator2Driver@8916] [Instrumentation] s_glBindAttribLocation: bind attrib 1 name color
+[23443449][AndroidUiautomator2Driver@8916] [Instrumentation] s_glBindAttribLocation: bind attrib 2 name localCoord
+[23443449][HTTP] --> POST /session/23443449-7852-4e37-9eb2-f37e2a1b4838/execute/sync {"script":"mobile: refreshGpsCache","args":[{"timeoutMs":5000}]}
+[23443449][AndroidUiautomator2Driver@8916] Calling AppiumDriver.execute() with args: ["mobile: refreshGpsCache",[{"timeoutMs":5000}],"23443449-7852-4e37-9eb2-f37e2a1b4838"]
+[23443449][ADB] Running '/usr/local/lib/android/sdk/platform-tools/adb -P 5037 -s emulator-5554 shell dumpsys activity services io.appium.settings'
+[23443449][ADB] Running '/usr/local/lib/android/sdk/platform-tools/adb -P 5037 -s emulator-5554 shell am broadcast -n io.appium.settings/.receivers.LocationInfoReceiver -a io.appium.settings.location --ez forceUpdate true'
+[23443449][SettingsApp] Waiting up to 5000ms for the GPS cache to be refreshed
+[23443449][SettingsApp] The GPS cache has been successfully refreshed after 406ms
+[23443449][AndroidUiautomator2Driver@8916] Responding to client with driver.execute() result: null
+[HTTP] <-- POST /session/23443449-7852-4e37-9eb2-f37e2a1b4838/execute/sync 200 571 ms - 14
+[23443449][HTTP] --> POST /session/23443449-7852-4e37-9eb2-f37e2a1b4838/execute/sync {"args":[],"script":"mobile: getGeolocation"}
+[23443449][AndroidUiautomator2Driver@8916] Calling AppiumDriver.execute() with args: ["mobile: getGeolocation",[],"23443449-7852-4e37-9eb2-f37e2a1b4838"]
+[23443449][ADB] Running '/usr/local/lib/android/sdk/platform-tools/adb -P 5037 -s emulator-5554 shell dumpsys activity services io.appium.settings'
+[23443449][ADB] Running '/usr/local/lib/android/sdk/platform-tools/adb -P 5037 -s emulator-5554 shell am broadcast -n io.appium.settings/.receivers.LocationInfoReceiver -a io.appium.settings.location'
+[23443449][SettingsApp] Got geo coordinates: {"latitude":"52.5200000","longitude":"13.4049983","altitude":"0.0000000"}
+[23443449][AndroidUiautomator2Driver@8916] Responding to client with driver.execute() result: {"latitude":52.52,"longitude":13.4049983,"altitude":5e-324}
+[HTTP] <-- POST /session/23443449-7852-4e37-9eb2-f37e2a1b4838/execute/sync 200 91 ms - 69
+[23443449][HTTP] --> POST /session/23443449-7852-4e37-9eb2-f37e2a1b4838/execute/sync {"script":"mobile: refreshGpsCache","args":[{"timeoutMs":5000}]}
+[23443449][AndroidUiautomator2Driver@8916] Calling AppiumDriver.execute() with args: ["mobile: refreshGpsCache",[{"timeoutMs":5000}],"23443449-7852-4e37-9eb2-f37e2a1b4838"]
+[23443449][ADB] Running '/usr/local/lib/android/sdk/platform-tools/adb -P 5037 -s emulator-5554 shell dumpsys activity services io.appium.settings'
+[23443449][ADB] Running '/usr/local/lib/android/sdk/platform-tools/adb -P 5037 -s emulator-5554 shell am broadcast -n io.appium.settings/.receivers.LocationInfoReceiver -a io.appium.settings.location --ez forceUpdate true'
+[23443449][SettingsApp] Waiting up to 5000ms for the GPS cache to be refreshed
+[23443449][SettingsApp] The GPS cache has been successfully refreshed after 611ms
+[23443449][AndroidUiautomator2Driver@8916] Responding to client with driver.execute() result: null
+[HTTP] <-- POST /session/23443449-7852-4e37-9eb2-f37e2a1b4838/execute/sync 200 744 ms - 14
+[23443449][HTTP] --> POST /session/23443449-7852-4e37-9eb2-f37e2a1b4838/execute/sync {"script":"mobile: getGeolocation","args":[]}
+[23443449][AndroidUiautomator2Driver@8916] Calling AppiumDriver.execute() with args: ["mobile: getGeolocation",[],"23443449-7852-4e37-9eb2-f37e2a1b4838"]
+[23443449][ADB] Running '/usr/local/lib/android/sdk/platform-tools/adb -P 5037 -s emulator-5554 shell dumpsys activity services io.appium.settings'
+[23443449][ADB] Running '/usr/local/lib/android/sdk/platform-tools/adb -P 5037 -s emulator-5554 shell am broadcast -n io.appium.settings/.receivers.LocationInfoReceiver -a io.appium.settings.location'
+[23443449][SettingsApp] Got geo coordinates: {"latitude":"52.5200000","longitude":"13.4049983","altitude":"0.0000000"}
+[23443449][AndroidUiautomator2Driver@8916] Responding to client with driver.execute() result: {"latitude":52.52,"longitude":13.4049983,"altitude":5e-324}
+[HTTP] <-- POST /session/23443449-7852-4e37-9eb2-f37e2a1b4838/execute/sync 200 121 ms - 69
+[23443449][HTTP] --> GET /session/23443449-7852-4e37-9eb2-f37e2a1b4838/screenshot 
+[23443449][AndroidUiautomator2Driver@8916] Calling AppiumDriver.getScreenshot() with args: ["23443449-7852-4e37-9eb2-f37e2a1b4838"]
+[23443449][AndroidUiautomator2Driver@8916] Matched '/screenshot' to command name 'getScreenshot'
+[23443449][AndroidUiautomator2Driver@8916] Proxying [GET /screenshot] to [GET http://127.0.0.1:8200/session/f4c035cd-7d26-48da-b077-43f2065b4559/screenshot] with no body
+[23443449][AndroidUiautomator2Driver@8916] Got response with status 200: {"sessionId":"f4c035cd-7d26-48da-b077-43f2065b4559","value":"iVBORw0KGgoAAAANSUhEUgAABDgAAAlgCAYAAABtGofVAAAAAXNSR0IArs4c6QAAAARzQklUCAgICHwIZIgAACAASURBVHiczL3fsy+3cSfWfe65pERZpEhRlEiJkkxRIhVbW6utbKpS8UvysHnLevPf7VP+hDj7tvuYOJVUbdW6koq9tmPHtmyTy1+iSEmUxXtJ5GEGQPenP93AnHPlBBLvmS/Q6G40+hdmMBj91//6f2gCRUXHdWutVzqIvLTR2gJcE0FqmuPSE7gtaU6oiMNDdJ7U1M2+GvqsaPGeDfDP9iYNOFUmJdMnjqtRHpGDIOhCmsit5cxjaq4t9h40/CAGdwpUJlhzbQ1mTk8cTUSaRaA65DT7t4BDGxvh5JHNOYNVGFdWGv5QGE+DZsDJyDhTJPRR120f157w3hrHgd1UzzbCJJXZEmfU2kw/R/8ui7WxRuKkT5gvQ1pNXcP+3O24/jkhArNqL8i0bMIS3JxsgQQu6dCZviFs9wlDmNFblcX4lDDmQS0RWh268nHtsHXibqA/ZR8BW7J9mrvMcSYMD34cXDPSKWSU0c7gsZBO1McRfWljIhaTBdjn3G1zvoVZ5NTVK76G4NvNYGo4HyWPf0/mmjEMi+c+Ss14q/wo0eM7is2YMfFJMcXI41pkaZP4Zq+NicvEn3WJ8DoyONrb2PZoKeJcjK+cw26jZZwdXSOexnSg9Ywtydm1tt/ovyCZsuzYujCGk98ktk/fPBNEhWRgyGc2pnzPjN5EW5PHDNJDPpGfO5ewjgNsRS6X2fxVv2avyviDfSExjSsmTi9CRSd+D7d+N78yxlI4q5VT0LXsLRq0yt15W5UlngthuF4XZFAdFuzFqPqtEi5mCmSWiD2Glkw2ECbOlopom0HwtJzobONwdGDnOqAnBLZHwbXxbwfcURJfy7hFKizVAkd8jt/FcYUJs+bcRESZvJqTvW…
+[23443449][AndroidUiautomator2Driver@8916] Responding to client with driver.getScreenshot() result: "iVBORw0KGgoAAAANSUhEUgAABDgAAAlgCAYAAABtGofVAAAAAXNSR0IArs4c6QAAAARzQklUCAgICHwIZIgAACAASURBVHiczL3fsy+3cSfWfe65pERZpEhRlEiJkkxRIhVbW6utbKpS8UvysHnLevPf7VP+hDj7tvuYOJVUbdW6koq9tmPHtmyTy1+iSEmUxXtJ5GEGQPenP93AnHPlBBLvmS/Q6G40+hdmMBj91//6f2gCRUXHdWutVzqIvLTR2gJcE0FqmuPSE7gtaU6oiMNDdJ7U1M2+GvqsaPGeDfDP9iYNOFUmJdMnjqtRHpGDIOhCmsit5cxjaq4t9h40/CAGdwpUJlhzbQ1mTk8cTUSaRaA65DT7t4BDGxvh5JHNOYNVGFdWGv5QGE+DZsDJyDhTJPRR120f157w3hrHgd1UzzbCJJXZEmfU2kw/R/8ui7WxRuKkT5gvQ1pNXcP+3O24/jkhArNqL8i0bMIS3JxsgQQu6dCZviFs9wlDmNFblcX4lDDmQS0RWh268nHtsHXibqA/ZR8BW7J9mrvMcSYMD34cXDPSKWSU0c7gsZBO1McRfWljIhaTBdjn3G1zvoVZ5NTVK76G4NvNYGo4HyWPf0/mmjEMi+c+Ss14q/wo0eM7is2YMfFJMcXI41pkaZP4Zq+NicvEn3WJ8DoyONrb2PZoKeJcjK+cw26jZZwdXSOexnSg9Ywtydm1tt/ovyCZsuzYujCGk98ktk/fPBNEhWRgyGc2pnzPjN5EW5PHDNJDPpGfO5ewjgNsRS6X2fxVv2avyviDfSExjSsmTi9CRSd+D7d+N78yxlI4q5VT0LXsLRq0yt15W5UlngthuF4XZFAdFuzFqPqtEi5mCmSWiD2Glkw2ECbOlopom0HwtJzobONwdGDnOqAnBLZHwbXxbwfcURJfy7hFKizVAkd8jt/FcYUJs+bcRESZvJqTvW2PzoXJMAskcwyozJkdjiCsvhYp9VFzXsVJIOVSDT3XHr2wzZWZ2dCkNqlnpU…
+[HTTP] <-- GET /session/23443449-7852-4e37-9eb2-f37e2a1b4838/screenshot 200 1650 ms - 1833404
+[23443449][HTTP] --> POST /session/23443449-7852-4e37-9eb2-f37e2a1b4838/execute/sync {"script":"mobile: isAppInstalled","args":[{"appId":"com.android.settings"}]}
+[23443449][AndroidUiautomator2Driver@8916] Calling AppiumDriver.execute() with args: ["mobile: isAppInstalled",[{"appId":"com.android.settings"}],"23443449-7852-4e37-9eb2-f37e2a1b4838"]
+[23443449][ADB] Getting install status for com.android.settings
+[23443449][ADB] Running '/usr/local/lib/android/sdk/platform-tools/adb -P 5037 -s emulator-5554 shell cmd package list packages --show-versioncode'
+[23443449][ADB] 'com.android.settings' is installed
+[23443449][AndroidUiautomator2Driver@8916] Responding to client with driver.execute() result: true
+[HTTP] <-- POST /session/23443449-7852-4e37-9eb2-f37e2a1b4838/execute/sync 200 59 ms - 14
+[23443449][HTTP] --> POST /session/23443449-7852-4e37-9eb2-f37e2a1b4838/execute/sync {"script":"mobile: activateApp","args":[{"appId":"com.android.settings"}]}
+[23443449][AndroidUiautomator2Driver@8916] Calling AppiumDriver.execute() with args: ["mobile: activateApp",[{"appId":"com.android.settings"}],"23443449-7852-4e37-9eb2-f37e2a1b4838"]
+[23443449][ADB] Activating 'com.android.settings'
+[23443449][ADB] Running '/usr/local/lib/android/sdk/platform-tools/adb -P 5037 -s emulator-5554 shell cmd package resolve-activity --brief com.android.settings'
+[23443449][ADB] Running '/usr/local/lib/android/sdk/platform-tools/adb -P 5037 -s emulator-5554 shell am start-activity -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -f 0x10200000 -n com.android.settings/.Settings'
+[23443449][ADB] Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.android.settings/.Settings }
+[23443449][AndroidUiautomator2Driver@8916] Responding to client with driver.execute() result: null
+[HTTP] <-- POST /session/23443449-7852-4e37-9eb2-f37e2a1b4838/execute/sync 200 189 ms - 14
+[23443449][HTTP] --> POST /session/23443449-7852-4e37-9eb2-f37e2a1b4838/execute/sync {"args":[],"script":"mobile: getCurrentPackage"}
+[23443449][AndroidUiautomator2Driver@8916] Calling AppiumDriver.execute() with args: ["mobile: getCurrentPackage",[],"23443449-7852-4e37-9eb2-f37e2a1b4838"]
+[23443449][ADB] Getting focused package and activity
+[23443449][ADB] Running '/usr/local/lib/android/sdk/platform-tools/adb -P 5037 -s emulator-5554 shell dumpsys window displays'
+[23443449][AndroidUiautomator2Driver@8916] Responding to client with driver.execute() result: "com.android.settings"
+[HTTP] <-- POST /session/23443449-7852-4e37-9eb2-f37e2a1b4838/execute/sync 200 166 ms - 32
+[23443449][HTTP] --> GET /session/23443449-7852-4e37-9eb2-f37e2a1b4838/source 
+[23443449][AndroidUiautomator2Driver@8916] Driver proxy active, passing request on via HTTP proxy
+[23443449][AndroidUiautomator2Driver@8916] Matched '/session/23443449-7852-4e37-9eb2-f37e2a1b4838/source' to command name 'getPageSource'
+[23443449][AndroidUiautomator2Driver@8916] Proxying [GET /session/23443449-7852-4e37-9eb2-f37e2a1b4838/source] to [GET http://127.0.0.1:8200/session/f4c035cd-7d26-48da-b077-43f2065b4559/source] with no body
+[23443449][AndroidUiautomator2Driver@8916] Got response with status 200: {"sessionId":"f4c035cd-7d26-48da-b077-43f2065b4559","value":"<?xml version='1.0' encoding='UTF-8' standalone='yes' ?>\r\n<hierarchy index=\"0\" class=\"hierarchy\" rotation=\"0\" width=\"1080\" height=\"2209\">\r\n  <android.widget.FrameLayout index=\"0\" package=\"com.android.settings\" class=\"android.widget.FrameLayout\" text=\"\" checkable=\"false\" checked=\"false\" clickable=\"false\" enabled=\"true\" focusable=\"false\" focused=\"false\" long-clickable=\"false\" password=\"false\" scrollable=\"false\" selected=\"false\" bounds=\"[0,0][1080,2400]\" displayed=\"true\" a11y-important=\"true\" screen-reader-focusable=\"false\" drawing-order=\"0\" showing-hint=\"false\" text-entry-key=\"false\" dismissable=\"false\" a11y-focused=\"false\" heading=\"false\" live-region=\"0\" context-clickable=\"false\" content-invalid=\"false\" window-id=\"12\">\r\n    <android.widget.LinearLayout index=\"0\" package=\"com.android.settings\" class=\"android.widget.LinearLayout\" text=\"\" checkable=\"false\" checked=\"false…
+[HTTP] <-- GET /session/23443449-7852-4e37-9eb2-f37e2a1b4838/source 200 1932 ms - 46475
+[23443449][HTTP] --> GET /session/23443449-7852-4e37-9eb2-f37e2a1b4838/source 
+[23443449][AndroidUiautomator2Driver@8916] Driver proxy active, passing request on via HTTP proxy
+[23443449][AndroidUiautomator2Driver@8916] Matched '/session/23443449-7852-4e37-9eb2-f37e2a1b4838/source' to command name 'getPageSource'
+[23443449][AndroidUiautomator2Driver@8916] Proxying [GET /session/23443449-7852-4e37-9eb2-f37e2a1b4838/source] to [GET http://127.0.0.1:8200/session/f4c035cd-7d26-48da-b077-43f2065b4559/source] with no body
+[23443449][AndroidUiautomator2Driver@8916] Got response with status 200: {"sessionId":"f4c035cd-7d26-48da-b077-43f2065b4559","value":"<?xml version='1.0' encoding='UTF-8' standalone='yes' ?>\r\n<hierarchy index=\"0\" class=\"hierarchy\" rotation=\"0\" width=\"1080\" height=\"2209\">\r\n  <android.widget.FrameLayout index=\"0\" package=\"com.android.settings\" class=\"android.widget.FrameLayout\" text=\"\" checkable=\"false\" checked=\"false\" clickable=\"false\" enabled=\"true\" focusable=\"false\" focused=\"false\" long-clickable=\"false\" password=\"false\" scrollable=\"false\" selected=\"false\" bounds=\"[0,0][1080,2400]\" displayed=\"true\" a11y-important=\"true\" screen-reader-focusable=\"false\" drawing-order=\"0\" showing-hint=\"false\" text-entry-key=\"false\" dismissable=\"false\" a11y-focused=\"false\" heading=\"false\" live-region=\"0\" context-clickable=\"false\" content-invalid=\"false\" window-id=\"12\">\r\n    <android.widget.LinearLayout index=\"0\" package=\"com.android.settings\" class=\"android.widget.LinearLayout\" text=\"\" checkable=\"false\" checked=\"false…
+[HTTP] <-- GET /session/23443449-7852-4e37-9eb2-f37e2a1b4838/source 200 307 ms - 46694
+[23443449][HTTP] --> POST /session/23443449-7852-4e37-9eb2-f37e2a1b4838/actions {"actions":[{"parameters":{"pointerType":"touch"},"type":"pointer","actions":[{"y":859,"type":"pointerMove","duration":0,"x":446},{"button":0,"type":"pointerDown"},{"type":"pause","duration":80},{"button":0,"type":"pointerUp"}],"id":"finger1"}]}
+[23443449][AndroidUiautomator2Driver@8916] Calling AppiumDriver.performActions() with args: [[{"parameters":{"pointerType":"touch"},"type":"pointer","actions":[{"y":859,"type":"pointerMove","duration":0,"x":446},{"button":0,"type":"pointerDown"},{"type":"pause","duration":80},{"button":0,"type":"pointerUp"}],"id":"finger1"}],"23443449-7852-4e37-9eb2-f37e2a1b4838"]
+[23443449][AndroidUiautomator2Driver@8916] Preprocessed actions: [
+  {
+    "parameters": {
+      "pointerType": "touch"
+    },
+    "type": "pointer",
+    "actions": [
+      {
+        "y": 859,
+        "type": "pointerMove",
+        "duration": 0,
+        "x": 446
+      },
+      {
+        "button": 0,
+        "type": "pointerDown"
+      },
+      {
+        "type": "pause",
+        "duration": 80
+      },
+      {
+        "button": 0,
+        "type": "pointerUp"
+      }
+    ],
+    "id": "finger1"
+  }
+]
+[23443449][AndroidUiautomator2Driver@8916] Matched '/actions' to command name 'performActions'
+[23443449][AndroidUiautomator2Driver@8916] Proxying [POST /actions] to [POST http://127.0.0.1:8200/session/f4c035cd-7d26-48da-b077-43f2065b4559/actions] with body: {"actions":[{"parameters":{"pointerType":"touch"},"type":"pointer","actions":[{"y":859,"type":"pointerMove","duration":0,"x":446},{"button":0,"type":"pointerDown"},{"type":"pause","duration":80},{"button":0,"type":"pointerUp"}],"id":"finger1"}]}
+[23443449][AndroidUiautomator2Driver@8916] Got response with status 200: {"sessionId":"f4c035cd-7d26-48da-b077-43f2065b4559","value":null}
+[23443449][AndroidUiautomator2Driver@8916] Responding to client with driver.performActions() result: null
+[HTTP] <-- POST /session/23443449-7852-4e37-9eb2-f37e2a1b4838/actions 200 138 ms - 14
+[23443449][HTTP] --> DELETE /session/23443449-7852-4e37-9eb2-f37e2a1b4838/actions {}
+[23443449][AndroidUiautomator2Driver@8916] Calling AppiumDriver.releaseActions() with args: ["23443449-7852-4e37-9eb2-f37e2a1b4838"]
+[23443449][AndroidUiautomator2Driver@8916] On this platform, releaseActions is a no-op
+[23443449][AndroidUiautomator2Driver@8916] Responding to client with driver.releaseActions() result: null
+[HTTP] <-- DELETE /session/23443449-7852-4e37-9eb2-f37e2a1b4838/actions 200 1 ms - 14
+[23443449][HTTP] --> GET /session/23443449-7852-4e37-9eb2-f37e2a1b4838/source 
+[23443449][AndroidUiautomator2Driver@8916] Driver proxy active, passing request on via HTTP proxy
+[23443449][AndroidUiautomator2Driver@8916] Matched '/session/23443449-7852-4e37-9eb2-f37e2a1b4838/source' to command name 'getPageSource'
+[23443449][AndroidUiautomator2Driver@8916] Proxying [GET /session/23443449-7852-4e37-9eb2-f37e2a1b4838/source] to [GET http://127.0.0.1:8200/session/f4c035cd-7d26-48da-b077-43f2065b4559/source] with no body
+[23443449][AndroidUiautomator2Driver@8916] Got response with status 200: {"sessionId":"f4c035cd-7d26-48da-b077-43f2065b4559","value":"<?xml version='1.0' encoding='UTF-8' standalone='yes' ?>\r\n<hierarchy index=\"0\" class=\"hierarchy\" rotation=\"0\" width=\"1080\" height=\"2209\">\r\n  <android.widget.FrameLayout index=\"0\" package=\"com.android.settings\" class=\"android.widget.FrameLayout\" text=\"\" checkable=\"false\" checked=\"false\" clickable=\"false\" enabled=\"true\" focusable=\"false\" focused=\"false\" long-clickable=\"false\" password=\"false\" scrollable=\"false\" selected=\"false\" bounds=\"[0,0][1080,2400]\" displayed=\"true\" a11y-important=\"true\" screen-reader-focusable=\"false\" drawing-order=\"0\" showing-hint=\"false\" text-entry-key=\"false\" dismissable=\"false\" a11y-focused=\"false\" heading=\"false\" live-region=\"0\" context-clickable=\"false\" content-invalid=\"false\" window-id=\"13\">\r\n    <android.widget.LinearLayout index=\"0\" package=\"com.android.settings\" class=\"android.widget.LinearLayout\" text=\"\" checkable=\"false\" checked=\"false…
+[HTTP] <-- GET /session/23443449-7852-4e37-9eb2-f37e2a1b4838/source 200 2333 ms - 49519
+[23443449][HTTP] --> POST /session/23443449-7852-4e37-9eb2-f37e2a1b4838/execute/sync {"script":"mobile: pressKey","args":[{"keycode":4}]}
+[23443449][AndroidUiautomator2Driver@8916] Calling AppiumDriver.execute() with args: ["mobile: pressKey",[{"keycode":4}],"23443449-7852-4e37-9eb2-f37e2a1b4838"]
+[23443449][AndroidUiautomator2Driver@8916] Proxying [POST /appium/device/press_keycode] to [POST http://127.0.0.1:8200/session/f4c035cd-7d26-48da-b077-43f2065b4559/appium/device/press_keycode] with body: {"keycode":4}
+[23443449][AndroidUiautomator2Driver@8916] Got response with status 200: {"sessionId":"f4c035cd-7d26-48da-b077-43f2065b4559","value":null}
+[23443449][AndroidUiautomator2Driver@8916] Responding to client with driver.execute() result: null
+[HTTP] <-- POST /session/23443449-7852-4e37-9eb2-f37e2a1b4838/execute/sync 200 957 ms - 14
+[23443449][HTTP] --> GET /session/23443449-7852-4e37-9eb2-f37e2a1b4838/source 
+[23443449][AndroidUiautomator2Driver@8916] Driver proxy active, passing request on via HTTP proxy
+[23443449][AndroidUiautomator2Driver@8916] Matched '/session/23443449-7852-4e37-9eb2-f37e2a1b4838/source' to command name 'getPageSource'
+[23443449][AndroidUiautomator2Driver@8916] Proxying [GET /session/23443449-7852-4e37-9eb2-f37e2a1b4838/source] to [GET http://127.0.0.1:8200/session/f4c035cd-7d26-48da-b077-43f2065b4559/source] with no body
+[23443449][AndroidUiautomator2Driver@8916] Got response with status 200: {"sessionId":"f4c035cd-7d26-48da-b077-43f2065b4559","value":"<?xml version='1.0' encoding='UTF-8' standalone='yes' ?>\r\n<hierarchy index=\"0\" class=\"hierarchy\" rotation=\"0\" width=\"1080\" height=\"2209\">\r\n  <android.widget.FrameLayout index=\"0\" package=\"com.android.settings\" class=\"android.widget.FrameLayout\" text=\"\" checkable=\"false\" checked=\"false\" clickable=\"false\" enabled=\"true\" focusable=\"false\" focused=\"false\" long-clickable=\"false\" password=\"false\" scrollable=\"false\" selected=\"false\" bounds=\"[0,0][1080,2400]\" displayed=\"true\" a11y-important=\"true\" screen-reader-focusable=\"false\" drawing-order=\"0\" showing-hint=\"false\" text-entry-key=\"false\" dismissable=\"false\" a11y-focused=\"false\" heading=\"false\" live-region=\"0\" context-clickable=\"false\" content-invalid=\"false\" window-id=\"12\">\r\n    <android.widget.LinearLayout index=\"0\" package=\"com.android.settings\" class=\"android.widget.LinearLayout\" text=\"\" checkable=\"false\" checked=\"false…
+[HTTP] <-- GET /session/23443449-7852-4e37-9eb2-f37e2a1b4838/source 200 508 ms - 46694
+[23443449][HTTP] --> POST /session/23443449-7852-4e37-9eb2-f37e2a1b4838/actions {"actions":[{"actions":[{"y":1728,"x":540,"duration":0,"type":"pointerMove"},{"button":0,"type":"pointerDown"},{"type":"pause","duration":60},{"y":672,"duration":350,"x":540,"type":"pointerMove"},{"button":0,"type":"pointerUp"}],"type":"pointer","parameters":{"pointerType":"touch"},"id":"finger1"}]}
+[23443449][AndroidUiautomator2Driver@8916] Calling AppiumDriver.performActions() with args: [[{"actions":[{"y":1728,"x":540,"duration":0,"type":"pointerMove"},{"button":0,"type":"pointerDown"},{"type":"pause","duration":60},{"y":672,"duration":350,"x":540,"type":"pointerMove"},{"button":0,"type":"pointerUp"}],"type":"pointer","parameters":{"pointerType":"touch"},"id":"finger1"}],"23443449-7852-4e37-9eb2-f37e2a1b4838"]
+[23443449][AndroidUiautomator2Driver@8916] Preprocessed actions: [
+  {
+    "actions": [
+      {
+        "y": 1728,
+        "x": 540,
+        "duration": 0,
+        "type": "pointerMove"
+      },
+      {
+        "button": 0,
+        "type": "pointerDown"
+      },
+      {
+        "type": "pause",
+        "duration": 60
+      },
+      {
+        "y": 672,
+        "duration": 350,
+        "x": 540,
+        "type": "pointerMove"
+      },
+      {
+        "button": 0,
+        "type": "pointerUp"
+      }
+    ],
+    "type": "pointer",
+    "parameters": {
+      "pointerType": "touch"
+    },
+    "id": "finger1"
+  }
+]
+[23443449][AndroidUiautomator2Driver@8916] Matched '/actions' to command name 'performActions'
+[23443449][AndroidUiautomator2Driver@8916] Proxying [POST /actions] to [POST http://127.0.0.1:8200/session/f4c035cd-7d26-48da-b077-43f2065b4559/actions] with body: {"actions":[{"actions":[{"y":1728,"x":540,"duration":0,"type":"pointerMove"},{"button":0,"type":"pointerDown"},{"type":"pause","duration":60},{"y":672,"duration":350,"x":540,"type":"pointerMove"},{"button":0,"type":"pointerUp"}],"type":"pointer","parameters":{"pointerType":"touch"},"id":"finger1"}]}
+[23443449][AndroidUiautomator2Driver@8916] Got response with status 200: {"sessionId":"f4c035cd-7d26-48da-b077-43f2065b4559","value":null}
+[23443449][AndroidUiautomator2Driver@8916] Responding to client with driver.performActions() result: null
+[HTTP] <-- POST /session/23443449-7852-4e37-9eb2-f37e2a1b4838/actions 200 1008 ms - 14
+[23443449][HTTP] --> DELETE /session/23443449-7852-4e37-9eb2-f37e2a1b4838/actions {}
+[23443449][AndroidUiautomator2Driver@8916] Calling AppiumDriver.releaseActions() with args: ["23443449-7852-4e37-9eb2-f37e2a1b4838"]
+[23443449][AndroidUiautomator2Driver@8916] On this platform, releaseActions is a no-op
+[23443449][AndroidUiautomator2Driver@8916] Responding to client with driver.releaseActions() result: null
+[HTTP] <-- DELETE /session/23443449-7852-4e37-9eb2-f37e2a1b4838/actions 200 2 ms - 14
+[23443449][HTTP] --> POST /session/23443449-7852-4e37-9eb2-f37e2a1b4838/execute/sync {"script":"mobile: pressKey","args":[{"keycode":3}]}
+[23443449][AndroidUiautomator2Driver@8916] Calling AppiumDriver.execute() with args: ["mobile: pressKey",[{"keycode":3}],"23443449-7852-4e37-9eb2-f37e2a1b4838"]
+[23443449][AndroidUiautomator2Driver@8916] Proxying [POST /appium/device/press_keycode] to [POST http://127.0.0.1:8200/session/f4c035cd-7d26-48da-b077-43f2065b4559/appium/device/press_keycode] with body: {"keycode":3}
+[23443449][AndroidUiautomator2Driver@8916] Got response with status 200: {"sessionId":"f4c035cd-7d26-48da-b077-43f2065b4559","value":null}
+[23443449][AndroidUiautomator2Driver@8916] Responding to client with driver.execute() result: null
+[HTTP] <-- POST /session/23443449-7852-4e37-9eb2-f37e2a1b4838/execute/sync 200 594 ms - 14
+[23443449][HTTP] --> POST /session/23443449-7852-4e37-9eb2-f37e2a1b4838/execute/sync {"script":"mobile: getCurrentPackage","args":[]}
+[23443449][AndroidUiautomator2Driver@8916] Calling AppiumDriver.execute() with args: ["mobile: getCurrentPackage",[],"23443449-7852-4e37-9eb2-f37e2a1b4838"]
+[23443449][ADB] Getting focused package and activity
+[23443449][ADB] Running '/usr/local/lib/android/sdk/platform-tools/adb -P 5037 -s emulator-5554 shell dumpsys window displays'
+[23443449][AndroidUiautomator2Driver@8916] Responding to client with driver.execute() result: "com.google.android.apps.nexuslauncher"
+[HTTP] <-- POST /session/23443449-7852-4e37-9eb2-f37e2a1b4838/execute/sync 200 143 ms - 49
+[23443449][HTTP] --> POST /session/23443449-7852-4e37-9eb2-f37e2a1b4838/url {"url":"http://localhost:8765/probe?d=phone4"}
+[23443449][AndroidUiautomator2Driver@8916] Calling AppiumDriver.setUrl() with args: ["http://localhost:8765/probe?d=phone4","23443449-7852-4e37-9eb2-f37e2a1b4838"]
+[23443449][ADB] Running '/usr/local/lib/android/sdk/platform-tools/adb -P 5037 -s emulator-5554 shell am start -W -a android.intent.action.VIEW -d http\://localhost\:8765/probe\?d\=phone4'
+[23443449][AndroidUiautomator2Driver@8916] Responding to client with driver.setUrl() result: null
+[HTTP] <-- POST /session/23443449-7852-4e37-9eb2-f37e2a1b4838/url 200 3952 ms - 14
+[23443449][HTTP] --> GET /session/23443449-7852-4e37-9eb2-f37e2a1b4838/source 
+[23443449][AndroidUiautomator2Driver@8916] Driver proxy active, passing request on via HTTP proxy
+[23443449][AndroidUiautomator2Driver@8916] Matched '/session/23443449-7852-4e37-9eb2-f37e2a1b4838/source' to command name 'getPageSource'
+[23443449][AndroidUiautomator2Driver@8916] Proxying [GET /session/23443449-7852-4e37-9eb2-f37e2a1b4838/source] to [GET http://127.0.0.1:8200/session/f4c035cd-7d26-48da-b077-43f2065b4559/source] with no body
+[23443449][AndroidUiautomator2Driver@8916] Got response with status 200: {"sessionId":"f4c035cd-7d26-48da-b077-43f2065b4559","value":"<?xml version='1.0' encoding='UTF-8' standalone='yes' ?>\r\n<hierarchy index=\"0\" class=\"hierarchy\" rotation=\"0\" width=\"1080\" height=\"2209\">\r\n  <android.widget.FrameLayout index=\"0\" package=\"com.android.chrome\" class=\"android.widget.FrameLayout\" text=\"\" checkable=\"false\" checked=\"false\" clickable=\"false\" enabled=\"true\" focusable=\"false\" focused=\"false\" long-clickable=\"false\" password=\"false\" scrollable=\"false\" selected=\"false\" bounds=\"[0,0][1080,2400]\" displayed=\"true\" a11y-important=\"true\" screen-reader-focusable=\"false\" drawing-order=\"0\" showing-hint=\"false\" text-entry-key=\"false\" dismissable=\"false\" a11y-focused=\"false\" heading=\"false\" live-region=\"0\" context-clickable=\"false\" content-invalid=\"false\" window-id=\"15\">\r\n    <android.widget.LinearLayout index=\"0\" package=\"com.android.chrome\" class=\"android.widget.LinearLayout\" text=\"\" checkable=\"false\" checked=\"false\" c…
+[HTTP] <-- GET /session/23443449-7852-4e37-9eb2-f37e2a1b4838/source 200 578 ms - 26934
+[23443449][HTTP] --> POST /session/23443449-7852-4e37-9eb2-f37e2a1b4838/execute/sync {"script":"mobile: getCurrentPackage","args":[]}
+[23443449][AndroidUiautomator2Driver@8916] Calling AppiumDriver.execute() with args: ["mobile: getCurrentPackage",[],"23443449-7852-4e37-9eb2-f37e2a1b4838"]
+[23443449][ADB] Getting focused package and activity
+[23443449][ADB] Running '/usr/local/lib/android/sdk/platform-tools/adb -P 5037 -s emulator-5554 shell dumpsys window displays'
+[23443449][AndroidUiautomator2Driver@8916] Responding to client with driver.execute() result: "com.android.chrome"
+[HTTP] <-- POST /session/23443449-7852-4e37-9eb2-f37e2a1b4838/execute/sync 200 106 ms - 30
+[23443449][HTTP] --> POST /session/23443449-7852-4e37-9eb2-f37e2a1b4838/url {"url":"http://localhost:8765/touch-test?d=phonetouch4"}
+[23443449][AndroidUiautomator2Driver@8916] Calling AppiumDriver.setUrl() with args: ["http://localhost:8765/touch-test?d=phonetouch4","23443449-7852-4e37-9eb2-f37e2a1b4838"]
+[23443449][ADB] Running '/usr/local/lib/android/sdk/platform-tools/adb -P 5037 -s emulator-5554 shell am start -W -a android.intent.action.VIEW -d http\://localhost\:8765/touch-test\?d\=phonetouch4'
+[23443449][AndroidUiautomator2Driver@8916] Responding to client with driver.setUrl() result: null
+[HTTP] <-- POST /session/23443449-7852-4e37-9eb2-f37e2a1b4838/url 200 388 ms - 14
+[23443449][HTTP] --> GET /session/23443449-7852-4e37-9eb2-f37e2a1b4838/source 
+[23443449][AndroidUiautomator2Driver@8916] Driver proxy active, passing request on via HTTP proxy
+[23443449][AndroidUiautomator2Driver@8916] Matched '/session/23443449-7852-4e37-9eb2-f37e2a1b4838/source' to command name 'getPageSource'
+[23443449][AndroidUiautomator2Driver@8916] Proxying [GET /session/23443449-7852-4e37-9eb2-f37e2a1b4838/source] to [GET http://127.0.0.1:8200/session/f4c035cd-7d26-48da-b077-43f2065b4559/source] with no body
+[23443449][AndroidUiautomator2Driver@8916] Got response with status 200: {"sessionId":"f4c035cd-7d26-48da-b077-43f2065b4559","value":"<?xml version='1.0' encoding='UTF-8' standalone='yes' ?>\r\n<hierarchy index=\"0\" class=\"hierarchy\" rotation=\"0\" width=\"1080\" height=\"2209\">\r\n  <android.widget.FrameLayout index=\"0\" package=\"com.android.chrome\" class=\"android.widget.FrameLayout\" text=\"\" checkable=\"false\" checked=\"false\" clickable=\"false\" enabled=\"true\" focusable=\"false\" focused=\"false\" long-clickable=\"false\" password=\"false\" scrollable=\"false\" selected=\"false\" bounds=\"[0,0][1080,2400]\" displayed=\"true\" a11y-important=\"true\" screen-reader-focusable=\"false\" drawing-order=\"0\" showing-hint=\"false\" text-entry-key=\"false\" dismissable=\"false\" a11y-focused=\"false\" heading=\"false\" live-region=\"0\" context-clickable=\"false\" content-invalid=\"false\" window-id=\"15\">\r\n    <android.widget.LinearLayout index=\"0\" package=\"com.android.chrome\" class=\"android.widget.LinearLayout\" text=\"\" checkable=\"false\" checked=\"false\" c…
+[HTTP] <-- GET /session/23443449-7852-4e37-9eb2-f37e2a1b4838/source 200 126 ms - 27369
+[23443449][HTTP] --> POST /session/23443449-7852-4e37-9eb2-f37e2a1b4838/actions {"actions":[{"id":"finger1","type":"pointer","parameters":{"pointerType":"touch"},"actions":[{"x":191,"type":"pointerMove","duration":0,"y":559},{"button":0,"type":"pointerDown"},{"type":"pause","duration":80},{"button":0,"type":"pointerUp"}]}]}
+[23443449][AndroidUiautomator2Driver@8916] Calling AppiumDriver.performActions() with args: [[{"id":"finger1","type":"pointer","parameters":{"pointerType":"touch"},"actions":[{"x":191,"type":"pointerMove","duration":0,"y":559},{"button":0,"type":"pointerDown"},{"type":"pause","duration":80},{"button":0,"type":"pointerUp"}]}],"23443449-7852-4e37-9eb2-f37e2a1b4838"]
+[23443449][AndroidUiautomator2Driver@8916] Preprocessed actions: [
+  {
+    "id": "finger1",
+    "type": "pointer",
+    "parameters": {
+      "pointerType": "touch"
+    },
+    "actions": [
+      {
+        "x": 191,
+        "type": "pointerMove",
+        "duration": 0,
+        "y": 559
+      },
+      {
+        "button": 0,
+        "type": "pointerDown"
+      },
+      {
+        "type": "pause",
+        "duration": 80
+      },
+      {
+        "button": 0,
+        "type": "pointerUp"
+      }
+    ]
+  }
+]
+[23443449][AndroidUiautomator2Driver@8916] Matched '/actions' to command name 'performActions'
+[23443449][AndroidUiautomator2Driver@8916] Proxying [POST /actions] to [POST http://127.0.0.1:8200/session/f4c035cd-7d26-48da-b077-43f2065b4559/actions] with body: {"actions":[{"id":"finger1","type":"pointer","parameters":{"pointerType":"touch"},"actions":[{"x":191,"type":"pointerMove","duration":0,"y":559},{"button":0,"type":"pointerDown"},{"type":"pause","duration":80},{"button":0,"type":"pointerUp"}]}]}
+[23443449][AndroidUiautomator2Driver@8916] Got response with status 200: {"sessionId":"f4c035cd-7d26-48da-b077-43f2065b4559","value":null}
+[23443449][AndroidUiautomator2Driver@8916] Responding to client with driver.performActions() result: null
+[HTTP] <-- POST /session/23443449-7852-4e37-9eb2-f37e2a1b4838/actions 200 137 ms - 14
+[23443449][HTTP] --> DELETE /session/23443449-7852-4e37-9eb2-f37e2a1b4838/actions {}
+[23443449][AndroidUiautomator2Driver@8916] Calling AppiumDriver.releaseActions() with args: ["23443449-7852-4e37-9eb2-f37e2a1b4838"]
+[23443449][AndroidUiautomator2Driver@8916] On this platform, releaseActions is a no-op
+[23443449][AndroidUiautomator2Driver@8916] Responding to client with driver.releaseActions() result: null
+[HTTP] <-- DELETE /session/23443449-7852-4e37-9eb2-f37e2a1b4838/actions 200 1 ms - 14
+[23443449][HTTP] --> POST /session/23443449-7852-4e37-9eb2-f37e2a1b4838/actions {"actions":[{"id":"finger1","actions":[{"y":1728,"duration":0,"x":540,"type":"pointerMove"},{"button":0,"type":"pointerDown"},{"type":"pause","duration":60},{"y":672,"duration":350,"x":540,"type":"pointerMove"},{"button":0,"type":"pointerUp"}],"parameters":{"pointerType":"touch"},"type":"pointer"}]}
+[23443449][AndroidUiautomator2Driver@8916] Calling AppiumDriver.performActions() with args: [[{"id":"finger1","actions":[{"y":1728,"duration":0,"x":540,"type":"pointerMove"},{"button":0,"type":"pointerDown"},{"type":"pause","duration":60},{"y":672,"duration":350,"x":540,"type":"pointerMove"},{"button":0,"type":"pointerUp"}],"parameters":{"pointerType":"touch"},"type":"pointer"}],"23443449-7852-4e37-9eb2-f37e2a1b4838"]
+[23443449][AndroidUiautomator2Driver@8916] Preprocessed actions: [
+  {
+    "id": "finger1",
+    "actions": [
+      {
+        "y": 1728,
+        "duration": 0,
+        "x": 540,
+        "type": "pointerMove"
+      },
+      {
+        "button": 0,
+        "type": "pointerDown"
+      },
+      {
+        "type": "pause",
+        "duration": 60
+      },
+      {
+        "y": 672,
+        "duration": 350,
+        "x": 540,
+        "type": "pointerMove"
+      },
+      {
+        "button": 0,
+        "type": "pointerUp"
+      }
+    ],
+    "parameters": {
+      "pointerType": "touch"
+    },
+    "type": "pointer"
+  }
+]
+[23443449][AndroidUiautomator2Driver@8916] Matched '/actions' to command name 'performActions'
+[23443449][AndroidUiautomator2Driver@8916] Proxying [POST /actions] to [POST http://127.0.0.1:8200/session/f4c035cd-7d26-48da-b077-43f2065b4559/actions] with body: {"actions":[{"id":"finger1","actions":[{"y":1728,"duration":0,"x":540,"type":"pointerMove"},{"button":0,"type":"pointerDown"},{"type":"pause","duration":60},{"y":672,"duration":350,"x":540,"type":"pointerMove"},{"button":0,"type":"pointerUp"}],"parameters":{"pointerType":"touch"},"type":"pointer"}]}
+[23443449][AndroidUiautomator2Driver@8916] Got response with status 200: {"sessionId":"f4c035cd-7d26-48da-b077-43f2065b4559","value":null}
+[23443449][AndroidUiautomator2Driver@8916] Responding to client with driver.performActions() result: null
+[HTTP] <-- POST /session/23443449-7852-4e37-9eb2-f37e2a1b4838/actions 200 694 ms - 14
+[23443449][HTTP] --> DELETE /session/23443449-7852-4e37-9eb2-f37e2a1b4838/actions {}
+[23443449][AndroidUiautomator2Driver@8916] Calling AppiumDriver.releaseActions() with args: ["23443449-7852-4e37-9eb2-f37e2a1b4838"]
+[23443449][AndroidUiautomator2Driver@8916] On this platform, releaseActions is a no-op
+[23443449][AndroidUiautomator2Driver@8916] Responding to client with driver.releaseActions() result: null
+[HTTP] <-- DELETE /session/23443449-7852-4e37-9eb2-f37e2a1b4838/actions 200 2 ms - 14
+[23443449][HTTP] --> GET /session/23443449-7852-4e37-9eb2-f37e2a1b4838/screenshot 
+[23443449][AndroidUiautomator2Driver@8916] Calling AppiumDriver.getScreenshot() with args: ["23443449-7852-4e37-9eb2-f37e2a1b4838"]
+[23443449][AndroidUiautomator2Driver@8916] Matched '/screenshot' to command name 'getScreenshot'
+[23443449][AndroidUiautomator2Driver@8916] Proxying [GET /screenshot] to [GET http://127.0.0.1:8200/session/f4c035cd-7d26-48da-b077-43f2065b4559/screenshot] with no body
+[23443449][AndroidUiautomator2Driver@8916] Got response with status 200: {"sessionId":"f4c035cd-7d26-48da-b077-43f2065b4559","value":"iVBORw0KGgoAAAANSUhEUgAABDgAAAlgCAYAAABtGofVAAAAAXNSR0IArs4c6QAAAARzQklUCAgICHwIZIgAACAASURBVHic7N1pdJV1nuj73w4hkE0iMsoQIAxBUBkES4SqcsBrdVeJNQkO1bfFPt2rqu3uskvr9O3V9+2956xz+6xzT69z11lW2aeqnKprsKuctSZEWxShBAFlEFCGRDAQhEAmQpJ9X6TZRSSQINnAXz+fV9l7P/vZTxiy1vPNf8i0teVyAQAAAJCwovN9AQAAAABnS+AAAAAAkidwAAAAAMkTOAAAAIDkCRwAAABA8gQOAAAAIHkCBwAAAJA8gQMAAABInsABAAAAJE/gAAAAAJIncAAAAADJEzgAAACA5AkcAAAAQPIEDgAAACB5AgcAAACQPIEDAAAASJ7AAQAAACRP4AAAAACSJ3AAAAAAyRM4AAAAgOQJHAAAAEDyBA4AAAAgeQIHAAAAkDyBAwAAAEiewAEAAAAkT+AAAAAAkidwAAAAAMkTOAAAAIDkCRwAAABA8gQOAAAAIHkCBwAAAJA8gQMAAABInsABAAAAJE/gAAAAAJIncAAAAADJEzgAAACA5AkcAAAAQPIEDgAAACB5AgcAAACQPIEDAAAASJ7AAQAAACRP4AAAAACSJ3AAAAAAyRM4AAAAgOQJHAAAAEDyBA4AAAAgecXn+wIAAAC4cDQ1NUVNTU3U1FRHc3NzVFdXR1NTU/71bDYb48aNi9LS0qioGBcVFRWRzWbP4xWfverq6hg3blzBP+eee7512tcfeOD7Bb+GTzKB41Mil8tFY2NjNDY2RllZWQwaNCgiOn94NTc3R1lZWQwYMOA8X+XZyeVy0dzcHAcOHIiWlpZoamrs8no2OygGDhwYw4YNi9LS0shkMufpSgEA4MJy4MCBWL9+Xaxbty62bdva4/Hr16/r8riqamrMnj07Zs…
+[23443449][AndroidUiautomator2Driver@8916] Responding to client with driver.getScreenshot() result: "iVBORw0KGgoAAAANSUhEUgAABDgAAAlgCAYAAABtGofVAAAAAXNSR0IArs4c6QAAAARzQklUCAgICHwIZIgAACAASURBVHic7N1pdJV1nuj73w4hkE0iMsoQIAxBUBkES4SqcsBrdVeJNQkO1bfFPt2rqu3uskvr9O3V9+2956xz+6xzT69z11lW2aeqnKprsKuctSZEWxShBAFlEFCGRDAQhEAmQpJ9X6TZRSSQINnAXz+fV9l7P/vZTxiy1vPNf8i0teVyAQAAAJCwovN9AQAAAABnS+AAAAAAkidwAAAAAMkTOAAAAIDkCRwAAABA8gQOAAAAIHkCBwAAAJA8gQMAAABInsABAAAAJE/gAAAAAJIncAAAAADJEzgAAACA5AkcAAAAQPIEDgAAACB5AgcAAACQPIEDAAAASJ7AAQAAACRP4AAAAACSJ3AAAAAAyRM4AAAAgOQJHAAAAEDyBA4AAAAgeQIHAAAAkDyBAwAAAEiewAEAAAAkT+AAAAAAkidwAAAAAMkTOAAAAIDkCRwAAABA8gQOAAAAIHkCBwAAAJA8gQMAAABInsABAAAAJE/gAAAAAJIncAAAAADJEzgAAACA5AkcAAAAQPIEDgAAACB5AgcAAACQPIEDAAAASJ7AAQAAACRP4AAAAACSJ3AAAAAAyRM4AAAAgOQJHAAAAEDyBA4AAAAgecXn+wIAAAC4cDQ1NUVNTU3U1FRHc3NzVFdXR1NTU/71bDYb48aNi9LS0qioGBcVFRWRzWbP4xWfverq6hg3blzBP+eee7512tcfeOD7Bb+GTzKB41Mil8tFY2NjNDY2RllZWQwaNCgiOn94NTc3R1lZWQwYMOA8X+XZyeVy0dzcHAcOHIiWlpZoamrs8no2OygGDhwYw4YNi9LS0shkMufpSgEA4MJy4MCBWL9+Xaxbty62bdva4/Hr16/r8riqamrMnj07Zs2aHcOGDSvUZRbEypWvxcqVK+P++797vi+FsyRwfAp8+OGH8dRTT8b27dvi6N…
+[HTTP] <-- GET /session/23443449-7852-4e37-9eb2-f37e2a1b4838/screenshot 200 963 ms - 31936
+[23443449][HTTP] --> POST /session/23443449-7852-4e37-9eb2-f37e2a1b4838/url {"url":"http://localhost:8765/form?d=phone4"}
+[23443449][AndroidUiautomator2Driver@8916] Calling AppiumDriver.setUrl() with args: ["http://localhost:8765/form?d=phone4","23443449-7852-4e37-9eb2-f37e2a1b4838"]
+[23443449][ADB] Running '/usr/local/lib/android/sdk/platform-tools/adb -P 5037 -s emulator-5554 shell am start -W -a android.intent.action.VIEW -d http\://localhost\:8765/form\?d\=phone4'
+[23443449][AndroidUiautomator2Driver@8916] Responding to client with driver.setUrl() result: null
+[HTTP] <-- POST /session/23443449-7852-4e37-9eb2-f37e2a1b4838/url 200 224 ms - 14
+[23443449][HTTP] --> GET /session/23443449-7852-4e37-9eb2-f37e2a1b4838/source 
+[23443449][AndroidUiautomator2Driver@8916] Driver proxy active, passing request on via HTTP proxy
+[23443449][AndroidUiautomator2Driver@8916] Matched '/session/23443449-7852-4e37-9eb2-f37e2a1b4838/source' to command name 'getPageSource'
+[23443449][AndroidUiautomator2Driver@8916] Proxying [GET /session/23443449-7852-4e37-9eb2-f37e2a1b4838/source] to [GET http://127.0.0.1:8200/session/f4c035cd-7d26-48da-b077-43f2065b4559/source] with no body
+[23443449][AndroidUiautomator2Driver@8916] Got response with status 200: {"sessionId":"f4c035cd-7d26-48da-b077-43f2065b4559","value":"<?xml version='1.0' encoding='UTF-8' standalone='yes' ?>\r\n<hierarchy index=\"0\" class=\"hierarchy\" rotation=\"0\" width=\"1080\" height=\"2209\">\r\n  <android.widget.FrameLayout index=\"0\" package=\"com.android.chrome\" class=\"android.widget.FrameLayout\" text=\"\" checkable=\"false\" checked=\"false\" clickable=\"false\" enabled=\"true\" focusable=\"false\" focused=\"false\" long-clickable=\"false\" password=\"false\" scrollable=\"false\" selected=\"false\" bounds=\"[0,0][1080,2400]\" displayed=\"true\" a11y-important=\"true\" screen-reader-focusable=\"false\" drawing-order=\"0\" showing-hint=\"false\" text-entry-key=\"false\" dismissable=\"false\" a11y-focused=\"false\" heading=\"false\" live-region=\"0\" context-clickable=\"false\" content-invalid=\"false\" window-id=\"15\">\r\n    <android.widget.LinearLayout index=\"0\" package=\"com.android.chrome\" class=\"android.widget.LinearLayout\" text=\"\" checkable=\"false\" checked=\"false\" c…
+[HTTP] <-- GET /session/23443449-7852-4e37-9eb2-f37e2a1b4838/source 200 484 ms - 50636
+[23443449][HTTP] --> POST /session/23443449-7852-4e37-9eb2-f37e2a1b4838/actions {"actions":[{"id":"finger1","actions":[{"duration":0,"y":612,"x":342,"type":"pointerMove"},{"button":0,"type":"pointerDown"},{"type":"pause","duration":80},{"button":0,"type":"pointerUp"}],"type":"pointer","parameters":{"pointerType":"touch"}}]}
+[23443449][AndroidUiautomator2Driver@8916] Calling AppiumDriver.performActions() with args: [[{"id":"finger1","actions":[{"duration":0,"y":612,"x":342,"type":"pointerMove"},{"button":0,"type":"pointerDown"},{"type":"pause","duration":80},{"button":0,"type":"pointerUp"}],"type":"pointer","parameters":{"pointerType":"touch"}}],"23443449-7852-4e37-9eb2-f37e2a1b4838"]
+[23443449][AndroidUiautomator2Driver@8916] Preprocessed actions: [
+  {
+    "id": "finger1",
+    "actions": [
+      {
+        "duration": 0,
+        "y": 612,
+        "x": 342,
+        "type": "pointerMove"
+      },
+      {
+        "button": 0,
+        "type": "pointerDown"
+      },
+      {
+        "type": "pause",
+        "duration": 80
+      },
+      {
+        "button": 0,
+        "type": "pointerUp"
+      }
+    ],
+    "type": "pointer",
+    "parameters": {
+      "pointerType": "touch"
+    }
+  }
+]
+[23443449][AndroidUiautomator2Driver@8916] Matched '/actions' to command name 'performActions'
+[23443449][AndroidUiautomator2Driver@8916] Proxying [POST /actions] to [POST http://127.0.0.1:8200/session/f4c035cd-7d26-48da-b077-43f2065b4559/actions] with body: {"actions":[{"id":"finger1","actions":[{"duration":0,"y":612,"x":342,"type":"pointerMove"},{"button":0,"type":"pointerDown"},{"type":"pause","duration":80},{"button":0,"type":"pointerUp"}],"type":"pointer","parameters":{"pointerType":"touch"}}]}
+[23443449][AndroidUiautomator2Driver@8916] Got response with status 200: {"sessionId":"f4c035cd-7d26-48da-b077-43f2065b4559","value":null}
+[23443449][AndroidUiautomator2Driver@8916] Responding to client with driver.performActions() result: null
+[HTTP] <-- POST /session/23443449-7852-4e37-9eb2-f37e2a1b4838/actions 200 173 ms - 14
+[23443449][HTTP] --> DELETE /session/23443449-7852-4e37-9eb2-f37e2a1b4838/actions {}
+[23443449][AndroidUiautomator2Driver@8916] Calling AppiumDriver.releaseActions() with args: ["23443449-7852-4e37-9eb2-f37e2a1b4838"]
+[23443449][AndroidUiautomator2Driver@8916] On this platform, releaseActions is a no-op
+[23443449][AndroidUiautomator2Driver@8916] Responding to client with driver.releaseActions() result: null
+[HTTP] <-- DELETE /session/23443449-7852-4e37-9eb2-f37e2a1b4838/actions 200 1 ms - 14
+[23443449][HTTP] --> POST /session/23443449-7852-4e37-9eb2-f37e2a1b4838/actions {"actions":[{"type":"key","id":"keyboard1","actions":[{"type":"keyDown","value":"H"},{"type":"keyUp","value":"H"},{"type":"keyDown","value":"a"},{"type":"keyUp","value":"a"},{"type":"keyDown","value":"l"},{"type":"keyUp","value":"l"},{"type":"keyDown","value":"l"},{"type":"keyUp","value":"l"},{"type":"keyDown","value":"o"},{"type":"keyUp","value":"o"},{"type":"keyDown","value":"4"},{"type":"keyUp","value":"4"},{"type":"keyDown","value":"2"},{"type":"keyUp","value":"2"}]}]}
+[23443449][AndroidUiautomator2Driver@8916] Calling AppiumDriver.performActions() with args: [[{"type":"key","id":"keyboard1","actions":[{"type":"keyDown","value":"H"},{"type":"keyUp","value":"H"},{"type":"keyDown","value":"a"},{"type":"keyUp","value":"a"},{"type":"keyDown","value":"l"},{"type":"keyUp","value":"l"},{"type":"keyDown","value":"l"},{"type":"keyUp","value":"l"},{"type":"keyDown","value":"o"},{"type":"keyUp","value":"o"},{"type":"keyDown","value":"4"},{"type":"keyUp","value":"4"},{"type":"keyDown","value":"2"},{"type":"keyUp","value":"2"}]}],"23443449-7852-4e37-9eb2-f37e2a1b4838"]
+[23443449][AndroidUiautomator2Driver@8916] Preprocessed actions: [
+  {
+    "type": "key",
+    "id": "keyboard1",
+    "actions": [
+      {
+        "type": "keyDown",
+        "value": "H"
+      },
+      {
+        "type": "keyUp",
+        "value": "H"
+      },
+      {
+        "type": "keyDown",
+        "value": "a"
+      },
+      {
+        "type": "keyUp",
+        "value": "a"
+      },
+      {
+        "type": "keyDown",
+        "value": "l"
+      },
+      {
+        "type": "keyUp",
+        "value": "l"
+      },
+      {
+        "type": "keyDown",
+        "value": "l"
+      },
+      {
+        "type": "keyUp",
+        "value": "l"
+      },
+      {
+        "type": "keyDown",
+        "value": "o"
+      },
+      {
+        "type": "keyUp",
+        "value": "o"
+      },
+      {
+        "type": "keyDown",
+        "value": "4"
+      },
+      {
+        "type": "keyUp",
+        "value": "4"
+      },
+      {
+        "type": "keyDown",
+        "value": "2"
+      },
+      {
+        "type": "keyUp",
+        "value": "2"
+      }
+    ]
+  }
+]
+[23443449][AndroidUiautomator2Driver@8916] Matched '/actions' to command name 'performActions'
+[23443449][AndroidUiautomator2Driver@8916] Proxying [POST /actions] to [POST http://127.0.0.1:8200/session/f4c035cd-7d26-48da-b077-43f2065b4559/actions] with body: {"actions":[{"type":"key","id":"keyboard1","actions":[{"type":"keyDown","value":"H"},{"type":"keyUp","value":"H"},{"type":"keyDown","value":"a"},{"type":"keyUp","value":"a"},{"type":"keyDown","value":"l"},{"type":"keyUp","value":"l"},{"type":"keyDown","value":"l"},{"type":"keyUp","value":"l"},{"type":"keyDown","value":"o"},{"type":"keyUp","value":"o"},{"type":"keyDown","value":"4"},{"type":"keyUp","value":"4"},{"type":"keyDown","value":"2"},{"type":"keyUp","value":"2"}]}]}
+[23443449][AndroidUiautomator2Driver@8916] Got response with status 200: {"sessionId":"f4c035cd-7d26-48da-b077-43f2065b4559","value":null}
+[23443449][AndroidUiautomator2Driver@8916] Responding to client with driver.performActions() result: null
+[HTTP] <-- POST /session/23443449-7852-4e37-9eb2-f37e2a1b4838/actions 200 3065 ms - 14
+[23443449][HTTP] --> DELETE /session/23443449-7852-4e37-9eb2-f37e2a1b4838/actions {}
+[23443449][AndroidUiautomator2Driver@8916] Calling AppiumDriver.releaseActions() with args: ["23443449-7852-4e37-9eb2-f37e2a1b4838"]
+[23443449][AndroidUiautomator2Driver@8916] On this platform, releaseActions is a no-op
+[23443449][AndroidUiautomator2Driver@8916] Responding to client with driver.releaseActions() result: null
+[HTTP] <-- DELETE /session/23443449-7852-4e37-9eb2-f37e2a1b4838/actions 200 1 ms - 14
+[23443449][HTTP] --> GET /session/23443449-7852-4e37-9eb2-f37e2a1b4838/source 
+[23443449][AndroidUiautomator2Driver@8916] Driver proxy active, passing request on via HTTP proxy
+[23443449][AndroidUiautomator2Driver@8916] Matched '/session/23443449-7852-4e37-9eb2-f37e2a1b4838/source' to command name 'getPageSource'
+[23443449][AndroidUiautomator2Driver@8916] Proxying [GET /session/23443449-7852-4e37-9eb2-f37e2a1b4838/source] to [GET http://127.0.0.1:8200/session/f4c035cd-7d26-48da-b077-43f2065b4559/source] with no body
+[23443449][AndroidUiautomator2Driver@8916] Got response with status 200: {"sessionId":"f4c035cd-7d26-48da-b077-43f2065b4559","value":"<?xml version='1.0' encoding='UTF-8' standalone='yes' ?>\r\n<hierarchy index=\"0\" class=\"hierarchy\" rotation=\"0\" width=\"1080\" height=\"2209\">\r\n  <android.widget.FrameLayout index=\"0\" package=\"com.android.chrome\" class=\"android.widget.FrameLayout\" text=\"\" checkable=\"false\" checked=\"false\" clickable=\"false\" enabled=\"true\" focusable=\"false\" focused=\"false\" long-clickable=\"false\" password=\"false\" scrollable=\"false\" selected=\"false\" bounds=\"[0,0][1080,2400]\" displayed=\"true\" a11y-important=\"true\" screen-reader-focusable=\"false\" drawing-order=\"0\" showing-hint=\"false\" text-entry-key=\"false\" dismissable=\"false\" a11y-focused=\"false\" heading=\"false\" live-region=\"0\" context-clickable=\"false\" content-invalid=\"false\" window-id=\"15\">\r\n    <android.widget.LinearLayout index=\"0\" package=\"com.android.chrome\" class=\"android.widget.LinearLayout\" text=\"\" checkable=\"false\" checked=\"false\" c…
+[HTTP] <-- GET /session/23443449-7852-4e37-9eb2-f37e2a1b4838/source 200 745 ms - 34342
+[23443449][HTTP] --> GET /session/23443449-7852-4e37-9eb2-f37e2a1b4838/screenshot 
+[23443449][AndroidUiautomator2Driver@8916] Calling AppiumDriver.getScreenshot() with args: ["23443449-7852-4e37-9eb2-f37e2a1b4838"]
+[23443449][AndroidUiautomator2Driver@8916] Matched '/screenshot' to command name 'getScreenshot'
+[23443449][AndroidUiautomator2Driver@8916] Proxying [GET /screenshot] to [GET http://127.0.0.1:8200/session/f4c035cd-7d26-48da-b077-43f2065b4559/screenshot] with no body
+[23443449][AndroidUiautomator2Driver@8916] Got response with status 200: {"sessionId":"f4c035cd-7d26-48da-b077-43f2065b4559","value":"iVBORw0KGgoAAAANSUhEUgAABDgAAAlgCAYAAABtGofVAAAAAXNSR0IArs4c6QAAAARzQklUCAgICHwIZIgAACAASURBVHic7N15XFNn3jbwKwuBBBBRUGR3AXdBURHcbWsXte3Urcu02GXa6XSmM3Xp8j7vM0/bZ5bWju2078y0tava3VZt3dsqblW0ioACLqhsgmxiSMienPcPypGYAEESQvD6fj79lJOcnHMHMORc+d2/W2KxCAKIiIiIiIiIiHyY1NsDICIiIiIiIiLqLAYcREREREREROTzGHAQERERERERkc9jwEFEREREREREPo8BBxERERERERH5PAYcREREREREROTzGHAQERERERERkc9jwEFEREREREREPo8BBxERERERERH5PAYcREREREREROTzGHAQERERERERkc9jwEFEREREREREPo8BBxERERERERH5PAYcREREREREROTzGHAQERERERERkc9jwEFEREREREREPo8BBxERERERERH5PAYcREREREREROTzGHAQERERERERkc9jwEFEREREREREPo8BBxERERERERH5PAYcREREREREROTzGHAQERERERERkc9jwEFEREREREREPo8BBxERERERERH5PAYcREREREREROTzGHAQERERERERkc9jwEFEREREREREPo8BBxERERERERH5PAYcREREREREROTzGHAQERERERERkc9jwEFEREREREREPo8BBxERERERERH5PAYcREREREREROTzGHAQERERERERkc9jwEFEREREREREPo8BBxERERERERH5PAYcREREREREROTzGHAQERERERERkc9jwEFEREREREREPo8BBxERERERERH5PAYcREREREREROTzGHAQERERERERkc9jwEFEREREREREPo8BBxERERERERH5PAYcREREREREROTz5N4eABERER…
+[23443449][AndroidUiautomator2Driver@8916] Responding to client with driver.getScreenshot() result: "iVBORw0KGgoAAAANSUhEUgAABDgAAAlgCAYAAABtGofVAAAAAXNSR0IArs4c6QAAAARzQklUCAgICHwIZIgAACAASURBVHic7N15XFNn3jbwKwuBBBBRUGR3AXdBURHcbWsXte3Urcu02GXa6XSmM3Xp8j7vM0/bZ5bWju2078y0tava3VZt3dsqblW0ioACLqhsgmxiSMienPcPypGYAEESQvD6fj79lJOcnHMHMORc+d2/W2KxCAKIiIiIiIiIiHyY1NsDICIiIiIiIiLqLAYcREREREREROTzGHAQERERERERkc9jwEFEREREREREPo8BBxERERERERH5PAYcREREREREROTzGHAQERERERERkc9jwEFEREREREREPo8BBxERERERERH5PAYcREREREREROTzGHAQERERERERkc9jwEFEREREREREPo8BBxERERERERH5PAYcREREREREROTzGHAQERERERERkc9jwEFEREREREREPo8BBxERERERERH5PAYcREREREREROTzGHAQERERERERkc9jwEFEREREREREPo8BBxERERERERH5PAYcREREREREROTzGHAQERERERERkc9jwEFEREREREREPo8BBxERERERERH5PAYcREREREREROTzGHAQERERERERkc9jwEFEREREREREPo8BBxERERERERH5PAYcREREREREROTzGHAQERERERERkc9jwEFEREREREREPo8BBxERERERERH5PAYcREREREREROTzGHAQERERERERkc9jwEFEREREREREPo8BBxERERERERH5PAYcREREREREROTzGHAQERERERERkc9jwEFEREREREREPo8BBxERERERERH5PAYcREREREREROTzGHAQERERERERkc9jwEFEREREREREPo8BBxERERERERH5PAYcREREREREROTz5N4eABEREREREXUfOp0O5eXlKC8vg16vR1lZGXQ6nXi/SqVCTEwMlEoloqNjEB0dDZVK5c…
+[HTTP] <-- GET /session/23443449-7852-4e37-9eb2-f37e2a1b4838/screenshot 200 546 ms - 222860
+[23443449][HTTP] --> POST /session/23443449-7852-4e37-9eb2-f37e2a1b4838/execute/sync {"args":[],"script":"mobile: getCurrentPackage"}
+[23443449][AndroidUiautomator2Driver@8916] Calling AppiumDriver.execute() with args: ["mobile: getCurrentPackage",[],"23443449-7852-4e37-9eb2-f37e2a1b4838"]
+[23443449][ADB] Getting focused package and activity
+[23443449][ADB] Running '/usr/local/lib/android/sdk/platform-tools/adb -P 5037 -s emulator-5554 shell dumpsys window displays'
+[23443449][AndroidUiautomator2Driver@8916] Responding to client with driver.execute() result: "com.android.chrome"
+[HTTP] <-- POST /session/23443449-7852-4e37-9eb2-f37e2a1b4838/execute/sync 200 36 ms - 30
+[23443449][HTTP] --> POST /session/23443449-7852-4e37-9eb2-f37e2a1b4838/execute/sync {"script":"mobile: terminateApp","args":[{"appId":"com.android.chrome"}]}
+[23443449][AndroidUiautomator2Driver@8916] Calling AppiumDriver.execute() with args: ["mobile: terminateApp",[{"appId":"com.android.chrome"}],"23443449-7852-4e37-9eb2-f37e2a1b4838"]
+[23443449][AndroidUiautomator2Driver@8916] Terminating 'com.android.chrome'
+[23443449][ADB] Getting IDs of all 'com.android.chrome' package
+[23443449][ADB] Running '/usr/local/lib/android/sdk/platform-tools/adb -P 5037 -s emulator-5554 shell dumpsys activity processes'
+[23443449][ADB] Running '/usr/local/lib/android/sdk/platform-tools/adb -P 5037 -s emulator-5554 shell am force-stop com.android.chrome'
+[23443449][AndroidUiautomator2Driver@8916] Querying the state of 'com.android.chrome'
+[23443449][ADB] Getting install status for com.android.chrome
+[23443449][ADB] Running '/usr/local/lib/android/sdk/platform-tools/adb -P 5037 -s emulator-5554 shell cmd package list packages --show-versioncode'
+[23443449][ADB] 'com.android.chrome' is installed
+[23443449][ADB] Getting IDs of all 'com.android.chrome' package
+[23443449][ADB] Running '/usr/local/lib/android/sdk/platform-tools/adb -P 5037 -s emulator-5554 shell dumpsys activity processes'
+[23443449][AndroidUiautomator2Driver@8916] 'com.android.chrome' has been successfully terminated
+[23443449][AndroidUiautomator2Driver@8916] Responding to client with driver.execute() result: true
+[HTTP] <-- POST /session/23443449-7852-4e37-9eb2-f37e2a1b4838/execute/sync 200 1190 ms - 14
+[23443449][HTTP] --> POST /session/23443449-7852-4e37-9eb2-f37e2a1b4838/execute/sync {"script":"mobile: getCurrentPackage","args":[]}
+[23443449][AndroidUiautomator2Driver@8916] Calling AppiumDriver.execute() with args: ["mobile: getCurrentPackage",[],"23443449-7852-4e37-9eb2-f37e2a1b4838"]
+[23443449][ADB] Getting focused package and activity
+[23443449][ADB] Running '/usr/local/lib/android/sdk/platform-tools/adb -P 5037 -s emulator-5554 shell dumpsys window displays'
+[23443449][AndroidUiautomator2Driver@8916] Responding to client with driver.execute() result: "com.google.android.apps.nexuslauncher"
+[HTTP] <-- POST /session/23443449-7852-4e37-9eb2-f37e2a1b4838/execute/sync 200 150 ms - 49
+[23443449][HTTP] --> POST /session/23443449-7852-4e37-9eb2-f37e2a1b4838/execute/sync {"args":[{"appId":"com.android.chrome"}],"script":"mobile: isAppInstalled"}
+[23443449][AndroidUiautomator2Driver@8916] Calling AppiumDriver.execute() with args: ["mobile: isAppInstalled",[{"appId":"com.android.chrome"}],"23443449-7852-4e37-9eb2-f37e2a1b4838"]
+[23443449][ADB] Getting install status for com.android.chrome
+[23443449][ADB] Running '/usr/local/lib/android/sdk/platform-tools/adb -P 5037 -s emulator-5554 shell cmd package list packages --show-versioncode'
+[23443449][ADB] 'com.android.chrome' is installed
+[23443449][AndroidUiautomator2Driver@8916] Responding to client with driver.execute() result: true
+[HTTP] <-- POST /session/23443449-7852-4e37-9eb2-f37e2a1b4838/execute/sync 200 104 ms - 14
+[23443449][HTTP] --> POST /session/23443449-7852-4e37-9eb2-f37e2a1b4838/execute/sync {"script":"mobile: isAppInstalled","args":[{"appId":"com.example.not.installed.devicelab"}]}
+[23443449][AndroidUiautomator2Driver@8916] Calling AppiumDriver.execute() with args: ["mobile: isAppInstalled",[{"appId":"com.example.not.installed.devicelab"}],"23443449-7852-4e37-9eb2-f37e2a1b4838"]
+[23443449][ADB] Getting install status for com.example.not.installed.devicelab
+[23443449][ADB] Running '/usr/local/lib/android/sdk/platform-tools/adb -P 5037 -s emulator-5554 shell cmd package list packages --show-versioncode'
+[23443449][ADB] 'com.example.not.installed.devicelab' is not installed
+[23443449][AndroidUiautomator2Driver@8916] Responding to client with driver.execute() result: false
+[HTTP] <-- POST /session/23443449-7852-4e37-9eb2-f37e2a1b4838/execute/sync 200 69 ms - 15
+[23443449][HTTP] --> DELETE /session/23443449-7852-4e37-9eb2-f37e2a1b4838 {}
+[23443449][AndroidUiautomator2Driver@8916] Calling AppiumDriver.deleteSession() with args: ["23443449-7852-4e37-9eb2-f37e2a1b4838"]
+[23443449][AppiumDriver@7576] Event 'quitSessionRequested' logged at 1797554548326 (00:42:28 GMT+0000 (Coordinated Universal Time))
+[23443449][BaseDriver] Unsubscribing 8916689c-d1ed-4819-8364-336f8bd37f19 from topic 'uiautomator2:sessionUdidClaimed'
+[23443449][AndroidUiautomator2Driver@8916] Deleting UiAutomator2 session
+[23443449][AndroidUiautomator2Driver@8916] Deleting UiAutomator2 server session
+[23443449][AndroidUiautomator2Driver@8916] Proxying [DELETE /] to [DELETE http://127.0.0.1:8200/session/f4c035cd-7d26-48da-b077-43f2065b4559] with no body
+[23443449][AndroidUiautomator2Driver@8916] Got response with status 200: {"sessionId":"f4c035cd-7d26-48da-b077-43f2065b4559","value":null}
+[23443449][ADB] Getting IDs of all 'io.appium.uiautomator2.server' processes
+[23443449][ADB] Running '/usr/local/lib/android/sdk/platform-tools/adb -P 5037 -s emulator-5554 shell ps --help'
+[23443449][ADB] Running '/usr/local/lib/android/sdk/platform-tools/adb -P 5037 -s emulator-5554 shell ps -A'
+[23443449][AndroidUiautomator2Driver@8916] [Instrumentation] io.appium.uiautomator2.server.test.AppiumUiAutomator2Server:.
+[23443449][AndroidUiautomator2Driver@8916] [Instrumentation] 
+[23443449][AndroidUiautomator2Driver@8916] [Instrumentation] Time: 59,164
+[23443449][AndroidUiautomator2Driver@8916] [Instrumentation] 
+[23443449][AndroidUiautomator2Driver@8916] [Instrumentation] OK (1 test)
+[23443449][AndroidUiautomator2Driver@8916] [Instrumentation] 
+[23443449][AndroidUiautomator2Driver@8916] [Instrumentation] 
+[23443449][AndroidUiautomator2Driver@8916] [Instrumentation] The process has exited with code 0, signal null
+[23443449][ADB] Running '/usr/local/lib/android/sdk/platform-tools/adb -P 5037 -s emulator-5554 shell am force-stop io.appium.uiautomator2.server'
+[23443449][ADB] Running '/usr/local/lib/android/sdk/platform-tools/adb -P 5037 -s emulator-5554 shell am force-stop io.appium.uiautomator2.server.test'
+[23443449][ADB] Running '/usr/local/lib/android/sdk/platform-tools/adb -P 5037 -s emulator-5554 shell dumpsys activity services io.appium.settings/.recorder.RecorderService'
+[23443449][ADB] Removing forwarded port socket connection: 8200 
+[23443449][ADB] Running '/usr/local/lib/android/sdk/platform-tools/adb -P 5037 -s emulator-5554 forward --remove tcp:8200'
+[23443449][AndroidUiautomator2Driver@8916] Restoring hidden api policy to the device default configuration
+[23443449][ADB] Running '/usr/local/lib/android/sdk/platform-tools/adb -P 5037 -s emulator-5554 shell 'settings delete global hidden_api_policy_pre_p_apps;settings delete global hidden_api_policy_p_apps;settings delete global hidden_api_policy''
+[23443449][Logcat] Stopping logcat capture
+[23443449][AppiumDriver@7576] Removing session 23443449-7852-4e37-9eb2-f37e2a1b4838 from our master session list
+[23443449][AppiumDriver@7576] Event 'quitSessionFinished' logged at 1797554548929 (00:42:28 GMT+0000 (Coordinated Universal Time))
+[23443449][AppiumDriver@7576] Received response: null
+[23443449][AppiumDriver@7576] But deleting session, so not returning
+[23443449][AppiumDriver@7576] Responding to client with driver.deleteSession() result: null
+[HTTP] <-- DELETE /session/23443449-7852-4e37-9eb2-f37e2a1b4838 200 604 ms - 14
+[Appium] Received SIGTERM - shutting down
+[AppiumDriver@7576] There are no active sessions for cleanup
+[HTTP] Closing Appium HTTP server
+[HTTP] Appium HTTP server has been successfully closed after 0ms

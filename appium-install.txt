@@ -1,0 +1,9 @@
+node v26.13.1, npm 11.20.0
+
+added 203 packages in 7s
+dbug Appium Creating hash file directory: /home/runner/work/DeviceLab/DeviceLab/app/Tests/AndroidLab/appium/node_modules/.cache/appium
+dbug Appium Updated hash of /home/runner/work/DeviceLab/DeviceLab/app/Tests/AndroidLab/appium/package.json from: (none) to: a8fc6a35f8b81f9000e3309146085428
+[36m⠋[39m Listing installed drivers (rerun with --verbose for more info)
+[32m✔[39m Listing installed drivers (rerun with --verbose for more info)
+- uiautomator2@10.8.1 [installed (npm)]
+{"value":{"ready":true,"message":"The server is ready to accept new connections","build":{"version":"4.1.0","git-sha":"e0567567f2658eff869c1d39b1f134e596b83348","built":"2026-12-18 00:35:20 +0000"}}}

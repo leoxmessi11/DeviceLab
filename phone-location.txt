@@ -1,0 +1,272 @@
+== location service
+Location Manager State:
+  User Info:
+    current users: u[0]
+  Location Settings:
+    Location Setting: true
+    Location Allow/Deny Packages:
+    Throttling Allow Packages:
+      com.google.android.gms
+    Emergency Bypass Allow Packages:
+      com.google.android.dialer[*]
+      com.google.android.gms[.thunderbird]
+  Location Providers:
+    passive provider:
+      service: registered
+      listeners:
+        1000/android[SensorNotificationService]/BCD481F1 Request[PASSIVE, minUpdateInterval=+30m0s0ms, minUpdateDistance=100000.0, WorkSource{1000 android}]
+        10131/com.google.android.gms[network_location_provider]/EAA76D14 Request[PASSIVE, minUpdateInterval=0, hiddenFromAppOps, WorkSource{10131 com.google.android.gms}]
+        10131/com.google.android.gms[fused_location_provider]/AA0F1A35 Request[PASSIVE, minUpdateInterval=0, hiddenFromAppOps, WorkSource{10131 com.google.android.gms}]
+      last location=Location[gps 52.520000,13.404998 hAcc=5.0 et=+3m13s759ms alt=0.0 vAcc=0.5 vel=0.0 sAcc=0.5 bear=0.0 bAcc=30.0 {Bundle[{satellites=0, maxCn0=0, meanCn0=0}]}]
+      enabled=true
+      allowed=true
+      identity=1000/android[LocationService]
+      properties=ProviderProperties[powerUsage=Low, accuracy=Fine]
+    network provider:
+      service: ProviderRequest[@+6h0m0s0ms, LOW_POWER, WorkSource{10124 com.google.android.as}]
+      listeners:
+        1000/android[GnssService]/02766B40 Request[PASSIVE, minUpdateInterval=0, hiddenFromAppOps, WorkSource{1000 android}]
+        10124/com.google.android.as/44E7705B (COARSE) Request[@+6h0m0s0ms LOW_POWER, minUpdateDistance=100000.0, WorkSource{10124 com.google.android.as}]
+      last location=null
+      enabled=true
+      allowed=true
+      identity=10131/com.google.android.gms[network_location_provider]
+      extra attribution tags={awareness_provider, activity_recognition_provider, network_location_provider, network_location_calibration, current_semantic_location, fused_location_provider, wearable_flp_shim, geofencer_provider}
+      properties=ProviderProperties[powerUsage=Medium, accuracy=Fine, requires=network, supports=[altitude]]
+      stationary throttled=false (not idle) (not stationary)
+      target service=10131/com.google.android.gms/com.google.android.location.network.NetworkLocationService@2
+      connected=true
+    fused provider:
+      service: ProviderRequest[OFF]
+      last location=Location[fused 52.520000,13.404998 hAcc=5.0 et=+3m13s759ms alt=0.0 vAcc=0.5 vel=0.0 sAcc=0.5]
+      enabled=true
+      allowed=true
+      identity=10131/com.google.android.gms[fused_location_provider]
+      extra attribution tags={awareness_provider, activity_recognition_provider, network_location_provider, network_location_calibration, current_semantic_location, fused_location_provider, wearable_flp_shim, geofencer_provider}
+      properties=ProviderProperties[powerUsage=Low, accuracy=Fine, supports=[bearing,speed,altitude]]
+      stationary throttled=false (not idle) (not stationary)
+      target service=10131/com.google.android.gms/com.google.android.location.fused.FusedLocationService@1
+      connected=true
+    gps provider:
+      service: ProviderRequest[OFF]
+      last location=Location[gps 52.520000,13.404998 hAcc=5.0 et=+3m13s759ms alt=0.0 vAcc=0.5 vel=0.0 sAcc=0.5 bear=0.0 bAcc=30.0 {Bundle[{satellites=0, maxCn0=0, meanCn0=0}]}]
+      enabled=true
+      allowed=true
+      identity=1000/android[GnssService]
+      properties=ProviderProperties[powerUsage=High, accuracy=Fine, requires=satellite, supports=[bearing,speed,altitude]]
+      stationary throttled=false (not idle) (not stationary)
+      mStarted=false   (changed +53s314ms ago)
+      mBatchingEnabled=true
+      mBatchingStarted=false
+      mBatchSize=4
+      mFixInterval=0
+      GNSS_KPI_START
+        KPI logging start time: +30s895ms
+        KPI logging end time: +4m8s127ms
+        Number of location reports: 1
+        Percentage location failure: 0.0
+        Number of TTFF reports: 1
+        TTFF mean (sec): 4.299
+        TTFF standard deviation (sec): 0.0
+        Number of position accuracy reports: 1
+        Position accuracy mean (m): 5.0
+        Position accuracy standard deviation (m): 0.0
+        Number of CN0 reports: 196
+        Top 4 Avg CN0 mean (dB-Hz): 30.0
+        Top 4 Avg CN0 standard deviation (dB-Hz): 0.0
+        Total number of sv status messages processed: 1176
+        Total number of L5 sv status messages processed: 0
+        Total number of sv status messages processed, where sv is used in fix: 0
+        Total number of L5 sv status messages processed, where sv is used in fix: 0
+        Number of L5 CN0 reports: 0
+        Used-in-fix constellation types: 
+      GNSS_KPI_END
+      Power Metrics
+        Time on battery (min): 0.0
+        Amount of time (while on battery) Top 4 Avg CN0 > 20.0 dB-Hz (min): 0.0
+        Amount of time (while on battery) Top 4 Avg CN0 <= 20.0 dB-Hz (min): 0.0
+        Energy consumed while on battery (mAh): 0.0
+      Hardware Version: 
+  Historical Aggregate Location Provider Data:
+    passive:
+      10131/com.google.android.gms[fused_location_provider]: min/max interval = passive/passive, total/active/foreground duration = +3m23s212ms/+3m23s202ms/+3m23s207ms, locations = 2
+      1000/android[SensorNotificationService]: min/max interval = passive/passive, total/active/foreground duration = +3m33s88ms/+3m33s88ms/+3m33s88ms, locations = 1
+      10131/com.google.android.gms[network_location_provider]: min/max interval = passive/passive, total/active/foreground duration = +3m11s559ms/+3m11s490ms/+3m11s510ms, locations = 2
+    gps:
+      10131/com.google.android.gms[fused_location_provider]: min/max interval = 0s/0s, total/active/foreground duration = +4s260ms/+4s254ms/+4s256ms, locations = 1
+      10192/io.appium.settings: min/max interval = 5s/5s, total/active/foreground duration = +4s661ms/+4s656ms/+4s660ms, locations = 1
+    network:
+      10124/com.google.android.as: min/max interval = 21600s/21600s, total/active/foreground duration = +3m23s972ms/+3m14s321ms/+3m23s971ms, locations = 0
+      1000/android[GnssService]: min/max interval = passive/passive, total/active/foreground duration = +3m37s160ms/+3m14s352ms/+3m37s159ms, locations = 0
+  GNSS Manager:
+    Capabilities: [SCHEDULING TOTAL_POWER SINGLEBAND_TRACKING_POWER MULTIBAND_TRACKING_POWER SINGLEBAND_ACQUISITION_POWER MULTIBAND_ACQUISITION_POWER OTHER_MODES_POWER]
+    GNSS Hardware Model Name: Android Studio Emulator GPS
+    Status Provider:
+      service: registered
+      listeners:
+        10131/com.google.android.gms[network_location_provider]/24BF7900
+        10131/com.google.android.gms[fused_location_provider]/E4B9CBF3
+    Measurements Provider:
+      service: unregistered
+    Navigation Message Provider:
+      service: unregistered
+    Antenna Info Provider:
+      Antenna Infos: null
+      service: unregistered
+  Geofence Manager:
+    service: unregistered
+  Event Log:
+    12-18 00:38:51.792: passive provider [u0] enabled
+    12-18 00:38:53.362: gps provider [u0] enabled
+    12-18 00:38:53.426: network provider +registration 1000/android[GnssService]/02766B40 -> Request[PASSIVE, minUpdateInterval=0, hiddenFromAppOps, WorkSource{1000 android}]
+== log lines about location and Appium Settings
+12-18 00:41:52.506  7570  7969 I appium  : The event has been delayed for 24ms
+12-18 00:41:52.508  7570  7969 I appium  : AppiumResponse: {"sessionId":"f4c035cd-7d26-48da-b077-43f2065b4559","value":null}
+12-18 00:41:52.531  7570  7969 I appium  : channel read: POST /session/f4c035cd-7d26-48da-b077-43f2065b4559/appium/device/press_keycode
+12-18 00:41:52.534  7570  7969 I appium  : PressKeyCode command
+12-18 00:41:53.110  7570  7969 I appium  : AppiumResponse: {"sessionId":"f4c035cd-7d26-48da-b077-43f2065b4559","value":null}
+12-18 00:41:53.589  1088  1088 D SearchTargetUtil: layoutType=extra_tall_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{bitmap_url=data:image/jpeg;base64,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
+12-18 00:41:54.960  7570  7873 I appium  : Screenshot broadcast client opened a connection 127.0.0.1:41232
+12-18 00:41:55.391  7570  7873 I appium  : Screenshot broadcast client opened a connection 127.0.0.1:41232
+12-18 00:41:55.548  7570  7873 W appium  : Client socket connection not writable. Closing... java.net.SocketException: Broken pipe
+12-18 00:41:57.815   520   576 I AppsFilter: interaction: PackageSetting{2618486 io.appium.uiautomator2.server.test/10193} -> PackageSetting{449625f com.google.android.contacts/10153} BLOCKED
+12-18 00:41:57.815   520   576 I AppsFilter: interaction: PackageSetting{523898b io.appium.settings/10192} -> PackageSetting{449625f com.google.android.contacts/10153} BLOCKED
+12-18 00:42:03.699  7570  7873 I appium  : Screenshot broadcast client opened a connection 127.0.0.1:41236
+12-18 00:42:03.934  7570  7873 I appium  : Screenshot broadcast client opened a connection 127.0.0.1:41236
+12-18 00:42:04.039  7570  7873 W appium  : Client socket connection not writable. Closing... java.net.SocketException: Broken pipe
+12-18 00:42:07.324  7570  7969 I appium  : channel read: GET /session/f4c035cd-7d26-48da-b077-43f2065b4559/source
+12-18 00:42:07.328  7570  7969 I appium  : Source command
+12-18 00:42:07.328  7570  7969 I appium  : Waiting up to 10000ms for the device to idle
+12-18 00:42:07.744   520   576 I AppsFilter: interaction: PackageSetting{2618486 io.appium.uiautomator2.server.test/10193} -> PackageSetting{c202f2d com.google.android.contacts/10153} BLOCKED
+12-18 00:42:07.746   520   576 I AppsFilter: interaction: PackageSetting{523898b io.appium.settings/10192} -> PackageSetting{c202f2d com.google.android.contacts/10153} BLOCKED
+12-18 00:42:07.892  7570  7969 I appium  : AppiumResponse: {"sessionId":"f4c035cd-7d26-48da-b077-43f2065b4559","value":"<?xml version='1.0' encoding='UTF-8' standalone='yes' ?>\r\n<hierarchy index=\"0\" class=\"hierarchy\" rotation=\"0\" width=\"1080\" height=\"2209\">\r\n  <android.widget.FrameLayout index=\"0\" package=\"com.android.chrome\" class=\"andro…
+12-18 00:42:11.651  7570  7969 I appium  : channel read: GET /session/f4c035cd-7d26-48da-b077-43f2065b4559/source
+12-18 00:42:11.653  7570  7969 I appium  : Source command
+12-18 00:42:11.654  7570  7969 I appium  : Waiting up to 10000ms for the device to idle
+12-18 00:42:11.769  7570  7969 I appium  : AppiumResponse: {"sessionId":"f4c035cd-7d26-48da-b077-43f2065b4559","value":"<?xml version='1.0' encoding='UTF-8' standalone='yes' ?>\r\n<hierarchy index=\"0\" class=\"hierarchy\" rotation=\"0\" width=\"1080\" height=\"2209\">\r\n  <android.widget.FrameLayout index=\"0\" package=\"com.android.chrome\" class=\"andro…
+12-18 00:42:11.813  7570  7969 I appium  : channel read: POST /session/f4c035cd-7d26-48da-b077-43f2065b4559/actions
+12-18 00:42:11.815  7570  7969 I appium  : W3CActions command
+12-18 00:42:11.869  7570  7969 I appium  : [229362 (success)] Synthesized: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=191.0, y[0]=559.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=229362, downTime=229361, deviceId=0, source=0x1002, displayId=0, eventId=-473517888 }
+12-18 00:42:11.874  7570  7969 I appium  : The event has been delayed for 54ms
+12-18 00:42:11.928  7570  7969 I appium  : [229442 (success)] Synthesized: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=191.0, y[0]=559.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=229442, downTime=229361, deviceId=0, source=0x1002, displayId=0, eventId=-111190645 }
+12-18 00:42:11.928  7570  7969 I appium  : The event has been delayed for 28ms
+12-18 00:42:11.937  7570  7969 I appium  : AppiumResponse: {"sessionId":"f4c035cd-7d26-48da-b077-43f2065b4559","value":null}
+12-18 00:42:11.964  7570  7969 I appium  : channel read: POST /session/f4c035cd-7d26-48da-b077-43f2065b4559/actions
+12-18 00:42:11.966  7570  7969 I appium  : W3CActions command
+12-18 00:42:12.065  7570  7969 I appium  : [229532 (success)] Synthesized: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=540.0, y[0]=1728.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=229532, downTime=229532, deviceId=0, source=0x1002, displayId=0, eventId=-46841052 }
+12-18 00:42:12.066  7570  7969 I appium  : The event has been delayed for 76ms
+12-18 00:42:12.072  7570  7969 I appium  : [229610 (success)] Synthesized: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=540.0, y[0]=1728.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=229610, downTime=229532, deviceId=0, source=0x1002, displayId=0, eventId=-589546497 }
+12-18 00:42:12.083  7570  7969 I appium  : [229616 (success)] Synthesized: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=540.0, y[0]=1610.667, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=229616, downTime=229532, deviceId=0, source=0x1002, displayId=0, eventId=-566039021 }
+12-18 00:42:12.105  7570  7969 I appium  : [229633 (success)] Synthesized: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=540.0, y[0]=1552.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=229633, downTime=229532, deviceId=0, source=0x1002, displayId=0, eventId=-507760000 }
+12-18 00:42:12.111  7570  7969 I appium  : [229652 (success)] Synthesized: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=540.0, y[0]=1493.333, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=229652, downTime=229532, deviceId=0, source=0x1002, displayId=0, eventId=-430039342 }
+12-18 00:42:12.142  7570  7969 I appium  : [229677 (success)] Synthesized: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=540.0, y[0]=1434.667, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=229677, downTime=229532, deviceId=0, source=0x1002, displayId=0, eventId=-525496042 }
+12-18 00:42:12.177  7570  7969 I appium  : [229692 (success)] Synthesized: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=540.0, y[0]=1376.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=229692, downTime=229532, deviceId=0, source=0x1002, displayId=0, eventId=-608564912 }
+12-18 00:42:12.179  7570  7969 I appium  : The event has been delayed for 29ms
+12-18 00:42:12.201  7570  7969 I appium  : [229722 (success)] Synthesized: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=540.0, y[0]=1317.333, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=229722, downTime=229532, deviceId=0, source=0x1002, displayId=0, eventId=-1018964847 }
+12-18 00:42:12.203  7570  7969 I appium  : The event has been delayed for 23ms
+12-18 00:42:12.297  7570  7969 I appium  : [229746 (success)] Synthesized: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=540.0, y[0]=1258.667, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=229746, downTime=229532, deviceId=0, source=0x1002, displayId=0, eventId=-855802409 }
+12-18 00:42:12.297  7570  7969 I appium  : The event has been delayed for 93ms
+12-18 00:42:12.343  7570  7969 I appium  : [229840 (success)] Synthesized: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=540.0, y[0]=1200.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=229840, downTime=229532, deviceId=0, source=0x1002, displayId=0, eventId=-943337158 }
+12-18 00:42:12.358  7570  7969 I appium  : The event has been delayed for 61ms
+12-18 00:42:12.372  7570  7969 I appium  : [229901 (success)] Synthesized: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=540.0, y[0]=1141.333, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=229901, downTime=229532, deviceId=0, source=0x1002, displayId=0, eventId=-1012091895 }
+12-18 00:42:12.407  7570  7969 I appium  : [229915 (success)] Synthesized: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=540.0, y[0]=1082.667, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=229915, downTime=229532, deviceId=0, source=0x1002, displayId=0, eventId=-1016613891 }
+12-18 00:42:12.407  7570  7969 I appium  : The event has been delayed for 35ms
+12-18 00:42:12.438  7570  7969 I appium  : [229950 (success)] Synthesized: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=540.0, y[0]=1024.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=229950, downTime=229532, deviceId=0, source=0x1002, displayId=0, eventId=-491733064 }
+12-18 00:42:12.443  7570  7969 I appium  : The event has been delayed for 31ms
+12-18 00:42:12.457  7570  7969 I appium  : [229986 (success)] Synthesized: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=540.0, y[0]=965.333, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=229986, downTime=229532, deviceId=0, source=0x1002, displayId=0, eventId=-265055828 }
+12-18 00:42:12.495  7570  7969 I appium  : [230000 (success)] Synthesized: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=540.0, y[0]=906.667, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=230000, downTime=229532, deviceId=0, source=0x1002, displayId=0, eventId=-1053657754 }
+12-18 00:42:12.498  7570  7969 I appium  : The event has been delayed for 37ms
+12-18 00:42:12.510  7570  7969 I appium  : [230043 (success)] Synthesized: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=540.0, y[0]=848.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=230043, downTime=229532, deviceId=0, source=0x1002, displayId=0, eventId=-899735054 }
+12-18 00:42:12.543  7570  7969 I appium  : [230053 (success)] Synthesized: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=540.0, y[0]=789.333, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=230053, downTime=229532, deviceId=0, source=0x1002, displayId=0, eventId=-193392714 }
+12-18 00:42:12.545  7570  7969 I appium  : The event has been delayed for 34ms
+12-18 00:42:12.548  7570  7969 I appium  : [230088 (success)] Synthesized: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=540.0, y[0]=730.667, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=230088, downTime=229532, deviceId=0, source=0x1002, displayId=0, eventId=-57657451 }
+12-18 00:42:12.563  7570  7969 I appium  : [230090 (success)] Synthesized: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=540.0, y[0]=672.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=230090, downTime=229532, deviceId=0, source=0x1002, displayId=0, eventId=-120673781 }
+12-18 00:42:12.613  7570  7969 I appium  : [230106 (success)] Synthesized: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=540.0, y[0]=672.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=230106, downTime=229532, deviceId=0, source=0x1002, displayId=0, eventId=-423176263 }
+12-18 00:42:12.618  7570  7969 I appium  : The event has been delayed for 49ms
+12-18 00:42:12.641  7570  7969 I appium  : AppiumResponse: {"sessionId":"f4c035cd-7d26-48da-b077-43f2065b4559","value":null}
+12-18 00:42:13.291  7570  7969 I appium  : channel read: GET /session/f4c035cd-7d26-48da-b077-43f2065b4559/screenshot
+12-18 00:42:13.293  7570  7969 I appium  : CaptureScreenshot command
+12-18 00:42:14.241  7570  7969 I appium  : AppiumResponse: {"sessionId":"f4c035cd-7d26-48da-b077-43f2065b4559","value":"iVBORw0KGgoAAAANSUhEUgAABDgAAAlgCAYAAABtGofVAAAAAXNSR0IArs4c6QAAAARzQklUCAgICHwIZIgAACAASURBVHic7N1pdJV1nuj73w4hkE0iMsoQIAxBUBkES4SqcsBrdVeJNQkO1bfFPt2rqu3uskvr9O3V9+2956xz+6xzT69z11lW2aeqnKprsKuctSZEWxShBAFlEFCGRDAQhEAmQpJ9X6TZRSSQINnAXz+…
+12-18 00:42:18.493  7570  7969 I appium  : channel read: GET /session/f4c035cd-7d26-48da-b077-43f2065b4559/source
+12-18 00:42:18.494  7570  7969 I appium  : Source command
+12-18 00:42:18.494  7570  7969 I appium  : Waiting up to 10000ms for the device to idle
+12-18 00:42:18.966  7570  7969 I appium  : AppiumResponse: {"sessionId":"f4c035cd-7d26-48da-b077-43f2065b4559","value":"<?xml version='1.0' encoding='UTF-8' standalone='yes' ?>\r\n<hierarchy index=\"0\" class=\"hierarchy\" rotation=\"0\" width=\"1080\" height=\"2209\">\r\n  <android.widget.FrameLayout index=\"0\" package=\"com.android.chrome\" class=\"andro…
+12-18 00:42:19.024  7570  7969 I appium  : channel read: POST /session/f4c035cd-7d26-48da-b077-43f2065b4559/actions
+12-18 00:42:19.026  7570  7969 I appium  : W3CActions command
+12-18 00:42:19.084  7570  7969 I appium  : [236573 (success)] Synthesized: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=342.0, y[0]=612.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=236573, downTime=236572, deviceId=0, source=0x1002, displayId=0, eventId=-1015690085 }
+12-18 00:42:19.084  7570  7969 I appium  : The event has been delayed for 54ms
+12-18 00:42:19.180  7570  7969 I appium  : [236653 (success)] Synthesized: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=342.0, y[0]=612.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=236653, downTime=236572, deviceId=0, source=0x1002, displayId=0, eventId=-249548098 }
+12-18 00:42:19.180  7570  7969 I appium  : The event has been delayed for 69ms
+12-18 00:42:19.188  7570  7969 I appium  : AppiumResponse: {"sessionId":"f4c035cd-7d26-48da-b077-43f2065b4559","value":null}
+12-18 00:42:20.289  7570  7969 I appium  : channel read: POST /session/f4c035cd-7d26-48da-b077-43f2065b4559/actions
+12-18 00:42:20.293  7570  7969 I appium  : W3CActions command
+12-18 00:42:20.647  7570  7969 I appium  : [237987 (success)] Synthesized: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_SHIFT_LEFT, scanCode=0, metaState=META_SHIFT_ON|META_SHIFT_LEFT_ON, flags=0x0, repeatCount=0, eventTime=237987000000, downTime=237985000000, deviceId=-1, source=0x0, displayId=-1 }
+12-18 00:42:20.647  7570  7969 I appium  : The event has been delayed for 202ms
+12-18 00:42:21.059  7570  7969 I appium  : [238190 (success)] Synthesized: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_H, scanCode=0, metaState=META_SHIFT_ON|META_SHIFT_LEFT_ON, flags=0x0, repeatCount=0, eventTime=238190000000, downTime=237985000000, deviceId=-1, source=0x0, displayId=-1 }
+12-18 00:42:21.059  7570  7969 I appium  : The event has been delayed for 411ms
+12-18 00:42:21.462  7570  7969 I appium  : [238602 (success)] Synthesized: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_H, scanCode=0, metaState=META_SHIFT_ON|META_SHIFT_LEFT_ON, flags=0x0, repeatCount=0, eventTime=238602000000, downTime=237985000000, deviceId=-1, source=0x0, displayId=-1 }
+12-18 00:42:21.462  7570  7969 I appium  : The event has been delayed for 402ms
+12-18 00:42:21.722  7570  7969 I appium  : [239004 (success)] Synthesized: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_SHIFT_LEFT, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=239004000000, downTime=237985000000, deviceId=-1, source=0x0, displayId=-1 }
+12-18 00:42:21.722  7570  7969 I appium  : The event has been delayed for 261ms
+12-18 00:42:21.905  7570  7969 I appium  : [239265 (success)] Synthesized: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_A, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=239265000000, downTime=237985000000, deviceId=-1, source=0x0, displayId=-1 }
+12-18 00:42:21.907  7570  7969 I appium  : The event has been delayed for 185ms
+12-18 00:42:22.136  7570  7969 I appium  : [239464 (success)] Synthesized: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_A, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=239464000000, downTime=237985000000, deviceId=-1, source=0x0, displayId=-1 }
+12-18 00:42:22.146  7570  7969 I appium  : The event has been delayed for 224ms
+12-18 00:42:22.330  7570  7969 I appium  : [239690 (success)] Synthesized: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_L, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=239690000000, downTime=237985000000, deviceId=-1, source=0x0, displayId=-1 }
+12-18 00:42:22.330  7570  7969 I appium  : The event has been delayed for 183ms
+12-18 00:42:22.357  7570  7969 I appium  : [239873 (success)] Synthesized: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_L, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=239873000000, downTime=237985000000, deviceId=-1, source=0x0, displayId=-1 }
+12-18 00:42:22.357  7570  7969 I appium  : The event has been delayed for 26ms
+12-18 00:42:22.513  7570  7969 I appium  : [239899 (success)] Synthesized: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_L, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=239899000000, downTime=237985000000, deviceId=-1, source=0x0, displayId=-1 }
+12-18 00:42:22.514  7570  7969 I appium  : The event has been delayed for 157ms
+12-18 00:42:22.560  7570  7969 I appium  : [240056 (success)] Synthesized: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_L, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=240056000000, downTime=237985000000, deviceId=-1, source=0x0, displayId=-1 }
+12-18 00:42:22.561  7570  7969 I appium  : The event has been delayed for 47ms
+12-18 00:42:22.834  7570  7969 I appium  : [240104 (success)] Synthesized: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_O, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=240104000000, downTime=237985000000, deviceId=-1, source=0x0, displayId=-1 }
+12-18 00:42:22.834  7570  7969 I appium  : The event has been delayed for 272ms
+12-18 00:42:22.947  7570  7969 I appium  : [240377 (success)] Synthesized: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_O, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=240377000000, downTime=237985000000, deviceId=-1, source=0x0, displayId=-1 }
+12-18 00:42:22.947  7570  7969 I appium  : The event has been delayed for 112ms
+12-18 00:42:23.039  7570  7969 I appium  : [240490 (success)] Synthesized: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_4, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=240490000000, downTime=237985000000, deviceId=-1, source=0x0, displayId=-1 }
+12-18 00:42:23.039  7570  7969 I appium  : The event has been delayed for 92ms
+12-18 00:42:23.127   520   576 I AppsFilter: interaction: PackageSetting{2618486 io.appium.uiautomator2.server.test/10193} -> PackageSetting{43f9075 com.google.android.contacts/10153} BLOCKED
+12-18 00:42:23.127   520   576 I AppsFilter: interaction: PackageSetting{523898b io.appium.settings/10192} -> PackageSetting{43f9075 com.google.android.contacts/10153} BLOCKED
+12-18 00:42:23.147  7570  7969 I appium  : [240582 (success)] Synthesized: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_4, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=240582000000, downTime=237985000000, deviceId=-1, source=0x0, displayId=-1 }
+12-18 00:42:23.147  7570  7969 I appium  : The event has been delayed for 107ms
+12-18 00:42:23.204  7570  7969 I appium  : [240690 (success)] Synthesized: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_2, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=240690000000, downTime=237985000000, deviceId=-1, source=0x0, displayId=-1 }
+12-18 00:42:23.210  7570  7969 I appium  : The event has been delayed for 58ms
+12-18 00:42:23.243  7570  7969 I appium  : [240753 (success)] Synthesized: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_2, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=240753000000, downTime=237985000000, deviceId=-1, source=0x0, displayId=-1 }
+12-18 00:42:23.244  7570  7969 I appium  : The event has been delayed for 33ms
+12-18 00:42:23.258  7570  7969 I appium  : AppiumResponse: {"sessionId":"f4c035cd-7d26-48da-b077-43f2065b4559","value":null}
+12-18 00:42:24.273  7570  7969 I appium  : channel read: GET /session/f4c035cd-7d26-48da-b077-43f2065b4559/source
+12-18 00:42:24.275  7570  7969 I appium  : Source command
+12-18 00:42:24.276  7570  7969 I appium  : Waiting up to 10000ms for the device to idle
+12-18 00:42:25.008  7570  7969 I appium  : AppiumResponse: {"sessionId":"f4c035cd-7d26-48da-b077-43f2065b4559","value":"<?xml version='1.0' encoding='UTF-8' standalone='yes' ?>\r\n<hierarchy index=\"0\" class=\"hierarchy\" rotation=\"0\" width=\"1080\" height=\"2209\">\r\n  <android.widget.FrameLayout index=\"0\" package=\"com.android.chrome\" class=\"andro…
+12-18 00:42:25.057  7570  7969 I appium  : channel read: GET /session/f4c035cd-7d26-48da-b077-43f2065b4559/screenshot
+12-18 00:42:25.058  7570  7969 I appium  : CaptureScreenshot command
+12-18 00:42:25.571  7570  7969 I appium  : AppiumResponse: {"sessionId":"f4c035cd-7d26-48da-b077-43f2065b4559","value":"iVBORw0KGgoAAAANSUhEUgAABDgAAAlgCAYAAABtGofVAAAAAXNSR0IArs4c6QAAAARzQklUCAgICHwIZIgAACAASURBVHic7N15XFNn3jbwKwuBBBBRUGR3AXdBURHcbWsXte3Urcu02GXa6XSmM3Xp8j7vM0/bZ5bWju2078y0tava3VZt3dsqblW0ioACLqhsgmxiSMienPcPypGYAEESQvD6fj79lJOcnHMHMORc+d2…
+12-18 00:42:26.215   520  2142 I AppsFilter: interaction: PackageSetting{2618486 io.appium.uiautomator2.server.test/10193} -> PackageSetting{7cd7f4b com.android.chrome/10149} BLOCKED
+12-18 00:42:26.215   520  2142 I AppsFilter: interaction: PackageSetting{523898b io.appium.settings/10192} -> PackageSetting{7cd7f4b com.android.chrome/10149} BLOCKED
+12-18 00:42:26.647  1088  1088 D SearchTargetUtil: layoutType=extra_tall_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{bitmap_url=data:image/jpeg;base64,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
+12-18 00:42:28.161  7570  7969 I appium  : channel read: DELETE /session/f4c035cd-7d26-48da-b077-43f2065b4559
+12-18 00:42:28.162  7570  7969 I appium  : DeleteSession command
+12-18 00:42:28.163  7570  7969 I appium  : AppiumResponse: {"sessionId":"f4c035cd-7d26-48da-b077-43f2065b4559","value":null}
+12-18 00:42:28.177  7570  7570 I appium  : Stopping ServerInstrumentation
+12-18 00:42:28.177  7570  7570 I appium  : Stopping MJPEG Server
+12-18 00:42:28.179  7570  7871 E appium  : Socket Server failed to open connection.
+12-18 00:42:28.179  7570  7871 E appium  : java.net.SocketException: Socket closed
+12-18 00:42:28.179  7570  7871 E appium  : 	at java.net.PlainSocketImpl.socketAccept(PlainSocketImpl.java:213)
+12-18 00:42:28.179  7570  7871 E appium  : 	at java.net.AbstractPlainSocketImpl.accept(AbstractPlainSocketImpl.java:451)
+12-18 00:42:28.179  7570  7871 E appium  : 	at java.net.ServerSocket.implAccept(ServerSocket.java:569)
+12-18 00:42:28.179  7570  7871 E appium  : 	at java.net.ServerSocket.accept(ServerSocket.java:537)
+12-18 00:42:28.179  7570  7871 E appium  : 	at io.appium.uiautomator2.server.mjpeg.MjpegScreenshotServer.run(MjpegScreenshotServer.java:72)
+12-18 00:42:28.180  7570  7570 I appium  : MJPEG Server stopped
+12-18 00:42:28.184  7570  7570 I appium  : ServerInstrumentation stopped
+12-18 00:42:28.185  7570  7811 I appium  : >>>Entry point finish<<<
+12-18 00:42:28.186  7570  7811 I TestRunner: finished: startServer(io.appium.uiautomator2.server.test.AppiumUiAutomator2Server)
+12-18 00:42:28.249   520  2141 I ActivityManager: Force stopping io.appium.uiautomator2.server appid=10194 user=0: finished inst
+12-18 00:42:28.270   520  2141 I ActivityManager: Killing 7570:io.appium.uiautomator2.server/u0a194 (adj 0): stop io.appium.uiautomator2.server due to finished inst
+12-18 00:42:28.378   520   807 V ActivityManager: Got obituary of 7570:io.appium.uiautomator2.server
+12-18 00:42:28.541   520  1913 I ActivityManager: Force stopping io.appium.uiautomator2.server appid=10194 user=0: from pid 9123
+12-18 00:42:28.542   520  1913 I AppsFilter: interaction: PackageSetting{523898b io.appium.settings/10192} -> PackageSetting{d544d3 io.appium.uiautomator2.server/10194} BLOCKED
+12-18 00:42:28.544   520  2141 I ActivityManager: Force stopping io.appium.uiautomator2.server.test appid=10193 user=0: from pid 9122
+12-18 00:42:28.546   520  2141 I AppsFilter: interaction: PackageSetting{523898b io.appium.settings/10192} -> PackageSetting{2618486 io.appium.uiautomator2.server.test/10193} BLOCKED
+12-18 00:42:28.574  1039  1039 D CarrierSvcBindHelper: onHandleForceStop: [io.appium.uiautomator2.server]
+12-18 00:42:28.578  1039  1039 D CarrierSvcBindHelper: onHandleForceStop: [io.appium.uiautomator2.server.test]

@@ -1,0 +1,47 @@
+KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"
+crw-rw-rw- 1 root kvm 10, 232 Dec 18 00:37 /dev/kvm
+free disk before: /dev/root       145G   60G   85G  42% /
+free disk after:  /dev/root       145G   41G  104G  28% /
+yes: standard output: Broken pipe
+Loading package information...                                                  
+Loading local repository...                                                     
+
+
+Loading local repository...                                                     [=========                              ] 25% Loading local repository...       [=========                              ] 25% Fetch remote repository...        [=======================================] 100% Fetch remote repository...       
+Auto-selecting single ABI x86_64
+virtual phones the emulator can see: devicelab 
+hw.ramSize=1536M
+image.sysdir.1=system-images/android-34/google_apis/x86_64/
+disk.dataPartition.size=2G
+/dev/root       145G   46G   99G  32% /
+Fetched 14.6 MB in 1s (10.3 MB/s)
+Reading package lists...
+  libasyncns0 libflac12t64 libmp3lame0 libmpg123-0t64 libopus0 libsndfile1
+  libvorbisenc2
+  opus-tools pulseaudio
+The following NEW packages will be installed:
+  libasyncns0 libflac12t64 libmp3lame0 libmpg123-0t64 libopus0 libpulse0
+  libsndfile1 libvorbisenc2
+0 upgraded, 8 newly installed, 0 to remove and 206 not upgraded.
+Setting up libmpg123-0t64:amd64 (1.32.5-1ubuntu1.1) ...
+Setting up libopus0:amd64 (1.4-1build1) ...
+Setting up libasyncns0:amd64 (0.8-6build4) ...
+Setting up libflac12t64:amd64 (1.4.3+ds-2.1ubuntu2) ...
+Setting up libmp3lame0:amd64 (3.100-6build1) ...
+Setting up libvorbisenc2:amd64 (1.3.7-1build3) ...
+Setting up libsndfile1:amd64 (1.2.2-1ubuntu5.24.04.3) ...
+Setting up libpulse0:amd64 (1:16.1+dfsg1-2ubuntu10.1) ...
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Version: 1:16.1+dfsg1-2ubuntu10.1
+libraries the emulator cannot find:
+none
+Android emulator version 37.3.10.0 (build_id 16970787) (CL:N/A)
+Copyright (C) 2006-2024 The Android Open Source Project and many others.
+This program is a derivative of the QEMU CPU emulator (www.qemu.org).
+starting the emulator with -gpu swiftshader_indirect at 00:38:20
+booted: yes at 00:39:01
+8765
+Android 14 (API 34), device model sdk_gphone64_x86_64, Chrome versionName=113.0.5672.136
+package:com.google.android.overlay.googlewebview
+package:com.google.android.webview
+package:com.android.chrome
