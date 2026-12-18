@@ -1,0 +1,20 @@
+[
+ {
+  "event": "register",
+  "user": "lab-vivo",
+  "ua": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36"
+ },
+ {
+  "event": "login",
+  "user": "lab-vivo"
+ },
+ {
+  "event": "settings",
+  "user": "lab-vivo",
+  "display": "Display vivo"
+ },
+ {
+  "event": "logout",
+  "user": "lab-vivo"
+ }
+]
