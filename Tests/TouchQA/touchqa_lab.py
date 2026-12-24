@@ -14,6 +14,7 @@ comparison (Tests/TouchQA/compare.py) or tunes any parameter toward human statis
 import hashlib
 import json
 import math
+import os
 import random
 import statistics
 import time
@@ -63,6 +64,7 @@ def plan(seed, profile_id, human_swipes):
     order = SHUFFLED[:]
     rnd.shuffle(order)
     order.append("flingstudy")   # fixed place: a measurement of many flings, not part of the shuffled tasks
+    order += ["dragdrop", "interrupt", "longscroll", "soak", "offline"]   # fixed places, after the tasks that existed before them
     order.append("rotate")   # last: the page reflows when the screen turns
     cfg = DEVICE_CONFIG.get(profile_id, {"font_scale": 1.0, "long_press_timeout": 500})
     P = {"seed": seed, "order": order, "config": cfg}
@@ -134,6 +136,25 @@ def plan(seed, profile_id, human_swipes):
         st.append({"kind": "fling", "dist": round(rnd.uniform(.3, .45), 3), "ms": rnd.randint(60, 140), "dir": 1 if k % 2 == 0 else -1,
                    "source": "os-input/adb" if (k // 2) % 2 == 0 else "os-input/driver"})
     P["flingstudy"] = {"gestures": st, "wait_s": 2.6}
+    # The tasks below are drawn after everything above, so the earlier tasks' plans stay exactly as they were.
+    src = ["os-input/driver", "os-input/adb"]
+    drags = []
+    for k in range(6):
+        a = (round(rnd.uniform(.2, .8), 3), round(rnd.uniform(.25, .45), 3))
+        b = (round(rnd.uniform(.2, .8), 3), round(rnd.uniform(.65, .85), 3))
+        if k % 2:
+            a, b = b, a
+        drags.append({"from": a, "to": b, "grab": [rnd.randint(-18, 18), rnd.randint(-18, 18)], "ms": rnd.randint(450, 900),
+                      "bend": round(rnd.uniform(-.2, .2), 3), "source": src[(k // 2) % 2] if k < 4 else src[k % 2]})
+    P["dragdrop"] = {"drags": drags}
+    kinds = ["remove", "shift", "cover", "busy"]
+    rnd.shuffle(kinds)
+    P["interrupt"] = {"items": [{"kind": kd, "hold_ms": rnd.randint(900, 1200), "source": src[k % 2]} for k, kd in enumerate(kinds)]}
+    P["longscroll"] = {"max_flings": 40, "dist": .45, "ms": 90, "source": "os-input/driver"}
+    soak_s = int(os.environ.get("TOUCHQA_SOAK_S", "90"))
+    P["soak"] = {"seconds": soak_s, "targets": [[.25, .3, 48], [.75, .3, 48], [.25, .7, 48], [.75, .7, 48]],
+                 "taps": [{"target": rnd.randrange(4), "dx": rnd.randint(-10, 10), "dy": rnd.randint(-10, 10), "source": src[k % 2]} for k in range(soak_s * 2)]}
+    P["offline"] = {}
     P["hash"] = hashlib.sha256(json.dumps({k: v for k, v in P.items() if k != "seed"}, sort_keys=True, default=str).encode()).hexdigest()[:16]
     return P
 
@@ -301,6 +322,72 @@ class TouchQA:
 
     t_flingstudy = t_fling
 
+    def t_dragdrop(self, p, lay):
+        vw, vh = lay["vw"], lay["vh"]
+        for dg in p["drags"]:
+            gx, gy = dg["grab"]
+            x0, y0 = dg["from"][0] * vw + gx, dg["from"][1] * vh + gy
+            x1, y1 = dg["to"][0] * vw + gx, dg["to"][1] * vh + gy
+            n = max(8, dg["ms"] // 12)
+            path = []
+            for k in range(n + 1):
+                u = k / n
+                e = u * u * (3 - 2 * u)                       # ease in and out along the way
+                side = math.sin(math.pi * u) * dg["bend"]     # a slight bow; start and end points are exact
+                path.append((dg["ms"] * u, min(vw - 8, max(8, x0 + (x1 - x0) * e - (y1 - y0) * side)), y0 + (y1 - y0) * e + (x1 - x0) * side))
+            path += [(dg["ms"] + 60, x1, y1), (dg["ms"] + 120, x1, y1)]   # rest on the spot before lifting
+            self.stroke(path, dg["source"], "drag and drop")
+            time.sleep(1.2)
+
+    def t_interrupt(self, p, lay):
+        bx, by, bw, bh = lay["rects"]["box"]
+        nx, ny, nw, nh = lay["rects"]["next"]
+        for it in p["items"]:
+            self.tap(bx + bw / 2, by + bh / 2, it["source"], hold_ms=it["hold_ms"])
+            time.sleep(1.0)
+            self.tap(nx + nw / 2, ny + nh / 2, "os-input/adb")
+            time.sleep(.8)
+
+    def t_longscroll(self, p, lay):
+        x, y, w, h = lay["rects"]["list"]
+        d = p["dist"] * h
+        self.longscroll_log = []
+        for k in range(1, p["max_flings"] + 1):
+            n = max(2, int(p["ms"] / 8))
+            self.stroke([(p["ms"] * q / n, x + w / 2, y + h * .8 - d * q / n) for q in range(n + 1)], p["source"], "long scroll fling %d" % k)
+            pos = self.wait_event("pos", lambda e, k=k: (e.get("data") or {}).get("n") == self.cur_n and (e.get("data") or {}).get("k") >= k, 8)
+            self.longscroll_log.append({"fling": k, "page_reported": (pos or {}).get("data")})
+            if pos and pos["data"]["top"] >= pos["data"]["max"] - 1:
+                break
+
+    def t_soak(self, p, lay):
+        rects, t_end, k = lay["rects"], time.time() + p["seconds"], 0
+        self.soak_sent = []
+        while time.time() < t_end and k < len(p["taps"]):
+            tp = p["taps"][k]
+            x, y, w, h = rects["t%d" % tp["target"]]
+            self.tap(x + w / 2 + tp["dx"], y + h / 2 + tp["dy"], tp["source"])
+            self.soak_sent.append(k)
+            k += 1
+            time.sleep(.55)
+
+    def t_offline(self, p, lay):
+        x, y, w, h = lay["rects"]["btn"]
+        tap = lambda: (self.tap(x + w / 2, y + h / 2, "os-input/adb"), time.sleep(1.5))
+        steps = []
+        tap()
+        steps.append({"did": "airplane mode on", "out": self.d.sh("cmd connectivity airplane-mode enable")[1].strip()[:80]})
+        seen = self.wait_event("net", lambda e: (e.get("data") or {}).get("n") == self.cur_n and (e.get("data") or {}).get("online") is False, 12)
+        steps.append({"lab_saw_offline_report": bool(seen)})
+        time.sleep(2)
+        tap()
+        steps.append({"did": "airplane mode off", "out": self.d.sh("cmd connectivity airplane-mode disable")[1].strip()[:80]})
+        back = self.wait_event("net", lambda e: (e.get("data") or {}).get("n") == self.cur_n and (e.get("data") or {}).get("online") is True, 45)
+        steps.append({"lab_saw_online_report": bool(back)})
+        time.sleep(3)
+        tap()
+        self.offline_steps = steps
+
     def t_hswipe(self, p, lay):
         x, y, w, h = lay["rects"]["strip"]
         for s in p["swipes"]:
@@ -452,9 +539,12 @@ class TouchQA:
                     n, lay = self.cmd(task, self.P[task])
                     layouts[task] = lay["rects"]
                     self.t_typing(self.P[task], lay, n)
+                    self.cmd("idle")   # the box gives up focus before the keyboard is switched back on
             else:
                 n, lay = self.cmd(task, self.P[task] if task != "pad" else {})
+                self.cur_n = n
                 layouts[task] = lay["rects"]
+                layouts.setdefault("_page_state", {})[task] = {"focus": lay.get("focus"), "visible_h": lay.get("visible_h"), "vh": lay.get("vh")}
                 getattr(self, "t_" + task)(self.P[task], lay)
             time.sleep(1)
             timings[task] = round(time.time() - t0, 1)
@@ -464,7 +554,8 @@ class TouchQA:
         self.d.sh("settings put system font_scale 1.0; settings put secure long_press_timeout 400; settings put system user_rotation 0")
         self.d.sh("input keyevent 3")
         return {"seed": self.seed, "plan_hash": self.P["hash"], "order": self.P["order"], "config": conf, "calib": self.m,
-                "sent": self.log, "results": results, "layouts": layouts, "typing_attempts": getattr(self, "typing_attempts", []), "pad_sent": getattr(self, "pad_sent", []), "task_seconds": timings,
+                "sent": self.log, "results": results, "layouts": layouts, "typing_attempts": getattr(self, "typing_attempts", []), "longscroll_log": getattr(self, "longscroll_log", []),
+                "soak_sent": getattr(self, "soak_sent", []), "offline_steps": getattr(self, "offline_steps", []), "pad_sent": getattr(self, "pad_sent", []), "task_seconds": timings,
                 "saved": bool(saved), "plan": {k: v for k, v in self.P.items() if k not in ("pad",)},
                 "pad_plan": [{k: v for k, v in it.items() if k != "human"} | ({"from_session": it["human"]["session"]} if "human" in it else {})
                              for it in self.P["pad"]["paths"]]}
@@ -527,10 +618,11 @@ def pair_taps(aims, seen, tol=6.0):
     return res
 
 
-def tap_pairs(out):
-    """[(planned tap, the touch the page saw or None)] for the targets task, plus the touches that match no planned tap."""
-    sent, gs = out["plan"]["targets"]["taps"], out["results"]["targets"]["gestures"]
-    lay = out.get("layouts", {}).get("targets") or {}
+def tap_pairs(out, task="targets", sent=None):
+    """[(planned tap, its aim, the touch the page saw or None)] for a tap task, plus the touches that match no planned tap."""
+    sent = out["plan"][task]["taps"] if sent is None else sent
+    gs = out["results"][task]["gestures"]
+    lay = out.get("layouts", {}).get(task) or {}
     aims = []
     for tp in sent:
         x, y, w, h = lay.get("t%d" % tp["target"], [0, 0, 0, 0])
@@ -598,6 +690,104 @@ def fling_study(out, r, gl):
              "driver_flings_not_written_as_specified": sum(1 for x in rows if (x.get("writer") or {}).get("gap_excess_max_ms", 0) >= 15),
              "flings": rows,
              "rule": "PASS when every fling moves the list more than 1.5 times the finger's distance. The touch fields are measurements, not graded."})
+
+
+def extra_checks(out):
+    """Drag and drop, interrupted touches, long-distance scrolling, a longer session, and going offline. Rules fixed before the first run."""
+    R, P, checks = out["results"], out["plan"], []
+    # drag and drop
+    r = R.get("dragdrop")
+    if r:
+        rows = []
+        for k, dg in enumerate(P["dragdrop"]["drags"]):
+            d = r.get("drops", [])[k] if k < len(r.get("drops", [])) else None
+            err = round(math.hypot(d["centre"][0] - d["zone"][0], d["centre"][1] - d["zone"][1]), 2) if d else None
+            rows.append({"source": dg["source"], "ms": dg["ms"], "dropped": bool(d), "inside_zone": bool(d and d["inside"]), "centre_error_css_px": err,
+                         "ended_by": d and d["ended_by"], "moves_seen": d and d["moves"], "ok": bool(d and d["inside"] and err <= 3 and d["ended_by"] == "pointerup")})
+        good = sum(x["ok"] for x in rows)
+        checks.append(("Drag and drop: a box dragged to a drop zone ends within 3 CSS px of where the lab aimed (6 drags, both input sources)",
+                       "PASS" if good == len(rows) and len(r.get("drops", [])) == len(rows) else ("PARTIAL" if good else "FAIL"),
+                       {"drags": rows, "drops_the_page_recorded": len(r.get("drops", [])), "rule": "every drag dropped inside the zone, centre within 3 CSS px, ended by a normal release"}))
+    else:
+        checks.append(("Drag and drop", "FAIL", "the page sent no result for the drag-and-drop task"))
+    # interrupted touches
+    r = R.get("interrupt")
+    if r:
+        rows, its, nc = [], r.get("interrupts", []), r.get("nextClicks", [])
+        for k, it in enumerate(P["interrupt"]["items"]):
+            d = its[k] if k < len(its) and its[k]["kind"] == it["kind"] else None
+            slack = 650 if it["kind"] == "busy" else 250
+            ok = bool(d and d["released_by"] in ("pointerup", "pointercancel") and d["touches_still_down"] == 0 and d["changed_at"] is not None
+                      and abs(d["held_ms"] - it["hold_ms"]) <= slack and any(c["after"] == k + 1 for c in nc))
+            rows.append({"what_changed_under_the_finger": {"remove": "the touched element disappeared", "shift": "the touched element moved 140 px",
+                                                             "cover": "a layer opened over the page", "busy": "the page was busy for 0.3 s"}[it["kind"]],
+                         "source": it["source"], "held_ms_sent": it["hold_ms"], "held_ms_seen": d and d["held_ms"], "released_by": d and d["released_by"],
+                         "touches_still_down_after": d and d["touches_still_down"], "next_tap_worked": any(c["after"] == k + 1 for c in nc), "ok": ok})
+        good = sum(x["ok"] for x in rows)
+        checks.append(("Interrupted touches: when the page changes under a held finger, the release still arrives, nothing stays stuck, and the next tap works",
+                       "PASS" if good == len(rows) and len(nc) == len(rows) else ("PARTIAL" if good else "FAIL"),
+                       {"holds": rows, "next_taps_registered": len(nc), "rule": "release seen, hold length within 250 ms of what was sent (650 ms when the page was made busy), no touch left down, next tap registers once"}))
+    else:
+        checks.append(("Interrupted touches", "FAIL", "the page sent no result for the interrupted-touch task"))
+    # long-distance scrolling
+    r = R.get("longscroll")
+    if r:
+        stops, mx = r.get("stops", []), r.get("scrollMax") or 0
+        finger = P["longscroll"]["dist"] * ((out.get("layouts", {}).get("longscroll") or {}).get("list") or [0, 0, 0, 0])[3]
+        tops = [0] + [st["top"] for st in stops]
+        steps = [round(b - a, 1) for a, b in zip(tops, tops[1:])]
+        reached = bool(stops) and stops[-1]["top"] >= mx - 1
+        weak = [k + 1 for k, d in enumerate(steps[:-1]) if finger and d <= 1.5 * finger]
+        back = [k + 1 for k, d in enumerate(steps) if d < 0]
+        checks.append(("Long-distance scrolling: fling after fling carries a 300-row list (about 24,000 CSS px) to its very end",
+                       "PASS" if reached and not weak and not back else ("PARTIAL" if reached else "FAIL"),
+                       {"reached_the_end": reached, "flings_used": len(stops), "flings_allowed": P["longscroll"]["max_flings"], "list_length_css_px": mx,
+                        "finger_css_px_per_fling": round(finger, 1), "moved_per_fling_css_px": steps, "seconds": round(stops[-1]["t"] / 1000, 1) if stops else None,
+                        "flings_without_momentum": weak, "flings_that_went_backwards": back,
+                        "rule": "PASS: the end is reached within 40 flings, every fling but the last moves more than 1.5 times the finger, none goes backwards"}))
+    else:
+        checks.append(("Long-distance scrolling", "FAIL", "the page sent no result for the long-scroll task"))
+    # a longer session of repeated taps
+    r = R.get("soak")
+    if r:
+        sent = P["soak"]["taps"][:len(out.get("soak_sent") or [])]
+        pairs, extra = tap_pairs(out, "soak", sent)
+        lat = r.get("latency", [])
+        thirds = []
+        for q in range(3):
+            part = pairs[len(pairs) * q // 3: len(pairs) * (q + 1) // 3]
+            errs = [math.hypot(g["pts"][0][1] - aim[0], g["pts"][0][2] - aim[1]) for tp, aim, g in part if g]
+            la = sorted(lat[len(lat) * q // 3: len(lat) * (q + 1) // 3])
+            thirds.append({"taps_sent": len(part), "taps_seen": len(errs), "on_target": sum(1 for tp, aim, g in part if g and g.get("on") == "t%d" % tp["target"]),
+                           "coordinate_error_mean_css_px": round(statistics.mean(errs), 2) if errs else None, "coordinate_error_max_css_px": round(max(errs), 2) if errs else None,
+                           "input_to_frame_p50_ms": la[len(la) // 2] if la else None, "input_to_frame_p95_ms": la[int(len(la) * .95)] if la else None})
+        ok = bool(pairs) and not extra and all(t["taps_seen"] == t["taps_sent"] == t["on_target"] and (t["coordinate_error_max_css_px"] or 99) <= 2 for t in thirds)
+        seen = sum(t["taps_seen"] for t in thirds)
+        checks.append(("Longer session: repeated taps for %d s stay registered and accurate from the first third of the session to the last" % P["soak"]["seconds"],
+                       "PASS" if ok else ("PARTIAL" if seen >= len(pairs) * .9 and pairs else "FAIL"),
+                       {"seconds_planned": P["soak"]["seconds"], "seconds_taken": round(r.get("duration", 0) / 1000, 1), "taps_sent": len(pairs), "taps_seen": seen,
+                        "touches_matching_no_planned_tap": len(extra), "by_third_of_the_session": thirds,
+                        "rule": "PASS: every tap seen and on its target, coordinate error at most 2 CSS px in each third. Latency is reported, not graded.",
+                        "note": "the length is set by TOUCHQA_SOAK_S; a longer soak (hours) needs its own run"}))
+    else:
+        checks.append(("Longer session", "FAIL", "the page sent no result for the longer-session task"))
+    # going offline and back
+    r = R.get("offline")
+    if r:
+        net = r.get("net", [])
+        went = any(x["online"] is False for x in net)
+        came = went and net[-1]["online"] is True
+        ev = {"what_the_browser_reported": net, "taps_counted": r.get("count"), "requests_to_the_test_site": r.get("fetches"), "lab_steps": out.get("offline_steps"),
+              "note": "the test site is on the phone's own loopback address, so it can stay reachable while the phone is offline"}
+        if not went:
+            checks.append(("Going offline and back (airplane mode) while the page is in use", "NOT TESTED",
+                           ev | {"reason": "the browser never reported being offline, so there was no interruption to test"}))
+        else:
+            checks.append(("Going offline and back (airplane mode) while the page is in use: taps keep working and the page sees the connection return",
+                           "PASS" if came and r.get("count") == 3 else "PARTIAL", ev | {"rule": "PASS: offline then online reported, and all 3 taps (before, during, after) counted"}))
+    else:
+        checks.append(("Going offline and back", "FAIL", "the page sent no result for the offline task (it may not have come back online)"))
+    return checks
 
 
 def judge(out):
@@ -798,8 +988,10 @@ def judge(out):
 
     # smoothness and input latency over the whole run
     # the same tasks as before the fling study existed; the study reports its own frame times
-    frames = [f for t, x in R.items() if t != "flingstudy" for f in x.get("frames", [])]
-    lat = [f for x in R.values() for f in x.get("latency", [])]
+    # the same tasks as before the later additions, so these two checks keep measuring what they always measured
+    later = ("dragdrop", "interrupt", "longscroll", "soak", "offline", "idle")
+    frames = [f for t, x in R.items() if t != "flingstudy" and t not in later for f in x.get("frames", [])]
+    lat = [f for t, x in R.items() if t not in later for f in x.get("latency", [])]
     if frames:
         p95 = pctl(frames, .95)
         checks.append(("Smoothness: frame intervals while the lab was touching (emulator, software graphics)",
@@ -810,6 +1002,7 @@ def judge(out):
         checks.append(("Input-to-frame latency: touch event to the next drawn frame",
                        "PASS" if pctl(lat, .95) <= 100 else "PARTIAL",
                        {"touches": len(lat), "p50_ms": pctl(lat, .5), "p95_ms": pctl(lat, .95), "max_ms": max(lat), "rule": "PASS: 95% within 100 ms"}))
+    checks += extra_checks(out)
     # sources: every gesture the page recorded is a trusted touch, and none is called human
     allg = [g for x in R.values() for g in x.get("gestures", [])]
     checks.append(("Input sources: every gesture is labelled with how the lab sent it; the page saw each as a trusted touch",

@@ -32,6 +32,15 @@ h2{margin:0;padding:12px 16px 4px;font-size:20px}
 #pad{background:repeating-linear-gradient(0deg,#eef3f6 0 39px,#dde6eb 39px 40px)}
 #rot{font:700 56px system-ui;padding:16px}
 #pinch{touch-action:none}
+#dragdrop,#interrupt{touch-action:none}
+#offline{touch-action:manipulation}
+#dzone{position:absolute;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:16px;border:3px dashed #3557d4}
+#dbox{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:14px;background:#e0245e}
+#dbox.in{background:#1b8a5a}
+#ibox{position:absolute;left:50%;top:38%;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:24px;background:#3557d4;color:#fff;display:grid;place-items:center;font-weight:600}
+#inext{position:absolute;left:50%;bottom:8%;width:200px;margin-left:-100px;min-height:64px;font:600 17px system-ui;border:0;border-radius:32px;background:#10232c;color:#fff}
+#icover{position:absolute;inset:0;background:rgba(16,35,44,.6);display:none;place-items:center;color:#fff;font-weight:600}
+#obtn{margin:16px;min-height:64px;padding:0 28px;font:600 17px system-ui;border:0;border-radius:32px;background:#3557d4;color:#fff}
 #pbox{position:absolute;left:50%;top:55%;width:140px;height:140px;margin:-70px 0 0 -70px;border-radius:20px;background:#2f7d5b;color:#fff;display:grid;place-items:center;font-weight:600}
 </style>
 </head>
@@ -45,6 +54,9 @@ h2{margin:0;padding:12px 16px 4px;font-size:20px}
 <div id="nav" class="v"><h2 id="navTitle">List</h2><button id="navGo">Open next level</button></div>
 <div id="pad" class="v"></div>
 <div id="pinch" class="v"><h2>Pinch and rotate</h2><div id="pbox">two fingers</div></div>
+<div id="dragdrop" class="v"><h2>Drag and drop</h2><div id="dzone"></div><div id="dbox"></div></div>
+<div id="interrupt" class="v"><h2>Interrupted touches</h2><div id="ibox">hold</div><button id="inext">Next</button><div id="icover">Something opened over the page</div></div>
+<div id="offline" class="v"><h2>Going offline</h2><button id="obtn">Count: 0</button><div class="note" id="ostate"></div></div>
 <div id="rotate" class="v"><h2>Rotate</h2><div id="rot">0</div><button id="plus">+1</button><div class="note" id="orient"></div></div>
 <script>
 'use strict';
@@ -88,6 +100,7 @@ addEventListener('pointermove', e => {
   // Chrome hands over one pointermove per frame; the samples in between are in getCoalescedEvents()
   const all = e.getCoalescedEvents ? e.getCoalescedEvents() : [];
   for (const c of (all.length ? all : [e])) g.pts.push([r1(c.timeStamp - g.t0), r1(c.clientX), r1(c.clientY)]);
+  if (cur && cur.onMove) cur.onMove(e);
 }, true);
 function up(e) {
   const g = live.get(e.pointerId); if (!g) return;
@@ -184,6 +197,80 @@ T.pinch = () => {
   };
   return () => ({area: rect(area)});
 };
+// after typing: the text box gives up focus before the on-screen keyboard is switched back on, so no keyboard opens over the next task
+T.idle = () => { $('box').blur(); return () => ({}); };
+// drag and drop: a box follows the finger; where its centre ends, and whether that is inside the drop zone, is recorded
+T.dragdrop = p => {
+  const box = $('dbox'), zone = $('dzone'); cur.drops = [];
+  let grab = null;
+  const place = () => { const d = p.drags[cur.drops.length]; if (!d) return;
+    box.classList.remove('in'); box.style.left = d.from[0] * innerWidth + 'px'; box.style.top = d.from[1] * innerHeight + 'px';
+    zone.style.left = d.to[0] * innerWidth + 'px'; zone.style.top = d.to[1] * innerHeight + 'px'; };
+  place();
+  box.onpointerdown = e => { grab = {id: e.pointerId, dx: e.clientX - parseFloat(box.style.left), dy: e.clientY - parseFloat(box.style.top), moves: 0}; };
+  cur.onMove = e => { if (!grab || e.pointerId !== grab.id) return; grab.moves++; box.style.left = (e.clientX - grab.dx) + 'px'; box.style.top = (e.clientY - grab.dy) + 'px'; };
+  cur.onUp = (g, e) => {
+    if (!grab || g.id !== grab.id) return;
+    if (e.type === 'pointerup') { box.style.left = (e.clientX - grab.dx) + 'px'; box.style.top = (e.clientY - grab.dy) + 'px'; }
+    const c = [parseFloat(box.style.left), parseFloat(box.style.top)], z = [parseFloat(zone.style.left), parseFloat(zone.style.top)];
+    const inside = Math.abs(c[0] - z[0]) <= 48 && Math.abs(c[1] - z[1]) <= 48;
+    box.classList.toggle('in', inside);
+    cur.drops.push({centre: [r1(c[0]), r1(c[1])], zone: [r1(z[0]), r1(z[1])], inside, ended_by: e.type, moves: grab.moves, t: r1(now() - cur.t0)});
+    grab = null; setTimeout(place, 350);
+  };
+  return () => ({box: rect(box), zone: rect(zone)});
+};
+// interrupted touches: while a finger is down, the page changes under it. The release must still arrive, no touch may stay
+// "stuck", and the next tap must work.
+T.interrupt = p => {
+  const box = $('ibox'), next = $('inext'), cover = $('icover'); cur.interrupts = []; cur.nextClicks = [];
+  let item = null;
+  const reset = () => { box.style.display = ''; box.style.transform = ''; cover.style.display = 'none'; };
+  reset();
+  box.onpointerdown = e => {
+    const kind = (p.items[cur.interrupts.length] || {}).kind; if (!kind) return;
+    item = {kind, id: e.pointerId, did: null};
+    setTimeout(() => { if (!item) return;
+      if (kind === 'remove') box.style.display = 'none';
+      else if (kind === 'shift') box.style.transform = 'translateY(140px)';
+      else if (kind === 'cover') cover.style.display = 'grid';
+      else if (kind === 'busy') { const t = now(); while (now() - t < 300) {} }   // the page is busy for 0.3 s, as during loading
+      item.did = r1(now() - cur.t0);
+    }, 400);
+  };
+  cur.onUp = (g, e) => {
+    if (!item || g.id !== item.id) return;
+    cur.interrupts.push({kind: item.kind, changed_at: item.did, released_by: e.type, held_ms: g.dur, touches_still_down: live.size, t: r1(now() - cur.t0)});
+    item = null; setTimeout(() => { cover.style.display = 'none'; }, 150);
+  };
+  next.onclick = () => { cur.nextClicks.push({after: cur.interrupts.length, t: r1(now() - cur.t0)}); reset(); };
+  return () => ({box: rect(box), next: rect(next)});
+};
+// long-distance scrolling: fling after fling until the list's end; each time the list comes to rest the lab is told where it is
+T.longscroll = p => {
+  const f = T.fling(p); const l = $('list'); cur.stops = [];
+  cur.scrollMax = l.scrollHeight - l.clientHeight;
+  let lastTop = 0, lastChange = 0, waiting = false, starts = 0;
+  l.addEventListener('touchend', () => { if (cur && cur.stops) { waiting = true; starts++; } }, {passive: true});
+  const base = cur.onFrame;
+  cur.onFrame = ts => { base(ts);
+    if (l.scrollTop !== lastTop) { lastTop = l.scrollTop; lastChange = ts; }
+    else if (waiting && ts - lastChange > 300) { waiting = false; const st = {k: starts, top: r1(l.scrollTop), max: cur.scrollMax, t: r1(ts - cur.t0)}; cur.stops.push(st); tell('pos', Object.assign({n: cur.n}, st)); }
+  };
+  return f;
+};
+T.soak = p => T.targets(p);
+// going offline and back: the page notes what the browser says about the connection, and keeps counting taps throughout
+T.offline = () => {
+  cur.count = 0; cur.net = [{online: navigator.onLine, t: 0}]; cur.fetches = [];
+  $('obtn').textContent = 'Count: 0';
+  const note = () => { cur.net.push({online: navigator.onLine, t: r1(now() - cur.t0)}); $('ostate').textContent = navigator.onLine ? 'online' : 'offline'; tell('net', {n: cur.n, online: navigator.onLine}); };
+  ononline = note; onoffline = note;
+  $('obtn').onclick = () => { cur.count++; $('obtn').textContent = 'Count: ' + cur.count;
+    const c = cur, k = cur.count, t = now();
+    fetch('/health', {cache: 'no-store'}).then(r => c.fetches.push({tap: k, online: navigator.onLine, status: r.status, ms: r1(now() - t)}), e => c.fetches.push({tap: k, online: navigator.onLine, error: String(e).slice(0, 80)})); };
+  return () => ({btn: rect($('obtn'))});
+};
 T.rotate = () => {
   cur.count = 0; $('rot').textContent = '0'; cur.orient = [];
   $('plus').onclick = () => { cur.count++; $('rot').textContent = cur.count; };
@@ -195,9 +282,9 @@ T.rotate = () => {
 function finish() {
   if (!cur) return;
   const c = cur; cur = null;
-  onresize = null; onhashchange = null;
+  onresize = null; onhashchange = null; ononline = null; onoffline = null;
   const out = {n: c.n, task: c.task, t0: r1(c.t0), params: c.params, gestures: c.gestures, frames: c.frames, latency: c.latency, duration: r1(now() - c.t0)};
-  for (const k of ['clicks', 'scroll', 'pages', 'keys', 'keydowns', 'views', 'orient', 'count', 'pinches', 'frameTimes', 'touches', 'scrollMax']) if (c[k] !== undefined) out[k] = c[k];
+  for (const k of ['clicks', 'scroll', 'pages', 'keys', 'keydowns', 'views', 'orient', 'count', 'pinches', 'frameTimes', 'touches', 'scrollMax', 'drops', 'interrupts', 'nextClicks', 'stops', 'net', 'fetches']) if (c[k] !== undefined) out[k] = c[k];
   if (c.task === 'typing') out.value = $('box').value;
   S.results.push(out);
   return tell('result', out);
@@ -208,11 +295,12 @@ async function run(cmd) {
     await fetch('/touchqa/save?d=' + encodeURIComponent(DEV), {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify(S)}).catch(() => {});
     tell('saved', {results: S.results.length}); return;
   }
-  document.querySelectorAll('.v').forEach(v => v.classList.toggle('on', v.id === (cmd.task === 'flingstudy' ? 'fling' : cmd.task)));
+  document.querySelectorAll('.v').forEach(v => v.classList.toggle('on', v.id === ({flingstudy: 'fling', longscroll: 'fling', soak: 'targets', idle: 'start'}[cmd.task] || cmd.task)));
   cur = {n: cmd.n, task: cmd.task, params: cmd.params || {}, t0: now(), gestures: [], frames: [], latency: []};
   const layout = T[cmd.task](cur.params);
   await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
-  tell('layout', {n: cmd.n, task: cmd.task, vw: innerWidth, vh: innerHeight, dpr: devicePixelRatio, rects: layout()});
+  tell('layout', {n: cmd.n, task: cmd.task, vw: innerWidth, vh: innerHeight, dpr: devicePixelRatio, rects: layout(),
+    focus: (document.activeElement || {}).id || null, visible_h: window.visualViewport ? r1(visualViewport.height) : null});
 }
 // ---- the lab sends one command at a time through the test server
 let seen = 0;

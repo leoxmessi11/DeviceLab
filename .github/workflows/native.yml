@@ -139,8 +139,78 @@ jobs:
           [ "$BAD" = 0 ] && echo "All checks passed."
           exit $BAD
 
+  # The touch suite alone on two other Android versions (13 and 15), each with that system's own Chrome.
+  # Not part of the five-phone totals: the app, permission and compatibility steps are written for Android 14.
+  versions:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [33, 35]
+    steps:
+      - name: Get the code
+        run: |
+          git clone --depth 1 --branch "${GITHUB_REF_NAME}" "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" app
+          cd app && git log -1 --format='%H %s' > ../commit.txt
+          mkdir -p "$GITHUB_WORKSPACE/out"
+
+      - name: Google's Android SDK packages (emulator, Android ${{ matrix.api }} system image)
+        run: |
+          set +e
+          exec > out/sdk-setup.txt 2>&1
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android/sdk/ndk /opt/hostedtoolcache/CodeQL /usr/local/.ghcup /usr/local/share/powershell
+          sudo mkdir -p /mnt/avd && sudo chown "$USER" /mnt/avd
+          echo "ANDROID_AVD_HOME=/mnt/avd" >> "$GITHUB_ENV"
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "emulator" "platform-tools" \
+            "system-images;android-${{ matrix.api }};google_apis;x86_64" 2>&1 | tr '\r' '\n' | grep -v '^\[' | tail -8
+          sudo apt-get update 2>&1 | tail -1
+          sudo apt-get install -y --no-install-recommends libpulse0 2>&1 | grep -E "newly installed|Setting up" | head
+          sudo fallocate -l 4G /mnt/lab.swap && sudo chmod 600 /mnt/lab.swap && sudo mkswap /mnt/lab.swap && sudo swapon /mnt/lab.swap
+          true
+
+      - name: Touch QA on Android ${{ matrix.api }}
+        run: |
+          set +e
+          cd app && RESULTS_DIR="$GITHUB_WORKSPACE/out" nohup python3 Tests/Fixture/server.py > "$GITHUB_WORKSPACE/out/fixture.log" 2>&1 &
+          cd "$GITHUB_WORKSPACE"
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:8765/health > /dev/null && break; sleep 1; done
+          export PATH="$ANDROID_HOME/platform-tools:$PATH"
+          adb start-server
+          timeout 2700 python3 app/Tests/NativeLab/native_lab.py --apk none --out out --human-sessions app/Docs/qa/research/human-sessions.json \
+            --only device5 --memory 4096 --cores 3 --touch-only --image "system-images;android-${{ matrix.api }};google_apis;x86_64" \
+            > out/native-lab-console.txt 2>&1
+          echo "$?" > out/native-lab-exit.txt
+          grep -E "LAB \[(FAIL|PARTIAL|NOT TESTED)\]|LAB SUMMARY" out/native-lab-console.txt | cut -c1-400 | tail -40
+          true
+
+      - name: Publish to the ci-results-native-android${{ matrix.api }} branch
+        if: always()
+        run: |
+          set +e
+          cd "$GITHUB_WORKSPACE/out"
+          cp ../commit.txt . || true
+          for f in emulator-*.log; do [ -f "$f" ] && { tail -c 150000 "$f" > "$f.txt"; rm "$f"; }; done
+          rm -f devicelab-test-*.png
+          B="ci-results-native-android${{ matrix.api }}"
+          git init -q -b "$B"
+          git config user.name "qa-bot"; git config user.email "qa-bot@users.noreply.github.com"
+          echo "run ${{ github.run_id }} attempt ${{ github.run_attempt }}" > RUN.txt
+          git add -A && git commit -qm "Touch QA on Android API ${{ matrix.api }} for $(cut -c1-12 commit.txt)"
+          for i in 1 2 3 4; do git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" "$B" && break; sleep $((i * 5)); done
+
+      - name: Verdict for this Android version (red when a check failed or could not run)
+        if: always()
+        run: |
+          [ "$(cat "$GITHUB_WORKSPACE/out/native-lab-exit.txt" 2>/dev/null)" = 0 ] && { echo "All checks passed."; exit 0; }
+          echo "FAILED: a Touch QA check failed or did not run on Android API ${{ matrix.api }}"; exit 1
+
   together:
-    needs: phone
+    needs: [phone, versions]
     if: always()
     runs-on: ubuntu-24.04
     timeout-minutes: 15
@@ -170,6 +240,13 @@ jobs:
           # recorded people vs generated input: measurements only (the lab never reads this output)
           python3 -I app/Tests/TouchQA/compare.py --human app/Docs/qa/research/human-sessions.json --lab all/native-lab.json \
             --out all/touch_compare.json --markdown all/TOUCH_COMPARE.md || echo "touch comparison did not run"
+          # the touch suite on other Android versions (separate from the five-phone totals)
+          mkdir -p all/versions
+          for v in 33 35; do
+            git clone -q --depth 1 --branch "ci-results-native-android$v" "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" "all/versions/android$v" \
+              && rm -rf "all/versions/android$v/.git"
+            grep -q "run ${{ github.run_id }} " "all/versions/android$v/RUN.txt" 2>/dev/null || { echo "android$v: no results from this run" | tee -a all/versions/missing.txt; rm -rf "all/versions/android$v"; }
+          done
           # audit: the test website's own security tests, and each platform's public robots.txt (that one file only; no phone, no other page)
           python3 app/Tests/Audit/test_fixture_security.py > all/fixture-security-tests.txt 2>&1; echo "exit $?" >> all/fixture-security-tests.txt
           tail -5 all/fixture-security-tests.txt

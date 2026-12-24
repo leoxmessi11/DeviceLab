@@ -160,7 +160,7 @@ class Device:
     # ---- 1. emulator
     def create(self):
         avdmanager = os.path.join(self.lab.sdk, "cmdline-tools", "latest", "bin", "avdmanager")
-        code, out = run([avdmanager, "create", "avd", "--force", "-n", self.avd, "-k", IMAGE, "--device", "pixel_6"], 300, b"no\n")
+        code, out = run([avdmanager, "create", "avd", "--force", "-n", self.avd, "-k", self.lab.image, "--device", "pixel_6"], 300, b"no\n")
         if code != 0:
             raise RuntimeError("avdmanager: " + out[-300:])
         home = os.environ.get("ANDROID_AVD_HOME") or os.path.expanduser("~/.android/avd")
@@ -1463,7 +1463,25 @@ class Device:
                        "screens": [r.get("did") for r in (self.data.get("fingerprint_enrolment") or {}).get("rounds", [])][:30]},
                    row="Permission testing")
 
+    def run_touch_only(self):
+        """Another Android version: start it, set the profile, and run the Touch QA suite in that system's own Chrome.
+        The app, permission and compatibility steps are written for Android 14 and are not run here (so they are not claimed)."""
+        try:
+            for name, f in [("create", self.create), ("boot", self.boot), ("configure", self.configure)]:
+                self.times[name + "_start"] = time.time()
+                f()
+            self.data["chrome_version"] = self.sh("dumpsys package com.android.chrome | grep -m1 versionName")[1].strip()
+            self.times["tests_start"] = time.time()
+            self.touchqa()
+        except Exception as e:  # noqa: BLE001
+            self.check("Touch QA on this Android version", "FAIL", "stopped: %s" % e, row="Touch QA")
+            self.screenshot("error")
+            self.data["focus_at_error"] = self.sh("dumpsys window | grep -E 'mCurrentFocus|mFocusedApp'", timeout=30)[1]
+        self.times["end"] = self.times["tests_end"] = time.time()
+
     def run_all(self):
+        if self.lab.touch_only:
+            return self.run_touch_only()
         steps = [("create", self.create), ("boot", self.boot), ("configure", self.configure), ("fingerprint enrolment", self.enrol_safe), ("install", self.install),
                  ("permissions", self.permissions)]
         try:
@@ -1515,6 +1533,7 @@ class Lab:
         self.adb = os.path.join(self.sdk, "platform-tools", "adb")
         self.apk, self.out, self.boot_seconds = a.apk, a.out, a.boot_seconds
         self.chromedriver = a.chromedriver
+        self.image, self.touch_only = a.image or IMAGE, a.touch_only
         # the timed touch writer: built here with the machine's own C compiler; without it the lab falls back to sendevent
         self.touchplay = None
         src = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "TouchQA", "touchplay.c")
@@ -1587,7 +1606,7 @@ class Lab:
                     "PASS" if d.serial in on and len(on) == len(self.devices) and ov > 0 else ("PARTIAL" if d.serial in on else "FAIL"),
                     "online at the same time while testing: %s; the in-app test runs of all %d phones overlapped for %s s" % (on, conc.get("test_runs"), ov),
                     row="Concurrent operation")
-        result = {"started": started, "finished": time.time(), "image": IMAGE, "concurrency": conc,
+        result = {"started": started, "finished": time.time(), "image": self.image, "touch_only": bool(self.touch_only), "concurrency": conc,
                   "machine": {"cores": os.cpu_count(), "load": os.getloadavg(), "host": os.uname().nodename,
                               "runner": os.environ.get("RUNNER_NAME"), "job": os.environ.get("GITHUB_JOB"),
                               "emulator_memory_mb": self.memory, "emulator_cores": self.cores},
@@ -1712,6 +1731,8 @@ def main():
     ap.add_argument("--cores", type=int, default=1, help="processor cores per emulator")
     ap.add_argument("--human-sessions", help="JSON list of sessions recorded by a person on the touch research page (for the replay test)")
     ap.add_argument("--touchqa-seed", help="base seed for the touch QA plans (default: the GitHub run id); the same seed repeats the same plans")
+    ap.add_argument("--image", help="Android system image to use instead of the Android 14 one, e.g. 'system-images;android-35;google_apis;x86_64'")
+    ap.add_argument("--touch-only", action="store_true", help="set the phone up and run only the Touch QA suite in Chrome (used to try other Android versions)")
     ap.add_argument("--merge", nargs="+", help="combine the native-lab.json files of phones that ran on separate machines")
     a = ap.parse_args()
     if a.merge:
