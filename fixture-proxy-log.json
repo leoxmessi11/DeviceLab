@@ -1,0 +1,254 @@
+[
+ {
+  "port": 8766,
+  "kind": "http-connect",
+  "target": "localhost:8765",
+  "auth": "none",
+  "source": "127.0.0.2",
+  "t": 1798085876.303919
+ },
+ {
+  "port": 8766,
+  "kind": "http-connect",
+  "target": "localhost:8765",
+  "auth": "none",
+  "source": "127.0.0.2",
+  "t": 1798085876.504066
+ },
+ {
+  "port": 8766,
+  "kind": "http-connect",
+  "target": "localhost:8765",
+  "auth": "none",
+  "source": "127.0.0.2",
+  "t": 1798085877.095104
+ },
+ {
+  "port": 8766,
+  "kind": "http-connect",
+  "target": "localhost:8765",
+  "auth": "none",
+  "source": "127.0.0.2",
+  "t": 1798085877.100351
+ },
+ {
+  "port": 8766,
+  "kind": "http-connect",
+  "target": "localhost:8765",
+  "auth": "none",
+  "source": "127.0.0.2",
+  "t": 1798085877.1066802
+ },
+ {
+  "port": 8767,
+  "kind": "socks5",
+  "target": "localhost:8765",
+  "auth": "none",
+  "source": "127.0.0.2",
+  "t": 1798085878.692845
+ },
+ {
+  "port": 8767,
+  "kind": "socks5",
+  "target": "localhost:8765",
+  "auth": "none",
+  "source": "127.0.0.2",
+  "t": 1798085879.1357498
+ },
+ {
+  "port": 8767,
+  "kind": "socks5",
+  "target": "localhost:8765",
+  "auth": "none",
+  "source": "127.0.0.2",
+  "t": 1798085879.1396759
+ },
+ {
+  "port": 8767,
+  "kind": "socks5",
+  "target": "localhost:8765",
+  "auth": "none",
+  "source": "127.0.0.2",
+  "t": 1798085879.179456
+ },
+ {
+  "port": 8768,
+  "kind": "http",
+  "target": "localhost:8765",
+  "auth": "challenged",
+  "t": 1798085879.614215
+ },
+ {
+  "port": 8768,
+  "kind": "http-connect",
+  "target": "localhost:8765",
+  "auth": "ok",
+  "source": "127.0.0.2",
+  "t": 1798085879.6203442
+ },
+ {
+  "port": 8768,
+  "kind": "http",
+  "target": "localhost:8765",
+  "auth": "challenged",
+  "t": 1798085880.118047
+ },
+ {
+  "port": 8768,
+  "kind": "http",
+  "target": "localhost:8765",
+  "auth": "challenged",
+  "t": 1798085880.120833
+ },
+ {
+  "port": 8768,
+  "kind": "http",
+  "target": "localhost:8765",
+  "auth": "challenged",
+  "t": 1798085880.122776
+ },
+ {
+  "port": 8768,
+  "kind": "http-connect",
+  "target": "localhost:8765",
+  "auth": "ok",
+  "source": "127.0.0.2",
+  "t": 1798085880.124167
+ },
+ {
+  "port": 8768,
+  "kind": "http-connect",
+  "target": "localhost:8765",
+  "auth": "ok",
+  "source": "127.0.0.2",
+  "t": 1798085880.125767
+ },
+ {
+  "port": 8768,
+  "kind": "http-connect",
+  "target": "localhost:8765",
+  "auth": "ok",
+  "source": "127.0.0.2",
+  "t": 1798085880.1277099
+ },
+ {
+  "port": 8766,
+  "kind": "http-connect",
+  "target": "localhost:8765",
+  "auth": "none",
+  "source": "127.0.0.2",
+  "t": 1798086076.74631
+ },
+ {
+  "port": 8766,
+  "kind": "http-connect",
+  "target": "shop.devicelab-outside.example:8765",
+  "auth": "none",
+  "source": "127.0.0.2",
+  "t": 1798086076.9656699
+ },
+ {
+  "port": 8766,
+  "kind": "http-connect",
+  "target": "shop.devicelab-outside.example:8765",
+  "auth": "none",
+  "source": "127.0.0.2",
+  "t": 1798086077.591223
+ },
+ {
+  "port": 8766,
+  "kind": "http-connect",
+  "target": "localhost:8765",
+  "auth": "none",
+  "source": "127.0.0.2",
+  "t": 1798086077.600689
+ },
+ {
+  "port": 8766,
+  "kind": "http-connect",
+  "target": "shop.devicelab-outside.example:8765",
+  "auth": "none",
+  "source": "127.0.0.2",
+  "t": 1798086077.622731
+ },
+ {
+  "port": 8766,
+  "kind": "http-connect",
+  "target": "shop.devicelab-outside.example:8765",
+  "auth": "none",
+  "source": "127.0.0.2",
+  "t": 1798086078.193023
+ },
+ {
+  "port": 8766,
+  "kind": "http-connect",
+  "target": "shop.devicelab-outside.example:8765",
+  "auth": "none",
+  "source": "127.0.0.2",
+  "t": 1798086078.246797
+ },
+ {
+  "port": 8766,
+  "kind": "http-connect",
+  "target": "localhost:8765",
+  "auth": "none",
+  "source": "127.0.0.2",
+  "t": 1798086078.271723
+ },
+ {
+  "port": 8766,
+  "kind": "http-connect",
+  "target": "shop.devicelab-outside.example:8765",
+  "auth": "none",
+  "source": "127.0.0.2",
+  "t": 1798086078.2791538
+ },
+ {
+  "port": 8766,
+  "kind": "http-connect",
+  "target": "shop.devicelab-outside.example:8765",
+  "auth": "none",
+  "source": "127.0.0.2",
+  "t": 1798086078.576926
+ },
+ {
+  "port": 8766,
+  "kind": "http-connect",
+  "target": "shop.devicelab-outside.example:8765",
+  "auth": "none",
+  "source": "127.0.0.2",
+  "t": 1798086078.691259
+ },
+ {
+  "port": 8766,
+  "kind": "http-connect",
+  "target": "localhost:8765",
+  "auth": "none",
+  "source": "127.0.0.2",
+  "t": 1798086078.705235
+ },
+ {
+  "port": 8766,
+  "kind": "http-connect",
+  "target": "shop.devicelab-outside.example:8765",
+  "auth": "none",
+  "source": "127.0.0.2",
+  "t": 1798086078.712171
+ },
+ {
+  "port": 8766,
+  "kind": "http-connect",
+  "target": "localhost:8765",
+  "auth": "none",
+  "source": "127.0.0.2",
+  "t": 1798086078.944727
+ },
+ {
+  "port": 8766,
+  "kind": "http-connect",
+  "target": "localhost:8765",
+  "auth": "none",
+  "source": "127.0.0.2",
+  "t": 1798086079.681907
+ }
+]

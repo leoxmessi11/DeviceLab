@@ -1,0 +1,6414 @@
+{
+ "det1": [
+  {
+   "d": "det1",
+   "href": "http://127.0.0.1:8765/probe?d=det1",
+   "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 16_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.6 Mobile/15E148 Safari/604.1 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 1; Apple iPhone 8)",
+   "platform": "iPhone",
+   "vendor": "Apple Computer, Inc.",
+   "language": "en-US",
+   "languages": [
+    "en-US",
+    "en"
+   ],
+   "timeZone": "America/Los_Angeles",
+   "tzOffset": 480,
+   "dateString": "Wed Dec 23 2026 20:16:15 GMT-0800 (Pacific Standard Time)",
+   "localHour": 20,
+   "screen": {
+    "w": 375,
+    "h": 667,
+    "availW": 375,
+    "availH": 667
+   },
+   "inner": {
+    "w": 375,
+    "h": 667
+   },
+   "dpr": 2,
+   "cssResolution": {
+    "dppx2": true,
+    "dppx3": false
+   },
+   "pointerCoarse": true,
+   "touch": true,
+   "maxTouchPoints": 5,
+   "hardwareConcurrency": 4,
+   "deviceMemory": null,
+   "webdriver": false,
+   "hasChromeObject": false,
+   "userAgentData": null,
+   "cookieEnabled": true,
+   "cookies": "",
+   "localStorageKeys": [],
+   "deviceLabFlag": {
+    "emulated": true,
+    "identitySimulation": true,
+    "engine": "Apple WebKit (not Android Chrome)",
+    "device": "Apple iPhone 8",
+    "simulatedLocation": true,
+    "note": "DeviceLab emulated test environment, not a physical device"
+   },
+   "geolocation": {
+    "lat": 37.7749,
+    "lon": -122.4194,
+    "acc": 30
+   },
+   "webglRenderer": "Apple GPU",
+   "syntheticClickIsTrusted": false,
+   "historyLength": 1,
+   "cssStylesheetDppx3": true,
+   "javascript": true,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "127.0.0.1:8765",
+     "Accept": "*/*",
+     "Sec-Fetch-Site": "same-origin",
+     "Accept-Encoding": "gzip, deflate",
+     "Accept-Language": "en-US,en;q=0.9",
+     "Sec-Fetch-Mode": "cors",
+     "Content-Type": "application/json",
+     "Origin": "http://127.0.0.1:8765",
+     "Content-Length": "1272",
+     "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 16_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.6 Mobile/15E148 Safari/604.1 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 1; Apple iPhone 8)",
+     "Referer": "http://127.0.0.1:8765/probe?d=det1",
+     "Connection": "keep-alive",
+     "Sec-Fetch-Dest": "empty",
+     "Cookie": "probe_seen_det1=1"
+    }
+   }
+  }
+ ],
+ "det2": [
+  {
+   "d": "det2",
+   "href": "http://127.0.0.1:8765/probe?d=det2",
+   "userAgent": "Mozilla/5.0 (Linux; Android 15; SM-S938B) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/27.0 Chrome/125.0.0.0 Mobile Safari/537.36 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 2; Samsung Galaxy S25 Ultra)",
+   "platform": "Linux armv81",
+   "vendor": "Google Inc.",
+   "language": "en-GB",
+   "languages": [
+    "en-GB",
+    "en"
+   ],
+   "timeZone": "Europe/London",
+   "tzOffset": 0,
+   "dateString": "Thu Dec 24 2026 04:16:16 GMT+0000 (GMT)",
+   "localHour": 4,
+   "screen": {
+    "w": 384,
+    "h": 832,
+    "availW": 384,
+    "availH": 832
+   },
+   "inner": {
+    "w": 384,
+    "h": 832
+   },
+   "dpr": 3.75,
+   "cssResolution": {
+    "dppx2": true,
+    "dppx3": true
+   },
+   "pointerCoarse": true,
+   "touch": true,
+   "maxTouchPoints": 5,
+   "hardwareConcurrency": 4,
+   "deviceMemory": null,
+   "webdriver": false,
+   "hasChromeObject": false,
+   "userAgentData": null,
+   "cookieEnabled": true,
+   "cookies": "",
+   "localStorageKeys": [],
+   "deviceLabFlag": {
+    "emulated": true,
+    "identitySimulation": true,
+    "engine": "Apple WebKit (not Android Chrome)",
+    "device": "Samsung Galaxy S25 Ultra",
+    "simulatedLocation": true,
+    "note": "DeviceLab emulated test environment, not a physical device"
+   },
+   "geolocation": {
+    "lat": 51.5074,
+    "lon": -0.1278,
+    "acc": 30
+   },
+   "webglRenderer": "Apple GPU",
+   "syntheticClickIsTrusted": false,
+   "historyLength": 1,
+   "cssStylesheetDppx3": true,
+   "javascript": true,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "127.0.0.1:8765",
+     "Accept": "*/*",
+     "Sec-Fetch-Site": "same-origin",
+     "Accept-Encoding": "gzip, deflate",
+     "Accept-Language": "en-GB,en;q=0.9",
+     "Sec-Fetch-Mode": "cors",
+     "Content-Type": "application/json",
+     "Origin": "http://127.0.0.1:8765",
+     "Content-Length": "1265",
+     "User-Agent": "Mozilla/5.0 (Linux; Android 15; SM-S938B) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/27.0 Chrome/125.0.0.0 Mobile Safari/537.36 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 2; Samsung Galaxy S25 Ultra)",
+     "Referer": "http://127.0.0.1:8765/probe?d=det2",
+     "Connection": "keep-alive",
+     "Sec-Fetch-Dest": "empty",
+     "Cookie": "probe_seen_det2=1"
+    }
+   }
+  }
+ ],
+ "det3": [
+  {
+   "d": "det3",
+   "href": "http://127.0.0.1:8765/probe?d=det3",
+   "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 3; vivo X200 Pro)",
+   "platform": "Linux armv81",
+   "vendor": "Google Inc.",
+   "language": "hi-IN",
+   "languages": [
+    "hi-IN",
+    "hi"
+   ],
+   "timeZone": "Asia/Kolkata",
+   "tzOffset": -330,
+   "dateString": "Thu Dec 24 2026 09:46:17 GMT+0530 (India Standard Time)",
+   "localHour": 9,
+   "screen": {
+    "w": 420,
+    "h": 933,
+    "availW": 420,
+    "availH": 933
+   },
+   "inner": {
+    "w": 420,
+    "h": 933
+   },
+   "dpr": 3,
+   "cssResolution": {
+    "dppx2": true,
+    "dppx3": true
+   },
+   "pointerCoarse": true,
+   "touch": true,
+   "maxTouchPoints": 5,
+   "hardwareConcurrency": 4,
+   "deviceMemory": null,
+   "webdriver": false,
+   "hasChromeObject": false,
+   "userAgentData": null,
+   "cookieEnabled": true,
+   "cookies": "",
+   "localStorageKeys": [],
+   "deviceLabFlag": {
+    "emulated": true,
+    "identitySimulation": true,
+    "engine": "Apple WebKit (not Android Chrome)",
+    "device": "vivo X200 Pro",
+    "simulatedLocation": true,
+    "note": "DeviceLab emulated test environment, not a physical device"
+   },
+   "geolocation": {
+    "lat": 19.076,
+    "lon": 72.8777,
+    "acc": 30
+   },
+   "webglRenderer": "Apple GPU",
+   "syntheticClickIsTrusted": false,
+   "historyLength": 1,
+   "cssStylesheetDppx3": true,
+   "javascript": true,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "127.0.0.1:8765",
+     "Accept": "*/*",
+     "Sec-Fetch-Site": "same-origin",
+     "Accept-Encoding": "gzip, deflate",
+     "Accept-Language": "hi-IN,hi;q=0.9",
+     "Sec-Fetch-Mode": "cors",
+     "Content-Type": "application/json",
+     "Origin": "http://127.0.0.1:8765",
+     "Content-Length": "1230",
+     "User-Agent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 3; vivo X200 Pro)",
+     "Referer": "http://127.0.0.1:8765/probe?d=det3",
+     "Connection": "keep-alive",
+     "Sec-Fetch-Dest": "empty",
+     "Cookie": "probe_seen_det3=1"
+    }
+   }
+  }
+ ],
+ "det4": [
+  {
+   "d": "det4",
+   "href": "http://127.0.0.1:8765/probe?d=det4",
+   "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 4; Google Pixel 9 Pro)",
+   "platform": "Linux armv81",
+   "vendor": "Google Inc.",
+   "language": "de-DE",
+   "languages": [
+    "de-DE",
+    "de"
+   ],
+   "timeZone": "Europe/Berlin",
+   "tzOffset": -60,
+   "dateString": "Thu Dec 24 2026 05:16:18 GMT+0100 (Central European Standard Time)",
+   "localHour": 5,
+   "screen": {
+    "w": 427,
+    "h": 952,
+    "availW": 427,
+    "availH": 952
+   },
+   "inner": {
+    "w": 427,
+    "h": 952
+   },
+   "dpr": 3,
+   "cssResolution": {
+    "dppx2": true,
+    "dppx3": true
+   },
+   "pointerCoarse": true,
+   "touch": true,
+   "maxTouchPoints": 5,
+   "hardwareConcurrency": 4,
+   "deviceMemory": null,
+   "webdriver": false,
+   "hasChromeObject": false,
+   "userAgentData": null,
+   "cookieEnabled": true,
+   "cookies": "",
+   "localStorageKeys": [],
+   "deviceLabFlag": {
+    "emulated": true,
+    "identitySimulation": true,
+    "engine": "Apple WebKit (not Android Chrome)",
+    "device": "Google Pixel 9 Pro",
+    "simulatedLocation": true,
+    "note": "DeviceLab emulated test environment, not a physical device"
+   },
+   "geolocation": {
+    "lat": 52.52,
+    "lon": 13.405,
+    "acc": 30
+   },
+   "webglRenderer": "Apple GPU",
+   "syntheticClickIsTrusted": false,
+   "historyLength": 1,
+   "cssStylesheetDppx3": true,
+   "javascript": true,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "127.0.0.1:8765",
+     "Accept": "*/*",
+     "Sec-Fetch-Site": "same-origin",
+     "Accept-Encoding": "gzip, deflate",
+     "Accept-Language": "de-DE,de;q=0.9",
+     "Sec-Fetch-Mode": "cors",
+     "Content-Type": "application/json",
+     "Origin": "http://127.0.0.1:8765",
+     "Content-Length": "1249",
+     "User-Agent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 4; Google Pixel 9 Pro)",
+     "Referer": "http://127.0.0.1:8765/probe?d=det4",
+     "Connection": "keep-alive",
+     "Sec-Fetch-Dest": "empty",
+     "Cookie": "probe_seen_det4=1"
+    }
+   }
+  }
+ ],
+ "det5": [
+  {
+   "d": "det5",
+   "href": "http://127.0.0.1:8765/probe?d=det5",
+   "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 5; Xiaomi 15 Ultra)",
+   "platform": "Linux armv81",
+   "vendor": "Google Inc.",
+   "language": "zh-CN",
+   "languages": [
+    "zh-CN",
+    "zh"
+   ],
+   "timeZone": "Asia/Shanghai",
+   "tzOffset": -480,
+   "dateString": "Thu Dec 24 2026 12:16:19 GMT+0800 (China Standard Time)",
+   "localHour": 12,
+   "screen": {
+    "w": 411,
+    "h": 914,
+    "availW": 411,
+    "availH": 914
+   },
+   "inner": {
+    "w": 411,
+    "h": 914
+   },
+   "dpr": 3.5,
+   "cssResolution": {
+    "dppx2": true,
+    "dppx3": true
+   },
+   "pointerCoarse": true,
+   "touch": true,
+   "maxTouchPoints": 5,
+   "hardwareConcurrency": 4,
+   "deviceMemory": null,
+   "webdriver": false,
+   "hasChromeObject": false,
+   "userAgentData": null,
+   "cookieEnabled": true,
+   "cookies": "",
+   "localStorageKeys": [],
+   "deviceLabFlag": {
+    "emulated": true,
+    "identitySimulation": true,
+    "engine": "Apple WebKit (not Android Chrome)",
+    "device": "Xiaomi 15 Ultra",
+    "simulatedLocation": true,
+    "note": "DeviceLab emulated test environment, not a physical device"
+   },
+   "geolocation": {
+    "lat": 22.5431,
+    "lon": 114.0579,
+    "acc": 30
+   },
+   "webglRenderer": "Apple GPU",
+   "syntheticClickIsTrusted": false,
+   "historyLength": 1,
+   "cssStylesheetDppx3": true,
+   "javascript": true,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "127.0.0.1:8765",
+     "Accept": "*/*",
+     "Sec-Fetch-Site": "same-origin",
+     "Accept-Encoding": "gzip, deflate",
+     "Accept-Language": "zh-CN,zh;q=0.9",
+     "Sec-Fetch-Mode": "cors",
+     "Content-Type": "application/json",
+     "Origin": "http://127.0.0.1:8765",
+     "Content-Length": "1240",
+     "User-Agent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 5; Xiaomi 15 Ultra)",
+     "Referer": "http://127.0.0.1:8765/probe?d=det5",
+     "Connection": "keep-alive",
+     "Sec-Fetch-Dest": "empty",
+     "Cookie": "probe_seen_det5=1"
+    }
+   }
+  }
+ ],
+ "np-std": [
+  {
+   "d": "np-std",
+   "href": "http://127.0.0.1:8765/probe?d=np-std&np=std",
+   "userAgent": "Mozilla/5.0 (Linux; Android 15; SM-S938B) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/27.0 Chrome/125.0.0.0 Mobile Safari/537.36 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 2; Samsung Galaxy S25 Ultra)",
+   "platform": "Linux armv81",
+   "vendor": "Google Inc.",
+   "language": "en-GB",
+   "languages": [
+    "en-GB",
+    "en"
+   ],
+   "timeZone": "Europe/London",
+   "tzOffset": 0,
+   "dateString": "Thu Dec 24 2026 04:16:57 GMT+0000 (GMT)",
+   "localHour": 4,
+   "screen": {
+    "w": 384,
+    "h": 832,
+    "availW": 384,
+    "availH": 832
+   },
+   "inner": {
+    "w": 384,
+    "h": 832
+   },
+   "dpr": 3.75,
+   "cssResolution": {
+    "dppx2": true,
+    "dppx3": true
+   },
+   "pointerCoarse": true,
+   "touch": true,
+   "maxTouchPoints": 5,
+   "hardwareConcurrency": 4,
+   "deviceMemory": null,
+   "webdriver": false,
+   "hasChromeObject": false,
+   "userAgentData": null,
+   "cookieEnabled": true,
+   "cookies": "st=device-2; probe_seen_det2=1",
+   "localStorageKeys": [
+    "st"
+   ],
+   "deviceLabFlag": {
+    "emulated": true,
+    "identitySimulation": true,
+    "engine": "Apple WebKit (not Android Chrome)",
+    "device": "Samsung Galaxy S25 Ultra",
+    "simulatedLocation": true,
+    "note": "DeviceLab emulated test environment, not a physical device"
+   },
+   "geolocation": {
+    "lat": 51.5074,
+    "lon": -0.1278,
+    "acc": 30
+   },
+   "webglRenderer": "Apple GPU",
+   "syntheticClickIsTrusted": false,
+   "historyLength": 14,
+   "cssStylesheetDppx3": true,
+   "javascript": true,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "127.0.0.1:8765",
+     "Accept": "*/*",
+     "Sec-Fetch-Site": "same-origin",
+     "Accept-Encoding": "gzip, deflate",
+     "Accept-Language": "en-GB,en;q=0.9",
+     "Sec-Fetch-Mode": "cors",
+     "Content-Type": "application/json",
+     "Origin": "http://127.0.0.1:8765",
+     "Content-Length": "1311",
+     "User-Agent": "Mozilla/5.0 (Linux; Android 15; SM-S938B) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/27.0 Chrome/125.0.0.0 Mobile Safari/537.36 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 2; Samsung Galaxy S25 Ultra)",
+     "Referer": "http://127.0.0.1:8765/probe?d=np-std&np=std",
+     "Connection": "keep-alive",
+     "Sec-Fetch-Dest": "empty",
+     "Cookie": "probe_seen_np-std=1; sid=32e7872c73adc0770d5c1d48; st=device-2; probe_seen_det2=1"
+    }
+   }
+  }
+ ],
+ "np-img": [
+  {
+   "d": "np-img",
+   "href": "http://127.0.0.1:8765/probe?d=np-img&np=img",
+   "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 4; Google Pixel 9 Pro)",
+   "platform": "Linux armv81",
+   "vendor": "Google Inc.",
+   "language": "de-DE",
+   "languages": [
+    "de-DE",
+    "de"
+   ],
+   "timeZone": "Europe/Berlin",
+   "tzOffset": -60,
+   "dateString": "Thu Dec 24 2026 05:17:00 GMT+0100 (Central European Standard Time)",
+   "localHour": 5,
+   "screen": {
+    "w": 427,
+    "h": 952,
+    "availW": 427,
+    "availH": 952
+   },
+   "inner": {
+    "w": 427,
+    "h": 952
+   },
+   "dpr": 3,
+   "cssResolution": {
+    "dppx2": true,
+    "dppx3": true
+   },
+   "pointerCoarse": true,
+   "touch": true,
+   "maxTouchPoints": 5,
+   "hardwareConcurrency": 4,
+   "deviceMemory": null,
+   "webdriver": false,
+   "hasChromeObject": false,
+   "userAgentData": null,
+   "cookieEnabled": true,
+   "cookies": "st=device-4; probe_seen_det4=1",
+   "localStorageKeys": [
+    "st"
+   ],
+   "deviceLabFlag": {
+    "emulated": true,
+    "identitySimulation": true,
+    "engine": "Apple WebKit (not Android Chrome)",
+    "device": "Google Pixel 9 Pro",
+    "simulatedLocation": true,
+    "note": "DeviceLab emulated test environment, not a physical device"
+   },
+   "geolocation": {
+    "lat": 52.52,
+    "lon": 13.405,
+    "acc": 30
+   },
+   "webglRenderer": "Apple GPU",
+   "syntheticClickIsTrusted": false,
+   "historyLength": 1,
+   "cssStylesheetDppx3": true,
+   "javascript": true,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "127.0.0.1:8765",
+     "Accept": "*/*",
+     "Sec-Fetch-Site": "same-origin",
+     "Accept-Encoding": "gzip, deflate",
+     "Accept-Language": "de-DE,de;q=0.9",
+     "Sec-Fetch-Mode": "cors",
+     "Content-Type": "application/json",
+     "Origin": "http://127.0.0.1:8765",
+     "Content-Length": "1294",
+     "User-Agent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 4; Google Pixel 9 Pro)",
+     "Referer": "http://127.0.0.1:8765/probe?d=np-img&np=img",
+     "Connection": "keep-alive",
+     "Sec-Fetch-Dest": "empty",
+     "Cookie": "probe_seen_np-img=1; sid=7650f1e736577e44ee067004; st=device-4; probe_seen_det4=1"
+    }
+   }
+  }
+ ],
+ "np-3p": [
+  {
+   "d": "np-3p",
+   "href": "http://127.0.0.1:8765/probe?d=np-3p&np=3p",
+   "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 4; Google Pixel 9 Pro)",
+   "platform": "Linux armv81",
+   "vendor": "Google Inc.",
+   "language": "de-DE",
+   "languages": [
+    "de-DE",
+    "de"
+   ],
+   "timeZone": "Europe/Berlin",
+   "tzOffset": -60,
+   "dateString": "Thu Dec 24 2026 05:17:03 GMT+0100 (Central European Standard Time)",
+   "localHour": 5,
+   "screen": {
+    "w": 427,
+    "h": 952,
+    "availW": 427,
+    "availH": 952
+   },
+   "inner": {
+    "w": 427,
+    "h": 952
+   },
+   "dpr": 3,
+   "cssResolution": {
+    "dppx2": true,
+    "dppx3": true
+   },
+   "pointerCoarse": true,
+   "touch": true,
+   "maxTouchPoints": 5,
+   "hardwareConcurrency": 4,
+   "deviceMemory": null,
+   "webdriver": false,
+   "hasChromeObject": false,
+   "userAgentData": null,
+   "cookieEnabled": true,
+   "cookies": "probe_seen_np-img=1; st=device-4; probe_seen_det4=1",
+   "localStorageKeys": [
+    "st"
+   ],
+   "deviceLabFlag": {
+    "emulated": true,
+    "identitySimulation": true,
+    "engine": "Apple WebKit (not Android Chrome)",
+    "device": "Google Pixel 9 Pro",
+    "simulatedLocation": true,
+    "note": "DeviceLab emulated test environment, not a physical device"
+   },
+   "geolocation": {
+    "lat": 52.52,
+    "lon": 13.405,
+    "acc": 30
+   },
+   "webglRenderer": "Apple GPU",
+   "syntheticClickIsTrusted": false,
+   "historyLength": 1,
+   "cssStylesheetDppx3": true,
+   "javascript": true,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "127.0.0.1:8765",
+     "Accept": "*/*",
+     "Sec-Fetch-Site": "same-origin",
+     "Accept-Encoding": "gzip, deflate",
+     "Accept-Language": "de-DE,de;q=0.9",
+     "Sec-Fetch-Mode": "cors",
+     "Content-Type": "application/json",
+     "Origin": "http://127.0.0.1:8765",
+     "Content-Length": "1312",
+     "User-Agent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 4; Google Pixel 9 Pro)",
+     "Referer": "http://127.0.0.1:8765/probe?d=np-3p&np=3p",
+     "Connection": "keep-alive",
+     "Sec-Fetch-Dest": "empty",
+     "Cookie": "probe_seen_np-3p=1; probe_seen_np-img=1; sid=7650f1e736577e44ee067004; st=device-4; probe_seen_det4=1"
+    }
+   }
+  },
+  {
+   "d": "np-3p",
+   "href": "http://127.0.0.1:8765/probe?d=np-3p&np=3p",
+   "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 4; Google Pixel 9 Pro)",
+   "platform": "Linux armv81",
+   "vendor": "Google Inc.",
+   "language": "de-DE",
+   "languages": [
+    "de-DE",
+    "de"
+   ],
+   "timeZone": "Europe/Berlin",
+   "tzOffset": -60,
+   "dateString": "Thu Dec 24 2026 05:17:09 GMT+0100 (Central European Standard Time)",
+   "localHour": 5,
+   "screen": {
+    "w": 427,
+    "h": 952,
+    "availW": 427,
+    "availH": 952
+   },
+   "inner": {
+    "w": 427,
+    "h": 952
+   },
+   "dpr": 3,
+   "cssResolution": {
+    "dppx2": true,
+    "dppx3": true
+   },
+   "pointerCoarse": true,
+   "touch": true,
+   "maxTouchPoints": 5,
+   "hardwareConcurrency": 4,
+   "deviceMemory": null,
+   "webdriver": false,
+   "hasChromeObject": false,
+   "userAgentData": null,
+   "cookieEnabled": true,
+   "cookies": "probe_seen_np-3p=1; probe_seen_np-img=1; st=device-4; probe_seen_det4=1",
+   "localStorageKeys": [
+    "st"
+   ],
+   "deviceLabFlag": {
+    "emulated": true,
+    "identitySimulation": true,
+    "engine": "Apple WebKit (not Android Chrome)",
+    "device": "Google Pixel 9 Pro",
+    "simulatedLocation": true,
+    "note": "DeviceLab emulated test environment, not a physical device"
+   },
+   "geolocation": {
+    "lat": 52.52,
+    "lon": 13.405,
+    "acc": 30
+   },
+   "webglRenderer": "Apple GPU",
+   "syntheticClickIsTrusted": false,
+   "historyLength": 1,
+   "cssStylesheetDppx3": true,
+   "javascript": true,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "127.0.0.1:8765",
+     "Accept": "*/*",
+     "Sec-Fetch-Site": "same-origin",
+     "Accept-Encoding": "gzip, deflate",
+     "Accept-Language": "de-DE,de;q=0.9",
+     "Sec-Fetch-Mode": "cors",
+     "Content-Type": "application/json",
+     "Origin": "http://127.0.0.1:8765",
+     "Content-Length": "1332",
+     "User-Agent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 4; Google Pixel 9 Pro)",
+     "Referer": "http://127.0.0.1:8765/probe?d=np-3p&np=3p",
+     "Connection": "keep-alive",
+     "Sec-Fetch-Dest": "empty",
+     "Cookie": "probe_seen_np-3p=1; probe_seen_np-img=1; sid=7650f1e736577e44ee067004; st=device-4; probe_seen_det4=1"
+    }
+   }
+  }
+ ],
+ "nojs": [
+  {
+   "d": "nojs",
+   "href": "http://127.0.0.1:8765/probe?d=nojs&np=nojs",
+   "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 16_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.6 Mobile/15E148 Safari/604.1 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 1; Apple iPhone 8)",
+   "platform": "iPhone",
+   "vendor": "Apple Computer, Inc.",
+   "language": "en-US",
+   "languages": [
+    "en-US",
+    "en"
+   ],
+   "timeZone": "America/Los_Angeles",
+   "tzOffset": 480,
+   "dateString": "Wed Dec 23 2026 20:17:09 GMT-0800 (Pacific Standard Time)",
+   "localHour": 20,
+   "screen": {
+    "w": 375,
+    "h": 667,
+    "availW": 375,
+    "availH": 667
+   },
+   "inner": {
+    "w": 375,
+    "h": 667
+   },
+   "dpr": 2,
+   "cssResolution": {
+    "dppx2": true,
+    "dppx3": false
+   },
+   "pointerCoarse": true,
+   "touch": true,
+   "maxTouchPoints": 5,
+   "hardwareConcurrency": 4,
+   "deviceMemory": null,
+   "webdriver": false,
+   "hasChromeObject": false,
+   "userAgentData": null,
+   "cookieEnabled": true,
+   "cookies": "",
+   "localStorageKeys": [],
+   "deviceLabFlag": {
+    "emulated": true,
+    "identitySimulation": true,
+    "engine": "Apple WebKit (not Android Chrome)",
+    "device": "Apple iPhone 8",
+    "simulatedLocation": true,
+    "note": "DeviceLab emulated test environment, not a physical device"
+   },
+   "geolocation": {
+    "lat": 37.7749,
+    "lon": -122.4194,
+    "acc": 30
+   },
+   "webglRenderer": "Apple GPU",
+   "syntheticClickIsTrusted": false,
+   "historyLength": 1,
+   "cssStylesheetDppx3": true,
+   "javascript": true,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "127.0.0.1:8765",
+     "Accept": "*/*",
+     "Sec-Fetch-Site": "same-origin",
+     "Accept-Encoding": "gzip, deflate",
+     "Accept-Language": "en-US,en;q=0.9",
+     "Sec-Fetch-Mode": "cors",
+     "Content-Type": "application/json",
+     "Origin": "http://127.0.0.1:8765",
+     "Content-Length": "1280",
+     "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 16_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.6 Mobile/15E148 Safari/604.1 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 1; Apple iPhone 8)",
+     "Referer": "http://127.0.0.1:8765/probe?d=nojs&np=nojs",
+     "Connection": "keep-alive",
+     "Sec-Fetch-Dest": "empty",
+     "Cookie": "probe_seen_nojs=1; sid=95a77a29c73006149b85fb2f"
+    }
+   }
+  }
+ ],
+ "np-back": [
+  {
+   "d": "np-back",
+   "href": "http://127.0.0.1:8765/probe?d=np-back&np=back",
+   "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 5; Xiaomi 15 Ultra)",
+   "platform": "Linux armv81",
+   "vendor": "Google Inc.",
+   "language": "zh-CN",
+   "languages": [
+    "zh-CN",
+    "zh"
+   ],
+   "timeZone": "Asia/Shanghai",
+   "tzOffset": -480,
+   "dateString": "Thu Dec 24 2026 12:17:10 GMT+0800 (China Standard Time)",
+   "localHour": 12,
+   "screen": {
+    "w": 411,
+    "h": 914,
+    "availW": 411,
+    "availH": 914
+   },
+   "inner": {
+    "w": 411,
+    "h": 914
+   },
+   "dpr": 3.5,
+   "cssResolution": {
+    "dppx2": true,
+    "dppx3": true
+   },
+   "pointerCoarse": true,
+   "touch": true,
+   "maxTouchPoints": 5,
+   "hardwareConcurrency": 4,
+   "deviceMemory": null,
+   "webdriver": false,
+   "hasChromeObject": false,
+   "userAgentData": null,
+   "cookieEnabled": true,
+   "cookies": "st=device-5; probe_seen_det5=1",
+   "localStorageKeys": [
+    "st"
+   ],
+   "deviceLabFlag": {
+    "emulated": true,
+    "identitySimulation": true,
+    "engine": "Apple WebKit (not Android Chrome)",
+    "device": "Xiaomi 15 Ultra",
+    "simulatedLocation": true,
+    "note": "DeviceLab emulated test environment, not a physical device"
+   },
+   "geolocation": {
+    "lat": 22.5431,
+    "lon": 114.0579,
+    "acc": 30
+   },
+   "webglRenderer": "Apple GPU",
+   "syntheticClickIsTrusted": false,
+   "historyLength": 1,
+   "cssStylesheetDppx3": true,
+   "javascript": true,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "127.0.0.1:8765",
+     "Accept": "*/*",
+     "Sec-Fetch-Site": "same-origin",
+     "Accept-Encoding": "gzip, deflate",
+     "Accept-Language": "zh-CN,zh;q=0.9",
+     "Sec-Fetch-Mode": "cors",
+     "Content-Type": "application/json",
+     "Origin": "http://127.0.0.1:8765",
+     "Content-Length": "1288",
+     "User-Agent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 5; Xiaomi 15 Ultra)",
+     "Referer": "http://127.0.0.1:8765/probe?d=np-back&np=back",
+     "Connection": "keep-alive",
+     "Sec-Fetch-Dest": "empty",
+     "Cookie": "probe_seen_np-back=1; sid=96fa25107488d9377427d70a; st=device-5; probe_seen_det5=1"
+    }
+   }
+  }
+ ],
+ "land": [
+  {
+   "d": "land",
+   "href": "http://127.0.0.1:8765/probe?d=land",
+   "userAgent": "Mozilla/5.0 (Linux; Android 15; SM-S938B) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/27.0 Chrome/125.0.0.0 Mobile Safari/537.36 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 2; Samsung Galaxy S25 Ultra)",
+   "platform": "Linux armv81",
+   "vendor": "Google Inc.",
+   "language": "en-AU",
+   "languages": [
+    "en-AU",
+    "en"
+   ],
+   "timeZone": "Australia/Sydney",
+   "tzOffset": -660,
+   "dateString": "Thu Dec 24 2026 15:17:11 GMT+1100 (Australian Eastern Daylight Time)",
+   "localHour": 15,
+   "screen": {
+    "w": 832,
+    "h": 384,
+    "availW": 832,
+    "availH": 384
+   },
+   "inner": {
+    "w": 832,
+    "h": 384
+   },
+   "dpr": 3.75,
+   "cssResolution": {
+    "dppx2": true,
+    "dppx3": true
+   },
+   "pointerCoarse": true,
+   "touch": true,
+   "maxTouchPoints": 5,
+   "hardwareConcurrency": 4,
+   "deviceMemory": null,
+   "webdriver": false,
+   "hasChromeObject": false,
+   "userAgentData": null,
+   "cookieEnabled": true,
+   "cookies": "probe_seen_np-std=1; st=device-2; probe_seen_det2=1",
+   "localStorageKeys": [
+    "st"
+   ],
+   "deviceLabFlag": {
+    "emulated": true,
+    "identitySimulation": true,
+    "engine": "Apple WebKit (not Android Chrome)",
+    "device": "Samsung Galaxy S25 Ultra",
+    "simulatedLocation": true,
+    "note": "DeviceLab emulated test environment, not a physical device"
+   },
+   "geolocation": {
+    "lat": -33.8688,
+    "lon": 151.2093,
+    "acc": 30
+   },
+   "webglRenderer": "Apple GPU",
+   "syntheticClickIsTrusted": false,
+   "historyLength": 1,
+   "cssStylesheetDppx3": true,
+   "javascript": true,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "127.0.0.1:8765",
+     "Accept": "*/*",
+     "Sec-Fetch-Site": "same-origin",
+     "Accept-Encoding": "gzip, deflate",
+     "Accept-Language": "en-AU,en;q=0.9",
+     "Sec-Fetch-Mode": "cors",
+     "Content-Type": "application/json",
+     "Origin": "http://127.0.0.1:8765",
+     "Content-Length": "1358",
+     "User-Agent": "Mozilla/5.0 (Linux; Android 15; SM-S938B) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/27.0 Chrome/125.0.0.0 Mobile Safari/537.36 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 2; Samsung Galaxy S25 Ultra)",
+     "Referer": "http://127.0.0.1:8765/probe?d=land",
+     "Connection": "keep-alive",
+     "Sec-Fetch-Dest": "empty",
+     "Cookie": "probe_seen_land=1; probe_seen_np-std=1; sid=32e7872c73adc0770d5c1d48; st=device-2; probe_seen_det2=1"
+    }
+   }
+  }
+ ],
+ "claude": [
+  {
+   "d": "claude",
+   "href": "http://127.0.0.1:8765/probe?d=claude",
+   "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 16_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.6 Mobile/15E148 Safari/604.1 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 1; Apple iPhone 8)",
+   "platform": "iPhone",
+   "vendor": "Apple Computer, Inc.",
+   "language": "en-US",
+   "languages": [
+    "en-US",
+    "en"
+   ],
+   "timeZone": "America/Los_Angeles",
+   "tzOffset": 480,
+   "dateString": "Wed Dec 23 2026 20:17:14 GMT-0800 (Pacific Standard Time)",
+   "localHour": 20,
+   "screen": {
+    "w": 375,
+    "h": 667,
+    "availW": 375,
+    "availH": 667
+   },
+   "inner": {
+    "w": 375,
+    "h": 667
+   },
+   "dpr": 2,
+   "cssResolution": {
+    "dppx2": true,
+    "dppx3": false
+   },
+   "pointerCoarse": true,
+   "touch": true,
+   "maxTouchPoints": 5,
+   "hardwareConcurrency": 4,
+   "deviceMemory": null,
+   "webdriver": false,
+   "hasChromeObject": false,
+   "userAgentData": null,
+   "cookieEnabled": true,
+   "cookies": "",
+   "localStorageKeys": [],
+   "deviceLabFlag": {
+    "emulated": true,
+    "identitySimulation": true,
+    "engine": "Apple WebKit (not Android Chrome)",
+    "device": "Apple iPhone 8",
+    "simulatedLocation": true,
+    "note": "DeviceLab emulated test environment, not a physical device"
+   },
+   "geolocation": {
+    "lat": 37.7749,
+    "lon": -122.4194,
+    "acc": 30
+   },
+   "webglRenderer": "Apple GPU",
+   "syntheticClickIsTrusted": false,
+   "historyLength": 1,
+   "cssStylesheetDppx3": true,
+   "javascript": true,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "127.0.0.1:8765",
+     "Accept": "*/*",
+     "Sec-Fetch-Site": "same-origin",
+     "Accept-Encoding": "gzip, deflate",
+     "Accept-Language": "en-US,en;q=0.9",
+     "Sec-Fetch-Mode": "cors",
+     "Content-Type": "application/json",
+     "Origin": "http://127.0.0.1:8765",
+     "Content-Length": "1276",
+     "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 16_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.6 Mobile/15E148 Safari/604.1 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 1; Apple iPhone 8)",
+     "Referer": "http://127.0.0.1:8765/probe?d=claude",
+     "Connection": "keep-alive",
+     "Sec-Fetch-Dest": "empty",
+     "Cookie": "probe_seen_claude=1"
+    }
+   }
+  },
+  {
+   "d": "claude",
+   "href": "http://127.0.0.1:8765/probe?d=claude",
+   "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 3; vivo X200 Pro)",
+   "platform": "Linux armv81",
+   "vendor": "Google Inc.",
+   "language": "hi-IN",
+   "languages": [
+    "hi-IN",
+    "hi"
+   ],
+   "timeZone": "Asia/Kolkata",
+   "tzOffset": -330,
+   "dateString": "Thu Dec 24 2026 09:47:15 GMT+0530 (India Standard Time)",
+   "localHour": 9,
+   "screen": {
+    "w": 420,
+    "h": 933,
+    "availW": 420,
+    "availH": 933
+   },
+   "inner": {
+    "w": 420,
+    "h": 933
+   },
+   "dpr": 3,
+   "cssResolution": {
+    "dppx2": true,
+    "dppx3": true
+   },
+   "pointerCoarse": true,
+   "touch": true,
+   "maxTouchPoints": 5,
+   "hardwareConcurrency": 4,
+   "deviceMemory": null,
+   "webdriver": false,
+   "hasChromeObject": false,
+   "userAgentData": null,
+   "cookieEnabled": true,
+   "cookies": "st=device-3",
+   "localStorageKeys": [
+    "st"
+   ],
+   "deviceLabFlag": {
+    "emulated": true,
+    "identitySimulation": true,
+    "engine": "Apple WebKit (not Android Chrome)",
+    "device": "vivo X200 Pro",
+    "simulatedLocation": true,
+    "note": "DeviceLab emulated test environment, not a physical device"
+   },
+   "geolocation": {
+    "lat": 19.076,
+    "lon": 72.8777,
+    "acc": 30
+   },
+   "webglRenderer": "Apple GPU",
+   "syntheticClickIsTrusted": false,
+   "historyLength": 1,
+   "cssStylesheetDppx3": true,
+   "javascript": true,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "127.0.0.1:8765",
+     "Accept": "*/*",
+     "Sec-Fetch-Site": "same-origin",
+     "Accept-Encoding": "gzip, deflate",
+     "Accept-Language": "hi-IN,hi;q=0.9",
+     "Sec-Fetch-Mode": "cors",
+     "Content-Type": "application/json",
+     "Origin": "http://127.0.0.1:8765",
+     "Content-Length": "1249",
+     "User-Agent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 3; vivo X200 Pro)",
+     "Referer": "http://127.0.0.1:8765/probe?d=claude",
+     "Connection": "keep-alive",
+     "Sec-Fetch-Dest": "empty",
+     "Cookie": "probe_seen_claude=1; st=device-3"
+    }
+   }
+  },
+  {
+   "d": "claude",
+   "href": "http://127.0.0.1:8765/probe?d=claude",
+   "userAgent": "Mozilla/5.0 (Linux; Android 15; SM-S938B) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/27.0 Chrome/125.0.0.0 Mobile Safari/537.36 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 2; Samsung Galaxy S25 Ultra)",
+   "platform": "Linux armv81",
+   "vendor": "Google Inc.",
+   "language": "en-AU",
+   "languages": [
+    "en-AU",
+    "en"
+   ],
+   "timeZone": "Australia/Sydney",
+   "tzOffset": -660,
+   "dateString": "Thu Dec 24 2026 15:17:15 GMT+1100 (Australian Eastern Daylight Time)",
+   "localHour": 15,
+   "screen": {
+    "w": 384,
+    "h": 832,
+    "availW": 384,
+    "availH": 832
+   },
+   "inner": {
+    "w": 384,
+    "h": 832
+   },
+   "dpr": 3.75,
+   "cssResolution": {
+    "dppx2": true,
+    "dppx3": true
+   },
+   "pointerCoarse": true,
+   "touch": true,
+   "maxTouchPoints": 5,
+   "hardwareConcurrency": 4,
+   "deviceMemory": null,
+   "webdriver": false,
+   "hasChromeObject": false,
+   "userAgentData": null,
+   "cookieEnabled": true,
+   "cookies": "st=device-2",
+   "localStorageKeys": [
+    "st"
+   ],
+   "deviceLabFlag": {
+    "emulated": true,
+    "identitySimulation": true,
+    "engine": "Apple WebKit (not Android Chrome)",
+    "device": "Samsung Galaxy S25 Ultra",
+    "simulatedLocation": true,
+    "note": "DeviceLab emulated test environment, not a physical device"
+   },
+   "geolocation": {
+    "lat": -33.8688,
+    "lon": 151.2093,
+    "acc": 30
+   },
+   "webglRenderer": "Apple GPU",
+   "syntheticClickIsTrusted": false,
+   "historyLength": 1,
+   "cssStylesheetDppx3": true,
+   "javascript": true,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "127.0.0.1:8765",
+     "Accept": "*/*",
+     "Sec-Fetch-Site": "same-origin",
+     "Accept-Encoding": "gzip, deflate",
+     "Accept-Language": "en-AU,en;q=0.9",
+     "Sec-Fetch-Mode": "cors",
+     "Content-Type": "application/json",
+     "Origin": "http://127.0.0.1:8765",
+     "Content-Length": "1322",
+     "User-Agent": "Mozilla/5.0 (Linux; Android 15; SM-S938B) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/27.0 Chrome/125.0.0.0 Mobile Safari/537.36 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 2; Samsung Galaxy S25 Ultra)",
+     "Referer": "http://127.0.0.1:8765/probe?d=claude",
+     "Connection": "keep-alive",
+     "Sec-Fetch-Dest": "empty",
+     "Cookie": "probe_seen_claude=1; st=device-2"
+    }
+   }
+  },
+  {
+   "d": "claude",
+   "href": "http://127.0.0.1:8765/probe?d=claude",
+   "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 4; Google Pixel 9 Pro)",
+   "platform": "Linux armv81",
+   "vendor": "Google Inc.",
+   "language": "de-DE",
+   "languages": [
+    "de-DE",
+    "de"
+   ],
+   "timeZone": "Europe/Berlin",
+   "tzOffset": -60,
+   "dateString": "Thu Dec 24 2026 05:17:15 GMT+0100 (Central European Standard Time)",
+   "localHour": 5,
+   "screen": {
+    "w": 427,
+    "h": 952,
+    "availW": 427,
+    "availH": 952
+   },
+   "inner": {
+    "w": 427,
+    "h": 952
+   },
+   "dpr": 3,
+   "cssResolution": {
+    "dppx2": true,
+    "dppx3": true
+   },
+   "pointerCoarse": true,
+   "touch": true,
+   "maxTouchPoints": 5,
+   "hardwareConcurrency": 4,
+   "deviceMemory": null,
+   "webdriver": false,
+   "hasChromeObject": false,
+   "userAgentData": null,
+   "cookieEnabled": true,
+   "cookies": "st=device-4",
+   "localStorageKeys": [
+    "st"
+   ],
+   "deviceLabFlag": {
+    "emulated": true,
+    "identitySimulation": true,
+    "engine": "Apple WebKit (not Android Chrome)",
+    "device": "Google Pixel 9 Pro",
+    "simulatedLocation": true,
+    "note": "DeviceLab emulated test environment, not a physical device"
+   },
+   "geolocation": {
+    "lat": 52.52,
+    "lon": 13.405,
+    "acc": 30
+   },
+   "webglRenderer": "Apple GPU",
+   "syntheticClickIsTrusted": false,
+   "historyLength": 1,
+   "cssStylesheetDppx3": true,
+   "javascript": true,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "127.0.0.1:8765",
+     "Accept": "*/*",
+     "Sec-Fetch-Site": "same-origin",
+     "Accept-Encoding": "gzip, deflate",
+     "Accept-Language": "de-DE,de;q=0.9",
+     "Sec-Fetch-Mode": "cors",
+     "Content-Type": "application/json",
+     "Origin": "http://127.0.0.1:8765",
+     "Content-Length": "1268",
+     "User-Agent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 4; Google Pixel 9 Pro)",
+     "Referer": "http://127.0.0.1:8765/probe?d=claude",
+     "Connection": "keep-alive",
+     "Sec-Fetch-Dest": "empty",
+     "Cookie": "probe_seen_claude=1; st=device-4"
+    }
+   }
+  },
+  {
+   "d": "claude",
+   "href": "http://127.0.0.1:8765/probe?d=claude",
+   "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 5; Xiaomi 15 Ultra)",
+   "platform": "Linux armv81",
+   "vendor": "Google Inc.",
+   "language": "zh-CN",
+   "languages": [
+    "zh-CN",
+    "zh"
+   ],
+   "timeZone": "Asia/Shanghai",
+   "tzOffset": -480,
+   "dateString": "Thu Dec 24 2026 12:17:15 GMT+0800 (China Standard Time)",
+   "localHour": 12,
+   "screen": {
+    "w": 411,
+    "h": 914,
+    "availW": 411,
+    "availH": 914
+   },
+   "inner": {
+    "w": 411,
+    "h": 914
+   },
+   "dpr": 3.5,
+   "cssResolution": {
+    "dppx2": true,
+    "dppx3": true
+   },
+   "pointerCoarse": true,
+   "touch": true,
+   "maxTouchPoints": 5,
+   "hardwareConcurrency": 4,
+   "deviceMemory": null,
+   "webdriver": false,
+   "hasChromeObject": false,
+   "userAgentData": null,
+   "cookieEnabled": true,
+   "cookies": "st=device-5",
+   "localStorageKeys": [
+    "st"
+   ],
+   "deviceLabFlag": {
+    "emulated": true,
+    "identitySimulation": true,
+    "engine": "Apple WebKit (not Android Chrome)",
+    "device": "Xiaomi 15 Ultra",
+    "simulatedLocation": true,
+    "note": "DeviceLab emulated test environment, not a physical device"
+   },
+   "geolocation": {
+    "lat": 22.5431,
+    "lon": 114.0579,
+    "acc": 30
+   },
+   "webglRenderer": "Apple GPU",
+   "syntheticClickIsTrusted": false,
+   "historyLength": 1,
+   "cssStylesheetDppx3": true,
+   "javascript": true,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "127.0.0.1:8765",
+     "Accept": "*/*",
+     "Sec-Fetch-Site": "same-origin",
+     "Accept-Encoding": "gzip, deflate",
+     "Accept-Language": "zh-CN,zh;q=0.9",
+     "Sec-Fetch-Mode": "cors",
+     "Content-Type": "application/json",
+     "Origin": "http://127.0.0.1:8765",
+     "Content-Length": "1259",
+     "User-Agent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 5; Xiaomi 15 Ultra)",
+     "Referer": "http://127.0.0.1:8765/probe?d=claude",
+     "Connection": "keep-alive",
+     "Sec-Fetch-Dest": "empty",
+     "Cookie": "probe_seen_claude=1; st=device-5"
+    }
+   }
+  },
+  {
+   "d": "claude",
+   "href": "http://127.0.0.1:8765/probe?d=claude",
+   "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 4; Google Pixel 9 Pro)",
+   "platform": "Linux armv81",
+   "vendor": "Google Inc.",
+   "language": "de-DE",
+   "languages": [
+    "de-DE",
+    "de"
+   ],
+   "timeZone": "Europe/Berlin",
+   "tzOffset": -60,
+   "dateString": "Thu Dec 24 2026 05:17:16 GMT+0100 (Central European Standard Time)",
+   "localHour": 5,
+   "screen": {
+    "w": 427,
+    "h": 952,
+    "availW": 427,
+    "availH": 952
+   },
+   "inner": {
+    "w": 427,
+    "h": 952
+   },
+   "dpr": 3,
+   "cssResolution": {
+    "dppx2": true,
+    "dppx3": true
+   },
+   "pointerCoarse": true,
+   "touch": true,
+   "maxTouchPoints": 5,
+   "hardwareConcurrency": 4,
+   "deviceMemory": null,
+   "webdriver": false,
+   "hasChromeObject": false,
+   "userAgentData": null,
+   "cookieEnabled": true,
+   "cookies": "probe_seen_claude=1; st=device-4",
+   "localStorageKeys": [
+    "st"
+   ],
+   "deviceLabFlag": {
+    "emulated": true,
+    "identitySimulation": true,
+    "engine": "Apple WebKit (not Android Chrome)",
+    "device": "Google Pixel 9 Pro",
+    "simulatedLocation": true,
+    "note": "DeviceLab emulated test environment, not a physical device"
+   },
+   "geolocation": {
+    "lat": 52.52,
+    "lon": 13.405,
+    "acc": 30
+   },
+   "webglRenderer": "Apple GPU",
+   "syntheticClickIsTrusted": false,
+   "historyLength": 1,
+   "cssStylesheetDppx3": true,
+   "javascript": true,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "127.0.0.1:8765",
+     "Accept": "*/*",
+     "Sec-Fetch-Site": "same-origin",
+     "Accept-Encoding": "gzip, deflate",
+     "Accept-Language": "de-DE,de;q=0.9",
+     "Sec-Fetch-Mode": "cors",
+     "Content-Type": "application/json",
+     "Origin": "http://127.0.0.1:8765",
+     "Content-Length": "1289",
+     "User-Agent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 4; Google Pixel 9 Pro)",
+     "Referer": "http://127.0.0.1:8765/probe?d=claude",
+     "Connection": "keep-alive",
+     "Sec-Fetch-Dest": "empty",
+     "Cookie": "probe_seen_claude=1; st=device-4"
+    }
+   }
+  }
+ ],
+ "claude-tokyo": [
+  {
+   "d": "claude-tokyo",
+   "href": "http://127.0.0.1:8765/probe?d=claude-tokyo",
+   "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 5; Xiaomi 15 Ultra)",
+   "platform": "Linux armv81",
+   "vendor": "Google Inc.",
+   "language": "ja-JP",
+   "languages": [
+    "ja-JP",
+    "ja"
+   ],
+   "timeZone": "Asia/Tokyo",
+   "tzOffset": -540,
+   "dateString": "Thu Dec 24 2026 13:17:16 GMT+0900 (Japan Standard Time)",
+   "localHour": 13,
+   "screen": {
+    "w": 411,
+    "h": 914,
+    "availW": 411,
+    "availH": 914
+   },
+   "inner": {
+    "w": 411,
+    "h": 914
+   },
+   "dpr": 3.5,
+   "cssResolution": {
+    "dppx2": true,
+    "dppx3": true
+   },
+   "pointerCoarse": true,
+   "touch": true,
+   "maxTouchPoints": 5,
+   "hardwareConcurrency": 4,
+   "deviceMemory": null,
+   "webdriver": false,
+   "hasChromeObject": false,
+   "userAgentData": null,
+   "cookieEnabled": true,
+   "cookies": "probe_seen_claude=1; st=device-5",
+   "localStorageKeys": [
+    "st"
+   ],
+   "deviceLabFlag": {
+    "emulated": true,
+    "identitySimulation": true,
+    "engine": "Apple WebKit (not Android Chrome)",
+    "device": "Xiaomi 15 Ultra",
+    "simulatedLocation": true,
+    "note": "DeviceLab emulated test environment, not a physical device"
+   },
+   "geolocation": {
+    "lat": 35.6762,
+    "lon": 139.6503,
+    "acc": 30
+   },
+   "webglRenderer": "Apple GPU",
+   "syntheticClickIsTrusted": false,
+   "historyLength": 1,
+   "cssStylesheetDppx3": true,
+   "javascript": true,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "127.0.0.1:8765",
+     "Accept": "*/*",
+     "Sec-Fetch-Site": "same-origin",
+     "Accept-Encoding": "gzip, deflate",
+     "Accept-Language": "ja-JP,ja;q=0.9",
+     "Sec-Fetch-Mode": "cors",
+     "Content-Type": "application/json",
+     "Origin": "http://127.0.0.1:8765",
+     "Content-Length": "1289",
+     "User-Agent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 5; Xiaomi 15 Ultra)",
+     "Referer": "http://127.0.0.1:8765/probe?d=claude-tokyo",
+     "Connection": "keep-alive",
+     "Sec-Fetch-Dest": "empty",
+     "Cookie": "probe_seen_claude-tokyo=1; probe_seen_claude=1; st=device-5"
+    }
+   }
+  }
+ ],
+ "ui": [
+  {
+   "d": "ui",
+   "href": "http://127.0.0.1:8765/probe?d=ui",
+   "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 16_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.6 Mobile/15E148 Safari/604.1 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 1; Apple iPhone 8)",
+   "platform": "iPhone",
+   "vendor": "Apple Computer, Inc.",
+   "language": "en-US",
+   "languages": [
+    "en-US",
+    "en"
+   ],
+   "timeZone": "America/Los_Angeles",
+   "tzOffset": 480,
+   "dateString": "Wed Dec 23 2026 20:17:39 GMT-0800 (Pacific Standard Time)",
+   "localHour": 20,
+   "screen": {
+    "w": 375,
+    "h": 667,
+    "availW": 375,
+    "availH": 667
+   },
+   "inner": {
+    "w": 375,
+    "h": 667
+   },
+   "dpr": 2,
+   "cssResolution": {
+    "dppx2": true,
+    "dppx3": false
+   },
+   "pointerCoarse": true,
+   "touch": true,
+   "maxTouchPoints": 5,
+   "hardwareConcurrency": 4,
+   "deviceMemory": null,
+   "webdriver": false,
+   "hasChromeObject": false,
+   "userAgentData": null,
+   "cookieEnabled": true,
+   "cookies": "probe_seen_claude=1",
+   "localStorageKeys": [],
+   "deviceLabFlag": {
+    "emulated": true,
+    "identitySimulation": true,
+    "engine": "Apple WebKit (not Android Chrome)",
+    "device": "Apple iPhone 8",
+    "simulatedLocation": true,
+    "note": "DeviceLab emulated test environment, not a physical device"
+   },
+   "geolocation": {
+    "lat": 37.7749,
+    "lon": -122.4194,
+    "acc": 30
+   },
+   "webglRenderer": "Apple GPU",
+   "syntheticClickIsTrusted": false,
+   "historyLength": 3,
+   "cssStylesheetDppx3": true,
+   "javascript": true,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "127.0.0.1:8765",
+     "Accept": "*/*",
+     "Sec-Fetch-Site": "same-origin",
+     "Accept-Encoding": "gzip, deflate",
+     "Accept-Language": "en-US,en;q=0.9",
+     "Sec-Fetch-Mode": "cors",
+     "Content-Type": "application/json",
+     "Origin": "http://127.0.0.1:8765",
+     "Content-Length": "1287",
+     "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 16_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.6 Mobile/15E148 Safari/604.1 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 1; Apple iPhone 8)",
+     "Referer": "http://127.0.0.1:8765/probe?d=ui",
+     "Connection": "keep-alive",
+     "Sec-Fetch-Dest": "empty",
+     "Cookie": "probe_seen_ui=1; probe_seen_claude=1"
+    }
+   }
+  }
+ ],
+ "route-loopback": [
+  {
+   "d": "route-loopback",
+   "href": "http://127.0.0.1:8765/probe?d=route-loopback",
+   "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 4; Google Pixel 9 Pro)",
+   "platform": "Linux armv81",
+   "vendor": "Google Inc.",
+   "language": "de-DE",
+   "languages": [
+    "de-DE",
+    "de"
+   ],
+   "timeZone": "Europe/Berlin",
+   "tzOffset": -60,
+   "dateString": "Thu Dec 24 2026 05:17:56 GMT+0100 (Central European Standard Time)",
+   "localHour": 5,
+   "screen": {
+    "w": 427,
+    "h": 952,
+    "availW": 427,
+    "availH": 952
+   },
+   "inner": {
+    "w": 427,
+    "h": 952
+   },
+   "dpr": 3,
+   "cssResolution": {
+    "dppx2": true,
+    "dppx3": true
+   },
+   "pointerCoarse": true,
+   "touch": true,
+   "maxTouchPoints": 5,
+   "hardwareConcurrency": 4,
+   "deviceMemory": null,
+   "webdriver": false,
+   "hasChromeObject": false,
+   "userAgentData": null,
+   "cookieEnabled": true,
+   "cookies": "probe_seen_claude=1; st=device-4",
+   "localStorageKeys": [
+    "st"
+   ],
+   "deviceLabFlag": {
+    "emulated": true,
+    "identitySimulation": true,
+    "engine": "Apple WebKit (not Android Chrome)",
+    "device": "Google Pixel 9 Pro",
+    "simulatedLocation": true,
+    "note": "DeviceLab emulated test environment, not a physical device"
+   },
+   "geolocation": {
+    "lat": 52.52,
+    "lon": 13.405,
+    "acc": 30
+   },
+   "webglRenderer": "Apple GPU",
+   "syntheticClickIsTrusted": false,
+   "historyLength": 1,
+   "cssStylesheetDppx3": true,
+   "javascript": true,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "127.0.0.1:8765",
+     "Accept": "*/*",
+     "Sec-Fetch-Site": "same-origin",
+     "Accept-Encoding": "gzip, deflate",
+     "Accept-Language": "de-DE,de;q=0.9",
+     "Sec-Fetch-Mode": "cors",
+     "Content-Type": "application/json",
+     "Origin": "http://127.0.0.1:8765",
+     "Content-Length": "1305",
+     "User-Agent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 4; Google Pixel 9 Pro)",
+     "Referer": "http://127.0.0.1:8765/probe?d=route-loopback",
+     "Connection": "keep-alive",
+     "Sec-Fetch-Dest": "empty",
+     "Cookie": "probe_seen_route-loopback=1; probe_seen_claude=1; st=device-4"
+    }
+   }
+  }
+ ],
+ "route-http0": [
+  {
+   "d": "route-http0",
+   "href": "http://localhost:8765/probe?d=route-http0",
+   "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 4; Google Pixel 9 Pro)",
+   "platform": "Linux armv81",
+   "vendor": "Google Inc.",
+   "language": "de-DE",
+   "languages": [
+    "de-DE",
+    "de"
+   ],
+   "timeZone": "Europe/Berlin",
+   "tzOffset": -60,
+   "dateString": "Thu Dec 24 2026 05:17:57 GMT+0100 (Central European Standard Time)",
+   "localHour": 5,
+   "screen": {
+    "w": 427,
+    "h": 952,
+    "availW": 427,
+    "availH": 952
+   },
+   "inner": {
+    "w": 427,
+    "h": 952
+   },
+   "dpr": 3,
+   "cssResolution": {
+    "dppx2": true,
+    "dppx3": true
+   },
+   "pointerCoarse": true,
+   "touch": true,
+   "maxTouchPoints": 5,
+   "hardwareConcurrency": 4,
+   "deviceMemory": null,
+   "webdriver": false,
+   "hasChromeObject": false,
+   "userAgentData": null,
+   "cookieEnabled": true,
+   "cookies": "",
+   "localStorageKeys": [],
+   "deviceLabFlag": {
+    "emulated": true,
+    "identitySimulation": true,
+    "engine": "Apple WebKit (not Android Chrome)",
+    "device": "Google Pixel 9 Pro",
+    "simulatedLocation": true,
+    "note": "DeviceLab emulated test environment, not a physical device"
+   },
+   "geolocation": {
+    "lat": 52.52,
+    "lon": 13.405,
+    "acc": 30
+   },
+   "webglRenderer": "Apple GPU",
+   "syntheticClickIsTrusted": false,
+   "historyLength": 2,
+   "cssStylesheetDppx3": true,
+   "javascript": true,
+   "_server": {
+    "client_ip": "127.0.0.2",
+    "headers": {
+     "Host": "localhost:8765",
+     "Accept": "*/*",
+     "Sec-Fetch-Site": "same-origin",
+     "Accept-Encoding": "gzip, deflate",
+     "Accept-Language": "de-DE,de;q=0.9",
+     "Sec-Fetch-Mode": "cors",
+     "Content-Type": "application/json",
+     "Origin": "http://localhost:8765",
+     "Content-Length": "1263",
+     "User-Agent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 4; Google Pixel 9 Pro)",
+     "Referer": "http://localhost:8765/probe?d=route-http0",
+     "Connection": "keep-alive",
+     "Sec-Fetch-Dest": "empty",
+     "Cookie": "probe_seen_route-http0=1"
+    }
+   }
+  }
+ ],
+ "route-direct": [
+  {
+   "d": "route-direct",
+   "href": "http://localhost:8765/probe?d=route-direct",
+   "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 3; vivo X200 Pro)",
+   "platform": "Linux armv81",
+   "vendor": "Google Inc.",
+   "language": "hi-IN",
+   "languages": [
+    "hi-IN",
+    "hi"
+   ],
+   "timeZone": "Asia/Kolkata",
+   "tzOffset": -330,
+   "dateString": "Thu Dec 24 2026 09:47:57 GMT+0530 (India Standard Time)",
+   "localHour": 9,
+   "screen": {
+    "w": 420,
+    "h": 933,
+    "availW": 420,
+    "availH": 933
+   },
+   "inner": {
+    "w": 420,
+    "h": 933
+   },
+   "dpr": 3,
+   "cssResolution": {
+    "dppx2": true,
+    "dppx3": true
+   },
+   "pointerCoarse": true,
+   "touch": true,
+   "maxTouchPoints": 5,
+   "hardwareConcurrency": 4,
+   "deviceMemory": null,
+   "webdriver": false,
+   "hasChromeObject": false,
+   "userAgentData": null,
+   "cookieEnabled": true,
+   "cookies": "",
+   "localStorageKeys": [],
+   "deviceLabFlag": {
+    "emulated": true,
+    "identitySimulation": true,
+    "engine": "Apple WebKit (not Android Chrome)",
+    "device": "vivo X200 Pro",
+    "simulatedLocation": true,
+    "note": "DeviceLab emulated test environment, not a physical device"
+   },
+   "geolocation": {
+    "lat": 19.076,
+    "lon": 72.8777,
+    "acc": 30
+   },
+   "webglRenderer": "Apple GPU",
+   "syntheticClickIsTrusted": false,
+   "historyLength": 2,
+   "cssStylesheetDppx3": true,
+   "javascript": true,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "localhost:8765",
+     "Accept": "*/*",
+     "Sec-Fetch-Site": "same-origin",
+     "Accept-Encoding": "gzip, deflate",
+     "Accept-Language": "hi-IN,hi;q=0.9",
+     "Sec-Fetch-Mode": "cors",
+     "Content-Type": "application/json",
+     "Origin": "http://localhost:8765",
+     "Content-Length": "1246",
+     "User-Agent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 3; vivo X200 Pro)",
+     "Referer": "http://localhost:8765/probe?d=route-direct",
+     "Connection": "keep-alive",
+     "Sec-Fetch-Dest": "empty",
+     "Cookie": "probe_seen_route-direct=1"
+    }
+   }
+  }
+ ],
+ "route-direct2": [
+  {
+   "d": "route-direct2",
+   "href": "http://localhost:8765/probe?d=route-direct2",
+   "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 3; vivo X200 Pro)",
+   "platform": "Linux armv81",
+   "vendor": "Google Inc.",
+   "language": "hi-IN",
+   "languages": [
+    "hi-IN",
+    "hi"
+   ],
+   "timeZone": "Asia/Kolkata",
+   "tzOffset": -330,
+   "dateString": "Thu Dec 24 2026 09:47:58 GMT+0530 (India Standard Time)",
+   "localHour": 9,
+   "screen": {
+    "w": 420,
+    "h": 933,
+    "availW": 420,
+    "availH": 933
+   },
+   "inner": {
+    "w": 420,
+    "h": 933
+   },
+   "dpr": 3,
+   "cssResolution": {
+    "dppx2": true,
+    "dppx3": true
+   },
+   "pointerCoarse": true,
+   "touch": true,
+   "maxTouchPoints": 5,
+   "hardwareConcurrency": 4,
+   "deviceMemory": null,
+   "webdriver": false,
+   "hasChromeObject": false,
+   "userAgentData": null,
+   "cookieEnabled": true,
+   "cookies": "probe_seen_route-direct=1",
+   "localStorageKeys": [],
+   "deviceLabFlag": {
+    "emulated": true,
+    "identitySimulation": true,
+    "engine": "Apple WebKit (not Android Chrome)",
+    "device": "vivo X200 Pro",
+    "simulatedLocation": true,
+    "note": "DeviceLab emulated test environment, not a physical device"
+   },
+   "geolocation": {
+    "lat": 19.076,
+    "lon": 72.8777,
+    "acc": 30
+   },
+   "webglRenderer": "Apple GPU",
+   "syntheticClickIsTrusted": false,
+   "historyLength": 3,
+   "cssStylesheetDppx3": true,
+   "javascript": true,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "localhost:8765",
+     "Accept": "*/*",
+     "Sec-Fetch-Site": "same-origin",
+     "Accept-Encoding": "gzip, deflate",
+     "Accept-Language": "hi-IN,hi;q=0.9",
+     "Sec-Fetch-Mode": "cors",
+     "Content-Type": "application/json",
+     "Origin": "http://localhost:8765",
+     "Content-Length": "1273",
+     "User-Agent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 3; vivo X200 Pro)",
+     "Referer": "http://localhost:8765/probe?d=route-direct2",
+     "Connection": "keep-alive",
+     "Sec-Fetch-Dest": "empty",
+     "Cookie": "probe_seen_route-direct2=1; probe_seen_route-direct=1"
+    }
+   }
+  },
+  {
+   "d": "route-direct2",
+   "href": "http://localhost:8765/probe?d=route-direct2",
+   "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 3; vivo X200 Pro)",
+   "platform": "Linux armv81",
+   "vendor": "Google Inc.",
+   "language": "hi-IN",
+   "languages": [
+    "hi-IN",
+    "hi"
+   ],
+   "timeZone": "Asia/Kolkata",
+   "tzOffset": -330,
+   "dateString": "Thu Dec 24 2026 09:48:13 GMT+0530 (India Standard Time)",
+   "localHour": 9,
+   "screen": {
+    "w": 420,
+    "h": 933,
+    "availW": 420,
+    "availH": 933
+   },
+   "inner": {
+    "w": 420,
+    "h": 933
+   },
+   "dpr": 3,
+   "cssResolution": {
+    "dppx2": true,
+    "dppx3": true
+   },
+   "pointerCoarse": true,
+   "touch": true,
+   "maxTouchPoints": 5,
+   "hardwareConcurrency": 4,
+   "deviceMemory": null,
+   "webdriver": false,
+   "hasChromeObject": false,
+   "userAgentData": null,
+   "cookieEnabled": true,
+   "cookies": "probe_seen_route-direct2=1; probe_seen_route-direct=1",
+   "localStorageKeys": [],
+   "deviceLabFlag": {
+    "emulated": true,
+    "identitySimulation": true,
+    "engine": "Apple WebKit (not Android Chrome)",
+    "device": "vivo X200 Pro",
+    "simulatedLocation": true,
+    "note": "DeviceLab emulated test environment, not a physical device"
+   },
+   "geolocation": {
+    "lat": 19.076,
+    "lon": 72.8777,
+    "acc": 30
+   },
+   "webglRenderer": "Apple GPU",
+   "syntheticClickIsTrusted": false,
+   "historyLength": 1,
+   "cssStylesheetDppx3": true,
+   "javascript": true,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "localhost:8765",
+     "Accept": "*/*",
+     "Sec-Fetch-Site": "same-origin",
+     "Accept-Encoding": "gzip, deflate",
+     "Accept-Language": "hi-IN,hi;q=0.9",
+     "Sec-Fetch-Mode": "cors",
+     "Content-Type": "application/json",
+     "Origin": "http://localhost:8765",
+     "Content-Length": "1301",
+     "User-Agent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 3; vivo X200 Pro)",
+     "Referer": "http://localhost:8765/probe?d=route-direct2",
+     "Connection": "keep-alive",
+     "Sec-Fetch-Dest": "empty",
+     "Cookie": "probe_seen_route-direct2=1; probe_seen_route-direct=1"
+    }
+   }
+  }
+ ],
+ "route-socks": [
+  {
+   "d": "route-socks",
+   "href": "http://localhost:8765/probe?d=route-socks",
+   "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 5; Xiaomi 15 Ultra)",
+   "platform": "Linux armv81",
+   "vendor": "Google Inc.",
+   "language": "ja-JP",
+   "languages": [
+    "ja-JP",
+    "ja"
+   ],
+   "timeZone": "Asia/Tokyo",
+   "tzOffset": -540,
+   "dateString": "Thu Dec 24 2026 13:17:59 GMT+0900 (Japan Standard Time)",
+   "localHour": 13,
+   "screen": {
+    "w": 411,
+    "h": 914,
+    "availW": 411,
+    "availH": 914
+   },
+   "inner": {
+    "w": 411,
+    "h": 914
+   },
+   "dpr": 3.5,
+   "cssResolution": {
+    "dppx2": true,
+    "dppx3": true
+   },
+   "pointerCoarse": true,
+   "touch": true,
+   "maxTouchPoints": 5,
+   "hardwareConcurrency": 4,
+   "deviceMemory": null,
+   "webdriver": false,
+   "hasChromeObject": false,
+   "userAgentData": null,
+   "cookieEnabled": true,
+   "cookies": "",
+   "localStorageKeys": [],
+   "deviceLabFlag": {
+    "emulated": true,
+    "identitySimulation": true,
+    "engine": "Apple WebKit (not Android Chrome)",
+    "device": "Xiaomi 15 Ultra",
+    "simulatedLocation": true,
+    "note": "DeviceLab emulated test environment, not a physical device"
+   },
+   "geolocation": {
+    "lat": 35.6762,
+    "lon": 139.6503,
+    "acc": 30
+   },
+   "webglRenderer": "Apple GPU",
+   "syntheticClickIsTrusted": false,
+   "historyLength": 1,
+   "cssStylesheetDppx3": true,
+   "javascript": true,
+   "_server": {
+    "client_ip": "127.0.0.2",
+    "headers": {
+     "Host": "localhost:8765",
+     "Accept": "*/*",
+     "Sec-Fetch-Site": "same-origin",
+     "Accept-Encoding": "gzip, deflate",
+     "Accept-Language": "ja-JP,ja;q=0.9",
+     "Sec-Fetch-Mode": "cors",
+     "Content-Type": "application/json",
+     "Origin": "http://localhost:8765",
+     "Content-Length": "1251",
+     "User-Agent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 5; Xiaomi 15 Ultra)",
+     "Referer": "http://localhost:8765/probe?d=route-socks",
+     "Connection": "keep-alive",
+     "Sec-Fetch-Dest": "empty",
+     "Cookie": "probe_seen_route-socks=1"
+    }
+   }
+  },
+  {
+   "d": "route-socks",
+   "href": "http://localhost:8765/probe?d=route-socks",
+   "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 5; Xiaomi 15 Ultra)",
+   "platform": "Linux armv81",
+   "vendor": "Google Inc.",
+   "language": "ja-JP",
+   "languages": [
+    "ja-JP",
+    "ja"
+   ],
+   "timeZone": "Asia/Tokyo",
+   "tzOffset": -540,
+   "dateString": "Thu Dec 24 2026 13:18:10 GMT+0900 (Japan Standard Time)",
+   "localHour": 13,
+   "screen": {
+    "w": 411,
+    "h": 914,
+    "availW": 411,
+    "availH": 914
+   },
+   "inner": {
+    "w": 411,
+    "h": 914
+   },
+   "dpr": 3.5,
+   "cssResolution": {
+    "dppx2": true,
+    "dppx3": true
+   },
+   "pointerCoarse": true,
+   "touch": true,
+   "maxTouchPoints": 5,
+   "hardwareConcurrency": 4,
+   "deviceMemory": null,
+   "webdriver": false,
+   "hasChromeObject": false,
+   "userAgentData": null,
+   "cookieEnabled": true,
+   "cookies": "probe_seen_route-socks=1",
+   "localStorageKeys": [],
+   "deviceLabFlag": {
+    "emulated": true,
+    "identitySimulation": true,
+    "engine": "Apple WebKit (not Android Chrome)",
+    "device": "Xiaomi 15 Ultra",
+    "simulatedLocation": true,
+    "note": "DeviceLab emulated test environment, not a physical device"
+   },
+   "geolocation": {
+    "lat": 35.6762,
+    "lon": 139.6503,
+    "acc": 30
+   },
+   "webglRenderer": "Apple GPU",
+   "syntheticClickIsTrusted": false,
+   "historyLength": 1,
+   "cssStylesheetDppx3": true,
+   "javascript": true,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "localhost:8765",
+     "Accept": "*/*",
+     "Sec-Fetch-Site": "same-origin",
+     "Accept-Encoding": "gzip, deflate",
+     "Accept-Language": "ja-JP,ja;q=0.9",
+     "Sec-Fetch-Mode": "cors",
+     "Content-Type": "application/json",
+     "Origin": "http://localhost:8765",
+     "Content-Length": "1275",
+     "User-Agent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 5; Xiaomi 15 Ultra)",
+     "Referer": "http://localhost:8765/probe?d=route-socks",
+     "Connection": "keep-alive",
+     "Sec-Fetch-Dest": "empty",
+     "Cookie": "probe_seen_route-socks=1"
+    }
+   }
+  },
+  {
+   "d": "route-socks",
+   "href": "http://localhost:8765/probe?d=route-socks",
+   "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 5; Xiaomi 15 Ultra)",
+   "platform": "Linux armv81",
+   "vendor": "Google Inc.",
+   "language": "ja-JP",
+   "languages": [
+    "ja-JP",
+    "ja"
+   ],
+   "timeZone": "Asia/Tokyo",
+   "tzOffset": -540,
+   "dateString": "Thu Dec 24 2026 13:18:13 GMT+0900 (Japan Standard Time)",
+   "localHour": 13,
+   "screen": {
+    "w": 411,
+    "h": 914,
+    "availW": 411,
+    "availH": 914
+   },
+   "inner": {
+    "w": 411,
+    "h": 914
+   },
+   "dpr": 3.5,
+   "cssResolution": {
+    "dppx2": true,
+    "dppx3": true
+   },
+   "pointerCoarse": true,
+   "touch": true,
+   "maxTouchPoints": 5,
+   "hardwareConcurrency": 4,
+   "deviceMemory": null,
+   "webdriver": false,
+   "hasChromeObject": false,
+   "userAgentData": null,
+   "cookieEnabled": true,
+   "cookies": "probe_seen_route-socks=1",
+   "localStorageKeys": [],
+   "deviceLabFlag": {
+    "emulated": true,
+    "identitySimulation": true,
+    "engine": "Apple WebKit (not Android Chrome)",
+    "device": "Xiaomi 15 Ultra",
+    "simulatedLocation": true,
+    "note": "DeviceLab emulated test environment, not a physical device"
+   },
+   "geolocation": {
+    "lat": 35.6762,
+    "lon": 139.6503,
+    "acc": 30
+   },
+   "webglRenderer": "Apple GPU",
+   "syntheticClickIsTrusted": false,
+   "historyLength": 1,
+   "cssStylesheetDppx3": true,
+   "javascript": true,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "localhost:8765",
+     "Accept": "*/*",
+     "Sec-Fetch-Site": "same-origin",
+     "Accept-Encoding": "gzip, deflate",
+     "Accept-Language": "ja-JP,ja;q=0.9",
+     "Sec-Fetch-Mode": "cors",
+     "Content-Type": "application/json",
+     "Origin": "http://localhost:8765",
+     "Content-Length": "1275",
+     "User-Agent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 5; Xiaomi 15 Ultra)",
+     "Referer": "http://localhost:8765/probe?d=route-socks",
+     "Connection": "keep-alive",
+     "Sec-Fetch-Dest": "empty",
+     "Cookie": "probe_seen_route-socks=1"
+    }
+   }
+  }
+ ],
+ "route-auth": [
+  {
+   "d": "route-auth",
+   "href": "http://localhost:8765/probe?d=route-auth",
+   "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 16_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.6 Mobile/15E148 Safari/604.1 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 1; Apple iPhone 8)",
+   "platform": "iPhone",
+   "vendor": "Apple Computer, Inc.",
+   "language": "en-US",
+   "languages": [
+    "en-US",
+    "en"
+   ],
+   "timeZone": "America/Los_Angeles",
+   "tzOffset": 480,
+   "dateString": "Wed Dec 23 2026 20:18:00 GMT-0800 (Pacific Standard Time)",
+   "localHour": 20,
+   "screen": {
+    "w": 375,
+    "h": 667,
+    "availW": 375,
+    "availH": 667
+   },
+   "inner": {
+    "w": 375,
+    "h": 667
+   },
+   "dpr": 2,
+   "cssResolution": {
+    "dppx2": true,
+    "dppx3": false
+   },
+   "pointerCoarse": true,
+   "touch": true,
+   "maxTouchPoints": 5,
+   "hardwareConcurrency": 4,
+   "deviceMemory": null,
+   "webdriver": false,
+   "hasChromeObject": false,
+   "userAgentData": null,
+   "cookieEnabled": true,
+   "cookies": "",
+   "localStorageKeys": [],
+   "deviceLabFlag": {
+    "emulated": true,
+    "identitySimulation": true,
+    "engine": "Apple WebKit (not Android Chrome)",
+    "device": "Apple iPhone 8",
+    "simulatedLocation": true,
+    "note": "DeviceLab emulated test environment, not a physical device"
+   },
+   "geolocation": {
+    "lat": 37.7749,
+    "lon": -122.4194,
+    "acc": 30
+   },
+   "webglRenderer": "Apple GPU",
+   "syntheticClickIsTrusted": false,
+   "historyLength": 1,
+   "cssStylesheetDppx3": true,
+   "javascript": true,
+   "_server": {
+    "client_ip": "127.0.0.2",
+    "headers": {
+     "Host": "localhost:8765",
+     "Accept": "*/*",
+     "Sec-Fetch-Site": "same-origin",
+     "Accept-Encoding": "gzip, deflate",
+     "Accept-Language": "en-US,en;q=0.9",
+     "Sec-Fetch-Mode": "cors",
+     "Content-Type": "application/json",
+     "Origin": "http://localhost:8765",
+     "Content-Length": "1284",
+     "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 16_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.6 Mobile/15E148 Safari/604.1 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 1; Apple iPhone 8)",
+     "Referer": "http://localhost:8765/probe?d=route-auth",
+     "Connection": "keep-alive",
+     "Sec-Fetch-Dest": "empty",
+     "Cookie": "probe_seen_route-auth=1"
+    }
+   }
+  },
+  {
+   "d": "route-auth",
+   "href": "http://localhost:8765/probe?d=route-auth",
+   "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 16_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.6 Mobile/15E148 Safari/604.1 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 1; Apple iPhone 8)",
+   "platform": "iPhone",
+   "vendor": "Apple Computer, Inc.",
+   "language": "en-US",
+   "languages": [
+    "en-US",
+    "en"
+   ],
+   "timeZone": "America/Los_Angeles",
+   "tzOffset": 480,
+   "dateString": "Wed Dec 23 2026 20:18:09 GMT-0800 (Pacific Standard Time)",
+   "localHour": 20,
+   "screen": {
+    "w": 375,
+    "h": 667,
+    "availW": 375,
+    "availH": 667
+   },
+   "inner": {
+    "w": 375,
+    "h": 667
+   },
+   "dpr": 2,
+   "cssResolution": {
+    "dppx2": true,
+    "dppx3": false
+   },
+   "pointerCoarse": true,
+   "touch": true,
+   "maxTouchPoints": 5,
+   "hardwareConcurrency": 4,
+   "deviceMemory": null,
+   "webdriver": false,
+   "hasChromeObject": false,
+   "userAgentData": null,
+   "cookieEnabled": true,
+   "cookies": "probe_seen_route-auth=1",
+   "localStorageKeys": [],
+   "deviceLabFlag": {
+    "emulated": true,
+    "identitySimulation": true,
+    "engine": "Apple WebKit (not Android Chrome)",
+    "device": "Apple iPhone 8",
+    "simulatedLocation": true,
+    "note": "DeviceLab emulated test environment, not a physical device"
+   },
+   "geolocation": {
+    "lat": 37.7749,
+    "lon": -122.4194,
+    "acc": 30
+   },
+   "webglRenderer": "Apple GPU",
+   "syntheticClickIsTrusted": false,
+   "historyLength": 1,
+   "cssStylesheetDppx3": true,
+   "javascript": true,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "localhost:8765",
+     "Accept": "*/*",
+     "Sec-Fetch-Site": "same-origin",
+     "Accept-Encoding": "gzip, deflate",
+     "Accept-Language": "en-US,en;q=0.9",
+     "Sec-Fetch-Mode": "cors",
+     "Content-Type": "application/json",
+     "Origin": "http://localhost:8765",
+     "Content-Length": "1307",
+     "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 16_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.6 Mobile/15E148 Safari/604.1 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 1; Apple iPhone 8)",
+     "Referer": "http://localhost:8765/probe?d=route-auth",
+     "Connection": "keep-alive",
+     "Sec-Fetch-Dest": "empty",
+     "Cookie": "probe_seen_route-auth=1"
+    }
+   }
+  }
+ ],
+ "route-back": [
+  {
+   "d": "route-back",
+   "href": "http://localhost:8765/probe?d=route-back",
+   "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 4; Google Pixel 9 Pro)",
+   "platform": "Linux armv81",
+   "vendor": "Google Inc.",
+   "language": "de-DE",
+   "languages": [
+    "de-DE",
+    "de"
+   ],
+   "timeZone": "Europe/Berlin",
+   "tzOffset": -60,
+   "dateString": "Thu Dec 24 2026 05:18:09 GMT+0100 (Central European Standard Time)",
+   "localHour": 5,
+   "screen": {
+    "w": 427,
+    "h": 952,
+    "availW": 427,
+    "availH": 952
+   },
+   "inner": {
+    "w": 427,
+    "h": 952
+   },
+   "dpr": 3,
+   "cssResolution": {
+    "dppx2": true,
+    "dppx3": true
+   },
+   "pointerCoarse": true,
+   "touch": true,
+   "maxTouchPoints": 5,
+   "hardwareConcurrency": 4,
+   "deviceMemory": null,
+   "webdriver": false,
+   "hasChromeObject": false,
+   "userAgentData": null,
+   "cookieEnabled": true,
+   "cookies": "probe_seen_route-http0=1",
+   "localStorageKeys": [],
+   "deviceLabFlag": {
+    "emulated": true,
+    "identitySimulation": true,
+    "engine": "Apple WebKit (not Android Chrome)",
+    "device": "Google Pixel 9 Pro",
+    "simulatedLocation": true,
+    "note": "DeviceLab emulated test environment, not a physical device"
+   },
+   "geolocation": {
+    "lat": 52.52,
+    "lon": 13.405,
+    "acc": 30
+   },
+   "webglRenderer": "Apple GPU",
+   "syntheticClickIsTrusted": false,
+   "historyLength": 1,
+   "cssStylesheetDppx3": true,
+   "javascript": true,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "localhost:8765",
+     "Accept": "*/*",
+     "Sec-Fetch-Site": "same-origin",
+     "Accept-Encoding": "gzip, deflate",
+     "Accept-Language": "de-DE,de;q=0.9",
+     "Sec-Fetch-Mode": "cors",
+     "Content-Type": "application/json",
+     "Origin": "http://localhost:8765",
+     "Content-Length": "1285",
+     "User-Agent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 4; Google Pixel 9 Pro)",
+     "Referer": "http://localhost:8765/probe?d=route-back",
+     "Connection": "keep-alive",
+     "Sec-Fetch-Dest": "empty",
+     "Cookie": "probe_seen_route-back=1; probe_seen_route-http0=1"
+    }
+   }
+  },
+  {
+   "d": "route-back",
+   "href": "http://localhost:8765/probe?d=route-back",
+   "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 4; Google Pixel 9 Pro)",
+   "platform": "Linux armv81",
+   "vendor": "Google Inc.",
+   "language": "de-DE",
+   "languages": [
+    "de-DE",
+    "de"
+   ],
+   "timeZone": "Europe/Berlin",
+   "tzOffset": -60,
+   "dateString": "Thu Dec 24 2026 05:18:13 GMT+0100 (Central European Standard Time)",
+   "localHour": 5,
+   "screen": {
+    "w": 427,
+    "h": 952,
+    "availW": 427,
+    "availH": 952
+   },
+   "inner": {
+    "w": 427,
+    "h": 952
+   },
+   "dpr": 3,
+   "cssResolution": {
+    "dppx2": true,
+    "dppx3": true
+   },
+   "pointerCoarse": true,
+   "touch": true,
+   "maxTouchPoints": 5,
+   "hardwareConcurrency": 4,
+   "deviceMemory": null,
+   "webdriver": false,
+   "hasChromeObject": false,
+   "userAgentData": null,
+   "cookieEnabled": true,
+   "cookies": "probe_seen_route-back=1; probe_seen_route-http0=1",
+   "localStorageKeys": [],
+   "deviceLabFlag": {
+    "emulated": true,
+    "identitySimulation": true,
+    "engine": "Apple WebKit (not Android Chrome)",
+    "device": "Google Pixel 9 Pro",
+    "simulatedLocation": true,
+    "note": "DeviceLab emulated test environment, not a physical device"
+   },
+   "geolocation": {
+    "lat": 52.52,
+    "lon": 13.405,
+    "acc": 30
+   },
+   "webglRenderer": "Apple GPU",
+   "syntheticClickIsTrusted": false,
+   "historyLength": 1,
+   "cssStylesheetDppx3": true,
+   "javascript": true,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "localhost:8765",
+     "Accept": "*/*",
+     "Sec-Fetch-Site": "same-origin",
+     "Accept-Encoding": "gzip, deflate",
+     "Accept-Language": "de-DE,de;q=0.9",
+     "Sec-Fetch-Mode": "cors",
+     "Content-Type": "application/json",
+     "Origin": "http://localhost:8765",
+     "Content-Length": "1310",
+     "User-Agent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 4; Google Pixel 9 Pro)",
+     "Referer": "http://localhost:8765/probe?d=route-back",
+     "Connection": "keep-alive",
+     "Sec-Fetch-Dest": "empty",
+     "Cookie": "probe_seen_route-back=1; probe_seen_route-http0=1"
+    }
+   }
+  },
+  {
+   "d": "route-back",
+   "href": "http://localhost:8765/probe?d=route-back",
+   "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 4; Google Pixel 9 Pro)",
+   "platform": "Linux armv81",
+   "vendor": "Google Inc.",
+   "language": "de-DE",
+   "languages": [
+    "de-DE",
+    "de"
+   ],
+   "timeZone": "Europe/Berlin",
+   "tzOffset": -60,
+   "dateString": "Thu Dec 24 2026 05:19:00 GMT+0100 (Central European Standard Time)",
+   "localHour": 5,
+   "screen": {
+    "w": 427,
+    "h": 952,
+    "availW": 427,
+    "availH": 952
+   },
+   "inner": {
+    "w": 427,
+    "h": 952
+   },
+   "dpr": 3,
+   "cssResolution": {
+    "dppx2": true,
+    "dppx3": true
+   },
+   "pointerCoarse": true,
+   "touch": true,
+   "maxTouchPoints": 5,
+   "hardwareConcurrency": 4,
+   "deviceMemory": null,
+   "webdriver": false,
+   "hasChromeObject": false,
+   "userAgentData": null,
+   "cookieEnabled": true,
+   "cookies": "probe_seen_route-back=1; probe_seen_route-http0=1",
+   "localStorageKeys": [],
+   "deviceLabFlag": {
+    "emulated": true,
+    "identitySimulation": true,
+    "engine": "Apple WebKit (not Android Chrome)",
+    "device": "Google Pixel 9 Pro",
+    "simulatedLocation": true,
+    "note": "DeviceLab emulated test environment, not a physical device"
+   },
+   "geolocation": {
+    "lat": 52.52,
+    "lon": 13.405,
+    "acc": 30
+   },
+   "webglRenderer": "Apple GPU",
+   "syntheticClickIsTrusted": false,
+   "historyLength": 1,
+   "cssStylesheetDppx3": true,
+   "javascript": true,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "localhost:8765",
+     "Accept": "*/*",
+     "Sec-Fetch-Site": "same-origin",
+     "Accept-Encoding": "gzip, deflate",
+     "Accept-Language": "de-DE,de;q=0.9",
+     "Sec-Fetch-Mode": "cors",
+     "Content-Type": "application/json",
+     "Origin": "http://localhost:8765",
+     "Content-Length": "1310",
+     "User-Agent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 4; Google Pixel 9 Pro)",
+     "Referer": "http://localhost:8765/probe?d=route-back",
+     "Connection": "keep-alive",
+     "Sec-Fetch-Dest": "empty",
+     "Cookie": "probe_seen_route-back=1; probe_seen_route-http0=1"
+    }
+   }
+  }
+ ],
+ "sig1": [
+  {
+   "d": "sig1",
+   "href": "http://127.0.0.1:8765/probe?d=sig1",
+   "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 16_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.6 Mobile/15E148 Safari/604.1 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 1; Apple iPhone 8)",
+   "platform": "iPhone",
+   "vendor": "Apple Computer, Inc.",
+   "language": "en-US",
+   "languages": [
+    "en-US",
+    "en"
+   ],
+   "timeZone": "America/Los_Angeles",
+   "tzOffset": 480,
+   "dateString": "Wed Dec 23 2026 20:18:10 GMT-0800 (Pacific Standard Time)",
+   "localHour": 20,
+   "screen": {
+    "w": 375,
+    "h": 667,
+    "availW": 375,
+    "availH": 667
+   },
+   "inner": {
+    "w": 375,
+    "h": 667
+   },
+   "dpr": 2,
+   "cssResolution": {
+    "dppx2": true,
+    "dppx3": false
+   },
+   "pointerCoarse": true,
+   "touch": true,
+   "maxTouchPoints": 5,
+   "hardwareConcurrency": 4,
+   "deviceMemory": null,
+   "webdriver": false,
+   "hasChromeObject": false,
+   "userAgentData": null,
+   "cookieEnabled": true,
+   "cookies": "probe_seen_ui=1; probe_seen_claude=1",
+   "localStorageKeys": [],
+   "deviceLabFlag": {
+    "emulated": true,
+    "identitySimulation": true,
+    "engine": "Apple WebKit (not Android Chrome)",
+    "device": "Apple iPhone 8",
+    "simulatedLocation": true,
+    "note": "DeviceLab emulated test environment, not a physical device"
+   },
+   "geolocation": {
+    "lat": 37.7749,
+    "lon": -122.4194,
+    "acc": 30
+   },
+   "webglRenderer": "Apple GPU",
+   "syntheticClickIsTrusted": false,
+   "historyLength": 2,
+   "cssStylesheetDppx3": true,
+   "javascript": true,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "127.0.0.1:8765",
+     "Accept": "*/*",
+     "Sec-Fetch-Site": "same-origin",
+     "Accept-Encoding": "gzip, deflate",
+     "Accept-Language": "en-US,en;q=0.9",
+     "Sec-Fetch-Mode": "cors",
+     "Content-Type": "application/json",
+     "Origin": "http://127.0.0.1:8765",
+     "Content-Length": "1308",
+     "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 16_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.6 Mobile/15E148 Safari/604.1 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 1; Apple iPhone 8)",
+     "Referer": "http://127.0.0.1:8765/probe?d=sig1",
+     "Connection": "keep-alive",
+     "Sec-Fetch-Dest": "empty",
+     "Cookie": "probe_seen_sig1=1; probe_seen_ui=1; probe_seen_claude=1"
+    }
+   }
+  },
+  {
+   "d": "sig1",
+   "href": "http://127.0.0.1:8765/probe?d=sig1",
+   "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 16_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.6 Mobile/15E148 Safari/604.1 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 1; Apple iPhone 8)",
+   "platform": "iPhone",
+   "vendor": "Apple Computer, Inc.",
+   "language": "en-US",
+   "languages": [
+    "en-US",
+    "en"
+   ],
+   "timeZone": "America/Los_Angeles",
+   "tzOffset": 480,
+   "dateString": "Wed Dec 23 2026 20:18:13 GMT-0800 (Pacific Standard Time)",
+   "localHour": 20,
+   "screen": {
+    "w": 375,
+    "h": 667,
+    "availW": 375,
+    "availH": 667
+   },
+   "inner": {
+    "w": 375,
+    "h": 667
+   },
+   "dpr": 2,
+   "cssResolution": {
+    "dppx2": true,
+    "dppx3": false
+   },
+   "pointerCoarse": true,
+   "touch": true,
+   "maxTouchPoints": 5,
+   "hardwareConcurrency": 4,
+   "deviceMemory": null,
+   "webdriver": false,
+   "hasChromeObject": false,
+   "userAgentData": null,
+   "cookieEnabled": true,
+   "cookies": "probe_seen_sig1=1; probe_seen_ui=1; probe_seen_claude=1",
+   "localStorageKeys": [],
+   "deviceLabFlag": {
+    "emulated": true,
+    "identitySimulation": true,
+    "engine": "Apple WebKit (not Android Chrome)",
+    "device": "Apple iPhone 8",
+    "simulatedLocation": true,
+    "note": "DeviceLab emulated test environment, not a physical device"
+   },
+   "geolocation": {
+    "lat": 37.7749,
+    "lon": -122.4194,
+    "acc": 30
+   },
+   "webglRenderer": "Apple GPU",
+   "syntheticClickIsTrusted": false,
+   "historyLength": 1,
+   "cssStylesheetDppx3": true,
+   "javascript": true,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "127.0.0.1:8765",
+     "Accept": "*/*",
+     "Sec-Fetch-Site": "same-origin",
+     "Accept-Encoding": "gzip, deflate",
+     "Accept-Language": "en-US,en;q=0.9",
+     "Sec-Fetch-Mode": "cors",
+     "Content-Type": "application/json",
+     "Origin": "http://127.0.0.1:8765",
+     "Content-Length": "1327",
+     "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 16_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.6 Mobile/15E148 Safari/604.1 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 1; Apple iPhone 8)",
+     "Referer": "http://127.0.0.1:8765/probe?d=sig1",
+     "Connection": "keep-alive",
+     "Sec-Fetch-Dest": "empty",
+     "Cookie": "probe_seen_sig1=1; probe_seen_ui=1; probe_seen_claude=1"
+    }
+   }
+  },
+  {
+   "d": "sig1",
+   "href": "http://127.0.0.1:8765/probe?d=sig1",
+   "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 16_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.6 Mobile/15E148 Safari/604.1 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 1; Apple iPhone 8)",
+   "platform": "iPhone",
+   "vendor": "Apple Computer, Inc.",
+   "language": "en-US",
+   "languages": [
+    "en-US",
+    "en"
+   ],
+   "timeZone": "America/Los_Angeles",
+   "tzOffset": 480,
+   "dateString": "Wed Dec 23 2026 20:18:58 GMT-0800 (Pacific Standard Time)",
+   "localHour": 20,
+   "screen": {
+    "w": 375,
+    "h": 667,
+    "availW": 375,
+    "availH": 667
+   },
+   "inner": {
+    "w": 375,
+    "h": 667
+   },
+   "dpr": 2,
+   "cssResolution": {
+    "dppx2": true,
+    "dppx3": false
+   },
+   "pointerCoarse": true,
+   "touch": true,
+   "maxTouchPoints": 5,
+   "hardwareConcurrency": 4,
+   "deviceMemory": null,
+   "webdriver": false,
+   "hasChromeObject": false,
+   "userAgentData": null,
+   "cookieEnabled": true,
+   "cookies": "probe_seen_sig1=1; probe_seen_ui=1; probe_seen_claude=1",
+   "localStorageKeys": [],
+   "deviceLabFlag": {
+    "emulated": true,
+    "identitySimulation": true,
+    "engine": "Apple WebKit (not Android Chrome)",
+    "device": "Apple iPhone 8",
+    "simulatedLocation": true,
+    "note": "DeviceLab emulated test environment, not a physical device"
+   },
+   "geolocation": {
+    "lat": 37.7749,
+    "lon": -122.4194,
+    "acc": 30
+   },
+   "webglRenderer": "Apple GPU",
+   "syntheticClickIsTrusted": false,
+   "historyLength": 1,
+   "cssStylesheetDppx3": true,
+   "javascript": true,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "127.0.0.1:8765",
+     "Accept": "*/*",
+     "Sec-Fetch-Site": "same-origin",
+     "Accept-Encoding": "gzip, deflate",
+     "Accept-Language": "en-US,en;q=0.9",
+     "Sec-Fetch-Mode": "cors",
+     "Content-Type": "application/json",
+     "Origin": "http://127.0.0.1:8765",
+     "Content-Length": "1327",
+     "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 16_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.6 Mobile/15E148 Safari/604.1 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 1; Apple iPhone 8)",
+     "Referer": "http://127.0.0.1:8765/probe?d=sig1",
+     "Connection": "keep-alive",
+     "Sec-Fetch-Dest": "empty",
+     "Cookie": "probe_seen_sig1=1; probe_seen_ui=1; probe_seen_claude=1"
+    }
+   }
+  }
+ ],
+ "sig2": [
+  {
+   "d": "sig2",
+   "href": "http://127.0.0.1:8765/probe?d=sig2",
+   "userAgent": "Mozilla/5.0 (Linux; Android 15; SM-S938B) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/27.0 Chrome/125.0.0.0 Mobile Safari/537.36 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 2; Samsung Galaxy S25 Ultra)",
+   "platform": "Linux armv81",
+   "vendor": "Google Inc.",
+   "language": "en-AU",
+   "languages": [
+    "en-AU",
+    "en"
+   ],
+   "timeZone": "Australia/Sydney",
+   "tzOffset": -660,
+   "dateString": "Thu Dec 24 2026 15:18:10 GMT+1100 (Australian Eastern Daylight Time)",
+   "localHour": 15,
+   "screen": {
+    "w": 384,
+    "h": 832,
+    "availW": 384,
+    "availH": 832
+   },
+   "inner": {
+    "w": 384,
+    "h": 832
+   },
+   "dpr": 3.75,
+   "cssResolution": {
+    "dppx2": true,
+    "dppx3": true
+   },
+   "pointerCoarse": true,
+   "touch": true,
+   "maxTouchPoints": 5,
+   "hardwareConcurrency": 4,
+   "deviceMemory": null,
+   "webdriver": false,
+   "hasChromeObject": false,
+   "userAgentData": null,
+   "cookieEnabled": true,
+   "cookies": "probe_seen_claude=1; st=device-2",
+   "localStorageKeys": [
+    "st"
+   ],
+   "deviceLabFlag": {
+    "emulated": true,
+    "identitySimulation": true,
+    "engine": "Apple WebKit (not Android Chrome)",
+    "device": "Samsung Galaxy S25 Ultra",
+    "simulatedLocation": true,
+    "note": "DeviceLab emulated test environment, not a physical device"
+   },
+   "geolocation": {
+    "lat": -33.8688,
+    "lon": 151.2093,
+    "acc": 30
+   },
+   "webglRenderer": "Apple GPU",
+   "syntheticClickIsTrusted": false,
+   "historyLength": 1,
+   "cssStylesheetDppx3": true,
+   "javascript": true,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "127.0.0.1:8765",
+     "Accept": "*/*",
+     "Sec-Fetch-Site": "same-origin",
+     "Accept-Encoding": "gzip, deflate",
+     "Accept-Language": "en-AU,en;q=0.9",
+     "Sec-Fetch-Mode": "cors",
+     "Content-Type": "application/json",
+     "Origin": "http://127.0.0.1:8765",
+     "Content-Length": "1339",
+     "User-Agent": "Mozilla/5.0 (Linux; Android 15; SM-S938B) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/27.0 Chrome/125.0.0.0 Mobile Safari/537.36 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 2; Samsung Galaxy S25 Ultra)",
+     "Referer": "http://127.0.0.1:8765/probe?d=sig2",
+     "Connection": "keep-alive",
+     "Sec-Fetch-Dest": "empty",
+     "Cookie": "probe_seen_sig2=1; probe_seen_claude=1; st=device-2"
+    }
+   }
+  },
+  {
+   "d": "sig2",
+   "href": "http://127.0.0.1:8765/probe?d=sig2",
+   "userAgent": "Mozilla/5.0 (Linux; Android 15; SM-S938B) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/27.0 Chrome/125.0.0.0 Mobile Safari/537.36 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 2; Samsung Galaxy S25 Ultra)",
+   "platform": "Linux armv81",
+   "vendor": "Google Inc.",
+   "language": "en-AU",
+   "languages": [
+    "en-AU",
+    "en"
+   ],
+   "timeZone": "Australia/Sydney",
+   "tzOffset": -660,
+   "dateString": "Thu Dec 24 2026 15:18:13 GMT+1100 (Australian Eastern Daylight Time)",
+   "localHour": 15,
+   "screen": {
+    "w": 384,
+    "h": 832,
+    "availW": 384,
+    "availH": 832
+   },
+   "inner": {
+    "w": 384,
+    "h": 832
+   },
+   "dpr": 3.75,
+   "cssResolution": {
+    "dppx2": true,
+    "dppx3": true
+   },
+   "pointerCoarse": true,
+   "touch": true,
+   "maxTouchPoints": 5,
+   "hardwareConcurrency": 4,
+   "deviceMemory": null,
+   "webdriver": false,
+   "hasChromeObject": false,
+   "userAgentData": null,
+   "cookieEnabled": true,
+   "cookies": "probe_seen_sig2=1; probe_seen_claude=1; st=device-2",
+   "localStorageKeys": [
+    "st"
+   ],
+   "deviceLabFlag": {
+    "emulated": true,
+    "identitySimulation": true,
+    "engine": "Apple WebKit (not Android Chrome)",
+    "device": "Samsung Galaxy S25 Ultra",
+    "simulatedLocation": true,
+    "note": "DeviceLab emulated test environment, not a physical device"
+   },
+   "geolocation": {
+    "lat": -33.8688,
+    "lon": 151.2093,
+    "acc": 30
+   },
+   "webglRenderer": "Apple GPU",
+   "syntheticClickIsTrusted": false,
+   "historyLength": 1,
+   "cssStylesheetDppx3": true,
+   "javascript": true,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "127.0.0.1:8765",
+     "Accept": "*/*",
+     "Sec-Fetch-Site": "same-origin",
+     "Accept-Encoding": "gzip, deflate",
+     "Accept-Language": "en-AU,en;q=0.9",
+     "Sec-Fetch-Mode": "cors",
+     "Content-Type": "application/json",
+     "Origin": "http://127.0.0.1:8765",
+     "Content-Length": "1358",
+     "User-Agent": "Mozilla/5.0 (Linux; Android 15; SM-S938B) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/27.0 Chrome/125.0.0.0 Mobile Safari/537.36 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 2; Samsung Galaxy S25 Ultra)",
+     "Referer": "http://127.0.0.1:8765/probe?d=sig2",
+     "Connection": "keep-alive",
+     "Sec-Fetch-Dest": "empty",
+     "Cookie": "probe_seen_sig2=1; probe_seen_claude=1; st=device-2"
+    }
+   }
+  },
+  {
+   "d": "sig2",
+   "href": "http://127.0.0.1:8765/probe?d=sig2",
+   "userAgent": "Mozilla/5.0 (Linux; Android 15; SM-S938B) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/27.0 Chrome/125.0.0.0 Mobile Safari/537.36 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 2; Samsung Galaxy S25 Ultra)",
+   "platform": "Linux armv81",
+   "vendor": "Google Inc.",
+   "language": "en-AU",
+   "languages": [
+    "en-AU",
+    "en"
+   ],
+   "timeZone": "Australia/Sydney",
+   "tzOffset": -660,
+   "dateString": "Thu Dec 24 2026 15:18:59 GMT+1100 (Australian Eastern Daylight Time)",
+   "localHour": 15,
+   "screen": {
+    "w": 384,
+    "h": 832,
+    "availW": 384,
+    "availH": 832
+   },
+   "inner": {
+    "w": 384,
+    "h": 832
+   },
+   "dpr": 3.75,
+   "cssResolution": {
+    "dppx2": true,
+    "dppx3": true
+   },
+   "pointerCoarse": true,
+   "touch": true,
+   "maxTouchPoints": 5,
+   "hardwareConcurrency": 4,
+   "deviceMemory": null,
+   "webdriver": false,
+   "hasChromeObject": false,
+   "userAgentData": null,
+   "cookieEnabled": true,
+   "cookies": "probe_seen_sig2=1; probe_seen_claude=1; st=device-2",
+   "localStorageKeys": [
+    "st"
+   ],
+   "deviceLabFlag": {
+    "emulated": true,
+    "identitySimulation": true,
+    "engine": "Apple WebKit (not Android Chrome)",
+    "device": "Samsung Galaxy S25 Ultra",
+    "simulatedLocation": true,
+    "note": "DeviceLab emulated test environment, not a physical device"
+   },
+   "geolocation": {
+    "lat": -33.8688,
+    "lon": 151.2093,
+    "acc": 30
+   },
+   "webglRenderer": "Apple GPU",
+   "syntheticClickIsTrusted": false,
+   "historyLength": 1,
+   "cssStylesheetDppx3": true,
+   "javascript": true,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "127.0.0.1:8765",
+     "Accept": "*/*",
+     "Sec-Fetch-Site": "same-origin",
+     "Accept-Encoding": "gzip, deflate",
+     "Accept-Language": "en-AU,en;q=0.9",
+     "Sec-Fetch-Mode": "cors",
+     "Content-Type": "application/json",
+     "Origin": "http://127.0.0.1:8765",
+     "Content-Length": "1358",
+     "User-Agent": "Mozilla/5.0 (Linux; Android 15; SM-S938B) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/27.0 Chrome/125.0.0.0 Mobile Safari/537.36 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 2; Samsung Galaxy S25 Ultra)",
+     "Referer": "http://127.0.0.1:8765/probe?d=sig2",
+     "Connection": "keep-alive",
+     "Sec-Fetch-Dest": "empty",
+     "Cookie": "probe_seen_sig2=1; probe_seen_claude=1; st=device-2"
+    }
+   }
+  }
+ ],
+ "real1": [
+  {
+   "d": "real1",
+   "href": "http://127.0.0.1:8765/probe?d=real1",
+   "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 16_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.6 Mobile/15E148 Safari/604.1 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 1; Apple iPhone 8)",
+   "platform": "MacIntel",
+   "vendor": "Google Inc.",
+   "language": "en-US",
+   "languages": [
+    "en-US",
+    "en"
+   ],
+   "timeZone": "America/Los_Angeles",
+   "tzOffset": 480,
+   "dateString": "Wed Dec 23 2026 20:18:23 GMT-0800 (Pacific Standard Time)",
+   "localHour": 20,
+   "screen": {
+    "w": 375,
+    "h": 667,
+    "availW": 375,
+    "availH": 667
+   },
+   "inner": {
+    "w": 375,
+    "h": 667
+   },
+   "dpr": 2,
+   "cssResolution": {
+    "dppx2": true,
+    "dppx3": false
+   },
+   "pointerCoarse": true,
+   "touch": true,
+   "maxTouchPoints": 1,
+   "hardwareConcurrency": 3,
+   "deviceMemory": 8,
+   "webdriver": true,
+   "hasChromeObject": true,
+   "userAgentData": "iOS",
+   "cookieEnabled": true,
+   "cookies": "",
+   "localStorageKeys": [],
+   "deviceLabFlag": null,
+   "geolocation": {
+    "lat": 37.7749,
+    "lon": -122.4194,
+    "acc": 30
+   },
+   "webglRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple Paravirtual device, Unspecified Version)",
+   "syntheticClickIsTrusted": false,
+   "historyLength": 2,
+   "cssStylesheetDppx3": false,
+   "javascript": true,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "127.0.0.1:8765",
+     "Connection": "keep-alive",
+     "Content-Length": "1134",
+     "sec-ch-ua-platform": "\"iOS\"",
+     "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 16_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.6 Mobile/15E148 Safari/604.1 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 1; Apple iPhone 8)",
+     "sec-ch-ua": "\"Chromium\";v=\"159\", \"Not/A)Brand\";v=\"8\"",
+     "content-type": "application/json",
+     "sec-ch-ua-mobile": "?1",
+     "Accept": "*/*",
+     "Origin": "http://127.0.0.1:8765",
+     "Sec-Fetch-Site": "same-origin",
+     "Sec-Fetch-Mode": "cors",
+     "Sec-Fetch-Dest": "empty",
+     "Referer": "http://127.0.0.1:8765/probe?d=real1",
+     "Accept-Encoding": "gzip, deflate, br, zstd",
+     "Accept-Language": "en-US,en;q=0.9",
+     "Cookie": "probe_seen_real1=1"
+    }
+   }
+  }
+ ],
+ "real2": [
+  {
+   "d": "real2",
+   "href": "http://127.0.0.1:8765/probe?d=real2",
+   "userAgent": "Mozilla/5.0 (Linux; Android 15; SM-S938B) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/27.0 Chrome/125.0.0.0 Mobile Safari/537.36 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 2; Samsung Galaxy S25 Ultra)",
+   "platform": "MacIntel",
+   "vendor": "Google Inc.",
+   "language": "en-AU",
+   "languages": [
+    "en-AU",
+    "en"
+   ],
+   "timeZone": "Australia/Sydney",
+   "tzOffset": -660,
+   "dateString": "Thu Dec 24 2026 15:18:28 GMT+1100 (Australian Eastern Daylight Time)",
+   "localHour": 15,
+   "screen": {
+    "w": 384,
+    "h": 832,
+    "availW": 384,
+    "availH": 832
+   },
+   "inner": {
+    "w": 384,
+    "h": 832
+   },
+   "dpr": 3.75,
+   "cssResolution": {
+    "dppx2": true,
+    "dppx3": true
+   },
+   "pointerCoarse": true,
+   "touch": true,
+   "maxTouchPoints": 1,
+   "hardwareConcurrency": 3,
+   "deviceMemory": 8,
+   "webdriver": true,
+   "hasChromeObject": true,
+   "userAgentData": "Android",
+   "cookieEnabled": true,
+   "cookies": "",
+   "localStorageKeys": [],
+   "deviceLabFlag": null,
+   "geolocation": {
+    "lat": -33.8688,
+    "lon": 151.2093,
+    "acc": 30
+   },
+   "webglRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple Paravirtual device, Unspecified Version)",
+   "syntheticClickIsTrusted": false,
+   "historyLength": 2,
+   "cssStylesheetDppx3": true,
+   "javascript": true,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "127.0.0.1:8765",
+     "Connection": "keep-alive",
+     "Content-Length": "1161",
+     "sec-ch-ua-platform": "\"Android\"",
+     "User-Agent": "Mozilla/5.0 (Linux; Android 15; SM-S938B) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/27.0 Chrome/125.0.0.0 Mobile Safari/537.36 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 2; Samsung Galaxy S25 Ultra)",
+     "sec-ch-ua": "\"Chromium\";v=\"159\", \"Not/A)Brand\";v=\"8\"",
+     "content-type": "application/json",
+     "sec-ch-ua-mobile": "?1",
+     "Accept": "*/*",
+     "Origin": "http://127.0.0.1:8765",
+     "Sec-Fetch-Site": "same-origin",
+     "Sec-Fetch-Mode": "cors",
+     "Sec-Fetch-Dest": "empty",
+     "Referer": "http://127.0.0.1:8765/probe?d=real2",
+     "Accept-Encoding": "gzip, deflate, br, zstd",
+     "Accept-Language": "en-AU,en;q=0.9",
+     "Cookie": "probe_seen_real2=1"
+    }
+   }
+  }
+ ],
+ "real3": [
+  {
+   "d": "real3",
+   "href": "http://127.0.0.1:8765/probe?d=real3",
+   "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 3; vivo X200 Pro)",
+   "platform": "MacIntel",
+   "vendor": "Google Inc.",
+   "language": "hi-IN",
+   "languages": [
+    "hi-IN",
+    "hi"
+   ],
+   "timeZone": "Asia/Calcutta",
+   "tzOffset": -330,
+   "dateString": "Thu Dec 24 2026 09:48:33 GMT+0530 (\u092d\u093e\u0930\u0924\u0940\u092f \u092e\u093e\u0928\u0915 \u0938\u092e\u092f)",
+   "localHour": 9,
+   "screen": {
+    "w": 420,
+    "h": 933,
+    "availW": 420,
+    "availH": 933
+   },
+   "inner": {
+    "w": 420,
+    "h": 933
+   },
+   "dpr": 3,
+   "cssResolution": {
+    "dppx2": true,
+    "dppx3": true
+   },
+   "pointerCoarse": true,
+   "touch": true,
+   "maxTouchPoints": 1,
+   "hardwareConcurrency": 3,
+   "deviceMemory": 8,
+   "webdriver": true,
+   "hasChromeObject": true,
+   "userAgentData": "Android",
+   "cookieEnabled": true,
+   "cookies": "",
+   "localStorageKeys": [],
+   "deviceLabFlag": null,
+   "geolocation": {
+    "lat": 19.076,
+    "lon": 72.8777,
+    "acc": 30
+   },
+   "webglRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple Paravirtual device, Unspecified Version)",
+   "syntheticClickIsTrusted": false,
+   "historyLength": 2,
+   "cssStylesheetDppx3": true,
+   "javascript": true,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "127.0.0.1:8765",
+     "Connection": "keep-alive",
+     "Content-Length": "1122",
+     "sec-ch-ua-platform": "\"Android\"",
+     "User-Agent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 3; vivo X200 Pro)",
+     "sec-ch-ua": "\"Chromium\";v=\"159\", \"Not/A)Brand\";v=\"8\"",
+     "content-type": "application/json",
+     "sec-ch-ua-mobile": "?1",
+     "Accept": "*/*",
+     "Origin": "http://127.0.0.1:8765",
+     "Sec-Fetch-Site": "same-origin",
+     "Sec-Fetch-Mode": "cors",
+     "Sec-Fetch-Dest": "empty",
+     "Referer": "http://127.0.0.1:8765/probe?d=real3",
+     "Accept-Encoding": "gzip, deflate, br, zstd",
+     "Accept-Language": "hi-IN,hi;q=0.9",
+     "Cookie": "probe_seen_real3=1"
+    }
+   }
+  }
+ ],
+ "real4": [
+  {
+   "d": "real4",
+   "href": "http://127.0.0.1:8765/probe?d=real4",
+   "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 4; Google Pixel 9 Pro)",
+   "platform": "MacIntel",
+   "vendor": "Google Inc.",
+   "language": "de-DE",
+   "languages": [
+    "de-DE",
+    "de"
+   ],
+   "timeZone": "Europe/Berlin",
+   "tzOffset": -60,
+   "dateString": "Thu Dec 24 2026 05:18:38 GMT+0100 (Mitteleurop\u00e4ische Normalzeit)",
+   "localHour": 5,
+   "screen": {
+    "w": 427,
+    "h": 952,
+    "availW": 427,
+    "availH": 952
+   },
+   "inner": {
+    "w": 427,
+    "h": 952
+   },
+   "dpr": 3,
+   "cssResolution": {
+    "dppx2": true,
+    "dppx3": true
+   },
+   "pointerCoarse": true,
+   "touch": true,
+   "maxTouchPoints": 1,
+   "hardwareConcurrency": 3,
+   "deviceMemory": 8,
+   "webdriver": true,
+   "hasChromeObject": true,
+   "userAgentData": "Android",
+   "cookieEnabled": true,
+   "cookies": "",
+   "localStorageKeys": [],
+   "deviceLabFlag": null,
+   "geolocation": {
+    "lat": 52.52,
+    "lon": 13.405,
+    "acc": 30
+   },
+   "webglRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple Paravirtual device, Unspecified Version)",
+   "syntheticClickIsTrusted": false,
+   "historyLength": 2,
+   "cssStylesheetDppx3": true,
+   "javascript": true,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "127.0.0.1:8765",
+     "Connection": "keep-alive",
+     "Content-Length": "1112",
+     "sec-ch-ua-platform": "\"Android\"",
+     "User-Agent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 4; Google Pixel 9 Pro)",
+     "sec-ch-ua": "\"Chromium\";v=\"159\", \"Not/A)Brand\";v=\"8\"",
+     "content-type": "application/json",
+     "sec-ch-ua-mobile": "?1",
+     "Accept": "*/*",
+     "Origin": "http://127.0.0.1:8765",
+     "Sec-Fetch-Site": "same-origin",
+     "Sec-Fetch-Mode": "cors",
+     "Sec-Fetch-Dest": "empty",
+     "Referer": "http://127.0.0.1:8765/probe?d=real4",
+     "Accept-Encoding": "gzip, deflate, br, zstd",
+     "Accept-Language": "de-DE,de;q=0.9",
+     "Cookie": "probe_seen_real4=1"
+    }
+   }
+  }
+ ],
+ "real5": [
+  {
+   "d": "real5",
+   "href": "http://127.0.0.1:8765/probe?d=real5",
+   "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 5; Xiaomi 15 Ultra)",
+   "platform": "MacIntel",
+   "vendor": "Google Inc.",
+   "language": "ja-JP",
+   "languages": [
+    "ja-JP",
+    "ja"
+   ],
+   "timeZone": "Asia/Tokyo",
+   "tzOffset": -540,
+   "dateString": "Thu Dec 24 2026 13:18:42 GMT+0900 (\u65e5\u672c\u6a19\u6e96\u6642)",
+   "localHour": 13,
+   "screen": {
+    "w": 411,
+    "h": 914,
+    "availW": 411,
+    "availH": 914
+   },
+   "inner": {
+    "w": 411,
+    "h": 914
+   },
+   "dpr": 3.5,
+   "cssResolution": {
+    "dppx2": true,
+    "dppx3": true
+   },
+   "pointerCoarse": true,
+   "touch": true,
+   "maxTouchPoints": 1,
+   "hardwareConcurrency": 3,
+   "deviceMemory": 8,
+   "webdriver": true,
+   "hasChromeObject": true,
+   "userAgentData": "Android",
+   "cookieEnabled": true,
+   "cookies": "",
+   "localStorageKeys": [],
+   "deviceLabFlag": null,
+   "geolocation": {
+    "lat": 35.6762,
+    "lon": 139.6503,
+    "acc": 30
+   },
+   "webglRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple Paravirtual device, Unspecified Version)",
+   "syntheticClickIsTrusted": false,
+   "historyLength": 2,
+   "cssStylesheetDppx3": true,
+   "javascript": true,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "127.0.0.1:8765",
+     "Connection": "keep-alive",
+     "Content-Length": "1100",
+     "sec-ch-ua-platform": "\"Android\"",
+     "User-Agent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 5; Xiaomi 15 Ultra)",
+     "sec-ch-ua": "\"Chromium\";v=\"159\", \"Not/A)Brand\";v=\"8\"",
+     "content-type": "application/json",
+     "sec-ch-ua-mobile": "?1",
+     "Accept": "*/*",
+     "Origin": "http://127.0.0.1:8765",
+     "Sec-Fetch-Site": "same-origin",
+     "Sec-Fetch-Mode": "cors",
+     "Sec-Fetch-Dest": "empty",
+     "Referer": "http://127.0.0.1:8765/probe?d=real5",
+     "Accept-Encoding": "gzip, deflate, br, zstd",
+     "Accept-Language": "ja-JP,ja;q=0.9",
+     "Cookie": "probe_seen_real5=1"
+    }
+   }
+  }
+ ],
+ "realtap": [
+  {
+   "d": "realtap",
+   "href": "http://127.0.0.1:8765/probe?d=realtap",
+   "userAgent": "Mozilla/5.0 (Linux; Android 15; SM-S938B) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/27.0 Chrome/125.0.0.0 Mobile Safari/537.36 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 2; Samsung Galaxy S25 Ultra)",
+   "platform": "MacIntel",
+   "vendor": "Google Inc.",
+   "language": "en-AU",
+   "languages": [
+    "en-AU",
+    "en"
+   ],
+   "timeZone": "Australia/Sydney",
+   "tzOffset": -660,
+   "dateString": "Thu Dec 24 2026 15:18:43 GMT+1100 (Australian Eastern Daylight Time)",
+   "localHour": 15,
+   "screen": {
+    "w": 384,
+    "h": 832,
+    "availW": 384,
+    "availH": 832
+   },
+   "inner": {
+    "w": 384,
+    "h": 832
+   },
+   "dpr": 3.75,
+   "cssResolution": {
+    "dppx2": true,
+    "dppx3": true
+   },
+   "pointerCoarse": true,
+   "touch": true,
+   "maxTouchPoints": 1,
+   "hardwareConcurrency": 3,
+   "deviceMemory": 8,
+   "webdriver": true,
+   "hasChromeObject": true,
+   "userAgentData": "Android",
+   "cookieEnabled": true,
+   "cookies": "probe_seen_real2=1",
+   "localStorageKeys": [],
+   "deviceLabFlag": null,
+   "geolocation": {
+    "lat": -33.8688,
+    "lon": 151.2093,
+    "acc": 30
+   },
+   "webglRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple Paravirtual device, Unspecified Version)",
+   "syntheticClickIsTrusted": false,
+   "historyLength": 3,
+   "cssStylesheetDppx3": true,
+   "javascript": true,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "127.0.0.1:8765",
+     "Connection": "keep-alive",
+     "Content-Length": "1183",
+     "sec-ch-ua-platform": "\"Android\"",
+     "User-Agent": "Mozilla/5.0 (Linux; Android 15; SM-S938B) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/27.0 Chrome/125.0.0.0 Mobile Safari/537.36 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 2; Samsung Galaxy S25 Ultra)",
+     "sec-ch-ua": "\"Chromium\";v=\"159\", \"Not/A)Brand\";v=\"8\"",
+     "content-type": "application/json",
+     "sec-ch-ua-mobile": "?1",
+     "Accept": "*/*",
+     "Origin": "http://127.0.0.1:8765",
+     "Sec-Fetch-Site": "same-origin",
+     "Sec-Fetch-Mode": "cors",
+     "Sec-Fetch-Dest": "empty",
+     "Referer": "http://127.0.0.1:8765/probe?d=realtap",
+     "Accept-Encoding": "gzip, deflate, br, zstd",
+     "Accept-Language": "en-AU,en;q=0.9",
+     "Cookie": "probe_seen_real2=1; probe_seen_realtap=1"
+    }
+   }
+  }
+ ],
+ "own-other": [
+  {
+   "d": "own-other",
+   "href": "http://localhost:8765/probe?d=own-other",
+   "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 3; vivo X200 Pro)",
+   "platform": "Linux armv81",
+   "vendor": "Google Inc.",
+   "language": "hi-IN",
+   "languages": [
+    "hi-IN",
+    "hi"
+   ],
+   "timeZone": "Asia/Kolkata",
+   "tzOffset": -330,
+   "dateString": "Thu Dec 24 2026 09:49:56 GMT+0530 (India Standard Time)",
+   "localHour": 9,
+   "screen": {
+    "w": 420,
+    "h": 933,
+    "availW": 420,
+    "availH": 933
+   },
+   "inner": {
+    "w": 420,
+    "h": 933
+   },
+   "dpr": 3,
+   "cssResolution": {
+    "dppx2": true,
+    "dppx3": true
+   },
+   "pointerCoarse": true,
+   "touch": true,
+   "maxTouchPoints": 5,
+   "hardwareConcurrency": 4,
+   "deviceMemory": null,
+   "webdriver": false,
+   "hasChromeObject": false,
+   "userAgentData": null,
+   "cookieEnabled": true,
+   "cookies": "probe_seen_route-direct2=1; probe_seen_route-direct=1",
+   "localStorageKeys": [],
+   "deviceLabFlag": {
+    "emulated": true,
+    "identitySimulation": true,
+    "engine": "Apple WebKit (not Android Chrome)",
+    "device": "vivo X200 Pro",
+    "simulatedLocation": true,
+    "note": "DeviceLab emulated test environment, not a physical device"
+   },
+   "geolocation": {
+    "lat": 19.076,
+    "lon": 72.8777,
+    "acc": 30
+   },
+   "webglRenderer": "Apple GPU",
+   "syntheticClickIsTrusted": false,
+   "historyLength": 3,
+   "cssStylesheetDppx3": true,
+   "javascript": true,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "localhost:8765",
+     "Accept": "*/*",
+     "Sec-Fetch-Site": "same-origin",
+     "Accept-Encoding": "gzip, deflate",
+     "Accept-Language": "hi-IN,hi;q=0.9",
+     "Sec-Fetch-Mode": "cors",
+     "Content-Type": "application/json",
+     "Origin": "http://localhost:8765",
+     "Content-Length": "1293",
+     "User-Agent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 3; vivo X200 Pro)",
+     "Referer": "http://localhost:8765/probe?d=own-other",
+     "Connection": "keep-alive",
+     "Sec-Fetch-Dest": "empty",
+     "Cookie": "probe_seen_own-other=1; probe_seen_route-direct2=1; probe_seen_route-direct=1"
+    }
+   }
+  }
+ ],
+ "own-rate1": [
+  {
+   "d": "own-rate1",
+   "href": "http://127.0.0.1:8765/probe?d=own-rate1",
+   "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36",
+   "platform": "Linux armv81",
+   "vendor": "Google Inc.",
+   "language": "hi-IN",
+   "languages": [
+    "hi-IN",
+    "hi"
+   ],
+   "timeZone": "Asia/Kolkata",
+   "tzOffset": -330,
+   "dateString": "Thu Dec 24 2026 09:49:59 GMT+0530 (India Standard Time)",
+   "localHour": 9,
+   "screen": {
+    "w": 420,
+    "h": 933,
+    "availW": 420,
+    "availH": 933
+   },
+   "inner": {
+    "w": 420,
+    "h": 933
+   },
+   "dpr": 3,
+   "cssResolution": {
+    "dppx2": true,
+    "dppx3": true
+   },
+   "pointerCoarse": true,
+   "touch": true,
+   "maxTouchPoints": 5,
+   "hardwareConcurrency": 4,
+   "deviceMemory": null,
+   "webdriver": false,
+   "hasChromeObject": false,
+   "userAgentData": null,
+   "cookieEnabled": true,
+   "cookies": "probe_seen_claude=1; st=device-3",
+   "localStorageKeys": [
+    "st"
+   ],
+   "deviceLabFlag": {
+    "emulated": true,
+    "identitySimulation": true,
+    "engine": "Apple WebKit (not Android Chrome)",
+    "device": "vivo X200 Pro",
+    "simulatedLocation": true,
+    "note": "DeviceLab emulated test environment, not a physical device"
+   },
+   "geolocation": {
+    "lat": 19.076,
+    "lon": 72.8777,
+    "acc": 30
+   },
+   "webglRenderer": "Apple GPU",
+   "syntheticClickIsTrusted": false,
+   "historyLength": 5,
+   "cssStylesheetDppx3": true,
+   "javascript": true,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "127.0.0.1:8765",
+     "Accept": "*/*",
+     "Sec-Fetch-Site": "same-origin",
+     "x-devicelab-test": "owner-authorized",
+     "Accept-Language": "hi-IN,hi;q=0.9",
+     "Accept-Encoding": "gzip, deflate",
+     "Sec-Fetch-Mode": "cors",
+     "Content-Type": "application/json",
+     "Origin": "http://127.0.0.1:8765",
+     "Content-Length": "1194",
+     "Referer": "http://127.0.0.1:8765/probe?d=own-rate1",
+     "User-Agent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36",
+     "Connection": "keep-alive",
+     "Sec-Fetch-Dest": "empty",
+     "Cookie": "probe_seen_own-rate1=1; probe_seen_claude=1; st=device-3"
+    }
+   }
+  }
+ ],
+ "own-rate2": [
+  {
+   "d": "own-rate2",
+   "href": "http://127.0.0.1:8765/probe?d=own-rate2",
+   "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36",
+   "platform": "Linux armv81",
+   "vendor": "Google Inc.",
+   "language": "hi-IN",
+   "languages": [
+    "hi-IN",
+    "hi"
+   ],
+   "timeZone": "Asia/Kolkata",
+   "tzOffset": -330,
+   "dateString": "Thu Dec 24 2026 09:49:59 GMT+0530 (India Standard Time)",
+   "localHour": 9,
+   "screen": {
+    "w": 420,
+    "h": 933,
+    "availW": 420,
+    "availH": 933
+   },
+   "inner": {
+    "w": 420,
+    "h": 933
+   },
+   "dpr": 3,
+   "cssResolution": {
+    "dppx2": true,
+    "dppx3": true
+   },
+   "pointerCoarse": true,
+   "touch": true,
+   "maxTouchPoints": 5,
+   "hardwareConcurrency": 4,
+   "deviceMemory": null,
+   "webdriver": false,
+   "hasChromeObject": false,
+   "userAgentData": null,
+   "cookieEnabled": true,
+   "cookies": "probe_seen_own-rate1=1; probe_seen_claude=1; st=device-3",
+   "localStorageKeys": [
+    "st"
+   ],
+   "deviceLabFlag": {
+    "emulated": true,
+    "identitySimulation": true,
+    "engine": "Apple WebKit (not Android Chrome)",
+    "device": "vivo X200 Pro",
+    "simulatedLocation": true,
+    "note": "DeviceLab emulated test environment, not a physical device"
+   },
+   "geolocation": {
+    "lat": 19.076,
+    "lon": 72.8777,
+    "acc": 30
+   },
+   "webglRenderer": "Apple GPU",
+   "syntheticClickIsTrusted": false,
+   "historyLength": 6,
+   "cssStylesheetDppx3": true,
+   "javascript": true,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "127.0.0.1:8765",
+     "Accept": "*/*",
+     "Sec-Fetch-Site": "same-origin",
+     "x-devicelab-test": "owner-authorized",
+     "Accept-Language": "hi-IN,hi;q=0.9",
+     "Accept-Encoding": "gzip, deflate",
+     "Sec-Fetch-Mode": "cors",
+     "Content-Type": "application/json",
+     "Origin": "http://127.0.0.1:8765",
+     "Content-Length": "1218",
+     "Referer": "http://127.0.0.1:8765/probe?d=own-rate2",
+     "User-Agent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36",
+     "Connection": "keep-alive",
+     "Sec-Fetch-Dest": "empty",
+     "Cookie": "probe_seen_own-rate1=1; probe_seen_own-rate2=1; probe_seen_claude=1; st=device-3"
+    }
+   }
+  }
+ ],
+ "own-rate3": [
+  {
+   "d": "own-rate3",
+   "href": "http://127.0.0.1:8765/probe?d=own-rate3",
+   "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36",
+   "platform": "Linux armv81",
+   "vendor": "Google Inc.",
+   "language": "hi-IN",
+   "languages": [
+    "hi-IN",
+    "hi"
+   ],
+   "timeZone": "Asia/Kolkata",
+   "tzOffset": -330,
+   "dateString": "Thu Dec 24 2026 09:49:59 GMT+0530 (India Standard Time)",
+   "localHour": 9,
+   "screen": {
+    "w": 420,
+    "h": 933,
+    "availW": 420,
+    "availH": 933
+   },
+   "inner": {
+    "w": 420,
+    "h": 933
+   },
+   "dpr": 3,
+   "cssResolution": {
+    "dppx2": true,
+    "dppx3": true
+   },
+   "pointerCoarse": true,
+   "touch": true,
+   "maxTouchPoints": 5,
+   "hardwareConcurrency": 4,
+   "deviceMemory": null,
+   "webdriver": false,
+   "hasChromeObject": false,
+   "userAgentData": null,
+   "cookieEnabled": true,
+   "cookies": "probe_seen_own-rate1=1; probe_seen_own-rate2=1; probe_seen_claude=1; st=device-3",
+   "localStorageKeys": [
+    "st"
+   ],
+   "deviceLabFlag": {
+    "emulated": true,
+    "identitySimulation": true,
+    "engine": "Apple WebKit (not Android Chrome)",
+    "device": "vivo X200 Pro",
+    "simulatedLocation": true,
+    "note": "DeviceLab emulated test environment, not a physical device"
+   },
+   "geolocation": {
+    "lat": 19.076,
+    "lon": 72.8777,
+    "acc": 30
+   },
+   "webglRenderer": "Apple GPU",
+   "syntheticClickIsTrusted": false,
+   "historyLength": 7,
+   "cssStylesheetDppx3": true,
+   "javascript": true,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "127.0.0.1:8765",
+     "Accept": "*/*",
+     "Sec-Fetch-Site": "same-origin",
+     "x-devicelab-test": "owner-authorized",
+     "Accept-Language": "hi-IN,hi;q=0.9",
+     "Accept-Encoding": "gzip, deflate",
+     "Sec-Fetch-Mode": "cors",
+     "Content-Type": "application/json",
+     "Origin": "http://127.0.0.1:8765",
+     "Content-Length": "1242",
+     "Referer": "http://127.0.0.1:8765/probe?d=own-rate3",
+     "User-Agent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36",
+     "Connection": "keep-alive",
+     "Sec-Fetch-Dest": "empty",
+     "Cookie": "probe_seen_own-rate1=1; probe_seen_own-rate2=1; probe_seen_own-rate3=1; probe_seen_claude=1; st=device-3"
+    }
+   }
+  }
+ ],
+ "own-rate4": [
+  {
+   "d": "own-rate4",
+   "href": "http://127.0.0.1:8765/probe?d=own-rate4",
+   "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36",
+   "platform": "Linux armv81",
+   "vendor": "Google Inc.",
+   "language": "hi-IN",
+   "languages": [
+    "hi-IN",
+    "hi"
+   ],
+   "timeZone": "Asia/Kolkata",
+   "tzOffset": -330,
+   "dateString": "Thu Dec 24 2026 09:50:00 GMT+0530 (India Standard Time)",
+   "localHour": 9,
+   "screen": {
+    "w": 420,
+    "h": 933,
+    "availW": 420,
+    "availH": 933
+   },
+   "inner": {
+    "w": 420,
+    "h": 933
+   },
+   "dpr": 3,
+   "cssResolution": {
+    "dppx2": true,
+    "dppx3": true
+   },
+   "pointerCoarse": true,
+   "touch": true,
+   "maxTouchPoints": 5,
+   "hardwareConcurrency": 4,
+   "deviceMemory": null,
+   "webdriver": false,
+   "hasChromeObject": false,
+   "userAgentData": null,
+   "cookieEnabled": true,
+   "cookies": "probe_seen_own-rate1=1; probe_seen_own-rate2=1; probe_seen_own-rate3=1; probe_seen_claude=1; st=device-3",
+   "localStorageKeys": [
+    "st"
+   ],
+   "deviceLabFlag": {
+    "emulated": true,
+    "identitySimulation": true,
+    "engine": "Apple WebKit (not Android Chrome)",
+    "device": "vivo X200 Pro",
+    "simulatedLocation": true,
+    "note": "DeviceLab emulated test environment, not a physical device"
+   },
+   "geolocation": {
+    "lat": 19.076,
+    "lon": 72.8777,
+    "acc": 30
+   },
+   "webglRenderer": "Apple GPU",
+   "syntheticClickIsTrusted": false,
+   "historyLength": 8,
+   "cssStylesheetDppx3": true,
+   "javascript": true,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "127.0.0.1:8765",
+     "Accept": "*/*",
+     "Sec-Fetch-Site": "same-origin",
+     "x-devicelab-test": "owner-authorized",
+     "Accept-Language": "hi-IN,hi;q=0.9",
+     "Accept-Encoding": "gzip, deflate",
+     "Sec-Fetch-Mode": "cors",
+     "Content-Type": "application/json",
+     "Origin": "http://127.0.0.1:8765",
+     "Content-Length": "1266",
+     "Referer": "http://127.0.0.1:8765/probe?d=own-rate4",
+     "User-Agent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36",
+     "Connection": "keep-alive",
+     "Sec-Fetch-Dest": "empty",
+     "Cookie": "probe_seen_own-rate4=1; probe_seen_own-rate1=1; probe_seen_own-rate2=1; probe_seen_own-rate3=1; probe_seen_claude=1; st=device-3"
+    }
+   }
+  }
+ ],
+ "own-rate-user": [
+  {
+   "d": "own-rate-user",
+   "href": "http://127.0.0.1:8765/probe?d=own-rate-user",
+   "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36",
+   "platform": "Linux armv81",
+   "vendor": "Google Inc.",
+   "language": "hi-IN",
+   "languages": [
+    "hi-IN",
+    "hi"
+   ],
+   "timeZone": "Asia/Kolkata",
+   "tzOffset": -330,
+   "dateString": "Thu Dec 24 2026 09:50:00 GMT+0530 (India Standard Time)",
+   "localHour": 9,
+   "screen": {
+    "w": 420,
+    "h": 933,
+    "availW": 420,
+    "availH": 933
+   },
+   "inner": {
+    "w": 420,
+    "h": 933
+   },
+   "dpr": 3,
+   "cssResolution": {
+    "dppx2": true,
+    "dppx3": true
+   },
+   "pointerCoarse": true,
+   "touch": true,
+   "maxTouchPoints": 5,
+   "hardwareConcurrency": 4,
+   "deviceMemory": null,
+   "webdriver": false,
+   "hasChromeObject": false,
+   "userAgentData": null,
+   "cookieEnabled": true,
+   "cookies": "probe_seen_own-rate4=1; probe_seen_own-rate1=1; probe_seen_own-rate2=1; probe_seen_own-rate3=1; probe_seen_claude=1; st=device-3",
+   "localStorageKeys": [
+    "st"
+   ],
+   "deviceLabFlag": {
+    "emulated": true,
+    "identitySimulation": true,
+    "engine": "Apple WebKit (not Android Chrome)",
+    "device": "vivo X200 Pro",
+    "simulatedLocation": true,
+    "note": "DeviceLab emulated test environment, not a physical device"
+   },
+   "geolocation": {
+    "lat": 19.076,
+    "lon": 72.8777,
+    "acc": 30
+   },
+   "webglRenderer": "Apple GPU",
+   "syntheticClickIsTrusted": false,
+   "historyLength": 9,
+   "cssStylesheetDppx3": true,
+   "javascript": true,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "127.0.0.1:8765",
+     "Accept": "*/*",
+     "Sec-Fetch-Site": "same-origin",
+     "x-devicelab-test": "owner-authorized",
+     "Accept-Language": "hi-IN,hi;q=0.9",
+     "Accept-Encoding": "gzip, deflate",
+     "Sec-Fetch-Mode": "cors",
+     "Content-Type": "application/json",
+     "Origin": "http://127.0.0.1:8765",
+     "Content-Length": "1298",
+     "Referer": "http://127.0.0.1:8765/probe?d=own-rate-user",
+     "User-Agent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36",
+     "Connection": "keep-alive",
+     "Sec-Fetch-Dest": "empty",
+     "Cookie": "probe_seen_own-rate-user=1; probe_seen_own-rate4=1; probe_seen_own-rate1=1; probe_seen_own-rate2=1; probe_seen_own-rate3=1; probe_seen_claude=1; st=device-3"
+    }
+   }
+  },
+  {
+   "d": "own-rate-user",
+   "href": "http://127.0.0.1:8765/probe?d=own-rate-user",
+   "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 3; vivo X200 Pro)",
+   "platform": "Linux armv81",
+   "vendor": "Google Inc.",
+   "language": "hi-IN",
+   "languages": [
+    "hi-IN",
+    "hi"
+   ],
+   "timeZone": "Asia/Kolkata",
+   "tzOffset": -330,
+   "dateString": "Thu Dec 24 2026 09:50:13 GMT+0530 (India Standard Time)",
+   "localHour": 9,
+   "screen": {
+    "w": 420,
+    "h": 933,
+    "availW": 420,
+    "availH": 933
+   },
+   "inner": {
+    "w": 420,
+    "h": 933
+   },
+   "dpr": 3,
+   "cssResolution": {
+    "dppx2": true,
+    "dppx3": true
+   },
+   "pointerCoarse": true,
+   "touch": true,
+   "maxTouchPoints": 5,
+   "hardwareConcurrency": 4,
+   "deviceMemory": null,
+   "webdriver": false,
+   "hasChromeObject": false,
+   "userAgentData": null,
+   "cookieEnabled": true,
+   "cookies": "probe_seen_own-rate-user=1; probe_seen_own-rate4=1; probe_seen_own-rate1=1; probe_seen_own-rate2=1; probe_seen_own-rate3=1; probe_seen_claude=1; st=device-3",
+   "localStorageKeys": [
+    "st"
+   ],
+   "deviceLabFlag": {
+    "emulated": true,
+    "identitySimulation": true,
+    "engine": "Apple WebKit (not Android Chrome)",
+    "device": "vivo X200 Pro",
+    "simulatedLocation": true,
+    "note": "DeviceLab emulated test environment, not a physical device"
+   },
+   "geolocation": {
+    "lat": 19.076,
+    "lon": 72.8777,
+    "acc": 30
+   },
+   "webglRenderer": "Apple GPU",
+   "syntheticClickIsTrusted": false,
+   "historyLength": 1,
+   "cssStylesheetDppx3": true,
+   "javascript": true,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "127.0.0.1:8765",
+     "Accept": "*/*",
+     "Sec-Fetch-Site": "same-origin",
+     "Accept-Encoding": "gzip, deflate",
+     "Accept-Language": "hi-IN,hi;q=0.9",
+     "Sec-Fetch-Mode": "cors",
+     "Content-Type": "application/json",
+     "Origin": "http://127.0.0.1:8765",
+     "Content-Length": "1408",
+     "User-Agent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 3; vivo X200 Pro)",
+     "Referer": "http://127.0.0.1:8765/probe?d=own-rate-user",
+     "Connection": "keep-alive",
+     "Sec-Fetch-Dest": "empty",
+     "Cookie": "probe_seen_own-rate-user=1; probe_seen_own-rate4=1; probe_seen_own-rate1=1; probe_seen_own-rate2=1; probe_seen_own-rate3=1; probe_seen_claude=1; st=device-3"
+    }
+   }
+  }
+ ],
+ "gen-all": [
+  {
+   "d": "gen-all",
+   "href": "http://127.0.0.1:8765/probe?d=gen-all",
+   "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 16_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.6 Mobile/15E148 Safari/604.1 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 1; Apple iPhone 8)",
+   "platform": "MacIntel",
+   "vendor": "Google Inc.",
+   "language": "en-US",
+   "languages": [
+    "en-US",
+    "en"
+   ],
+   "timeZone": "America/Los_Angeles",
+   "tzOffset": 480,
+   "dateString": "Wed Dec 23 2026 20:20:35 GMT-0800 (Pacific Standard Time)",
+   "localHour": 20,
+   "screen": {
+    "w": 375,
+    "h": 667,
+    "availW": 375,
+    "availH": 667
+   },
+   "inner": {
+    "w": 375,
+    "h": 667
+   },
+   "dpr": 2,
+   "cssResolution": {
+    "dppx2": true,
+    "dppx3": false
+   },
+   "pointerCoarse": true,
+   "touch": true,
+   "maxTouchPoints": 1,
+   "hardwareConcurrency": 3,
+   "deviceMemory": 8,
+   "webdriver": true,
+   "hasChromeObject": true,
+   "userAgentData": "iOS",
+   "cookieEnabled": true,
+   "cookies": "",
+   "localStorageKeys": [],
+   "deviceLabFlag": null,
+   "geolocation": {
+    "lat": 37.7749,
+    "lon": -122.4194,
+    "acc": 30
+   },
+   "webglRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple Paravirtual device, Unspecified Version)",
+   "syntheticClickIsTrusted": false,
+   "historyLength": 2,
+   "cssStylesheetDppx3": false,
+   "javascript": true,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "127.0.0.1:8765",
+     "Connection": "keep-alive",
+     "Content-Length": "1138",
+     "sec-ch-ua-platform": "\"iOS\"",
+     "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 16_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.6 Mobile/15E148 Safari/604.1 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 1; Apple iPhone 8)",
+     "sec-ch-ua": "\"Chromium\";v=\"159\", \"Not/A)Brand\";v=\"8\"",
+     "content-type": "application/json",
+     "sec-ch-ua-mobile": "?1",
+     "Accept": "*/*",
+     "Origin": "http://127.0.0.1:8765",
+     "Sec-Fetch-Site": "same-origin",
+     "Sec-Fetch-Mode": "cors",
+     "Sec-Fetch-Dest": "empty",
+     "Referer": "http://127.0.0.1:8765/probe?d=gen-all",
+     "Accept-Encoding": "gzip, deflate, br, zstd",
+     "Accept-Language": "en-US,en;q=0.9",
+     "Cookie": "probe_seen_gen-all=1"
+    }
+   }
+  },
+  {
+   "d": "gen-all",
+   "href": "http://127.0.0.1:8765/probe?d=gen-all",
+   "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 3; vivo X200 Pro)",
+   "platform": "MacIntel",
+   "vendor": "Google Inc.",
+   "language": "hi-IN",
+   "languages": [
+    "hi-IN",
+    "hi"
+   ],
+   "timeZone": "Asia/Calcutta",
+   "tzOffset": -330,
+   "dateString": "Thu Dec 24 2026 09:50:35 GMT+0530 (\u092d\u093e\u0930\u0924\u0940\u092f \u092e\u093e\u0928\u0915 \u0938\u092e\u092f)",
+   "localHour": 9,
+   "screen": {
+    "w": 420,
+    "h": 933,
+    "availW": 420,
+    "availH": 933
+   },
+   "inner": {
+    "w": 420,
+    "h": 933
+   },
+   "dpr": 3,
+   "cssResolution": {
+    "dppx2": true,
+    "dppx3": true
+   },
+   "pointerCoarse": true,
+   "touch": true,
+   "maxTouchPoints": 1,
+   "hardwareConcurrency": 3,
+   "deviceMemory": 8,
+   "webdriver": true,
+   "hasChromeObject": true,
+   "userAgentData": "Android",
+   "cookieEnabled": true,
+   "cookies": "",
+   "localStorageKeys": [],
+   "deviceLabFlag": null,
+   "geolocation": {
+    "lat": 19.076,
+    "lon": 72.8777,
+    "acc": 30
+   },
+   "webglRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple Paravirtual device, Unspecified Version)",
+   "syntheticClickIsTrusted": false,
+   "historyLength": 2,
+   "cssStylesheetDppx3": true,
+   "javascript": true,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "127.0.0.1:8765",
+     "Connection": "keep-alive",
+     "Content-Length": "1126",
+     "sec-ch-ua-platform": "\"Android\"",
+     "User-Agent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 3; vivo X200 Pro)",
+     "sec-ch-ua": "\"Chromium\";v=\"159\", \"Not/A)Brand\";v=\"8\"",
+     "content-type": "application/json",
+     "sec-ch-ua-mobile": "?1",
+     "Accept": "*/*",
+     "Origin": "http://127.0.0.1:8765",
+     "Sec-Fetch-Site": "same-origin",
+     "Sec-Fetch-Mode": "cors",
+     "Sec-Fetch-Dest": "empty",
+     "Referer": "http://127.0.0.1:8765/probe?d=gen-all",
+     "Accept-Encoding": "gzip, deflate, br, zstd",
+     "Accept-Language": "hi-IN,hi;q=0.9",
+     "Cookie": "probe_seen_gen-all=1"
+    }
+   }
+  },
+  {
+   "d": "gen-all",
+   "href": "http://127.0.0.1:8765/probe?d=gen-all",
+   "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 5; Xiaomi 15 Ultra)",
+   "platform": "MacIntel",
+   "vendor": "Google Inc.",
+   "language": "ja-JP",
+   "languages": [
+    "ja-JP",
+    "ja"
+   ],
+   "timeZone": "Asia/Tokyo",
+   "tzOffset": -540,
+   "dateString": "Thu Dec 24 2026 13:20:35 GMT+0900 (\u65e5\u672c\u6a19\u6e96\u6642)",
+   "localHour": 13,
+   "screen": {
+    "w": 411,
+    "h": 914,
+    "availW": 411,
+    "availH": 914
+   },
+   "inner": {
+    "w": 411,
+    "h": 914
+   },
+   "dpr": 3.5,
+   "cssResolution": {
+    "dppx2": true,
+    "dppx3": true
+   },
+   "pointerCoarse": true,
+   "touch": true,
+   "maxTouchPoints": 1,
+   "hardwareConcurrency": 3,
+   "deviceMemory": 8,
+   "webdriver": true,
+   "hasChromeObject": true,
+   "userAgentData": "Android",
+   "cookieEnabled": true,
+   "cookies": "",
+   "localStorageKeys": [],
+   "deviceLabFlag": null,
+   "geolocation": {
+    "lat": 35.6762,
+    "lon": 139.6503,
+    "acc": 30
+   },
+   "webglRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple Paravirtual device, Unspecified Version)",
+   "syntheticClickIsTrusted": false,
+   "historyLength": 2,
+   "cssStylesheetDppx3": true,
+   "javascript": true,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "127.0.0.1:8765",
+     "Connection": "keep-alive",
+     "Content-Length": "1104",
+     "sec-ch-ua-platform": "\"Android\"",
+     "User-Agent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 5; Xiaomi 15 Ultra)",
+     "sec-ch-ua": "\"Chromium\";v=\"159\", \"Not/A)Brand\";v=\"8\"",
+     "content-type": "application/json",
+     "sec-ch-ua-mobile": "?1",
+     "Accept": "*/*",
+     "Origin": "http://127.0.0.1:8765",
+     "Sec-Fetch-Site": "same-origin",
+     "Sec-Fetch-Mode": "cors",
+     "Sec-Fetch-Dest": "empty",
+     "Referer": "http://127.0.0.1:8765/probe?d=gen-all",
+     "Accept-Encoding": "gzip, deflate, br, zstd",
+     "Accept-Language": "ja-JP,ja;q=0.9",
+     "Cookie": "probe_seen_gen-all=1"
+    }
+   }
+  },
+  {
+   "d": "gen-all",
+   "href": "http://127.0.0.1:8765/probe?d=gen-all",
+   "userAgent": "Mozilla/5.0 (Linux; Android 15; SM-S938B) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/27.0 Chrome/125.0.0.0 Mobile Safari/537.36 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 2; Samsung Galaxy S25 Ultra)",
+   "platform": "MacIntel",
+   "vendor": "Google Inc.",
+   "language": "en-AU",
+   "languages": [
+    "en-AU",
+    "en"
+   ],
+   "timeZone": "Australia/Sydney",
+   "tzOffset": -660,
+   "dateString": "Thu Dec 24 2026 15:20:35 GMT+1100 (Australian Eastern Daylight Time)",
+   "localHour": 15,
+   "screen": {
+    "w": 384,
+    "h": 832,
+    "availW": 384,
+    "availH": 832
+   },
+   "inner": {
+    "w": 384,
+    "h": 832
+   },
+   "dpr": 3.75,
+   "cssResolution": {
+    "dppx2": true,
+    "dppx3": true
+   },
+   "pointerCoarse": true,
+   "touch": true,
+   "maxTouchPoints": 1,
+   "hardwareConcurrency": 3,
+   "deviceMemory": 8,
+   "webdriver": true,
+   "hasChromeObject": true,
+   "userAgentData": "Android",
+   "cookieEnabled": true,
+   "cookies": "",
+   "localStorageKeys": [],
+   "deviceLabFlag": null,
+   "geolocation": {
+    "lat": -33.8688,
+    "lon": 151.2093,
+    "acc": 30
+   },
+   "webglRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple Paravirtual device, Unspecified Version)",
+   "syntheticClickIsTrusted": false,
+   "historyLength": 2,
+   "cssStylesheetDppx3": true,
+   "javascript": true,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "127.0.0.1:8765",
+     "Connection": "keep-alive",
+     "Content-Length": "1165",
+     "sec-ch-ua-platform": "\"Android\"",
+     "User-Agent": "Mozilla/5.0 (Linux; Android 15; SM-S938B) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/27.0 Chrome/125.0.0.0 Mobile Safari/537.36 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 2; Samsung Galaxy S25 Ultra)",
+     "sec-ch-ua": "\"Chromium\";v=\"159\", \"Not/A)Brand\";v=\"8\"",
+     "content-type": "application/json",
+     "sec-ch-ua-mobile": "?1",
+     "Accept": "*/*",
+     "Origin": "http://127.0.0.1:8765",
+     "Sec-Fetch-Site": "same-origin",
+     "Sec-Fetch-Mode": "cors",
+     "Sec-Fetch-Dest": "empty",
+     "Referer": "http://127.0.0.1:8765/probe?d=gen-all",
+     "Accept-Encoding": "gzip, deflate, br, zstd",
+     "Accept-Language": "en-AU,en;q=0.9",
+     "Cookie": "probe_seen_gen-all=1"
+    }
+   }
+  },
+  {
+   "d": "gen-all",
+   "href": "http://127.0.0.1:8765/probe?d=gen-all",
+   "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 4; Google Pixel 9 Pro)",
+   "platform": "MacIntel",
+   "vendor": "Google Inc.",
+   "language": "de-DE",
+   "languages": [
+    "de-DE",
+    "de"
+   ],
+   "timeZone": "Europe/Berlin",
+   "tzOffset": -60,
+   "dateString": "Thu Dec 24 2026 05:20:36 GMT+0100 (Mitteleurop\u00e4ische Normalzeit)",
+   "localHour": 5,
+   "screen": {
+    "w": 427,
+    "h": 952,
+    "availW": 427,
+    "availH": 952
+   },
+   "inner": {
+    "w": 427,
+    "h": 952
+   },
+   "dpr": 3,
+   "cssResolution": {
+    "dppx2": true,
+    "dppx3": true
+   },
+   "pointerCoarse": true,
+   "touch": true,
+   "maxTouchPoints": 1,
+   "hardwareConcurrency": 3,
+   "deviceMemory": 8,
+   "webdriver": true,
+   "hasChromeObject": true,
+   "userAgentData": "Android",
+   "cookieEnabled": true,
+   "cookies": "",
+   "localStorageKeys": [],
+   "deviceLabFlag": null,
+   "geolocation": {
+    "lat": 52.52,
+    "lon": 13.405,
+    "acc": 30
+   },
+   "webglRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple Paravirtual device, Unspecified Version)",
+   "syntheticClickIsTrusted": false,
+   "historyLength": 2,
+   "cssStylesheetDppx3": true,
+   "javascript": true,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "127.0.0.1:8765",
+     "Connection": "keep-alive",
+     "Content-Length": "1116",
+     "sec-ch-ua-platform": "\"Android\"",
+     "User-Agent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 4; Google Pixel 9 Pro)",
+     "sec-ch-ua": "\"Chromium\";v=\"159\", \"Not/A)Brand\";v=\"8\"",
+     "content-type": "application/json",
+     "sec-ch-ua-mobile": "?1",
+     "Accept": "*/*",
+     "Origin": "http://127.0.0.1:8765",
+     "Sec-Fetch-Site": "same-origin",
+     "Sec-Fetch-Mode": "cors",
+     "Sec-Fetch-Dest": "empty",
+     "Referer": "http://127.0.0.1:8765/probe?d=gen-all",
+     "Accept-Encoding": "gzip, deflate, br, zstd",
+     "Accept-Language": "de-DE,de;q=0.9",
+     "Cookie": "probe_seen_gen-all=1"
+    }
+   }
+  }
+ ],
+ "idin": [
+  {
+   "d": "idin",
+   "href": "http://127.0.0.1:8765/probe?d=idin",
+   "userAgent": "Mozilla/5.0 (Linux; Android 14; SM-S921B) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/27.0 Chrome/125.0.0.0 Mobile Safari/537.36 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 4; Samsung Galaxy S24)",
+   "platform": "Linux armv81",
+   "vendor": "Google Inc.",
+   "language": "de-DE",
+   "languages": [
+    "de-DE",
+    "de"
+   ],
+   "timeZone": "Europe/Berlin",
+   "tzOffset": -60,
+   "dateString": "Thu Dec 24 2026 05:21:16 GMT+0100 (Central European Standard Time)",
+   "localHour": 5,
+   "screen": {
+    "w": 360,
+    "h": 780,
+    "availW": 360,
+    "availH": 780
+   },
+   "inner": {
+    "w": 360,
+    "h": 780
+   },
+   "dpr": 3,
+   "cssResolution": {
+    "dppx2": true,
+    "dppx3": true
+   },
+   "pointerCoarse": true,
+   "touch": true,
+   "maxTouchPoints": 5,
+   "hardwareConcurrency": 4,
+   "deviceMemory": null,
+   "webdriver": false,
+   "hasChromeObject": false,
+   "userAgentData": null,
+   "cookieEnabled": true,
+   "cookies": "probe_seen_route-loopback=1; probe_seen_claude=1; st=device-4",
+   "localStorageKeys": [
+    "st"
+   ],
+   "deviceLabFlag": {
+    "emulated": true,
+    "identitySimulation": true,
+    "engine": "Apple WebKit (not Android Chrome)",
+    "device": "Samsung Galaxy S24",
+    "simulatedLocation": true,
+    "note": "DeviceLab emulated test environment, not a physical device"
+   },
+   "geolocation": {
+    "lat": 52.52,
+    "lon": 13.405,
+    "acc": 30
+   },
+   "webglRenderer": "Apple GPU",
+   "syntheticClickIsTrusted": false,
+   "historyLength": 1,
+   "cssStylesheetDppx3": true,
+   "javascript": true,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "127.0.0.1:8765",
+     "Accept": "*/*",
+     "Sec-Fetch-Site": "same-origin",
+     "Accept-Encoding": "gzip, deflate",
+     "Accept-Language": "de-DE,de;q=0.9",
+     "Sec-Fetch-Mode": "cors",
+     "Content-Type": "application/json",
+     "Origin": "http://127.0.0.1:8765",
+     "Content-Length": "1341",
+     "User-Agent": "Mozilla/5.0 (Linux; Android 14; SM-S921B) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/27.0 Chrome/125.0.0.0 Mobile Safari/537.36 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 4; Samsung Galaxy S24)",
+     "Referer": "http://127.0.0.1:8765/probe?d=idin",
+     "Connection": "keep-alive",
+     "Sec-Fetch-Dest": "empty",
+     "Cookie": "probe_seen_idin=1; probe_seen_route-loopback=1; probe_seen_claude=1; st=device-4"
+    }
+   }
+  }
+ ],
+ "idout": [
+  {
+   "d": "idout",
+   "href": "http://shop.devicelab-outside.example:8765/probe?d=idout",
+   "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 DeviceLab-Test/1.0 (+automated-testing; own-engine; device 4)",
+   "platform": "iPhone",
+   "vendor": "Apple Computer, Inc.",
+   "language": "en-US",
+   "languages": [
+    "en-US"
+   ],
+   "timeZone": "UTC",
+   "tzOffset": 0,
+   "dateString": "Thu Dec 24 2026 04:21:17 GMT+0000 (Coordinated Universal Time)",
+   "localHour": 4,
+   "screen": {
+    "w": 402,
+    "h": 874,
+    "availW": 402,
+    "availH": 874
+   },
+   "inner": {
+    "w": 360,
+    "h": 780
+   },
+   "dpr": 3,
+   "cssResolution": {
+    "dppx2": true,
+    "dppx3": true
+   },
+   "pointerCoarse": true,
+   "touch": true,
+   "maxTouchPoints": 5,
+   "hardwareConcurrency": 4,
+   "deviceMemory": null,
+   "webdriver": false,
+   "hasChromeObject": false,
+   "userAgentData": null,
+   "cookieEnabled": true,
+   "cookies": "",
+   "localStorageKeys": [],
+   "deviceLabFlag": {
+    "emulated": false,
+    "identitySimulation": false,
+    "device": "Samsung Galaxy S24",
+    "reason": "this site is not on the authorized list",
+    "note": "DeviceLab test environment. No device profile is simulated for this page: it sees the real WebKit of the iPhone it runs on."
+   },
+   "geolocation": {
+    "error": "Origin does not have permission to use Geolocation service"
+   },
+   "webglRenderer": "Apple GPU",
+   "syntheticClickIsTrusted": false,
+   "historyLength": 2,
+   "cssStylesheetDppx3": true,
+   "javascript": true,
+   "_server": {
+    "client_ip": "127.0.0.2",
+    "headers": {
+     "Host": "shop.devicelab-outside.example:8765",
+     "Content-Type": "application/json",
+     "Origin": "http://shop.devicelab-outside.example:8765",
+     "Accept-Encoding": "gzip, deflate",
+     "Cookie": "probe_seen_idout=1",
+     "Connection": "keep-alive",
+     "Accept": "*/*",
+     "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 DeviceLab-Test/1.0 (+automated-testing; own-engine; device 4)",
+     "Referer": "http://shop.devicelab-outside.example:8765/probe?d=idout",
+     "Content-Length": "1310",
+     "Accept-Language": "en-US,en;q=0.9"
+    }
+   }
+  }
+ ],
+ "idauth": [
+  {
+   "d": "idauth",
+   "href": "http://shop.devicelab-outside.example:8765/probe?d=idauth",
+   "userAgent": "Mozilla/5.0 (Linux; Android 14; SM-S921B) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/27.0 Chrome/125.0.0.0 Mobile Safari/537.36 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 4; Samsung Galaxy S24)",
+   "platform": "Linux armv81",
+   "vendor": "Google Inc.",
+   "language": "de-DE",
+   "languages": [
+    "de-DE",
+    "de"
+   ],
+   "timeZone": "Europe/Berlin",
+   "tzOffset": -60,
+   "dateString": "Thu Dec 24 2026 05:21:18 GMT+0100 (Central European Standard Time)",
+   "localHour": 5,
+   "screen": {
+    "w": 360,
+    "h": 780,
+    "availW": 360,
+    "availH": 780
+   },
+   "inner": {
+    "w": 360,
+    "h": 780
+   },
+   "dpr": 3,
+   "cssResolution": {
+    "dppx2": true,
+    "dppx3": true
+   },
+   "pointerCoarse": true,
+   "touch": true,
+   "maxTouchPoints": 5,
+   "hardwareConcurrency": 4,
+   "deviceMemory": null,
+   "webdriver": false,
+   "hasChromeObject": false,
+   "userAgentData": null,
+   "cookieEnabled": true,
+   "cookies": "probe_seen_idout=1",
+   "localStorageKeys": [],
+   "deviceLabFlag": {
+    "emulated": true,
+    "identitySimulation": true,
+    "engine": "Apple WebKit (not Android Chrome)",
+    "device": "Samsung Galaxy S24",
+    "simulatedLocation": true,
+    "note": "DeviceLab emulated test environment, not a physical device"
+   },
+   "geolocation": {
+    "lat": 52.52,
+    "lon": 13.405,
+    "acc": 30
+   },
+   "webglRenderer": "Apple GPU",
+   "syntheticClickIsTrusted": false,
+   "historyLength": 3,
+   "cssStylesheetDppx3": true,
+   "javascript": true,
+   "_server": {
+    "client_ip": "127.0.0.2",
+    "headers": {
+     "Host": "shop.devicelab-outside.example:8765",
+     "Origin": "http://shop.devicelab-outside.example:8765",
+     "Content-Type": "application/json",
+     "Accept-Encoding": "gzip, deflate",
+     "Cookie": "probe_seen_idauth=1; probe_seen_idout=1",
+     "Connection": "keep-alive",
+     "Accept": "*/*",
+     "User-Agent": "Mozilla/5.0 (Linux; Android 14; SM-S921B) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/27.0 Chrome/125.0.0.0 Mobile Safari/537.36 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 4; Samsung Galaxy S24)",
+     "Accept-Language": "de-DE,de;q=0.9",
+     "Referer": "http://shop.devicelab-outside.example:8765/probe?d=idauth",
+     "Content-Length": "1319"
+    }
+   }
+  }
+ ],
+ "idgone": [
+  {
+   "d": "idgone",
+   "href": "http://shop.devicelab-outside.example:8765/probe?d=idgone",
+   "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 DeviceLab-Test/1.0 (+automated-testing; own-engine; device 4)",
+   "platform": "iPhone",
+   "vendor": "Apple Computer, Inc.",
+   "language": "en-US",
+   "languages": [
+    "en-US"
+   ],
+   "timeZone": "UTC",
+   "tzOffset": 0,
+   "dateString": "Thu Dec 24 2026 04:21:18 GMT+0000 (Coordinated Universal Time)",
+   "localHour": 4,
+   "screen": {
+    "w": 402,
+    "h": 874,
+    "availW": 402,
+    "availH": 874
+   },
+   "inner": {
+    "w": 360,
+    "h": 780
+   },
+   "dpr": 3,
+   "cssResolution": {
+    "dppx2": true,
+    "dppx3": true
+   },
+   "pointerCoarse": true,
+   "touch": true,
+   "maxTouchPoints": 5,
+   "hardwareConcurrency": 4,
+   "deviceMemory": null,
+   "webdriver": false,
+   "hasChromeObject": false,
+   "userAgentData": null,
+   "cookieEnabled": true,
+   "cookies": "probe_seen_idauth=1; probe_seen_idout=1",
+   "localStorageKeys": [],
+   "deviceLabFlag": {
+    "emulated": false,
+    "identitySimulation": false,
+    "device": "Samsung Galaxy S24",
+    "reason": "this site is not on the authorized list",
+    "note": "DeviceLab test environment. No device profile is simulated for this page: it sees the real WebKit of the iPhone it runs on."
+   },
+   "geolocation": {
+    "error": "Origin does not have permission to use Geolocation service"
+   },
+   "webglRenderer": "Apple GPU",
+   "syntheticClickIsTrusted": false,
+   "historyLength": 4,
+   "cssStylesheetDppx3": true,
+   "javascript": true,
+   "_server": {
+    "client_ip": "127.0.0.2",
+    "headers": {
+     "Host": "shop.devicelab-outside.example:8765",
+     "Content-Type": "application/json",
+     "Origin": "http://shop.devicelab-outside.example:8765",
+     "Accept-Encoding": "gzip, deflate",
+     "Cookie": "probe_seen_idauth=1; probe_seen_idgone=1; probe_seen_idout=1",
+     "Connection": "keep-alive",
+     "Accept": "*/*",
+     "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 DeviceLab-Test/1.0 (+automated-testing; own-engine; device 4)",
+     "Referer": "http://shop.devicelab-outside.example:8765/probe?d=idgone",
+     "Content-Length": "1351",
+     "Accept-Language": "en-US,en;q=0.9"
+    }
+   }
+  }
+ ],
+ "idback": [
+  {
+   "d": "idback",
+   "href": "http://127.0.0.1:8765/probe?d=idback",
+   "userAgent": "Mozilla/5.0 (Linux; Android 14; SM-S921B) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/27.0 Chrome/125.0.0.0 Mobile Safari/537.36 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 4; Samsung Galaxy S24)",
+   "platform": "Linux armv81",
+   "vendor": "Google Inc.",
+   "language": "de-DE",
+   "languages": [
+    "de-DE",
+    "de"
+   ],
+   "timeZone": "Europe/Berlin",
+   "tzOffset": -60,
+   "dateString": "Thu Dec 24 2026 05:21:18 GMT+0100 (Central European Standard Time)",
+   "localHour": 5,
+   "screen": {
+    "w": 360,
+    "h": 780,
+    "availW": 360,
+    "availH": 780
+   },
+   "inner": {
+    "w": 360,
+    "h": 780
+   },
+   "dpr": 3,
+   "cssResolution": {
+    "dppx2": true,
+    "dppx3": true
+   },
+   "pointerCoarse": true,
+   "touch": true,
+   "maxTouchPoints": 5,
+   "hardwareConcurrency": 4,
+   "deviceMemory": null,
+   "webdriver": false,
+   "hasChromeObject": false,
+   "userAgentData": null,
+   "cookieEnabled": true,
+   "cookies": "probe_seen_idin=1; probe_seen_route-loopback=1; probe_seen_claude=1; st=device-4",
+   "localStorageKeys": [
+    "st"
+   ],
+   "deviceLabFlag": {
+    "emulated": true,
+    "identitySimulation": true,
+    "engine": "Apple WebKit (not Android Chrome)",
+    "device": "Samsung Galaxy S24",
+    "simulatedLocation": true,
+    "note": "DeviceLab emulated test environment, not a physical device"
+   },
+   "geolocation": {
+    "lat": 52.52,
+    "lon": 13.405,
+    "acc": 30
+   },
+   "webglRenderer": "Apple GPU",
+   "syntheticClickIsTrusted": false,
+   "historyLength": 5,
+   "cssStylesheetDppx3": true,
+   "javascript": true,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "127.0.0.1:8765",
+     "Accept": "*/*",
+     "Sec-Fetch-Site": "same-origin",
+     "Accept-Encoding": "gzip, deflate",
+     "Accept-Language": "de-DE,de;q=0.9",
+     "Sec-Fetch-Mode": "cors",
+     "Content-Type": "application/json",
+     "Origin": "http://127.0.0.1:8765",
+     "Content-Length": "1364",
+     "User-Agent": "Mozilla/5.0 (Linux; Android 14; SM-S921B) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/27.0 Chrome/125.0.0.0 Mobile Safari/537.36 DeviceLab-Test/1.0 (+automated-testing; emulated-device; device 4; Samsung Galaxy S24)",
+     "Referer": "http://127.0.0.1:8765/probe?d=idback",
+     "Connection": "keep-alive",
+     "Sec-Fetch-Dest": "empty",
+     "Cookie": "probe_seen_idback=1; probe_seen_idin=1; probe_seen_route-loopback=1; probe_seen_claude=1; st=device-4"
+    }
+   }
+  }
+ ],
+ "idoff": [
+  {
+   "d": "idoff",
+   "href": "http://127.0.0.1:8765/probe?d=idoff",
+   "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 DeviceLab-Test/1.0 (+automated-testing; own-engine; device 4)",
+   "platform": "iPhone",
+   "vendor": "Apple Computer, Inc.",
+   "language": "en-US",
+   "languages": [
+    "en-US"
+   ],
+   "timeZone": "UTC",
+   "tzOffset": 0,
+   "dateString": "Thu Dec 24 2026 04:21:25 GMT+0000 (Coordinated Universal Time)",
+   "localHour": 4,
+   "screen": {
+    "w": 402,
+    "h": 874,
+    "availW": 402,
+    "availH": 874
+   },
+   "inner": {
+    "w": 360,
+    "h": 780
+   },
+   "dpr": 3,
+   "cssResolution": {
+    "dppx2": true,
+    "dppx3": true
+   },
+   "pointerCoarse": true,
+   "touch": true,
+   "maxTouchPoints": 5,
+   "hardwareConcurrency": 4,
+   "deviceMemory": null,
+   "webdriver": false,
+   "hasChromeObject": false,
+   "userAgentData": null,
+   "cookieEnabled": true,
+   "cookies": "probe_seen_idback=1; probe_seen_idin=1; probe_seen_route-loopback=1; probe_seen_claude=1; st=device-4",
+   "localStorageKeys": [
+    "st"
+   ],
+   "deviceLabFlag": {
+    "emulated": false,
+    "identitySimulation": false,
+    "device": "Samsung Galaxy S24",
+    "reason": "switched off for this device",
+    "note": "DeviceLab test environment. No device profile is simulated for this page: it sees the real WebKit of the iPhone it runs on."
+   },
+   "geolocation": {
+    "error": "no answer within 6 seconds (a permission question may be open)"
+   },
+   "webglRenderer": "Apple GPU",
+   "syntheticClickIsTrusted": false,
+   "historyLength": 1,
+   "cssStylesheetDppx3": true,
+   "javascript": true,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "127.0.0.1:8765",
+     "Accept": "*/*",
+     "Sec-Fetch-Site": "same-origin",
+     "Accept-Language": "en-US,en;q=0.9",
+     "Accept-Encoding": "gzip, deflate",
+     "Sec-Fetch-Mode": "cors",
+     "Content-Type": "application/json",
+     "Origin": "http://127.0.0.1:8765",
+     "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 DeviceLab-Test/1.0 (+automated-testing; own-engine; device 4)",
+     "Referer": "http://127.0.0.1:8765/probe?d=idoff",
+     "Content-Length": "1387",
+     "Connection": "keep-alive",
+     "Sec-Fetch-Dest": "empty",
+     "Cookie": "probe_seen_idoff=1; probe_seen_idback=1; probe_seen_idin=1; probe_seen_route-loopback=1; probe_seen_claude=1; st=device-4"
+    }
+   }
+  }
+ ],
+ "safarimac": [
+  {
+   "d": "safarimac",
+   "href": "http://127.0.0.1:8765/probe?d=safarimac",
+   "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+   "platform": "MacIntel",
+   "vendor": "Apple Computer, Inc.",
+   "language": "en-US",
+   "languages": [
+    "en-US"
+   ],
+   "timeZone": "UTC",
+   "tzOffset": 0,
+   "dateString": "Thu Dec 24 2026 04:24:28 GMT+0000 (Coordinated Universal Time)",
+   "localHour": 4,
+   "screen": {
+    "w": 1024,
+    "h": 768,
+    "availW": 1024,
+    "availH": 688
+   },
+   "inner": {
+    "w": 1024,
+    "h": 716
+   },
+   "dpr": 1,
+   "cssResolution": {
+    "dppx2": false,
+    "dppx3": false
+   },
+   "pointerCoarse": false,
+   "touch": false,
+   "maxTouchPoints": 0,
+   "hardwareConcurrency": 4,
+   "deviceMemory": null,
+   "webdriver": true,
+   "hasChromeObject": false,
+   "userAgentData": null,
+   "cookieEnabled": true,
+   "cookies": "",
+   "localStorageKeys": [],
+   "deviceLabFlag": null,
+   "geolocation": {
+    "error": "no answer within 6 seconds (a permission question may be open)"
+   },
+   "webglRenderer": "Apple GPU",
+   "syntheticClickIsTrusted": false,
+   "historyLength": 2,
+   "cssStylesheetDppx3": false,
+   "javascript": true,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "127.0.0.1:8765",
+     "Accept": "*/*",
+     "Content-Type": "application/json",
+     "Origin": "http://127.0.0.1:8765",
+     "Sec-Fetch-Site": "same-origin",
+     "Sec-Fetch-Mode": "cors",
+     "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+     "Referer": "http://127.0.0.1:8765/probe?d=safarimac",
+     "Sec-Fetch-Dest": "empty",
+     "Content-Length": "1001",
+     "Accept-Language": "en-US,en;q=0.9",
+     "Priority": "u=3, i",
+     "Accept-Encoding": "gzip, deflate",
+     "Cookie": "probe_seen_safarimac=1",
+     "Connection": "keep-alive"
+    }
+   }
+  }
+ ],
+ "safarimacctl-late": [
+  {
+   "kind": "late-xhr",
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "127.0.0.1:8765",
+     "Accept": "*/*",
+     "Content-Type": "text/plain;charset=UTF-8",
+     "Origin": "http://127.0.0.1:8765",
+     "Sec-Fetch-Site": "same-origin",
+     "Sec-Fetch-Mode": "cors",
+     "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+     "Referer": "http://127.0.0.1:8765/net-test?d=safarimacctl",
+     "Sec-Fetch-Dest": "empty",
+     "Content-Length": "19",
+     "Accept-Language": "en-US,en;q=0.9",
+     "Priority": "u=3, i",
+     "Accept-Encoding": "gzip, deflate",
+     "Cookie": "probe_seen_safarimac=1",
+     "Connection": "keep-alive"
+    }
+   }
+  }
+ ],
+ "safarisim": [
+  {
+   "d": "safarisim",
+   "href": "http://127.0.0.1:8765/probe?d=safarisim",
+   "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.2 Mobile/15E148 Safari/604.1",
+   "platform": "iPhone",
+   "vendor": "Apple Computer, Inc.",
+   "language": "en-US",
+   "languages": [
+    "en-US"
+   ],
+   "timeZone": "UTC",
+   "tzOffset": 0,
+   "dateString": "Thu Dec 24 2026 04:25:23 GMT+0000 (Coordinated Universal Time)",
+   "localHour": 4,
+   "screen": {
+    "w": 402,
+    "h": 874,
+    "availW": 402,
+    "availH": 874
+   },
+   "inner": {
+    "w": 402,
+    "h": 714
+   },
+   "dpr": 3,
+   "cssResolution": {
+    "dppx2": true,
+    "dppx3": true
+   },
+   "pointerCoarse": true,
+   "touch": true,
+   "maxTouchPoints": 5,
+   "hardwareConcurrency": 4,
+   "deviceMemory": null,
+   "webdriver": true,
+   "hasChromeObject": false,
+   "userAgentData": null,
+   "cookieEnabled": true,
+   "cookies": "",
+   "localStorageKeys": [],
+   "deviceLabFlag": null,
+   "geolocation": {
+    "error": "no answer within 6 seconds (a permission question may be open)"
+   },
+   "webglRenderer": "Apple GPU",
+   "syntheticClickIsTrusted": false,
+   "historyLength": 2,
+   "cssStylesheetDppx3": true,
+   "javascript": true,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "127.0.0.1:8765",
+     "Accept": "*/*",
+     "Content-Type": "application/json",
+     "Origin": "http://127.0.0.1:8765",
+     "Sec-Fetch-Site": "same-origin",
+     "Sec-Fetch-Mode": "cors",
+     "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.2 Mobile/15E148 Safari/604.1",
+     "Referer": "http://127.0.0.1:8765/probe?d=safarisim",
+     "Sec-Fetch-Dest": "empty",
+     "Content-Length": "1009",
+     "Accept-Language": "en-US,en;q=0.9",
+     "Priority": "u=3, i",
+     "Accept-Encoding": "gzip, deflate",
+     "Cookie": "probe_seen_safarisim=1",
+     "Connection": "keep-alive"
+    }
+   }
+  }
+ ],
+ "safarisimctl-late": [
+  {
+   "kind": "late-xhr",
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "127.0.0.1:8765",
+     "Accept": "*/*",
+     "Content-Type": "text/plain;charset=UTF-8",
+     "Origin": "http://127.0.0.1:8765",
+     "Sec-Fetch-Site": "same-origin",
+     "Sec-Fetch-Mode": "cors",
+     "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.2 Mobile/15E148 Safari/604.1",
+     "Referer": "http://127.0.0.1:8765/net-test?d=safarisimctl",
+     "Sec-Fetch-Dest": "empty",
+     "Content-Length": "19",
+     "Accept-Language": "en-US,en;q=0.9",
+     "Priority": "u=3, i",
+     "Accept-Encoding": "gzip, deflate",
+     "Cookie": "probe_seen_safarisim=1",
+     "Connection": "keep-alive"
+    }
+   }
+  }
+ ],
+ "simtouch86431": [
+  {
+   "type": "ready",
+   "trusted": true,
+   "target": "page",
+   "innerWidth": 402,
+   "innerHeight": 714,
+   "dpr": 3,
+   "webdriver": false,
+   "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.2 Mobile/15E148 Safari/604.1",
+   "kind": "touch-event",
+   "at": 1798086470202,
+   "scrollY": 0,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "127.0.0.1:8765",
+     "Accept": "*/*",
+     "Content-Type": "text/plain;charset=UTF-8",
+     "Sec-Fetch-Site": "same-origin",
+     "Origin": "http://127.0.0.1:8765",
+     "Content-Length": "303",
+     "Sec-Fetch-Mode": "no-cors",
+     "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.2 Mobile/15E148 Safari/604.1",
+     "Referer": "http://127.0.0.1:8765/touch-test?d=simtouch86431",
+     "Sec-Fetch-Dest": "empty",
+     "Cache-Control": "max-age=0",
+     "Accept-Language": "en-US,en;q=0.9",
+     "Priority": "u=7, i",
+     "Accept-Encoding": "gzip, deflate",
+     "Connection": "keep-alive"
+    }
+   }
+  },
+  {
+   "type": "pointerdown",
+   "trusted": true,
+   "pointerType": "touch",
+   "target": "tbtn",
+   "x": 71,
+   "y": 148,
+   "screenX": 71,
+   "screenY": 148,
+   "kind": "touch-event",
+   "at": 1798086477355,
+   "scrollY": 0,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "127.0.0.1:8765",
+     "Accept": "*/*",
+     "Content-Type": "text/plain;charset=UTF-8",
+     "Sec-Fetch-Site": "same-origin",
+     "Origin": "http://127.0.0.1:8765",
+     "Content-Length": "169",
+     "Sec-Fetch-Mode": "no-cors",
+     "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.2 Mobile/15E148 Safari/604.1",
+     "Referer": "http://127.0.0.1:8765/touch-test?d=simtouch86431",
+     "Sec-Fetch-Dest": "empty",
+     "Cache-Control": "max-age=0",
+     "Accept-Language": "en-US,en;q=0.9",
+     "Priority": "u=7, i",
+     "Accept-Encoding": "gzip, deflate",
+     "Connection": "keep-alive"
+    }
+   }
+  },
+  {
+   "type": "touchstart",
+   "trusted": true,
+   "pointerType": null,
+   "target": "tbtn",
+   "x": 71,
+   "y": 148,
+   "screenX": 71,
+   "screenY": 148,
+   "kind": "touch-event",
+   "at": 1798086477358,
+   "scrollY": 0,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "127.0.0.1:8765",
+     "Accept": "*/*",
+     "Content-Type": "text/plain;charset=UTF-8",
+     "Sec-Fetch-Site": "same-origin",
+     "Origin": "http://127.0.0.1:8765",
+     "Content-Length": "165",
+     "Sec-Fetch-Mode": "no-cors",
+     "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.2 Mobile/15E148 Safari/604.1",
+     "Referer": "http://127.0.0.1:8765/touch-test?d=simtouch86431",
+     "Sec-Fetch-Dest": "empty",
+     "Cache-Control": "max-age=0",
+     "Accept-Language": "en-US,en;q=0.9",
+     "Priority": "u=7, i",
+     "Accept-Encoding": "gzip, deflate",
+     "Connection": "keep-alive"
+    }
+   }
+  },
+  {
+   "type": "pointerup",
+   "trusted": true,
+   "pointerType": "touch",
+   "target": "tbtn",
+   "x": 71,
+   "y": 148,
+   "screenX": 71,
+   "screenY": 148,
+   "kind": "touch-event",
+   "at": 1798086477420,
+   "scrollY": 0,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "127.0.0.1:8765",
+     "Accept": "*/*",
+     "Content-Type": "text/plain;charset=UTF-8",
+     "Sec-Fetch-Site": "same-origin",
+     "Origin": "http://127.0.0.1:8765",
+     "Content-Length": "167",
+     "Sec-Fetch-Mode": "no-cors",
+     "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.2 Mobile/15E148 Safari/604.1",
+     "Referer": "http://127.0.0.1:8765/touch-test?d=simtouch86431",
+     "Sec-Fetch-Dest": "empty",
+     "Cache-Control": "max-age=0",
+     "Accept-Language": "en-US,en;q=0.9",
+     "Priority": "u=7, i",
+     "Accept-Encoding": "gzip, deflate",
+     "Connection": "keep-alive"
+    }
+   }
+  },
+  {
+   "type": "touchend",
+   "trusted": true,
+   "pointerType": null,
+   "target": "tbtn",
+   "x": 71,
+   "y": 148,
+   "screenX": 71,
+   "screenY": 148,
+   "kind": "touch-event",
+   "at": 1798086477421,
+   "scrollY": 0,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "127.0.0.1:8765",
+     "Accept": "*/*",
+     "Content-Type": "text/plain;charset=UTF-8",
+     "Sec-Fetch-Site": "same-origin",
+     "Origin": "http://127.0.0.1:8765",
+     "Content-Length": "163",
+     "Sec-Fetch-Mode": "no-cors",
+     "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.2 Mobile/15E148 Safari/604.1",
+     "Referer": "http://127.0.0.1:8765/touch-test?d=simtouch86431",
+     "Sec-Fetch-Dest": "empty",
+     "Cache-Control": "max-age=0",
+     "Accept-Language": "en-US,en;q=0.9",
+     "Priority": "u=7, i",
+     "Accept-Encoding": "gzip, deflate",
+     "Connection": "keep-alive"
+    }
+   }
+  },
+  {
+   "type": "click",
+   "trusted": true,
+   "pointerType": "mouse",
+   "target": "tbtn",
+   "x": 71,
+   "y": 148,
+   "screenX": 71,
+   "screenY": 148,
+   "kind": "touch-event",
+   "at": 1798086477434,
+   "scrollY": 0,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "127.0.0.1:8765",
+     "Accept": "*/*",
+     "Content-Type": "text/plain;charset=UTF-8",
+     "Sec-Fetch-Site": "same-origin",
+     "Origin": "http://127.0.0.1:8765",
+     "Content-Length": "163",
+     "Sec-Fetch-Mode": "no-cors",
+     "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.2 Mobile/15E148 Safari/604.1",
+     "Referer": "http://127.0.0.1:8765/touch-test?d=simtouch86431",
+     "Sec-Fetch-Dest": "empty",
+     "Cache-Control": "max-age=0",
+     "Accept-Language": "en-US,en;q=0.9",
+     "Priority": "u=7, i",
+     "Accept-Encoding": "gzip, deflate",
+     "Connection": "keep-alive"
+    }
+   }
+  },
+  {
+   "type": "click",
+   "trusted": true,
+   "pointerType": "mouse",
+   "target": "tbtn",
+   "x": 71,
+   "y": 148,
+   "screenX": 71,
+   "screenY": 148,
+   "kind": "touch-event",
+   "at": 1798086478578,
+   "scrollY": 0,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "127.0.0.1:8765",
+     "Accept": "*/*",
+     "Content-Type": "text/plain;charset=UTF-8",
+     "Sec-Fetch-Site": "same-origin",
+     "Origin": "http://127.0.0.1:8765",
+     "Content-Length": "163",
+     "Sec-Fetch-Mode": "no-cors",
+     "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.2 Mobile/15E148 Safari/604.1",
+     "Referer": "http://127.0.0.1:8765/touch-test?d=simtouch86431",
+     "Sec-Fetch-Dest": "empty",
+     "Cache-Control": "max-age=0",
+     "Accept-Language": "en-US,en;q=0.9",
+     "Priority": "u=7, i",
+     "Accept-Encoding": "gzip, deflate",
+     "Connection": "keep-alive"
+    }
+   }
+  },
+  {
+   "type": "pointerdown",
+   "trusted": true,
+   "pointerType": "touch",
+   "target": "tbtn",
+   "x": 71,
+   "y": 148,
+   "screenX": 71,
+   "screenY": 148,
+   "kind": "touch-event",
+   "at": 1798086478480,
+   "scrollY": 0,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "127.0.0.1:8765",
+     "Accept": "*/*",
+     "Content-Type": "text/plain;charset=UTF-8",
+     "Sec-Fetch-Site": "same-origin",
+     "Origin": "http://127.0.0.1:8765",
+     "Content-Length": "169",
+     "Sec-Fetch-Mode": "no-cors",
+     "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.2 Mobile/15E148 Safari/604.1",
+     "Referer": "http://127.0.0.1:8765/touch-test?d=simtouch86431",
+     "Sec-Fetch-Dest": "empty",
+     "Cache-Control": "max-age=0",
+     "Accept-Language": "en-US,en;q=0.9",
+     "Priority": "u=7, i",
+     "Accept-Encoding": "gzip, deflate",
+     "Connection": "keep-alive"
+    }
+   }
+  },
+  {
+   "type": "pointerup",
+   "trusted": true,
+   "pointerType": "touch",
+   "target": "tbtn",
+   "x": 71,
+   "y": 148,
+   "screenX": 71,
+   "screenY": 148,
+   "kind": "touch-event",
+   "at": 1798086478563,
+   "scrollY": 0,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "127.0.0.1:8765",
+     "Accept": "*/*",
+     "Content-Type": "text/plain;charset=UTF-8",
+     "Sec-Fetch-Site": "same-origin",
+     "Origin": "http://127.0.0.1:8765",
+     "Content-Length": "167",
+     "Sec-Fetch-Mode": "no-cors",
+     "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.2 Mobile/15E148 Safari/604.1",
+     "Referer": "http://127.0.0.1:8765/touch-test?d=simtouch86431",
+     "Sec-Fetch-Dest": "empty",
+     "Cache-Control": "max-age=0",
+     "Accept-Language": "en-US,en;q=0.9",
+     "Priority": "u=7, i",
+     "Accept-Encoding": "gzip, deflate",
+     "Connection": "keep-alive"
+    }
+   }
+  },
+  {
+   "type": "touchend",
+   "trusted": true,
+   "pointerType": null,
+   "target": "tbtn",
+   "x": 71,
+   "y": 148,
+   "screenX": 71,
+   "screenY": 148,
+   "kind": "touch-event",
+   "at": 1798086478563,
+   "scrollY": 0,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "127.0.0.1:8765",
+     "Accept": "*/*",
+     "Content-Type": "text/plain;charset=UTF-8",
+     "Sec-Fetch-Site": "same-origin",
+     "Origin": "http://127.0.0.1:8765",
+     "Content-Length": "163",
+     "Sec-Fetch-Mode": "no-cors",
+     "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.2 Mobile/15E148 Safari/604.1",
+     "Referer": "http://127.0.0.1:8765/touch-test?d=simtouch86431",
+     "Sec-Fetch-Dest": "empty",
+     "Cache-Control": "max-age=0",
+     "Accept-Language": "en-US,en;q=0.9",
+     "Priority": "u=7, i",
+     "Accept-Encoding": "gzip, deflate",
+     "Connection": "keep-alive"
+    }
+   }
+  },
+  {
+   "type": "touchstart",
+   "trusted": true,
+   "pointerType": null,
+   "target": "tbtn",
+   "x": 71,
+   "y": 148,
+   "screenX": 71,
+   "screenY": 148,
+   "kind": "touch-event",
+   "at": 1798086478481,
+   "scrollY": 0,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "127.0.0.1:8765",
+     "Accept": "*/*",
+     "Content-Type": "text/plain;charset=UTF-8",
+     "Sec-Fetch-Site": "same-origin",
+     "Origin": "http://127.0.0.1:8765",
+     "Content-Length": "165",
+     "Sec-Fetch-Mode": "no-cors",
+     "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.2 Mobile/15E148 Safari/604.1",
+     "Referer": "http://127.0.0.1:8765/touch-test?d=simtouch86431",
+     "Sec-Fetch-Dest": "empty",
+     "Cache-Control": "max-age=0",
+     "Accept-Language": "en-US,en;q=0.9",
+     "Priority": "u=7, i",
+     "Accept-Encoding": "gzip, deflate",
+     "Connection": "keep-alive"
+    }
+   }
+  },
+  {
+   "type": "pointerdown",
+   "trusted": true,
+   "pointerType": "touch",
+   "target": "LABEL",
+   "x": 38,
+   "y": 238,
+   "screenX": 38,
+   "screenY": 238,
+   "kind": "touch-event",
+   "at": 1798086482382,
+   "scrollY": 0,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "127.0.0.1:8765",
+     "Accept": "*/*",
+     "Content-Type": "text/plain;charset=UTF-8",
+     "Sec-Fetch-Site": "same-origin",
+     "Origin": "http://127.0.0.1:8765",
+     "Content-Length": "170",
+     "Sec-Fetch-Mode": "no-cors",
+     "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.2 Mobile/15E148 Safari/604.1",
+     "Referer": "http://127.0.0.1:8765/touch-test?d=simtouch86431",
+     "Sec-Fetch-Dest": "empty",
+     "Cache-Control": "max-age=0",
+     "Accept-Language": "en-US,en;q=0.9",
+     "Priority": "u=7, i",
+     "Accept-Encoding": "gzip, deflate",
+     "Connection": "keep-alive"
+    }
+   }
+  },
+  {
+   "type": "touchstart",
+   "trusted": true,
+   "pointerType": null,
+   "target": "LABEL",
+   "x": 38,
+   "y": 238,
+   "screenX": 38,
+   "screenY": 238,
+   "kind": "touch-event",
+   "at": 1798086482382,
+   "scrollY": 0,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "127.0.0.1:8765",
+     "Accept": "*/*",
+     "Content-Type": "text/plain;charset=UTF-8",
+     "Sec-Fetch-Site": "same-origin",
+     "Origin": "http://127.0.0.1:8765",
+     "Content-Length": "166",
+     "Sec-Fetch-Mode": "no-cors",
+     "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.2 Mobile/15E148 Safari/604.1",
+     "Referer": "http://127.0.0.1:8765/touch-test?d=simtouch86431",
+     "Sec-Fetch-Dest": "empty",
+     "Cache-Control": "max-age=0",
+     "Accept-Language": "en-US,en;q=0.9",
+     "Priority": "u=7, i",
+     "Accept-Encoding": "gzip, deflate",
+     "Connection": "keep-alive"
+    }
+   }
+  },
+  {
+   "type": "pointerup",
+   "trusted": true,
+   "pointerType": "touch",
+   "target": "LABEL",
+   "x": 38,
+   "y": 238,
+   "screenX": 38,
+   "screenY": 238,
+   "kind": "touch-event",
+   "at": 1798086482457,
+   "scrollY": 0,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "127.0.0.1:8765",
+     "Accept": "*/*",
+     "Content-Type": "text/plain;charset=UTF-8",
+     "Sec-Fetch-Site": "same-origin",
+     "Origin": "http://127.0.0.1:8765",
+     "Content-Length": "168",
+     "Sec-Fetch-Mode": "no-cors",
+     "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.2 Mobile/15E148 Safari/604.1",
+     "Referer": "http://127.0.0.1:8765/touch-test?d=simtouch86431",
+     "Sec-Fetch-Dest": "empty",
+     "Cache-Control": "max-age=0",
+     "Accept-Language": "en-US,en;q=0.9",
+     "Priority": "u=7, i",
+     "Accept-Encoding": "gzip, deflate",
+     "Connection": "keep-alive"
+    }
+   }
+  },
+  {
+   "type": "touchend",
+   "trusted": true,
+   "pointerType": null,
+   "target": "LABEL",
+   "x": 38,
+   "y": 238,
+   "screenX": 38,
+   "screenY": 238,
+   "kind": "touch-event",
+   "at": 1798086482458,
+   "scrollY": 0,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "127.0.0.1:8765",
+     "Accept": "*/*",
+     "Content-Type": "text/plain;charset=UTF-8",
+     "Sec-Fetch-Site": "same-origin",
+     "Origin": "http://127.0.0.1:8765",
+     "Content-Length": "164",
+     "Sec-Fetch-Mode": "no-cors",
+     "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.2 Mobile/15E148 Safari/604.1",
+     "Referer": "http://127.0.0.1:8765/touch-test?d=simtouch86431",
+     "Sec-Fetch-Dest": "empty",
+     "Cache-Control": "max-age=0",
+     "Accept-Language": "en-US,en;q=0.9",
+     "Priority": "u=7, i",
+     "Accept-Encoding": "gzip, deflate",
+     "Connection": "keep-alive"
+    }
+   }
+  },
+  {
+   "type": "click",
+   "trusted": true,
+   "pointerType": "mouse",
+   "target": "LABEL",
+   "x": 38,
+   "y": 238,
+   "screenX": 38,
+   "screenY": 238,
+   "kind": "touch-event",
+   "at": 1798086482504,
+   "scrollY": 0,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "127.0.0.1:8765",
+     "Accept": "*/*",
+     "Content-Type": "text/plain;charset=UTF-8",
+     "Sec-Fetch-Site": "same-origin",
+     "Origin": "http://127.0.0.1:8765",
+     "Content-Length": "164",
+     "Sec-Fetch-Mode": "no-cors",
+     "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.2 Mobile/15E148 Safari/604.1",
+     "Referer": "http://127.0.0.1:8765/touch-test?d=simtouch86431",
+     "Sec-Fetch-Dest": "empty",
+     "Cache-Control": "max-age=0",
+     "Accept-Language": "en-US,en;q=0.9",
+     "Priority": "u=7, i",
+     "Accept-Encoding": "gzip, deflate",
+     "Connection": "keep-alive"
+    }
+   }
+  },
+  {
+   "type": "click",
+   "trusted": true,
+   "pointerType": null,
+   "target": "tname",
+   "x": 38,
+   "y": 238,
+   "screenX": 38,
+   "screenY": 238,
+   "kind": "touch-event",
+   "at": 1798086482504,
+   "scrollY": 0,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "127.0.0.1:8765",
+     "Accept": "*/*",
+     "Content-Type": "text/plain;charset=UTF-8",
+     "Sec-Fetch-Site": "same-origin",
+     "Origin": "http://127.0.0.1:8765",
+     "Content-Length": "161",
+     "Sec-Fetch-Mode": "no-cors",
+     "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.2 Mobile/15E148 Safari/604.1",
+     "Referer": "http://127.0.0.1:8765/touch-test?d=simtouch86431",
+     "Sec-Fetch-Dest": "empty",
+     "Cache-Control": "max-age=0",
+     "Accept-Language": "en-US,en;q=0.9",
+     "Priority": "u=7, i",
+     "Accept-Encoding": "gzip, deflate",
+     "Connection": "keep-alive"
+    }
+   }
+  },
+  {
+   "type": "focus",
+   "trusted": true,
+   "target": "tname",
+   "kind": "touch-event",
+   "at": 1798086482506,
+   "scrollY": 0,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "127.0.0.1:8765",
+     "Accept": "*/*",
+     "Content-Type": "text/plain;charset=UTF-8",
+     "Sec-Fetch-Site": "same-origin",
+     "Origin": "http://127.0.0.1:8765",
+     "Content-Length": "100",
+     "Sec-Fetch-Mode": "no-cors",
+     "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.2 Mobile/15E148 Safari/604.1",
+     "Referer": "http://127.0.0.1:8765/touch-test?d=simtouch86431",
+     "Sec-Fetch-Dest": "empty",
+     "Cache-Control": "max-age=0",
+     "Accept-Language": "en-US,en;q=0.9",
+     "Priority": "u=7, i",
+     "Accept-Encoding": "gzip, deflate",
+     "Connection": "keep-alive"
+    }
+   }
+  },
+  {
+   "type": "scroll",
+   "trusted": true,
+   "target": "window",
+   "kind": "touch-event",
+   "at": 1798086483463,
+   "scrollY": 77,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "127.0.0.1:8765",
+     "Accept": "*/*",
+     "Content-Type": "text/plain;charset=UTF-8",
+     "Sec-Fetch-Site": "same-origin",
+     "Origin": "http://127.0.0.1:8765",
+     "Content-Length": "103",
+     "Sec-Fetch-Mode": "no-cors",
+     "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.2 Mobile/15E148 Safari/604.1",
+     "Referer": "http://127.0.0.1:8765/touch-test?d=simtouch86431",
+     "Sec-Fetch-Dest": "empty",
+     "Cache-Control": "max-age=0",
+     "Accept-Language": "en-US,en;q=0.9",
+     "Priority": "u=7, i",
+     "Accept-Encoding": "gzip, deflate",
+     "Connection": "keep-alive"
+    }
+   }
+  },
+  {
+   "type": "input",
+   "trusted": true,
+   "inputType": "insertText",
+   "target": "tname",
+   "value": "A",
+   "kind": "touch-event",
+   "at": 1798086484889,
+   "scrollY": 77,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "127.0.0.1:8765",
+     "Accept": "*/*",
+     "Content-Type": "text/plain;charset=UTF-8",
+     "Sec-Fetch-Site": "same-origin",
+     "Origin": "http://127.0.0.1:8765",
+     "Content-Length": "138",
+     "Sec-Fetch-Mode": "no-cors",
+     "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.2 Mobile/15E148 Safari/604.1",
+     "Referer": "http://127.0.0.1:8765/touch-test?d=simtouch86431",
+     "Sec-Fetch-Dest": "empty",
+     "Cache-Control": "max-age=0",
+     "Accept-Language": "en-US,en;q=0.9",
+     "Priority": "u=7, i",
+     "Accept-Encoding": "gzip, deflate",
+     "Connection": "keep-alive"
+    }
+   }
+  },
+  {
+   "type": "input",
+   "trusted": true,
+   "inputType": "insertText",
+   "target": "tname",
+   "value": "Ad",
+   "kind": "touch-event",
+   "at": 1798086484933,
+   "scrollY": 77,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "127.0.0.1:8765",
+     "Accept": "*/*",
+     "Content-Type": "text/plain;charset=UTF-8",
+     "Sec-Fetch-Site": "same-origin",
+     "Origin": "http://127.0.0.1:8765",
+     "Content-Length": "139",
+     "Sec-Fetch-Mode": "no-cors",
+     "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.2 Mobile/15E148 Safari/604.1",
+     "Referer": "http://127.0.0.1:8765/touch-test?d=simtouch86431",
+     "Sec-Fetch-Dest": "empty",
+     "Cache-Control": "max-age=0",
+     "Accept-Language": "en-US,en;q=0.9",
+     "Priority": "u=7, i",
+     "Accept-Encoding": "gzip, deflate",
+     "Connection": "keep-alive"
+    }
+   }
+  },
+  {
+   "type": "input",
+   "trusted": true,
+   "inputType": "insertText",
+   "target": "tname",
+   "value": "Ada",
+   "kind": "touch-event",
+   "at": 1798086484938,
+   "scrollY": 77,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "127.0.0.1:8765",
+     "Accept": "*/*",
+     "Content-Type": "text/plain;charset=UTF-8",
+     "Sec-Fetch-Site": "same-origin",
+     "Origin": "http://127.0.0.1:8765",
+     "Content-Length": "140",
+     "Sec-Fetch-Mode": "no-cors",
+     "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.2 Mobile/15E148 Safari/604.1",
+     "Referer": "http://127.0.0.1:8765/touch-test?d=simtouch86431",
+     "Sec-Fetch-Dest": "empty",
+     "Cache-Control": "max-age=0",
+     "Accept-Language": "en-US,en;q=0.9",
+     "Priority": "u=7, i",
+     "Accept-Encoding": "gzip, deflate",
+     "Connection": "keep-alive"
+    }
+   }
+  },
+  {
+   "type": "input",
+   "trusted": true,
+   "inputType": "insertText",
+   "target": "tname",
+   "value": "Ada ",
+   "kind": "touch-event",
+   "at": 1798086484948,
+   "scrollY": 77,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "127.0.0.1:8765",
+     "Accept": "*/*",
+     "Content-Type": "text/plain;charset=UTF-8",
+     "Sec-Fetch-Site": "same-origin",
+     "Origin": "http://127.0.0.1:8765",
+     "Content-Length": "141",
+     "Sec-Fetch-Mode": "no-cors",
+     "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.2 Mobile/15E148 Safari/604.1",
+     "Referer": "http://127.0.0.1:8765/touch-test?d=simtouch86431",
+     "Sec-Fetch-Dest": "empty",
+     "Cache-Control": "max-age=0",
+     "Accept-Language": "en-US,en;q=0.9",
+     "Priority": "u=7, i",
+     "Accept-Encoding": "gzip, deflate",
+     "Connection": "keep-alive"
+    }
+   }
+  },
+  {
+   "type": "input",
+   "trusted": true,
+   "inputType": "insertText",
+   "target": "tname",
+   "value": "Ada L",
+   "kind": "touch-event",
+   "at": 1798086484954,
+   "scrollY": 77,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "127.0.0.1:8765",
+     "Accept": "*/*",
+     "Content-Type": "text/plain;charset=UTF-8",
+     "Sec-Fetch-Site": "same-origin",
+     "Origin": "http://127.0.0.1:8765",
+     "Content-Length": "142",
+     "Sec-Fetch-Mode": "no-cors",
+     "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.2 Mobile/15E148 Safari/604.1",
+     "Referer": "http://127.0.0.1:8765/touch-test?d=simtouch86431",
+     "Sec-Fetch-Dest": "empty",
+     "Cache-Control": "max-age=0",
+     "Accept-Language": "en-US,en;q=0.9",
+     "Priority": "u=7, i",
+     "Accept-Encoding": "gzip, deflate",
+     "Connection": "keep-alive"
+    }
+   }
+  },
+  {
+   "type": "pointerdown",
+   "trusted": true,
+   "pointerType": "touch",
+   "target": "tform",
+   "x": 200,
+   "y": 268,
+   "screenX": 200,
+   "screenY": 345,
+   "kind": "touch-event",
+   "at": 1798086486433,
+   "scrollY": 77,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "127.0.0.1:8765",
+     "Accept": "*/*",
+     "Content-Type": "text/plain;charset=UTF-8",
+     "Sec-Fetch-Site": "same-origin",
+     "Origin": "http://127.0.0.1:8765",
+     "Content-Length": "173",
+     "Sec-Fetch-Mode": "no-cors",
+     "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.2 Mobile/15E148 Safari/604.1",
+     "Referer": "http://127.0.0.1:8765/touch-test?d=simtouch86431",
+     "Sec-Fetch-Dest": "empty",
+     "Cache-Control": "max-age=0",
+     "Accept-Language": "en-US,en;q=0.9",
+     "Priority": "u=7, i",
+     "Accept-Encoding": "gzip, deflate",
+     "Connection": "keep-alive"
+    }
+   }
+  },
+  {
+   "type": "touchstart",
+   "trusted": true,
+   "pointerType": null,
+   "target": "tform",
+   "x": 200,
+   "y": 268,
+   "screenX": 200,
+   "screenY": 345,
+   "kind": "touch-event",
+   "at": 1798086486434,
+   "scrollY": 77,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "127.0.0.1:8765",
+     "Accept": "*/*",
+     "Content-Type": "text/plain;charset=UTF-8",
+     "Sec-Fetch-Site": "same-origin",
+     "Origin": "http://127.0.0.1:8765",
+     "Content-Length": "169",
+     "Sec-Fetch-Mode": "no-cors",
+     "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.2 Mobile/15E148 Safari/604.1",
+     "Referer": "http://127.0.0.1:8765/touch-test?d=simtouch86431",
+     "Sec-Fetch-Dest": "empty",
+     "Cache-Control": "max-age=0",
+     "Accept-Language": "en-US,en;q=0.9",
+     "Priority": "u=7, i",
+     "Accept-Encoding": "gzip, deflate",
+     "Connection": "keep-alive"
+    }
+   }
+  },
+  {
+   "type": "pointercancel",
+   "trusted": true,
+   "pointerType": "touch",
+   "target": "tform",
+   "x": 0,
+   "y": 0,
+   "screenX": 0,
+   "screenY": 0,
+   "kind": "touch-event",
+   "at": 1798086486541,
+   "scrollY": 77,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "127.0.0.1:8765",
+     "Accept": "*/*",
+     "Content-Type": "text/plain;charset=UTF-8",
+     "Sec-Fetch-Site": "same-origin",
+     "Origin": "http://127.0.0.1:8765",
+     "Content-Length": "167",
+     "Sec-Fetch-Mode": "no-cors",
+     "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.2 Mobile/15E148 Safari/604.1",
+     "Referer": "http://127.0.0.1:8765/touch-test?d=simtouch86431",
+     "Sec-Fetch-Dest": "empty",
+     "Cache-Control": "max-age=0",
+     "Accept-Language": "en-US,en;q=0.9",
+     "Priority": "u=7, i",
+     "Accept-Encoding": "gzip, deflate",
+     "Connection": "keep-alive"
+    }
+   }
+  },
+  {
+   "type": "scroll",
+   "trusted": true,
+   "target": "window",
+   "kind": "touch-event",
+   "at": 1798086487009,
+   "scrollY": 0,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "127.0.0.1:8765",
+     "Accept": "*/*",
+     "Content-Type": "text/plain;charset=UTF-8",
+     "Sec-Fetch-Site": "same-origin",
+     "Origin": "http://127.0.0.1:8765",
+     "Content-Length": "102",
+     "Sec-Fetch-Mode": "no-cors",
+     "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.2 Mobile/15E148 Safari/604.1",
+     "Referer": "http://127.0.0.1:8765/touch-test?d=simtouch86431",
+     "Sec-Fetch-Dest": "empty",
+     "Cache-Control": "max-age=0",
+     "Accept-Language": "en-US,en;q=0.9",
+     "Priority": "u=7, i",
+     "Accept-Encoding": "gzip, deflate",
+     "Connection": "keep-alive"
+    }
+   }
+  },
+  {
+   "type": "touchend",
+   "trusted": true,
+   "pointerType": null,
+   "target": "tform",
+   "x": 200,
+   "y": 396,
+   "screenX": 200,
+   "screenY": 396,
+   "kind": "touch-event",
+   "at": 1798086487078,
+   "scrollY": 0,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "127.0.0.1:8765",
+     "Accept": "*/*",
+     "Content-Type": "text/plain;charset=UTF-8",
+     "Sec-Fetch-Site": "same-origin",
+     "Origin": "http://127.0.0.1:8765",
+     "Content-Length": "166",
+     "Sec-Fetch-Mode": "no-cors",
+     "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.2 Mobile/15E148 Safari/604.1",
+     "Referer": "http://127.0.0.1:8765/touch-test?d=simtouch86431",
+     "Sec-Fetch-Dest": "empty",
+     "Cache-Control": "max-age=0",
+     "Accept-Language": "en-US,en;q=0.9",
+     "Priority": "u=7, i",
+     "Accept-Encoding": "gzip, deflate",
+     "Connection": "keep-alive"
+    }
+   }
+  },
+  {
+   "type": "pointerdown",
+   "trusted": true,
+   "pointerType": "touch",
+   "target": "tsend",
+   "x": 102,
+   "y": 332,
+   "screenX": 102,
+   "screenY": 332,
+   "kind": "touch-event",
+   "at": 1798086490721,
+   "scrollY": 0,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "127.0.0.1:8765",
+     "Accept": "*/*",
+     "Content-Type": "text/plain;charset=UTF-8",
+     "Sec-Fetch-Site": "same-origin",
+     "Origin": "http://127.0.0.1:8765",
+     "Content-Length": "172",
+     "Sec-Fetch-Mode": "no-cors",
+     "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.2 Mobile/15E148 Safari/604.1",
+     "Referer": "http://127.0.0.1:8765/touch-test?d=simtouch86431",
+     "Sec-Fetch-Dest": "empty",
+     "Cache-Control": "max-age=0",
+     "Accept-Language": "en-US,en;q=0.9",
+     "Priority": "u=7, i",
+     "Accept-Encoding": "gzip, deflate",
+     "Connection": "keep-alive"
+    }
+   }
+  },
+  {
+   "type": "touchstart",
+   "trusted": true,
+   "pointerType": null,
+   "target": "tsend",
+   "x": 102,
+   "y": 332,
+   "screenX": 102,
+   "screenY": 332,
+   "kind": "touch-event",
+   "at": 1798086490722,
+   "scrollY": 0,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "127.0.0.1:8765",
+     "Accept": "*/*",
+     "Content-Type": "text/plain;charset=UTF-8",
+     "Sec-Fetch-Site": "same-origin",
+     "Origin": "http://127.0.0.1:8765",
+     "Content-Length": "168",
+     "Sec-Fetch-Mode": "no-cors",
+     "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.2 Mobile/15E148 Safari/604.1",
+     "Referer": "http://127.0.0.1:8765/touch-test?d=simtouch86431",
+     "Sec-Fetch-Dest": "empty",
+     "Cache-Control": "max-age=0",
+     "Accept-Language": "en-US,en;q=0.9",
+     "Priority": "u=7, i",
+     "Accept-Encoding": "gzip, deflate",
+     "Connection": "keep-alive"
+    }
+   }
+  },
+  {
+   "type": "pointerup",
+   "trusted": true,
+   "pointerType": "touch",
+   "target": "tsend",
+   "x": 102,
+   "y": 332,
+   "screenX": 102,
+   "screenY": 332,
+   "kind": "touch-event",
+   "at": 1798086490791,
+   "scrollY": 0,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "127.0.0.1:8765",
+     "Accept": "*/*",
+     "Content-Type": "text/plain;charset=UTF-8",
+     "Sec-Fetch-Site": "same-origin",
+     "Origin": "http://127.0.0.1:8765",
+     "Content-Length": "170",
+     "Sec-Fetch-Mode": "no-cors",
+     "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.2 Mobile/15E148 Safari/604.1",
+     "Referer": "http://127.0.0.1:8765/touch-test?d=simtouch86431",
+     "Sec-Fetch-Dest": "empty",
+     "Cache-Control": "max-age=0",
+     "Accept-Language": "en-US,en;q=0.9",
+     "Priority": "u=7, i",
+     "Accept-Encoding": "gzip, deflate",
+     "Connection": "keep-alive"
+    }
+   }
+  },
+  {
+   "type": "touchend",
+   "trusted": true,
+   "pointerType": null,
+   "target": "tsend",
+   "x": 102,
+   "y": 332,
+   "screenX": 102,
+   "screenY": 332,
+   "kind": "touch-event",
+   "at": 1798086490792,
+   "scrollY": 0,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "127.0.0.1:8765",
+     "Accept": "*/*",
+     "Content-Type": "text/plain;charset=UTF-8",
+     "Sec-Fetch-Site": "same-origin",
+     "Origin": "http://127.0.0.1:8765",
+     "Content-Length": "166",
+     "Sec-Fetch-Mode": "no-cors",
+     "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.2 Mobile/15E148 Safari/604.1",
+     "Referer": "http://127.0.0.1:8765/touch-test?d=simtouch86431",
+     "Sec-Fetch-Dest": "empty",
+     "Cache-Control": "max-age=0",
+     "Accept-Language": "en-US,en;q=0.9",
+     "Priority": "u=7, i",
+     "Accept-Encoding": "gzip, deflate",
+     "Connection": "keep-alive"
+    }
+   }
+  },
+  {
+   "type": "click",
+   "trusted": true,
+   "pointerType": "mouse",
+   "target": "tsend",
+   "x": 102,
+   "y": 332,
+   "screenX": 102,
+   "screenY": 332,
+   "kind": "touch-event",
+   "at": 1798086490809,
+   "scrollY": 0,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "127.0.0.1:8765",
+     "Accept": "*/*",
+     "Content-Type": "text/plain;charset=UTF-8",
+     "Sec-Fetch-Site": "same-origin",
+     "Origin": "http://127.0.0.1:8765",
+     "Content-Length": "166",
+     "Sec-Fetch-Mode": "no-cors",
+     "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.2 Mobile/15E148 Safari/604.1",
+     "Referer": "http://127.0.0.1:8765/touch-test?d=simtouch86431",
+     "Sec-Fetch-Dest": "empty",
+     "Cache-Control": "max-age=0",
+     "Accept-Language": "en-US,en;q=0.9",
+     "Priority": "u=7, i",
+     "Accept-Encoding": "gzip, deflate",
+     "Connection": "keep-alive"
+    }
+   }
+  },
+  {
+   "type": "submit",
+   "trusted": true,
+   "pointerType": null,
+   "target": "tform",
+   "x": 0,
+   "y": 0,
+   "screenX": 0,
+   "screenY": 0,
+   "kind": "touch-event",
+   "at": 1798086490833,
+   "scrollY": 0,
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "127.0.0.1:8765",
+     "Accept": "*/*",
+     "Content-Type": "text/plain;charset=UTF-8",
+     "Sec-Fetch-Site": "same-origin",
+     "Origin": "http://127.0.0.1:8765",
+     "Content-Length": "156",
+     "Sec-Fetch-Mode": "no-cors",
+     "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.2 Mobile/15E148 Safari/604.1",
+     "Referer": "http://127.0.0.1:8765/touch-test?d=simtouch86431",
+     "Sec-Fetch-Dest": "empty",
+     "Cache-Control": "max-age=0",
+     "Accept-Language": "en-US,en;q=0.9",
+     "Priority": "u=7, i",
+     "Accept-Encoding": "gzip, deflate",
+     "Connection": "keep-alive"
+    }
+   }
+  }
+ ],
+ "proxymac-late": [
+  {
+   "kind": "late-xhr",
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "devicelab-site.test:8765",
+     "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+     "Accept": "*/*",
+     "Content-Type": "text/plain;charset=UTF-8",
+     "Referer": "http://devicelab-site.test:8765/net-test?d=proxymac",
+     "Origin": "http://devicelab-site.test:8765",
+     "Content-Length": "19",
+     "Accept-Language": "en-US,en;q=0.9",
+     "Priority": "u=3, i",
+     "Accept-Encoding": "gzip, deflate"
+    }
+   }
+  }
+ ],
+ "proxysim-late": [
+  {
+   "kind": "late-xhr",
+   "_server": {
+    "client_ip": "127.0.0.1",
+    "headers": {
+     "Host": "devicelab-site.test:8765",
+     "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.2 Mobile/15E148 Safari/604.1",
+     "Accept": "*/*",
+     "Content-Type": "text/plain;charset=UTF-8",
+     "Referer": "http://devicelab-site.test:8765/net-test?d=proxysim",
+     "Origin": "http://devicelab-site.test:8765",
+     "Content-Length": "19",
+     "Accept-Language": "en-US,en;q=0.9",
+     "Priority": "u=3, i",
+     "Accept-Encoding": "gzip, deflate"
+    }
+   }
+  }
+ ]
+}

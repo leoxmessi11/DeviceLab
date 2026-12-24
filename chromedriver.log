@@ -1,0 +1,5 @@
+Starting ChromeDriver 159.0.8154.59 (feb46ee808abee961e9321277b70b55697d3f8ad-refs/branch-heads/8154@{#2443}) on port 9515
+Only local connections are allowed.
+Please see https://chromedriver.chromium.org/security-considerations for suggestions on keeping ChromeDriver safe.
+[1798085347.167][WARNING]: FromSockAddr failed on netmask
+ChromeDriver was started successfully on port 9515.
